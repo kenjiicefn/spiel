@@ -6,6 +6,7 @@ const Kit=preload("res://laden/einbau.gd")
 const Net=preload("res://spielsystem/netz.gd")
 const Local=preload("res://spielsystem/nachbarn.gd")
 const Person=preload("res://npc/person.gd")
+const Apron=preload("res://npc/schuerze.gd")
 const Tag=preload("res://laden/arbeitsplatz.gd")
 const FIRST=600.
 const STEP=60.
@@ -136,6 +137,19 @@ func figure(i,role,x,z,turn,tone=""):
 	if tone: a.fabric.set_shader_parameter("coat",Color(tone))
 	return a
 
+# The next person not in the room yet, twelve faces go round before one returns.
+static func stranger(i,faces):
+	if faces.size()==12: faces.clear()
+	while i%12 in faces: i+=1
+	faces.append(i%12)
+	return i
+
+# Everybody behind a counter wears an apron in the colour of the shop.
+func worker(i,role,x,z,tone):
+	var a=figure(i,role,x,z,0.)
+	Apron.fit(a,false,tone)
+	return a
+
 func open(p):
 	close()
 	at=p
@@ -166,25 +180,28 @@ func open(p):
 	var local=shop(p)
 	var place=s.net.places[p] if local<0 else {"staff":1,"kind":3,"lead":0}
 	for k in mini(plan.staff.size(),maxi(1,place.staff)):
-		var a=figure(9+(p*3+k)%8,[9,6,3,0,7,2][(p+k*2)%6],plan.staff[k][0],plan.staff[k][1],0.,Net.LOOKS[s.net.get("look",0)][1] if s.net.get("look",0) else COATS[p])
+		var a=worker(9+(p*3+k)%8,[9,6,3,0,7,2][(p+k*2)%6],plan.staff[k][0],plan.staff[k][1],Net.LOOKS[s.net.get("look",0)][1] if s.net.get("look",0) else COATS[p])
 		crew.append(a)
-	if local>=0: chief=figure([31,8,19,26][local],[2,5,11,8][local],plan.lead[0],plan.lead[1],plan.lead[2],["6f8f5a","5a3f34","c8603a","7a2733"][local])
+	if local>=0:
+		chief=figure([31,8,19,26][local],[2,5,11,8][local],plan.lead[0],plan.lead[1],plan.lead[2],["6f8f5a","5a3f34","c8603a","7a2733"][local])
+		if local==0: Apron.fit(chief,false,"d8b9a0")
 	elif place.kind==2 or place.lead>=0:
 		var who=place.partner+3 if place.kind==2 else place.lead
 		chief=figure(who,who%12,plan.lead[0],plan.lead[1],plan.lead[2],"e9dfc8")
 	var wish=Net.demand(s,p)/float(maxi(1,Net.PLACES[p][4])) if local<0 else .8
 	var hour=clampf(1.-absf(s.minute-780.)/620.,.35,1.)
+	var faces=[]
 	for list in [plan.seats,plan.stand]:
 		for k in list.size():
 			if hash([p,s.day,k,list==plan.seats])%100>=90.*minf(1.,wish*.75)*hour: continue
 			var e=list[k]
-			var a=figure(12+(s.day*5+k*7+p*11+(40 if list==plan.stand else 0))%36,-1,e[0],e[1],e[2])
+			var a=figure(stranger(12+(s.day*5+k*7+p*11+(40 if list==plan.stand else 0))%36,faces),-1,e[0],e[1],e[2])
 			if list==plan.seats:
 				a.position.y=e[3]
 				a.sit(1.)
 			guests.append(a)
 	if !plan.way.is_empty():
-		visitor=figure(24+(s.day+p)%18,-1,plan.way[0][0],plan.way[0][1],PI)
+		visitor=figure(stranger(24+(s.day+p)%18,faces),-1,plan.way[0][0],plan.way[0][1],PI)
 	if p==1:
 		train=Node3D.new()
 		room.add_child(train)
@@ -204,10 +221,7 @@ func open(p):
 		play_film()
 	for k in 3:
 		var mark=Tag.label(room,"",Vector3(plan.spots[k][0],1.98,plan.spots[k][1]),.06 if local<0 else .05,"fff3d2")
-		mark.billboard=BaseMaterial3D.BILLBOARD_ENABLED
-		mark.outline_size=12
-		mark.outline_modulate=Color("1b2b28")
-		mark.visibility_range_end=6.5
+		mount(mark)
 		spots.append(mark)
 	refresh()
 	# The sun stays outside: everything in here sits on a layer of its own.
@@ -241,17 +255,36 @@ func play_film():
 		# The valance hides the way out at the top.
 		film[k].visible=shot[0].y<4.15 and (k==0 or shot[3])
 
+# A small plate behind the words, so they never get lost in front of a menu.
+func mount(mark):
+	mark.visibility_range_end=6.5
+	for kind in ["Hinweis","Hinweisspitze"]:
+		var part=MeshInstance3D.new()
+		part.name=kind
+		part.mesh=load("res://stadt/filialen/%s.res"%kind)
+		part.material_override=preload("res://kern/farbe.gd").coat()
+		part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		part.visibility_range_end=6.5
+		part.position.z=-.006
+		mark.add_child(part)
+
+# Words on a plate of matching width.
+func write(mark,text):
+	if mark.text==text: return
+	mark.text=text
+	mark.get_node("Hinweis").scale.x=mark.font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,mark.font_size).x*mark.pixel_size+.1
+
 func refresh():
 	if shop(at)>=0:
 		for k in spots.size():
 			var offer=Local.OFFERS[shop(at)][k]
 			spots[k].visible=!(offer[3]==2 and Local.owned(g.state,shop(at),k))
-			spots[k].text="%s · %d €"%[g.tr(offer[0]),offer[1]]
+			write(spots[k],"%s · %d €"%[g.tr(offer[0]),offer[1]])
 		return
 	var done=Net.helped(g.state,at)
 	for k in spots.size():
 		spots[k].visible=!(done&(1<<k))
-		spots[k].text=g.tr(Net.JOBS[at][k])
+		write(spots[k],g.tr(Net.JOBS[at][k]))
 
 # Where a visitor is on the way to the counter and back.
 static func stroll(way,time):
@@ -340,6 +373,8 @@ func update(dt):
 		return
 	if p!=at: open(p)
 	var here=g.pos-middle(p)
+	for mark in spots:
+		mark.rotation.y=atan2(here.x-mark.position.x,here.y-mark.position.z)
 	for a in crew+guests+([chief] if chief else []):
 		a.walk(dt,0.)
 		a.express(a.calm,0.,dt)

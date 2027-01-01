@@ -234,7 +234,7 @@ func hall(shop):
 	var clerk=preload("res://npc/person.gd").new()
 	add_child(clerk)
 	clerk.build(9+shop,9 if shop==0 else 6)
-	clerk.fabric.set_shader_parameter("coat",Color(tone))
+	preload("res://npc/schuerze.gd").fit(clerk,false,tone)
 	var equipment=preload("res://stadt/markt/Bonstation.scn").instantiate()
 	add_child(equipment)
 	equipment.position=pay+Vector3(.51,1.,-.08)

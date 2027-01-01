@@ -1,7 +1,7 @@
 extends Node3D
 # Stalls and seats in the free corners of the market square. People circle the
 # fountain at radius 5 to 6, everything here stays outside that ring.
-const STALLS=[["Blumenstand",Vector3(18.35,0,24.5),"BLUMEN",3],["Honigstand",Vector3(29.65,0,24.5),"HONIG & KÄSE",8]]
+const STALLS=[["Blumenstand",Vector3(18.35,0,24.5),"BLUMEN",3,"c98a7a"],["Honigstand",Vector3(29.65,0,24.5),"HONIG & KÄSE",8,"8a5a1e"]]
 const SEATS=[Vector3(18.3,0,35.5),Vector3(29.7,0,35.5)]
 # Rear walls of both department stores, facing the covered market.
 const REAR=34.16
@@ -27,12 +27,13 @@ func setup(city):
 		add(item[0],Transform3D(Basis(Vector3.UP,turn),at))
 		var basis=Basis(Vector3.UP,turn)
 		var text=city.signpost(item[2],0,0,0,.17,turn)
-		text.position=at+basis*Vector3(0,1.8,.625)
+		text.position=at+basis*Vector3(0,2.33,.825)
 		city.block(at.x,at.z,2.,1.7)
 		city.lamp_spots.append(at+basis*Vector3(0,.05,1.1))
 		var keeper=preload("res://npc/person.gd").new()
 		add_child(keeper)
 		keeper.build(item[3])
+		preload("res://npc/schuerze.gd").fit(keeper,false,item[4])
 		keeper.position=at+basis*Vector3(0,.15,-.12)
 		keeper.rotation.y=turn
 		keepers.append(keeper)
