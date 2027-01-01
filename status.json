@@ -33,12 +33,42 @@
    "head_sha": "78e1fb07e65ac4e9891ec874dc5913b0651a64b5",
    "display_title": "Altbau, Loft und Penthouse bekommen Esstisch, Werktisch und Feuerlounge",
    "created_at": "2027-01-01T17:00:54Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.577",
+   "combined": true,
+   "file": {
+    "id": 18412969370,
+    "size_in_bytes": 238210804,
+    "expires_at": "2027-01-31T17:02:10Z",
+    "created_at": "2027-01-01T17:02:19Z"
+   }
+  },
+  {
+   "id": 53169913266,
+   "run_number": 1982,
+   "head_branch": "team/stadt",
+   "head_sha": "78e1fb07e65ac4e9891ec874dc5913b0651a64b5",
+   "display_title": "Altbau, Loft und Penthouse bekommen Esstisch, Werktisch und Feuerlounge",
+   "created_at": "2027-01-01T17:00:54Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.577",
+   "combined": false,
+   "file": {
+    "id": 18412983297,
+    "size_in_bytes": 238210360,
+    "expires_at": "2027-01-31T17:01:55Z",
+    "created_at": "2027-01-01T17:02:04Z"
+   }
   },
   {
    "id": 53169907040,
@@ -61,12 +91,42 @@
    "head_sha": "c570749d72fc017571a484a56aaca3589dbcf1eb",
    "display_title": "Merge pull request #522 from kenjiicefn/team/kern",
    "created_at": "2027-01-01T17:00:49Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.575",
+   "combined": true,
+   "file": {
+    "id": 18414172045,
+    "size_in_bytes": 238210817,
+    "expires_at": "2027-01-31T17:02:02Z",
+    "created_at": "2027-01-01T17:02:10Z"
+   }
+  },
+  {
+   "id": 53169900018,
+   "run_number": 1980,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "c570749d72fc017571a484a56aaca3589dbcf1eb",
+   "display_title": "Merge pull request #522 from kenjiicefn/team/kern",
+   "created_at": "2027-01-01T17:00:49Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.575",
+   "combined": false,
+   "file": {
+    "id": 18413539057,
+    "size_in_bytes": 238150469,
+    "expires_at": "2027-01-31T17:01:42Z",
+    "created_at": "2027-01-01T17:01:51Z"
+   }
   },
   {
    "id": 53169692971,
@@ -771,29 +831,7 @@
     "expires_at": "2027-01-31T16:13:49Z",
     "created_at": "2027-01-01T16:14:00Z"
    }
-  },
-  {
-   "id": 53164105441,
-   "run_number": 1960,
-   "head_branch": "team/stadt",
-   "head_sha": "45608f8f136f7702519c4b5be0199640dcd809ed",
-   "display_title": "Aufgaben zu Hause als Handgriffe, Brief auf der Matte, dritte Baumstufe",
-   "created_at": "2027-01-01T16:12:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.555",
-   "combined": true,
-   "file": {
-    "id": 18411891736,
-    "size_in_bytes": 238148636,
-    "expires_at": "2027-01-31T16:14:22Z",
-    "created_at": "2027-01-01T16:14:31Z"
-   }
   }
  ],
- "at": 1798822873307
+ "at": 1798822944707
 }
