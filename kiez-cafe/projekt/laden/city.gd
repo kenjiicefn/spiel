@@ -219,6 +219,7 @@ func support(p):
 	return INF
 
 func allowed(p,clearance=0.):
+	if p.x>500: return get_parent().branches.clear(p)
 	if is_instance_valid(roaster) and ROASTER.has_point(p): return false
 	if get("retail")!=null and get("retail").is_inside_tree():
 		if !get("retail").clear(p): return false
@@ -637,6 +638,7 @@ func sync_fixed(s,guests):
 
 # Streets lie below the open sky: the main road and the lane to the depot.
 static func under_sky(p):
+	if p.x>500: return false
 	return p.z>8.7 and p.z<20.8 or p.x>18.6 and p.x<29.4 and p.z>-19. and p.z<=8.7
 
 # Shade outdoors is brighter and cooler than a room. The eye adapts on the way
