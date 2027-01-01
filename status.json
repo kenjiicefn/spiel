@@ -33,12 +33,42 @@
    "head_sha": "8fa0dcceae098c36299dfa16e02dc42552ba1055",
    "display_title": "Steppweste für Gäste und Passanten",
    "created_at": "2027-01-01T07:03:49Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.400",
+   "combined": true,
+   "file": {
+    "id": 18387582578,
+    "size_in_bytes": 213486420,
+    "expires_at": "2027-01-31T07:05:00Z",
+    "created_at": "2027-01-01T07:05:09Z"
+   }
+  },
+  {
+   "id": 53104377114,
+   "run_number": 1805,
+   "head_branch": "team/kern",
+   "head_sha": "8fa0dcceae098c36299dfa16e02dc42552ba1055",
+   "display_title": "Steppweste für Gäste und Passanten",
+   "created_at": "2027-01-01T07:03:49Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.400",
+   "combined": false,
+   "file": {
+    "id": 18387289097,
+    "size_in_bytes": 213485960,
+    "expires_at": "2027-01-31T07:04:42Z",
+    "created_at": "2027-01-01T07:04:52Z"
+   }
   },
   {
    "id": 53104373214,
@@ -47,12 +77,20 @@
    "head_sha": "8fa0dcceae098c36299dfa16e02dc42552ba1055",
    "display_title": "Steppweste für Gäste und Passanten",
    "created_at": "2027-01-01T07:03:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.399",
+   "combined": true,
+   "file": {
+    "id": 18387830975,
+    "size_in_bytes": 213486404,
+    "expires_at": "2027-01-31T07:05:00Z",
+    "created_at": "2027-01-01T07:05:09Z"
+   }
   },
   {
    "id": 53103803012,
@@ -825,5 +863,5 @@
    }
   }
  ],
- "at": 1798787049492
+ "at": 1798787120871
 }
