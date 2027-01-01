@@ -47,12 +47,20 @@
    "head_sha": "eebfe7bea771e7e91cca4918db3ed27c0863ffd7",
    "display_title": "Blumen Mira, Buchhaus und Plattenladen zum Betreten",
    "created_at": "2027-01-01T01:52:25Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.367",
+   "combined": true,
+   "file": {
+    "id": 18373717386,
+    "size_in_bytes": 210471120,
+    "expires_at": "2027-01-31T01:53:38Z",
+    "created_at": "2027-01-01T01:53:47Z"
+   }
   },
   {
    "id": 53071955059,
@@ -61,12 +69,42 @@
    "head_sha": "91e6fca1d9a25097726a72f4023a7c9174bc96d7",
    "display_title": "Läden nebenan, 40 Erfolge, Ereignisse für Filialen, neue Touren",
    "created_at": "2027-01-01T01:52:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.366",
+   "combined": true,
+   "file": {
+    "id": 18374790720,
+    "size_in_bytes": 210471119,
+    "expires_at": "2027-01-31T01:53:36Z",
+    "created_at": "2027-01-01T01:53:43Z"
+   }
+  },
+  {
+   "id": 53071955059,
+   "run_number": 1771,
+   "head_branch": "team/spielsystem",
+   "head_sha": "91e6fca1d9a25097726a72f4023a7c9174bc96d7",
+   "display_title": "Läden nebenan, 40 Erfolge, Ereignisse für Filialen, neue Touren",
+   "created_at": "2027-01-01T01:52:23Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.366",
+   "combined": false,
+   "file": {
+    "id": 18373714884,
+    "size_in_bytes": 207049056,
+    "expires_at": "2027-01-31T01:53:29Z",
+    "created_at": "2027-01-01T01:53:37Z"
+   }
   },
   {
    "id": 53071950848,
@@ -727,5 +765,5 @@
    }
   }
  ],
- "at": 1798768426413
+ "at": 1798768437580
 }
