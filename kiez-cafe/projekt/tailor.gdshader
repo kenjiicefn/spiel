@@ -30,9 +30,16 @@ uniform float talk=0.;
 uniform float shoulder_height = 1.33;
 // Colour of the quilted vest, only for style 4.
 uniform vec3 vest:source_color=vec3(.1,.16,.16);
-// 0 plain knit, 1 breton stripes, 2 buttoned jacket, 3 dark yoke, 4 quilted vest
+// 0 plain knit, 1 breton stripes, 2 buttoned jacket, 3 dark yoke, 4 quilted
+// vest, 5 wool coat with lapels over a jumper in the colour of the vest
 uniform int style=0;
 uniform vec3 shoe:source_color=vec3(.03,.025,.022);
+// Warm days: short sleeves and an open neck instead of the rolled collar.
+uniform bool summer=false;
+// Skirts and dresses come with close fitting legs, see npc/garderobe.gd.
+uniform bool slim=false;
+uniform vec3 skirt:source_color=vec3(.1,.07,.05);
+uniform vec3 leather:source_color=vec3(.05,.025,.012);
 varying vec3 local;
 varying float open_mouth;
 // Fold three fingers into the palm and leave the index finger extended.
@@ -89,6 +96,83 @@ float vest_edge(vec3 p,bool small){
 }
 // Quilting: soft rolls between seams every 62 mm.
 float quilt(float y){ return sqrt(abs(sin((y-.03)*50.67))); }
+// Angles of thigh and shin from straight down, positive when they point
+// forward. x and y for the stride of one side, the same bones as below.
+vec2 stepping(float side,float hip_y,float knee_y,float amp){
+ float cycle=side*stride.x/max(length(stride),.0001);
+ float plant=asin(clamp(cycle,-1.,1.))*.63661977;
+ float lift=max(0.,side*stride.y);
+ float arc=mix(plant,cycle,smoothstep(0.,.26,lift));
+ vec2 line=vec2(arc*amp*.32,.085+sink+.075*lift*lift+.16*settle*max(0.,-arc)-hip_y);
+ float thigh=hip_y-knee_y,shin=knee_y-.085;
+ float far=clamp(length(line),.2,thigh+shin-.0001);
+ line=normalize(line);
+ float along=(thigh*thigh-shin*shin+far*far)/(2.*far);
+ vec2 knee=along*line+sqrt(max(0.,thigh*thigh-along*along))*vec2(-line.y,line.x);
+ vec2 low=far*line-knee;
+ return vec2(atan(knee.x,-knee.y),atan(low.x,-low.y));
+}
+vec2 sitting(float side,float hip_y,float knee_y){
+ float down=lowered<0.?seated:lowered;
+ float go=side>0.?smoothstep(0.,.3,seated):smoothstep(.18,.5,seated);
+ vec2 line=spin(lean)*vec2(.365*go,.085+.312*down+.16*go*(1.-go))-vec2(0.,hip_y);
+ float thigh=hip_y-knee_y,shin=knee_y-.085;
+ float far=clamp(length(line),.2,thigh+shin-.0001);
+ line=normalize(line);
+ float along=(thigh*thigh-shin*shin+far*far)/(2.*far);
+ vec2 knee=along*line+sqrt(max(0.,thigh*thigh-along*along))*vec2(-line.y,line.x);
+ vec2 low=far*line-knee;
+ return vec2(atan(knee.x,-knee.y),atan(low.x,-low.y));
+}
+// Cloth below the belt. In front it lies on the leg that goes ahead, behind on
+// the one that trails, and on a seat it bends with hips and knees.
+void drape(inout vec3 p,inout vec3 normal,bool small){
+ float hip_y=small?.81:.86;
+ float knee_y=small?.435:.47;
+ float amp=length(stride)*(1.-seated);
+ float right=smoothstep(-.13,.09,p.x),left=smoothstep(-.13,.09,-p.x);
+ if(amp>.001){
+  vec2 a=stepping(1.,hip_y,knee_y,amp),b=stepping(-1.,hip_y,knee_y,amp);
+  float above=max(0.,hip_y+.06-max(p.y,knee_y)),under=max(0.,knee_y-p.y);
+  float za=sin(a.x)*above+sin(a.y)*under,zb=sin(b.x)*above+sin(b.y)*under;
+  float ahead=max(0.,max(za*right,zb*left)),behind=min(0.,min(za*right,zb*left));
+  float front=smoothstep(-.11,.11,p.z);
+  p.z+=mix(behind,ahead,front);
+  normal=normalize(normal-vec3(0.,.8*mix(behind,ahead,front)/max(.2,above+under),0.));
+ }
+ if(seated>.0005){
+  vec2 turn=mix(sitting(-1.,hip_y,knee_y),sitting(1.,hip_y,knee_y),smoothstep(-.09,.09,p.x));
+  float at_hip=1.-smoothstep(hip_y-.11,hip_y+.1,p.y);
+  float at_knee=1.-smoothstep(knee_y-.075,knee_y+.075,p.y);
+  vec2 q=p.zy;
+  q=vec2(0.,knee_y)+spin((turn.y-turn.x)*at_knee)*(q-vec2(0.,knee_y));
+  q=vec2(0.,hip_y)+spin(turn.x*at_hip)*(q-vec2(0.,hip_y));
+  p.zy=q;
+  normal.zy=spin(turn.x*at_hip+(turn.y-turn.x)*at_knee)*normal.zy;
+ }
+}
+// Short sleeves end a hand above the elbow, the neck is free from the collar on.
+float sleeve_end(bool small){ return small?1.07:1.165; }
+// Round neckline, in metres towards the neck. Caps further up keep their cloth.
+float neckline(vec3 p,bool small){
+ float base=small?1.318:1.458;
+ if(p.y>base+.115) return -1.;
+ // The wide collar of tall figures leaves a crew neck along its seam.
+ if(!small) return min(p.y-1.452-.1*abs(p.x),.118-abs(p.x));
+ return (small?.08:.09)-length(vec2(p.x,max(0.,base-p.y)*(p.z>0.?1.2:3.)));
+}
+// The lapels: distance in metres to their outer edge, positive on them.
+float lapel(vec3 p,bool small){
+ float low=small?1.1:1.2,high=small?1.325:1.465;
+ float t=(p.y-low)/(high-low);
+ float gap=.012+.048*t,wide=gap+.07*smoothstep(0.,.55,t)*(1.-.55*smoothstep(.72,.78,t)*(1.-smoothstep(.8,1.,t)));
+ return min(min(min(abs(p.x)-gap,wide-abs(p.x)),p.y-low),min(high-p.y,p.z));
+}
+bool throat(vec3 p,bool small){
+ float low=small?1.1:1.2,high=small?1.325:1.465;
+ float t=(p.y-low)/(high-low);
+ return t>0. && p.z>-.02 && abs(p.x)<.012+.048*min(t,1.);
+}
 void vertex(){
  local=VERTEX;
  if(style==4 && UV.y>.5){
@@ -96,6 +180,28 @@ void vertex(){
   VERTEX+=NORMAL*cover*(.009+.007*quilt(local.y))*smoothstep(.5,1.,UV.y);
  }
  float arm=1.-UV.y;
+ bool petite=shoulder_height<1.28;
+ int cloth=int(round(UV.x*12.));
+ if(style==5 && cloth==1 && arm<.5) VERTEX+=NORMAL*.007*smoothstep(0.,.008,lapel(local,petite));
+ if(cloth>=9) drape(VERTEX,NORMAL,petite);
+ if(summer && cloth==1){
+  // Cloth hangs looser than skin, so bare arms and the neck draw in.
+  if(arm>.5) VERTEX-=NORMAL*.0115*(1.-smoothstep(sleeve_end(petite)-.012,sleeve_end(petite),local.y))*smoothstep(petite?.86:.908,petite?.9:.95,local.y);
+  else {
+   float open=smoothstep(0.,.02,neckline(local,petite));
+   // The rolled collar slips inside the neck it surrounds.
+   float roll=smoothstep(petite?1.33:1.435,petite?1.35:1.535,local.y);
+   VERTEX-=NORMAL*.008*open*(1.-roll);
+   VERTEX.xz=mix(VERTEX.xz,vec2(0.,.012)+(VERTEX.xz-vec2(0.,.012))*.66,open*roll);
+  }
+ }
+ if(slim && arm<.5 && cloth==2 && local.y<.74){
+  // Half the width of the trousers, centred on each leg.
+  float calf=smoothstep(.1,.32,local.y)*(1.-smoothstep(.36,.47,local.y));
+  vec2 axis=vec2(sign(local.x)*mix(.079,.09,smoothstep(.1,.5,local.y)),mix(-.004,.02,smoothstep(.1,.55,local.y)));
+  float keep=mix(.56+.1*calf,1.,smoothstep(.6,.74,local.y));
+  VERTEX.xz=axis+(VERTEX.xz-axis)*keep;
+ }
  float seed=fract(dot(coat,vec3(3.21,7.19,1.43))+dot(hair,vec3(1.6,2.4,6.1)));
  float eye_y=shoulder_height<1.28?1.498:1.64;
  int part=int(round(UV.x*12.));
@@ -166,7 +272,7 @@ void vertex(){
  }
  // Two bones per leg. The planted foot travels backwards at a steady speed
  // and rolls from the heel over the ball, so it never slides on the floor.
- if(amp>.001 && arm<.5 && local.y<.92){
+ if(amp>.001 && arm<.5 && local.y<.92 && cloth<9){
   bool small_leg=shoulder_height<1.28;
   float hip_y=small_leg?.81:.86;
   float knee_y=small_leg?.435:.47;
@@ -203,7 +309,7 @@ void vertex(){
   NORMAL.zy=spin(angle)*NORMAL.zy;
  }
  // Sitting down: step in front of the seat, lean, bend hips and knees, lower.
- if(seated>.0005 && arm<.5 && local.y<1.){
+ if(seated>.0005 && arm<.5 && local.y<1. && cloth<9){
   bool small_leg=shoulder_height<1.28;
   float hip_y=small_leg?.81:.86;
   float knee_y=small_leg?.435:.47;
@@ -314,9 +420,15 @@ void fragment(){
   if(id==1||id==2||id==8) id=local.y>hem?1:2;
   if(id==2||id==3) id=local.y>ankle?2:3;
  }
+ if(summer && id==1 && (sleeve?local.y<sleeve_end(small):neckline(local,small)>0.)) id=0;
+ bool hanging=id>=9;
  vec3 c=skin;
  if(id==1)c=coat;
  if(id==2)c=jeans;
+ if(id==9)c=coat;
+ if(id==10)c=skirt;
+ if(id==11)c=leather;
+ if(id==12)c=vec3(.55,.36,.16);
  if(id==3)c=local.y<.019?mix(shoe,vec3(.62,.58,.52),.75):shoe;
  // The brows are models of their own, the old painted ones become skin.
  if(id==4 && local.z>.068 && abs(local.x)<.0555 && abs(local.y-(shoulder_height<1.28?1.516:1.659))<.0245){id=0;c=skin;}
@@ -370,8 +482,25 @@ void fragment(){
  }
  float detail=1.-smoothstep(.0015,.006,fwidth(local.y));
  if(id==1){
-  float edge=sleeve?local.y-cuff:local.y-hem;
-  bool band=edge<(sleeve?.042:.05);
+  float edge=sleeve?local.y-(summer?sleeve_end(small):cuff):local.y-hem;
+  bool band=edge<(sleeve?(summer?.014:.042):.05);
+  if(style==5){
+   // Smooth wool: dark turned edges, two rows of buttons, a jumper below.
+   float turned=lapel(local,small);
+   float soft=max(.0009,fwidth(turned));
+   if(!sleeve && (throat(local,small) || local.y>(small?1.335:1.478))) c=vest;
+   else {
+    if(!sleeve) c*=1.-.5*(1.-smoothstep(.0016,.0016+2.*soft,abs(turned)))+.06*step(0.,turned);
+    float front=abs(local.x+.075);
+    if(!sleeve && local.z>.05 && local.y<(small?1.1:1.2)) c*=1.-.45*(1.-smoothstep(.0012,.0012+2.*soft,front));
+    if(!sleeve && local.z>.05 && local.y<(small?1.16:1.26)){
+     float d=length(vec2(abs(local.x)-.045,mod(local.y-(small?.97:1.05),.088)-.044));
+     c=mix(leather*1.2,c,smoothstep(.0095,.0095+2.*soft,d));
+    }
+    if(sleeve) c*=1.-.4*(1.-smoothstep(.0014,.0014+2.*soft,abs(edge-.05)));
+   }
+   band=band && !sleeve;
+  }
   if(style==1 && local.y<(small?1.41:1.55) && !band && mod(local.y,.056)<.017) c=mix(coat,vec3(.86,.83,.76),.82);
   if(style==3 && local.y>shoulder_height-.1 && local.y<(small?1.41:1.55)) c=coat*.55;
   if(style==4 && !sleeve){
@@ -402,16 +531,19 @@ void fragment(){
  }
  ALBEDO=c*(.74+.26*smoothstep(.0,.44,local.y));
  ROUGHNESS=id==7?.21:(id==4?.46:(id==0?.58:.81));
- if(id==1 || id==2){
+ if(id==9 && style==1 && mod(local.y,.056)<.017) ALBEDO=mix(coat,vec3(.86,.83,.76),.82);
+ if(id==12){ METALLIC=.7; ROUGHNESS=.32; }
+ if(id==11) ROUGHNESS=.5;
+ if(id==1 || id==2 || id==9 || id==10){
   // Stitched trouser hem.
-  if(id==2) ALBEDO*=1.-.16*(1.-smoothstep(.0008,.0008+2.*fwidth(local.y),abs(local.y-ankle-.02)))*detail;
+  if(id==2 && !slim) ALBEDO*=1.-.16*(1.-smoothstep(.0008,.0008+2.*fwidth(local.y),abs(local.y-ankle-.02)))*detail;
   if(id==1 && style==2 && local.z>.075 && abs(local.x)<.009 && local.y>1.01 && local.y<1.4){
    float d=length(vec2(local.x,mod(local.y,.081)-.0405));
    ALBEDO=mix(vec3(.56,.39,.2),ALBEDO,smoothstep(.005,.008,d));
   }
   float weave=sin(local.x*950.+local.y*220.)*sin(local.y*1050.-local.x*220.);
   float rim=1.-max(dot(NORMAL,VIEW),0.);
-  ALBEDO+=coat*.125*rim*rim;
+  ALBEDO+=(hanging?c:coat)*.125*rim*rim;
   SPECULAR=.24;
   ALBEDO*=1.+.055*weave*(1.-smoothstep(.001,.006,fwidth(local.y)));
  }
