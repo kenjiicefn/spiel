@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53138801063,
+   "run_number": 1919,
+   "head_branch": "team/kern",
+   "head_sha": "a7b6b648d2c337d5e7c6013e0eba26c5ae12f1df",
+   "display_title": "Englische Texte für Zuhause und Vorgeschichte",
+   "created_at": "2027-01-01T12:31:29Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53138797496,
+   "run_number": 1918,
+   "head_branch": "team/kern",
+   "head_sha": "a7b6b648d2c337d5e7c6013e0eba26c5ae12f1df",
+   "display_title": "Englische Texte für Zuhause und Vorgeschichte",
+   "created_at": "2027-01-01T12:31:27Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53129517332,
    "run_number": 1917,
    "head_branch": "cafe-weiterentwicklung",
@@ -729,51 +757,7 @@
     "expires_at": "2027-01-31T10:06:14Z",
     "created_at": "2027-01-01T10:06:24Z"
    }
-  },
-  {
-   "id": 53123025890,
-   "run_number": 1898,
-   "head_branch": "team/stadt",
-   "head_sha": "61babaf835022c9ef3993c9f0b13e9abd06a2870",
-   "display_title": "Blumenladen mit echten Ranken, Kerzen im Gewölbe, Eistafel im Park",
-   "created_at": "2027-01-01T10:03:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.493",
-   "combined": true,
-   "file": {
-    "id": 18394283344,
-    "size_in_bytes": 228513456,
-    "expires_at": "2027-01-31T10:04:53Z",
-    "created_at": "2027-01-01T10:05:03Z"
-   }
-  },
-  {
-   "id": 53123025890,
-   "run_number": 1898,
-   "head_branch": "team/stadt",
-   "head_sha": "61babaf835022c9ef3993c9f0b13e9abd06a2870",
-   "display_title": "Blumenladen mit echten Ranken, Kerzen im Gewölbe, Eistafel im Park",
-   "created_at": "2027-01-01T10:03:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.493",
-   "combined": false,
-   "file": {
-    "id": 18395555621,
-    "size_in_bytes": 228513016,
-    "expires_at": "2027-01-31T10:04:14Z",
-    "created_at": "2027-01-01T10:04:23Z"
-   }
   }
  ],
- "at": 1798803769581
+ "at": 1798806695402
 }
