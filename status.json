@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53210852177,
+   "run_number": 2054,
+   "head_branch": "team/kern",
+   "head_sha": "86b00e6da670366faadc14bcf4129c422c7524eb",
+   "display_title": "Tiere im Spiel, Stoffe für die Garderobe, sparsamere Ferne",
+   "created_at": "2027-01-01T22:40:38Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53210847585,
+   "run_number": 2053,
+   "head_branch": "team/kern",
+   "head_sha": "86b00e6da670366faadc14bcf4129c422c7524eb",
+   "display_title": "Tiere im Spiel, Stoffe für die Garderobe, sparsamere Ferne",
+   "created_at": "2027-01-01T22:40:35Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53210050252,
    "run_number": 2052,
    "head_branch": "cafe-weiterentwicklung",
@@ -795,51 +823,7 @@
     "expires_at": "2027-01-31T22:13:49Z",
     "created_at": "2027-01-01T22:13:58Z"
    }
-  },
-  {
-   "id": 53207506101,
-   "run_number": 2031,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "53c274c7d465b111e3ad3ffc0cb0d7b98d79d253",
-   "display_title": "Merge pull request #539 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T22:12:13Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.626",
-   "combined": true,
-   "file": {
-    "id": 18428054837,
-    "size_in_bytes": 241772498,
-    "expires_at": "2027-01-31T22:13:35Z",
-    "created_at": "2027-01-01T22:13:46Z"
-   }
-  },
-  {
-   "id": 53207506101,
-   "run_number": 2031,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "53c274c7d465b111e3ad3ffc0cb0d7b98d79d253",
-   "display_title": "Merge pull request #539 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T22:12:13Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.626",
-   "combined": false,
-   "file": {
-    "id": 18428591526,
-    "size_in_bytes": 241269524,
-    "expires_at": "2027-01-31T22:13:14Z",
-    "created_at": "2027-01-01T22:13:23Z"
-   }
   }
  ],
- "at": 1798842957548
+ "at": 1798843244245
 }
