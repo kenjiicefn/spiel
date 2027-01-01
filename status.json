@@ -77,12 +77,20 @@
    "head_sha": "86b00e6da670366faadc14bcf4129c422c7524eb",
    "display_title": "Tiere im Spiel, Stoffe für die Garderobe, sparsamere Ferne",
    "created_at": "2027-01-01T22:40:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.648",
+   "combined": true,
+   "file": {
+    "id": 18430361477,
+    "size_in_bytes": 242364670,
+    "expires_at": "2027-01-31T22:42:40Z",
+    "created_at": "2027-01-01T22:42:49Z"
+   }
   },
   {
    "id": 53210050252,
@@ -789,5 +797,5 @@
    }
   }
  ],
- "at": 1798843340138
+ "at": 1798843383755
 }
