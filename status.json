@@ -33,12 +33,42 @@
    "head_sha": "de0e87695a87582964633a9ff2dcc2b6a8a4bd4c",
    "display_title": "Begehbare Filialen und eigene Ladenräume aus Blender",
    "created_at": "2027-01-01T00:58:06Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.348",
+   "combined": true,
+   "file": {
+    "id": 18371104003,
+    "size_in_bytes": 207034626,
+    "expires_at": "2027-01-31T00:59:08Z",
+    "created_at": "2027-01-01T00:59:14Z"
+   }
+  },
+  {
+   "id": 53065766051,
+   "run_number": 1753,
+   "head_branch": "team/stadt",
+   "head_sha": "de0e87695a87582964633a9ff2dcc2b6a8a4bd4c",
+   "display_title": "Begehbare Filialen und eigene Ladenräume aus Blender",
+   "created_at": "2027-01-01T00:58:06Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.348",
+   "combined": false,
+   "file": {
+    "id": 18372155139,
+    "size_in_bytes": 207025157,
+    "expires_at": "2027-01-31T00:58:51Z",
+    "created_at": "2027-01-01T00:58:59Z"
+   }
   },
   {
    "id": 53065762960,
@@ -61,12 +91,42 @@
    "head_sha": "4546566c6c9344ecb2131c6ab3ef44d52b39b645",
    "display_title": "Filialen lohnen sich, jeder Standort hat eigene Regeln, Partner haben Wünsche",
    "created_at": "2027-01-01T00:57:58Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.346",
+   "combined": true,
+   "file": {
+    "id": 18372150513,
+    "size_in_bytes": 207034681,
+    "expires_at": "2027-01-31T00:59:03Z",
+    "created_at": "2027-01-01T00:59:09Z"
+   }
+  },
+  {
+   "id": 53065751569,
+   "run_number": 1751,
+   "head_branch": "team/spielsystem",
+   "head_sha": "4546566c6c9344ecb2131c6ab3ef44d52b39b645",
+   "display_title": "Filialen lohnen sich, jeder Standort hat eigene Regeln, Partner haben Wünsche",
+   "created_at": "2027-01-01T00:57:58Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.346",
+   "combined": false,
+   "file": {
+    "id": 18371890692,
+    "size_in_bytes": 198373180,
+    "expires_at": "2027-01-31T00:58:52Z",
+    "created_at": "2027-01-01T00:59:01Z"
+   }
   },
   {
    "id": 53065744768,
@@ -615,5 +675,5 @@
    "common": true
   }
  ],
- "at": 1798765112182
+ "at": 1798765161777
 }
