@@ -474,13 +474,13 @@ def dach():
                 rows=17
                 for i in range(rows):
                     t=(i+.5)/rows; z=run*(1-t); y=rise*t
-                    for q in range(6): box(-5.02+q*2.008,y+.03,z,1.99,.05,sl/rows*1.22,"T/stone" if (i*5+q*3)%7 else "S/stone",.012,pitch=ang-.05)
+                    for q in range(6): box(-5.02+q*2.008,y+.03,z,1.99,.05,sl/rows*1.22,"T/stone" if (i*5+q*3)%7 else "S/stone",0,pitch=ang-.05)
                 for x in(-6.02,6.02): box(x,rise/2+.05,run/2,.1,.16,sl+.1,"cabeaa/stone",.012,pitch=ang)
                 # Half round gutter.
                 n=6; vs=[]
                 for x in(-6,6): vs+=[(x,-.1-.075*m.sin(m.pi*i/n),run+.08+.075*m.cos(m.pi*i/n)) for i in range(n+1)]
                 add(vs,[(i,i+1,n+2+i,n+1+i) for i in range(n)],"5b6664/metal")
-        for i in range(24): box(-5.75+i*.5,rise+.27,0,.48,.12,.3,"S/stone",.045)
+        for i in range(24): box(-5.75+i*.5,rise+.27,0,.48,.12,.3,"S/stone",.045 if i%23==0 else .02)
         for x in(-3.6,2.4):
             box(x,2.05,-1.3,.84,2.5,.65,"885844/brick",0); box(x,3.3,-1.3,.96,.1,.77,STONE,.015); box(x,3.4,-1.3,1.04,.08,.85,"cbb08c/stone",.015)
             for d in(-.2,.2): lathe(x+d,3.42,-1.3,[(.13,0),(.11,.06),(.105,.34),(.13,.36),(.13,.4),(.09,.4),(.09,.2),(0,.2)],"ae6546/stone",12)

@@ -101,3 +101,5 @@ Links vorher, rechts nachher, unterste Reihe Filiale und Kiezkurier neu: `vorsch
     godot --headless -s ../tests/kern/rueckseiten.gd -- res://stadt/wohnungen/Wohnung0.res ...
 
 Auf der Matte an der Wohnungstür liegt ein Brief (`wohnmoebel.py Brief`), sobald `spielsystem/post.gd` einen bereithält.
+
+`baustelle.py` baut die drei Stufen der Baustelle vor einer künftigen Filiale (`filialen/Bau1` bis `Bau3`), eine je bezahlter Etappe.
