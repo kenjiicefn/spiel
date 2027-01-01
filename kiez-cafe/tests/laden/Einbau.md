@@ -12,3 +12,5 @@ Raumhülle, Theken, Vitrine, Tische, Leuchten, Regale, Waschräume, Milchbar, Hi
 `drehsinn.gd` prüft, dass alle Flächen der Modelle nach außen zeigen.
 
 Die Spiegel im Gäste-WC (`laden/waschspiegel.gd`) nutzen die Scheibe `ausbau/modelle/Spiegelglas.res` und teilen sich eine Spiegelung, die nur beim Blick zur Wand gezeichnet wird. Test: `waschspiegel.gd`.
+
+Im linken Schaufenster steht ein Bord mit den Ausbauten der gewählten Café-Richtung (`laden/schaufenster.gd`, Modelle aus `schaufenster.py`, Test `schaufenster.gd`). Jeder gekaufte Ausbau bringt ein Stück, das von innen und von der Straße aus gut aussieht.

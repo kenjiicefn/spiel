@@ -109,6 +109,7 @@ func _ready():
 	divider = Node3D.new()
 	add_child(divider)
 	Fit.put(divider,"Trennwand")
+	add_child(showcase)
 	add_child(memories)
 	memories.hide()
 	wing.build(self)
@@ -124,6 +125,7 @@ func _ready():
 	street_lighting()
 	Storeys.assign.call_deferred(self)
 
+var showcase=preload("res://laden/schaufenster.gd").new()
 var memories=preload("res://laden/andenken.gd").new()
 const Storeys=preload("res://laden/etagenlicht.gd")
 # The place of a new lamp is known once its owner has put it there.
@@ -373,6 +375,9 @@ func spot(x, y, z, vertical, angle, energy):
 	add_child(l)
 
 # Share of the warm evening light before and after the lamps come on.
+# How far the sun climbs until early afternoon, from spring to winter. In summer
+# it clears the roofs across the street, in winter it stays just above them.
+const CLIMB=[41.,49.,37.,27.]
 var sunset=0.
 var dusk=0.
 func business(s, b, w, food, order_name, total):
@@ -384,7 +389,7 @@ func business(s, b, w, food, order_name, total):
 	sunset=0. if s.evening else snappedf(smoothstep(960.,1110.,s.minute),.04)*(1. if cover==0 else .4)
 	# After half past six the last glow fades. Lamps switched on early mean night.
 	dusk=snappedf(1.-smoothstep(1110.,1200.,s.minute),.04) if s.evening and s.minute>=1110. else 0.
-	daylight.rotation_degrees=Vector3(lerpf(-19.-sin(hour*PI)*32.,-12.,maxf(sunset,dusk)),-44.+hour*96.,0)
+	daylight.rotation_degrees=Vector3(lerpf(-19.-sin(hour*PI)*CLIMB[preload("res://spielsystem/management.gd").season(s)],-12.,maxf(sunset,dusk)),-44.+hour*96.,0)
 	# String lights go dark while the announced power cut lasts.
 	var event=s.get("event",{})
 	var dark=event.get("id",-1)==0 and event.get("stage",0)==1 and event.get("choice",-1)!=0
@@ -491,6 +496,7 @@ func arrange(s,guests):
 		group[1].visible=!group[0].visible
 	winterbar.refresh(s)
 	kitchen.refresh(s)
+	showcase.refresh(s)
 	memories.refresh(s)
 	for bay in service_bays: bay.visible=kitchen.annex.visible and !memories.visible
 	oven_base.visible=kitchen.annex.visible
