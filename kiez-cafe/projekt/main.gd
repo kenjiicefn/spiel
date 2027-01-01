@@ -1207,6 +1207,7 @@ func _process(dt):
 			var avatar = Human.new()
 			add_child(avatar)
 			avatar.build(id % 7)
+			avatar.private=false
 			remote[id] = avatar
 		var a = remote[id]
 		var p = poses[id][0]
@@ -1647,8 +1648,8 @@ func role_for_order(i):
 	if i>=1000 and i<1070: return 4
 	# Branches: tasting and settings need the purse, the rest the building permit.
 	if i>=1300 and i<1560: return 4
-	# Everybody on a visit may lend a hand.
-	if i>=1560 and i<1600: return 0
+	# Everybody on a visit may lend a hand, what comes up there costs money.
+	if i>=1560 and i<1600: return int(i>=1584)
 	# Direction of the café, then the talents of the team.
 	if i>=1600 and i<1640: return 2 if i>=1620 else 4
 	# Answers to the regulars may cost money.
