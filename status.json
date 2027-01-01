@@ -209,12 +209,20 @@
    "head_sha": "42f9ad1a8b72ab8b780f724b79bf0c0fe7305421",
    "display_title": "Laufwege der Filialräume",
    "created_at": "2027-01-01T01:43:29Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.356",
+   "combined": true,
+   "file": {
+    "id": 18374081180,
+    "size_in_bytes": 207039414,
+    "expires_at": "2027-01-31T01:46:05Z",
+    "created_at": "2027-01-01T01:46:14Z"
+   }
   },
   {
    "id": 53070965192,
@@ -773,5 +781,5 @@
    }
   }
  ],
- "at": 1798767956741
+ "at": 1798767988289
 }
