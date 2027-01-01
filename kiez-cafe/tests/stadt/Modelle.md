@@ -54,7 +54,7 @@ Links vorher, rechts nachher: `vorschau/runde_westend.jpg`.
     KIEZ_OUT=/tmp/barista python ../tests/stadt/auslagen.py [Raum0 ...]
     KIEZ_OUT=/tmp/barista godot --headless -s ../tests/stadt/auslagen_import.gd -- Raum0 ...
 
-`strasse.py` baut zu jeder Linde eine Fernfassung (`Baum0_fern` bis `Baum2_fern`, 8358 statt rund 24000 Dreiecke, ab 21 m). `gasse.py` baut die Wandlaterne der Depotgasse. `fahrzeuge.py` rundet die Autodächer über der Regenrinne ab.
+`strasse.py` baut zu jeder Linde eine Fernfassung (`Baum0_fern` bis `Baum2_fern`, 8358 statt rund 24000 Dreiecke, ab 21 m) und eine Weitfassung (`Baum0_weit` bis `Baum2_weit`, 2168 Dreiecke, ab 48 m). `gasse.py` baut die Wandlaterne der Depotgasse. `fahrzeuge.py` rundet die Autodächer über der Regenrinne ab.
 
 `stadt/kurier.gd` fährt den eigenen Lieferwagen aus der Depotgasse in den Verkehr und zurück. Tests: `kurier.gd` (Startzeit über `VERSATZ`), `fernbaum.gd`.
 
@@ -99,3 +99,5 @@ Links vorher, rechts nachher, unterste Reihe Filiale und Kiezkurier neu: `vorsch
     KIEZ_OUT=/tmp/barista godot --headless -s ../tests/stadt/wohnungen_import.gd
     godot --headless -s ../tests/kern/schattennetz.gd -- res://stadt/wohnungen/Wohnung0.res ...
     godot --headless -s ../tests/kern/rueckseiten.gd -- res://stadt/wohnungen/Wohnung0.res ...
+
+Auf der Matte an der Wohnungstür liegt ein Brief (`wohnmoebel.py Brief`), sobald `spielsystem/post.gd` einen bereithält.

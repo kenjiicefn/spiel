@@ -267,26 +267,27 @@ def baum(k,far=False):
     R.seed(20+k); bark="5b4737/asphalt"
     lean=[(.05,.03),(-.06,.05),(.03,-.07)][k]; high=[4.5,4.2,4.75][k]
     axis=lambda y: Vector((lean[0]*y/2.3+.05*m.sin(y*1.7+k),y,lean[1]*y/2.3+.05*m.cos(y*1.4+k)))
-    if far: tube([axis(y) for y in(-.05,.4,1.1,1.9,2.7,3.5,high)],.13,bark,12,end=.02)
+    if far: tube([axis(y) for y in(-.05,.4,1.1,1.9,2.7,3.5,high)],.13,bark,8 if far>1 else 12,end=.02)
     else:
         top=stamm(axis,high,k); tube([axis(top-.05+(high-top+.05)*t/4) for t in range(5)],.135-.075*top/high,bark,12,end=.02)
-    for i in range(6 if far else 0): a=m.tau*i/6+.3; tube([(.05*m.cos(a),.3,.05*m.sin(a)),(.15*m.cos(a),.05,.15*m.sin(a)),(.24*m.cos(a),-.03,.24*m.sin(a))],.05,bark,6,end=.02)
+    for i in range(6 if far==1 else 0): a=m.tau*i/6+.3; tube([(.05*m.cos(a),.3,.05*m.sin(a)),(.15*m.cos(a),.05,.15*m.sin(a)),(.24*m.cos(a),-.03,.24*m.sin(a))],.05,bark,6,end=.02)
     twigs=[]
     n=19
     for i in range(n):
         u=i/(n-1); y=lerp1(1.85,high-.25,u**.9); s=axis(y); a=i*2.4+k
         l=(1.62*(1-u)**.55*min(1,.62+u*2.2)+.42)*R.uniform(.86,1.12)
         rise=.35+.75*u; d=Vector((m.cos(a),rise,m.sin(a))).normalized()
-        mid=s+d*l*.55+Vector((0,-.07,0)); e=s+d*l; tube([s,mid,e],.05*(1-u*.55),bark,7,end=.013)
+        mid=s+d*l*.55+Vector((0,-.07,0)); e=s+d*l; tube([s,mid,e],.05*(1-u*.55),bark,4 if far>1 else 7,end=.013)
         for j in range(6):
             q=s.lerp(mid,.35+.65*j/3) if j<3 else mid.lerp(e,(j-3)/2.4)
             side=Vector((-m.sin(a),0,m.cos(a)))*(1 if j%2 else -1); w=(side*R.uniform(.35,.7)+d*R.uniform(.1,.45)+Vector((0,R.uniform(.05,.45),0)))*R.uniform(.55,.95)
-            tube([q,q+w*.5+Vector((0,.04,0)),q+w],.014,bark,4,end=.004); twigs.append((q,q+w))
+            far>1 or tube([q,q+w*.5+Vector((0,.04,0)),q+w],.014,bark,4,end=.004); twigs.append((q,q+w))
         twigs.append((mid,e))
     greens=[["34521f","46682a","5b7a2c","7f9a3b","9db352"],["2f5128","41692f","4f7d37","6d9244","8bab58"],["45581f","58702a","6b7d2e","8a9238","aaad50"]][k]
     lo,hi=1.9,high+.7
     # The far version keeps the branches and carries fewer, larger leaves.
-    n,big=(1250,1.95) if far else (5200,1.)
+    # From the other end of the street a few hundred big ones fill the same crown.
+    n,big=[(5200,1.),(1250,1.95),(420,3.3)][int(far)]
     for i in range(n):
         a,c=twigs[i%len(twigs)]; p=a.lerp(c,R.uniform(.25,1.04)); o=Vector((R.gauss(0,1),R.gauss(0,.8),R.gauss(0,1))); p=p+o.normalized()*R.uniform(.02,.25)
         h=(p.y-lo)/(hi-lo); r=(p-axis(p.y)).length
@@ -591,7 +592,7 @@ jobs={"Fahrbahn":fahrbahn,"Gehweg0":lambda:gehweg(0),"Gehweg1":lambda:gehweg(1),
  "Topfpflanze":topfpflanze,"Pflanzkasten":pflanzkasten,"Abholregal0":lambda:abholregal("WESTEND / BOHNEN",False),"Abholregal1":lambda:abholregal("OSTTOR / MILCH",True),
  "Sonnenschirm":sonnenschirm,"Girlande942":lambda:girlande(9.42),"Girlande1186":lambda:girlande(11.86),"Girlande586":lambda:girlande(5.86),"Girlande392":lambda:girlande(3.92),
  "Blatt":lambda:blade((-.5,0,0),0,0,1,.78,"ffffff/cloth",True),"Herbstlaub0":lambda:herbstlaub(0),"Herbstlaub1":lambda:herbstlaub(1),"Bluetenblatt0":lambda:bluetenblatt(0),"Bluetenblatt1":lambda:bluetenblatt(1),"Schneehaufen0":lambda:schneehaufen(0),"Schneehaufen1":lambda:schneehaufen(1),
- "Baum0":lambda:baum(0),"Baum1":lambda:baum(1),"Baum2":lambda:baum(2),"Baum0_fern":lambda:baum(0,True),"Baum1_fern":lambda:baum(1,True),"Baum2_fern":lambda:baum(2,True),
+ "Baum0":lambda:baum(0),"Baum1":lambda:baum(1),"Baum2":lambda:baum(2),"Baum0_fern":lambda:baum(0,True),"Baum1_fern":lambda:baum(1,True),"Baum2_fern":lambda:baum(2,True),**{"Baum%d_weit"%k:(lambda k=k:baum(k,2)) for k in range(3)},
  **{"Stock%d%s"%(n,k[0]):(lambda n=n,k=k:stock(n,k)) for n in(3,4,5) for k in("brick","plaster")},
  "Erdgeschoss":erdgeschoss,"Ladenfront":ladenfront,"Eingang0":lambda:eingang(0),"Eingang1":lambda:eingang(1),"Eingang0offen":lambda:eingang(0,True),"Eingang1offen":lambda:eingang(1,True),"Ladenfrontoffen":lambda:ladenfront(True),"Tuerfluegel0":lambda:tuerfluegel(-1),"Tuerfluegel1":lambda:tuerfluegel(1),"Windfang":windfang,"Markise":markise,"Dach":dach,"Fallrohr":fallrohr,"Kinolichter":kinolichter,"Balkon":balkon,"Balkonpflanze":balkonpflanze,
  "Blockganz":lambda:egblock(0,11.98),"Blockhalb":lambda:egblock(3,5.98),"Seitenhaus":lambda:block(4,12,11.98,"a78266/brick"),"Eckhaus":lambda:block(12,10,12,"9a7261/brick"),"Hofanbau":hofanbau,

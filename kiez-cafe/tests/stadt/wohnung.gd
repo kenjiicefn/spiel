@@ -64,8 +64,47 @@ func run():
 	g.home.use()
 	go(g,1.)
 	assert(!H.did(g.state,0))
-	go(g,2.)
-	assert(H.did(g.state,0))
+	go(g,3.)
+	assert(H.did(g.state,0) and g.state.home.good==0)
+	# Three presses inside the golden field make it perfect, one outside does not.
+	for miss in [false,true]:
+		g.state.home.done=0
+		g.state.home.good=0
+		go(g,.1)
+		assert(face(g,t))
+		g.home.use()
+		for k in 3:
+			g.home.beat[1]=g.home.FIELD[k]+(.2 if miss and k==1 else 0.)
+			g.home.use()
+		go(g,.1)
+		assert(H.did(g.state,0) and (g.state.home.good==1)==(!miss) and g.home.beat.is_empty())
+	# Walking away gives up, the mess lies there again.
+	var mess=0
+	while g.home.goals[mess][0]!=g.home.MESS: mess+=1
+	assert(face(g,mess))
+	g.home.use()
+	g.home.strike()
+	assert(!g.home.room.get_node("Kleiderhaufen").visible)
+	g.home.enter_home()
+	g.yaw=PI
+	go(g,.3)
+	assert(g.home.busy<0 and !H.did(g.state,2) and g.home.room.get_node("Kleiderhaufen").visible)
+	# A letter lies by the door of every home and can be reached.
+	g.state.day=3
+	for h in 5:
+		g.state.home.at=h
+		g.state.home.post={}
+		g.home.enter_home()
+		go(g,.3)
+		walk(g,h)
+		var post=g.home.goals.filter(func(e): return e[0]==g.home.LETTER)
+		assert(post.size()==1 and face(g,g.home.goals.find(post[0])),"letter in home %d"%h)
+	g.home.use()
+	assert(g.page=="brief")
+	g.send(H.ORDER+H.Post.FIRST)
+	go(g,.2)
+	assert(g.state.home.post.has(0) and !g.home.room.has_node("Brief"))
+	g.menu("")
 	# The city keeps its own walls, branches ignore the homes.
 	assert(g.branches.which(Vector2(1300,0))<0 and g.home.number(Vector2(600,0))<0 and g.home.number(Vector2(0,0))<0)
 	assert(!g.city.allowed(Vector2(1400,39)) and g.city.allowed(g.home.spot(4)+Vector2(0,5.)))

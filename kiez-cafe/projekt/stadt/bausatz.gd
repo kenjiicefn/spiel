@@ -5,6 +5,8 @@ const FOLDER="res://stadt/modelle/%s.res"
 const TILE=32.
 # From here on the light version of a model is enough.
 const FERN=21.
+# And from here on a few hundred big leaves fill the crown of a tree.
+const WEIT=48.
 static var meshes={}
 static var paints={}
 var batches={}
@@ -99,6 +101,11 @@ func finish(sight=0.,shadow=true):
 			nodes[0].visibility_range_end=FERN
 			nodes[1].visibility_range_begin=FERN
 			nodes[1].visibility_range_end=sight
+			if has(kind+"_weit") and (sight==0. or sight>WEIT):
+				nodes.append(batch(kind+"_weit",key.replace("|","_")+"_weit",batches[key]))
+				nodes[1].visibility_range_end=WEIT
+				nodes[2].visibility_range_begin=WEIT
+				nodes[2].visibility_range_end=sight
 			if shadow and !(kind in FLAT):
 				# The far model is enough for the shadow of a near one.
 				var caster=batch(kind+"_fern","Schatten_"+key.replace("|","_"),batches[key])
