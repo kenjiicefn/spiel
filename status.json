@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 53163215975,
+   "run_number": 1952,
+   "head_branch": "team/kern",
+   "head_sha": "971a105a74059c40308597f46c185a2a9e5c79fe",
+   "display_title": "Briefe, Handgriffe und größere Bestellungen: Freigaben und Übersetzung",
+   "created_at": "2027-01-01T16:05:27Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53163210093,
    "run_number": 1951,
    "head_branch": "team/kern",
    "head_sha": "971a105a74059c40308597f46c185a2a9e5c79fe",
    "display_title": "Briefe, Handgriffe und größere Bestellungen: Freigaben und Übersetzung",
    "created_at": "2027-01-01T16:05:24Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -779,51 +793,7 @@
     "expires_at": "2027-01-31T12:40:57Z",
     "created_at": "2027-01-01T12:41:07Z"
    }
-  },
-  {
-   "id": 53139677646,
-   "run_number": 1929,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "cdab9cd99bc7455d4de0cb2a10a6e21a52bd23dc",
-   "display_title": "Merge pull request #505 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T12:39:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.524",
-   "combined": true,
-   "file": {
-    "id": 18400289814,
-    "size_in_bytes": 237836462,
-    "expires_at": "2027-01-31T12:41:35Z",
-    "created_at": "2027-01-01T12:41:45Z"
-   }
-  },
-  {
-   "id": 53139677646,
-   "run_number": 1929,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "cdab9cd99bc7455d4de0cb2a10a6e21a52bd23dc",
-   "display_title": "Merge pull request #505 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T12:39:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.524",
-   "combined": false,
-   "file": {
-    "id": 18401870945,
-    "size_in_bytes": 237836014,
-    "expires_at": "2027-01-31T12:40:16Z",
-    "created_at": "2027-01-01T12:40:25Z"
-   }
   }
  ],
- "at": 1798819527339
+ "at": 1798819536912
 }
