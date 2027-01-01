@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 53116630932,
+   "run_number": 1872,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "3077e530dda0d0d4dfa283ba42853a882d4f3657",
+   "display_title": "Merge pull request #486 from kenjiicefn/team/kern",
+   "created_at": "2027-01-01T09:02:24Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53116436659,
    "run_number": 1871,
    "head_branch": "team/kern",
@@ -797,5 +811,5 @@
    }
   }
  ],
- "at": 1798794138601
+ "at": 1798794147705
 }
