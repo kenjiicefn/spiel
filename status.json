@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 53209542414,
+   "run_number": 2048,
+   "head_branch": "team/npc",
+   "head_sha": "688df2c43ecce7ebe1d64bd07148b1b4b17d15a7",
+   "display_title": "Hunde, Tauben und eine Katze aus Blender",
+   "created_at": "2027-01-01T22:29:32Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53209539768,
+   "run_number": 2047,
+   "head_branch": "team/npc",
+   "head_sha": "688df2c43ecce7ebe1d64bd07148b1b4b17d15a7",
+   "display_title": "Hunde, Tauben und eine Katze aus Blender",
+   "created_at": "2027-01-01T22:29:30Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53209529955,
    "run_number": 2046,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "b79b26d2687c04a5543d61b740cb8493c5983f21",
    "display_title": "Merge pull request #544 from kenjiicefn/team/spielsystem",
    "created_at": "2027-01-01T22:29:25Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -765,51 +793,7 @@
     "expires_at": "2027-01-31T21:41:07Z",
     "created_at": "2027-01-01T21:41:18Z"
    }
-  },
-  {
-   "id": 53203643427,
-   "run_number": 2025,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "783f41ea6484025244785a73d04ea7b8fd485fbd",
-   "display_title": "Merge pull request #537 from kenjiicefn/team/spielsystem",
-   "created_at": "2027-01-01T21:39:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.620",
-   "combined": true,
-   "file": {
-    "id": 18427690639,
-    "size_in_bytes": 241266320,
-    "expires_at": "2027-01-31T21:41:00Z",
-    "created_at": "2027-01-01T21:41:11Z"
-   }
-  },
-  {
-   "id": 53203643427,
-   "run_number": 2025,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "783f41ea6484025244785a73d04ea7b8fd485fbd",
-   "display_title": "Merge pull request #537 from kenjiicefn/team/spielsystem",
-   "created_at": "2027-01-01T21:39:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.620",
-   "combined": false,
-   "file": {
-    "id": 18427031773,
-    "size_in_bytes": 241062068,
-    "expires_at": "2027-01-31T21:40:31Z",
-    "created_at": "2027-01-01T21:40:40Z"
-   }
   }
  ],
- "at": 1798842571393
+ "at": 1798842581996
 }
