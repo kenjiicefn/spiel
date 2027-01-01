@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53066902138,
+   "run_number": 1759,
+   "head_branch": "team/kern",
+   "head_sha": "2a63610413d0bd66777d38b0960b5970fd72c8b8",
+   "display_title": "Filialen betreten, Licht und Übersetzung",
+   "created_at": "2027-01-01T01:07:54Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53066896814,
+   "run_number": 1758,
+   "head_branch": "team/kern",
+   "head_sha": "2a63610413d0bd66777d38b0960b5970fd72c8b8",
+   "display_title": "Merge remote-tracking branch 'origin/cafe-weiterentwicklung' into tea…",
+   "created_at": "2027-01-01T01:07:51Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53066892261,
+   "run_number": 1757,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "84c5f4466fa8693792f3e7ba1bcc97f1a4e9cade",
+   "display_title": "Merge pull request #448 from kenjiicefn/team/spielsystem",
+   "created_at": "2027-01-01T01:07:49Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53066694461,
    "run_number": 1756,
    "head_branch": "team/kern",
@@ -667,29 +709,7 @@
     "expires_at": "2027-01-30T13:39:14Z",
     "created_at": "2026-12-31T13:39:24Z"
    }
-  },
-  {
-   "id": 52974560843,
-   "run_number": 1735,
-   "head_branch": "team/npc",
-   "head_sha": "46fbe4931ab2cbaad166b7c91ccb06fb4ff22dfa",
-   "display_title": "Wegsuche ohne Ruckler durch ein Bodenraster",
-   "created_at": "2026-12-31T13:38:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.330",
-   "combined": true,
-   "file": {
-    "id": 18334016250,
-    "size_in_bytes": 198365324,
-    "expires_at": "2027-01-30T13:40:20Z",
-    "created_at": "2026-12-31T13:40:29Z"
-   }
   }
  ],
- "at": 1798765661242
+ "at": 1798765677860
 }
