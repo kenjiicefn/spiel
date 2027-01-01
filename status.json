@@ -33,12 +33,42 @@
    "head_sha": "1c51ab8b8ec0f4695941c4bd8ed12c2f13a5d522",
    "display_title": "Im Kino Nova läuft ein Film",
    "created_at": "2027-01-01T07:22:45Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.421",
+   "combined": true,
+   "file": {
+    "id": 18388890301,
+    "size_in_bytes": 214159695,
+    "expires_at": "2027-01-31T07:23:54Z",
+    "created_at": "2027-01-01T07:24:02Z"
+   }
+  },
+  {
+   "id": 53106381404,
+   "run_number": 1826,
+   "head_branch": "team/stadt",
+   "head_sha": "1c51ab8b8ec0f4695941c4bd8ed12c2f13a5d522",
+   "display_title": "Im Kino Nova läuft ein Film",
+   "created_at": "2027-01-01T07:22:45Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.421",
+   "combined": false,
+   "file": {
+    "id": 18387952300,
+    "size_in_bytes": 214159252,
+    "expires_at": "2027-01-31T07:23:39Z",
+    "created_at": "2027-01-01T07:23:49Z"
+   }
   },
   {
    "id": 53106378113,
@@ -61,12 +91,42 @@
    "head_sha": "7610a3d0e8806570ed6142acd854729715412b51",
    "display_title": "Merge pull request #470 from kenjiicefn/team/interface",
    "created_at": "2027-01-01T07:22:37Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.419",
+   "combined": true,
+   "file": {
+    "id": 18388835720,
+    "size_in_bytes": 214159696,
+    "expires_at": "2027-01-31T07:23:56Z",
+    "created_at": "2027-01-01T07:24:05Z"
+   }
+  },
+  {
+   "id": 53106367555,
+   "run_number": 1824,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "7610a3d0e8806570ed6142acd854729715412b51",
+   "display_title": "Merge pull request #470 from kenjiicefn/team/interface",
+   "created_at": "2027-01-01T07:22:37Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.419",
+   "combined": false,
+   "file": {
+    "id": 18388900293,
+    "size_in_bytes": 214169915,
+    "expires_at": "2027-01-31T07:23:24Z",
+    "created_at": "2027-01-01T07:23:32Z"
+   }
   },
   {
    "id": 53106204707,
@@ -795,5 +855,5 @@
    }
   }
  ],
- "at": 1798788177260
+ "at": 1798788254252
 }
