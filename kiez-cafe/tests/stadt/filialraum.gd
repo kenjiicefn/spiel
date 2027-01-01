@@ -146,6 +146,16 @@ func run():
 	g._process(.05)
 	assert(g.pos==r.home)
 	assert(g.role_for_order(N.HELP+5)==0)
+	# In a full house 24 guests differ in face or coat, neighbours always in the face.
+	for first in 36:
+		var faces=[]
+		var seen={}
+		for k in 24:
+			var who=load("res://stadt/filialraum.gd").stranger(12+(first+k*7)%36,faces)
+			assert(who>=12 and who<48)
+			assert(!seen.has([who%12,who>=24]))
+			seen[[who%12,who>=24]]=true
+			for j in range(maxi(0,k-5),k): assert(faces[j]%12!=who%12)
 	print("FILIALRAUM OK")
 	quit()
 func sheet_spot(r,p):
