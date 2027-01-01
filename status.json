@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 53200472241,
+   "run_number": 2010,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d1cd9d6a0685f85f30af2c7667827632c5e29602",
+   "display_title": "Merge pull request #532 from kenjiicefn/team/kern",
+   "created_at": "2027-01-01T21:12:50Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53200238145,
    "run_number": 2009,
    "head_branch": "team/kern",
    "head_sha": "083af731c76d24c999e080f4f827b38e491f9485",
    "display_title": "Tasten, Klänge und Texte für Dart, Flipper und Billard",
    "created_at": "2027-01-01T21:10:58Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.604",
+   "combined": true,
+   "file": {
+    "id": 18425593740,
+    "size_in_bytes": 240472761,
+    "expires_at": "2027-01-31T21:12:26Z",
+    "created_at": "2027-01-01T21:12:37Z"
+   }
+  },
+  {
+   "id": 53200238145,
+   "run_number": 2009,
+   "head_branch": "team/kern",
+   "head_sha": "083af731c76d24c999e080f4f827b38e491f9485",
+   "display_title": "Tasten, Klänge und Texte für Dart, Flipper und Billard",
+   "created_at": "2027-01-01T21:10:58Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.604",
+   "combined": false,
+   "file": {
+    "id": 18425776486,
+    "size_in_bytes": 240472312,
+    "expires_at": "2027-01-31T21:11:46Z",
+    "created_at": "2027-01-01T21:11:54Z"
+   }
   },
   {
    "id": 53200230089,
@@ -47,12 +91,20 @@
    "head_sha": "083af731c76d24c999e080f4f827b38e491f9485",
    "display_title": "Tasten, Klänge und Texte für Dart, Flipper und Billard",
    "created_at": "2027-01-01T21:10:54Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.603",
+   "combined": true,
+   "file": {
+    "id": 18425796876,
+    "size_in_bytes": 240472758,
+    "expires_at": "2027-01-31T21:12:25Z",
+    "created_at": "2027-01-01T21:12:34Z"
+   }
   },
   {
    "id": 53179015466,
@@ -757,51 +809,7 @@
     "expires_at": "2027-01-31T17:20:04Z",
     "created_at": "2027-01-01T17:20:13Z"
    }
-  },
-  {
-   "id": 53171952480,
-   "run_number": 1988,
-   "head_branch": "team/kern",
-   "head_sha": "196c4a8893c99ddb8173ea593fef4ce5a72b72e8",
-   "display_title": "Grafikprofil stellt sich selbst auf den Rechner ein",
-   "created_at": "2027-01-01T17:17:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.583",
-   "combined": true,
-   "file": {
-    "id": 18415360331,
-    "size_in_bytes": 238319661,
-    "expires_at": "2027-01-31T17:18:41Z",
-    "created_at": "2027-01-01T17:18:50Z"
-   }
-  },
-  {
-   "id": 53171952480,
-   "run_number": 1988,
-   "head_branch": "team/kern",
-   "head_sha": "196c4a8893c99ddb8173ea593fef4ce5a72b72e8",
-   "display_title": "Grafikprofil stellt sich selbst auf den Rechner ein",
-   "created_at": "2027-01-01T17:17:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.583",
-   "combined": false,
-   "file": {
-    "id": 18414531625,
-    "size_in_bytes": 238319199,
-    "expires_at": "2027-01-31T17:18:23Z",
-    "created_at": "2027-01-01T17:18:32Z"
-   }
   }
  ],
- "at": 1798837865228
+ "at": 1798837986247
 }
