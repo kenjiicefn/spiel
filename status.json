@@ -33,12 +33,42 @@
    "head_sha": "848642b5e2397ec004941955d64aaa98532a0ee8",
    "display_title": "Handbuch mit Modellen, Ereignisse und Kaffeestation mit nächsten Schritten",
    "created_at": "2027-01-01T17:03:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.580",
+   "combined": true,
+   "file": {
+    "id": 18414610542,
+    "size_in_bytes": 238317144,
+    "expires_at": "2027-01-31T17:04:30Z",
+    "created_at": "2027-01-01T17:04:38Z"
+   }
+  },
+  {
+   "id": 53170183088,
+   "run_number": 1985,
+   "head_branch": "team/interface",
+   "head_sha": "848642b5e2397ec004941955d64aaa98532a0ee8",
+   "display_title": "Handbuch mit Modellen, Ereignisse und Kaffeestation mit nächsten Schritten",
+   "created_at": "2027-01-01T17:03:02Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.580",
+   "combined": false,
+   "file": {
+    "id": 18414590423,
+    "size_in_bytes": 238316688,
+    "expires_at": "2027-01-31T17:04:14Z",
+    "created_at": "2027-01-01T17:04:24Z"
+   }
   },
   {
    "id": 53170177885,
@@ -47,12 +77,20 @@
    "head_sha": "848642b5e2397ec004941955d64aaa98532a0ee8",
    "display_title": "Handbuch mit Modellen, Ereignisse und Kaffeestation mit nächsten Schr…",
    "created_at": "2027-01-01T17:03:00Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.579",
+   "combined": true,
+   "file": {
+    "id": 18413717610,
+    "size_in_bytes": 238317129,
+    "expires_at": "2027-01-31T17:04:29Z",
+    "created_at": "2027-01-01T17:04:38Z"
+   }
   },
   {
    "id": 53170172888,
@@ -825,5 +863,5 @@
    }
   }
  ],
- "at": 1798823079556
+ "at": 1798823090682
 }
