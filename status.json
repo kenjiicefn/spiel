@@ -61,12 +61,42 @@
    "head_sha": "5a6bf59b7df0a849ed4d1a686d41ca6cc39d8c5f",
    "display_title": "Merge pull request #469 from kenjiicefn/team/spielsystem",
    "created_at": "2027-01-01T07:20:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.416",
+   "combined": true,
+   "file": {
+    "id": 18388416058,
+    "size_in_bytes": 214170354,
+    "expires_at": "2027-01-31T07:21:58Z",
+    "created_at": "2027-01-01T07:22:05Z"
+   }
+  },
+  {
+   "id": 53106195769,
+   "run_number": 1821,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "5a6bf59b7df0a849ed4d1a686d41ca6cc39d8c5f",
+   "display_title": "Merge pull request #469 from kenjiicefn/team/spielsystem",
+   "created_at": "2027-01-01T07:20:56Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.416",
+   "combined": false,
+   "file": {
+    "id": 18389030113,
+    "size_in_bytes": 214170111,
+    "expires_at": "2027-01-31T07:21:51Z",
+    "created_at": "2027-01-01T07:22:00Z"
+   }
   },
   {
    "id": 53105910449,
@@ -771,29 +801,7 @@
     "expires_at": "2027-01-31T06:57:20Z",
     "created_at": "2027-01-01T06:57:26Z"
    }
-  },
-  {
-   "id": 53103625975,
-   "run_number": 1801,
-   "head_branch": "team/interface",
-   "head_sha": "d316217b7f4cb895d52f2937cc6d66afe2ec94d3",
-   "display_title": "Maschinenseite mit sechs Maschinen",
-   "created_at": "2027-01-01T06:56:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.396",
-   "combined": true,
-   "file": {
-    "id": 18387531272,
-    "size_in_bytes": 213485936,
-    "expires_at": "2027-01-31T06:58:02Z",
-    "created_at": "2027-01-01T06:58:12Z"
-   }
   }
  ],
- "at": 1798788073009
+ "at": 1798788137037
 }
