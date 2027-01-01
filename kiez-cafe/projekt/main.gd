@@ -1221,7 +1221,11 @@ func _process(dt):
 		if !seated and poses[id].size()>2: dest.y+=poses[id][2]
 		var snap=seated or a.seated>0 or fresh_avatar or a.position.distance_to(dest)>3.
 		var old_position=a.position
-		a.position = dest if snap else a.position.lerp(dest,1.-exp(-16.*dt))
+		var goal=dest
+		if !snap and dest.y<1.5:
+			var ahead=past_door(Vector2(old_position.x,old_position.z),Vector2(dest.x,dest.z))
+			goal=Vector3(ahead.x,dest.y,ahead.y)
+		a.position = dest if snap else a.position.lerp(goal,1.-exp(-16.*dt))
 		a.rotation.y = (seat[1] if seated else poses[id][1]) + PI
 		if seated: a.heading=a.rotation.y
 		# Keep remote jumps continuous between network samples. Keep feet
@@ -1280,6 +1284,21 @@ func _process(dt):
 			passers[i].shelter(state,true,since)
 	animals.follow(dt)
 
+
+# After lost packets an avatar catches up through the front door, not through the glass.
+# Returns where to head next on the way from one spot to another.
+func past_door(from,to):
+	if absf(from.x)>12. or absf(to.x)>12. or absf(from.y-6.)>4. or absf(to.y-6.)>4.: return to
+	var side=signf(to.y-6.)
+	var out=Vector2(0.,6.+side*.75)
+	var over=signf(from.y-6.)==side
+	if over and (absf(from.x)>1. or absf(from.y-6.)>=.34): return to
+	# Between the jambs the way has to stay in the middle.
+	var clear=true
+	for z in [5.66,6.,6.34]:
+		if (from.y-z)*(to.y-z)<0. and absf(lerpf(from.x,to.x,(z-from.y)/(to.y-from.y)))>.4: clear=false
+	if clear: return to
+	return out if over or absf(from.x)<.45 else Vector2(0.,6.-side*.75)
 
 const RUNS = [
 	[5, 0, 2, 24, "Premiere im Nova", "Lina öffnet heute zum ersten Mal den alten Kinosaal. Zwei Espressi für die Projektion, bitte!"], 
