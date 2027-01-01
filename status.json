@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53178064632,
+   "run_number": 1997,
+   "head_branch": "team/kern",
+   "head_sha": "97f7e50ff9053deb37bbb4baacb3e73fa5f7f78f",
+   "display_title": "Tasten und Texte für die Zockerecke",
+   "created_at": "2027-01-01T18:07:42Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53178059136,
+   "run_number": 1996,
+   "head_branch": "team/kern",
+   "head_sha": "97f7e50ff9053deb37bbb4baacb3e73fa5f7f78f",
+   "display_title": "Tasten und Texte für die Zockerecke",
+   "created_at": "2027-01-01T18:07:39Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53177533503,
    "run_number": 1995,
    "head_branch": "cafe-weiterentwicklung",
@@ -795,51 +823,7 @@
     "expires_at": "2027-01-31T16:43:26Z",
     "created_at": "2027-01-01T16:43:34Z"
    }
-  },
-  {
-   "id": 53167660583,
-   "run_number": 1974,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "58dd07af0bb3c3af8bf2830104fa6f9a70abae70",
-   "display_title": "Merge pull request #520 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T16:42:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.569",
-   "combined": true,
-   "file": {
-    "id": 18412897257,
-    "size_in_bytes": 238150713,
-    "expires_at": "2027-01-31T16:43:26Z",
-    "created_at": "2027-01-01T16:43:37Z"
-   }
-  },
-  {
-   "id": 53167660583,
-   "run_number": 1974,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "58dd07af0bb3c3af8bf2830104fa6f9a70abae70",
-   "display_title": "Merge pull request #520 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T16:42:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.569",
-   "combined": false,
-   "file": {
-    "id": 18412963120,
-    "size_in_bytes": 238149150,
-    "expires_at": "2027-01-31T16:43:01Z",
-    "created_at": "2027-01-01T16:43:11Z"
-   }
   }
  ],
- "at": 1798826754250
+ "at": 1798826868129
 }
