@@ -77,12 +77,20 @@
    "head_sha": "d3899e0fd9958290a5197b43787ccb7b0d860cf6",
    "display_title": "Erinnerungswand mit 16 Andenken aus Blender",
    "created_at": "2027-01-01T22:12:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.627",
+   "combined": true,
+   "file": {
+    "id": 18429365005,
+    "size_in_bytes": 241772499,
+    "expires_at": "2027-01-31T22:13:49Z",
+    "created_at": "2027-01-01T22:13:58Z"
+   }
   },
   {
    "id": 53207506101,
@@ -855,5 +863,5 @@
    }
   }
  ],
- "at": 1798841639052
+ "at": 1798841650947
 }
