@@ -270,7 +270,7 @@ const due=k=>{if(!k)return'';const n=diff(now(),day(k));return n<0?'Termin war a
 
 const FACE=[['Gar nicht','M13 31q9-9 18 0'],['Wenig','M14 30q8-4 16 0'],['Geht so','M14 29h16'],['Gut','M13 27q9 7 18 0'],['Sehr','M11 25q11 14 22 0z']];
 const faces=g=>{const k=key(now()),v=g.mood?.[k]?.v;return`<div class="faces" role="group" aria-label="${esc(g.title)}: Wie nah bist du heute dran?">${FACE.map(([t,p],i)=>`<button id="v-${g.id}-${i+1}" aria-pressed="${v===i+1}"><svg viewBox="0 0 44 44" class="${hot===`v-${g.id}-${i+1}`?'pop':''}" aria-hidden="true"><path d="M16 17v1.5M28 17v1.5${p}"/></svg>${t}</button>`).join('')}</div>`};
-const SET='einstellungen',cfg=()=>({on:true,time:'19:40',days:[1,2,3,4,5,6,0],...(V[SET]||{})});
+const SET='einstellungen',cfg=()=>({on:true,slots:['abend'],days:[1,2,3,4,5,6,0],...(V[SET]||{})});
 /* ---------- Ansichten ---------- */
 let tab='heute',D=null,hot='',lvl={};
 const ring=()=>{
@@ -347,8 +347,9 @@ function sheet(){
   ${inp('note','Notiz','placeholder="Zum Beispiel Trinkgeld" maxlength="80"')}<p class="err" id="err" role="alert"></p><button class="b" id="save">${D.dir>0?'Einzahlen':'Entnehmen'}</button></form>`}
  else if(D.kind==='note')d.innerHTML=`<form id="form" novalidate><div class="between"><h2>Schöner Moment</h2>${close}</div>${inp('note','Was hat dir heute gutgetan?','placeholder="Zum Beispiel Kaffee in der Sonne" maxlength="200"')}<button class="b" id="save">Sichern</button></form>`;
  else if(D.kind==='set')d.innerHTML=`<form id="form" novalidate><div class="between"><h2>Erinnerung</h2>${close}</div>${seg('on',[[true,'An'],[false,'Aus']])}
-  ${D.on?`${inp('time','Uhrzeit','type="time"')}<div class="lb">An diesen Tagen<div class="seg">${[[1,'Mo'],[2,'Di'],[3,'Mi'],[4,'Do'],[5,'Fr'],[6,'Sa'],[0,'So']].map(([n,t])=>`<button type="button" data-day="${n}" aria-pressed="${D.days.includes(n)}">${t}</button>`).join('')}</div></div>`:''}
-  <p class="soft">Claude schaut nach, was an dem Tag noch offen ist, und schickt dir eine Nachricht aufs Handy. Dafür brauchst du die Claude-App mit erlaubten Mitteilungen. Eine neue Uhrzeit übernimmt Claude bei der nächsten Erinnerung, sie gilt also ab der übernächsten.</p>
+  ${D.on?`<div class="lb">Wann?<div class="seg">${[['morgen','Morgens','7:40'],['mittag','Mittags','12:40'],['abend','Abends','19:40']].map(([v,t,u])=>`<button type="button" style="padding:6px 0;line-height:1.3" data-slot="${v}" aria-pressed="${D.slots.includes(v)}">${t}<br><span class="soft" style="font-weight:450">${u}</span></button>`).join('')}</div></div><div class="lb">An diesen Tagen<div class="seg">${[[1,'Mo'],[2,'Di'],[3,'Mi'],[4,'Do'],[5,'Fr'],[6,'Sa'],[0,'So']].map(([n,t])=>`<button type="button" data-day="${n}" aria-pressed="${D.days.includes(n)}">${t}</button>`).join('')}</div></div>`:''}
+  <p class="soft">Claude schaut nach, was an dem Tag noch offen ist, und schickt dir eine Nachricht aufs Handy. Ist alles erledigt, bleibt es still. Dafür brauchst du die Claude-App mit erlaubten Mitteilungen.</p>
+  <p class="soft">In der Nachricht steht nur, wie viel offen ist, nie worum es geht.</p>
   <p class="err" id="err" role="alert"></p><button class="b" id="save">Sichern</button></form>`;
  else d.innerHTML=`<form id="form" novalidate><div class="between"><h2>${D.id?NAME[D.kind]+' bearbeiten':'Neu anlegen'}</h2>${close}</div>
   ${D.id?'':seg('kind',Object.entries(NAME))}
@@ -377,7 +378,7 @@ function save(){
   const t={id:uid(),c,d:key(now()),n:D.note.trim()},id=D.pot;shut();act({id,op:'tx',t});
   if(s<p.target&&s+c>=p.target){boom();toast(`${p.title}: Ziel erreicht`)}else toast(eur(Math.abs(c))+(c>0?' eingezahlt':' entnommen'),()=>act({id,op:'untx',tid:t.id}));return}
  if(D.kind==='note'){const id=D.goal;const n=D.note.trim();shut();act({id,op:'mood',day:key(now()),f:{n}});toast(n?'Moment gesichert':'Moment gelöscht');return}
- if(D.kind==='set'){if(D.on&&!/^\d\d:\d\d$/.test(D.time))return bad('Wähle eine Uhrzeit.','i-time');if(D.on&&!D.days.length)return bad('Wähle mindestens einen Tag.','x');const f={kind:'set',on:D.on,time:D.time,days:D.days};shut();act({id:SET,op:'put',f});toast(f.on?'Erinnerung gesichert':'Erinnerung aus');return}
+ if(D.kind==='set'){if(D.on&&!D.slots.length)return bad('Wähle mindestens eine Tageszeit.','x');if(D.on&&!D.days.length)return bad('Wähle mindestens einen Tag.','x');const f={kind:'set',on:D.on,slots:D.slots,days:D.days};shut();act({id:SET,op:'put',f});toast(f.on?'Erinnerung gesichert':'Erinnerung aus');return}
  const title=D.title.trim();if(!title)return bad('Gib noch einen Namen ein.','i-title');
  const id=D.id||uid(),f={kind:D.kind,title,icon:D.icon,color:D.color};if(!D.id)f.at=Date.now();
  if(D.kind==='habit')f.per=+D.per;
@@ -427,6 +428,7 @@ dlg.addEventListener('click',e=>{
  if(b.id==='x')return shut();
  if(b.id==='addst'){const n={id:uid(),t:''};D.steps.push(n);sheet();$('st-'+n.id).focus()}
  if(s.rm){D.steps=D.steps.filter(x=>x.id!==s.rm);sheet()}
+ if(s.slot){const n=s.slot;D.slots=D.slots.includes(n)?D.slots.filter(x=>x!==n):[...D.slots,n];sheet();dlg.querySelector(`[data-slot="${n}"]`).focus()}
  if(s.day){const n=+s.day;D.days=D.days.includes(n)?D.days.filter(x=>x!==n):[...D.days,n];sheet();dlg.querySelector(`[data-day="${n}"]`).focus()}
  if(s.unnote){const id=D.id,day=s.unnote,n=V[id].mood[day].n;act({id,op:'mood',day,f:{n:''}});sheet();toast('Moment gelöscht',()=>act({id,op:'mood',day,f:{n}}))}
  if(s.untx){const id=D.id,t=V[id].tx.find(t=>t.id===s.untx);act({id,op:'untx',tid:t.id});sheet();toast('Buchung gelöscht',()=>act({id,op:'tx',t}))}
