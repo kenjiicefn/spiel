@@ -33,12 +33,42 @@
    "head_sha": "128c7b438cd1dec7c238463e175ddda221807b49",
    "display_title": "Ein Viertel weniger Rechenzeit pro Bild",
    "created_at": "2027-01-01T22:10:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.625",
+   "combined": true,
+   "file": {
+    "id": 18428133121,
+    "size_in_bytes": 241269968,
+    "expires_at": "2027-01-31T22:11:34Z",
+    "created_at": "2027-01-01T22:11:41Z"
+   }
+  },
+  {
+   "id": 53207277512,
+   "run_number": 2030,
+   "head_branch": "team/kern",
+   "head_sha": "128c7b438cd1dec7c238463e175ddda221807b49",
+   "display_title": "Ein Viertel weniger Rechenzeit pro Bild",
+   "created_at": "2027-01-01T22:10:22Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.625",
+   "combined": false,
+   "file": {
+    "id": 18428567042,
+    "size_in_bytes": 241269522,
+    "expires_at": "2027-01-31T22:11:34Z",
+    "created_at": "2027-01-01T22:11:46Z"
+   }
   },
   {
    "id": 53207272680,
@@ -47,12 +77,20 @@
    "head_sha": "128c7b438cd1dec7c238463e175ddda221807b49",
    "display_title": "Ein Viertel weniger Rechenzeit pro Bild",
    "created_at": "2027-01-01T22:10:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.624",
+   "combined": true,
+   "file": {
+    "id": 18427564586,
+    "size_in_bytes": 241270000,
+    "expires_at": "2027-01-31T22:11:43Z",
+    "created_at": "2027-01-01T22:11:53Z"
+   }
   },
   {
    "id": 53203902926,
@@ -825,5 +863,5 @@
    }
   }
  ],
- "at": 1798841447544
+ "at": 1798841532969
 }
