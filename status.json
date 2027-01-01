@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 53128544332,
+   "run_number": 1914,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4a50d744d1fcb22658ba1f387b9df2f911af3d4f",
+   "display_title": "Merge pull request #500 from kenjiicefn/team/interface",
+   "created_at": "2027-01-01T10:55:55Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53128316297,
    "run_number": 1913,
    "head_branch": "team/interface",
@@ -77,12 +91,20 @@
    "head_sha": "d4c99d9bf6fca23ff39051bc1c20b7dddb57aebb",
    "display_title": "Zugriffsrechte erklärt, Kassen mit Bild, Auswahl klar erkennbar",
    "created_at": "2027-01-01T10:53:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.507",
+   "combined": true,
+   "file": {
+    "id": 18397271817,
+    "size_in_bytes": 229142072,
+    "expires_at": "2027-01-31T10:55:34Z",
+    "created_at": "2027-01-01T10:55:44Z"
+   }
   },
   {
    "id": 53128306620,
@@ -789,5 +811,5 @@
    }
   }
  ],
- "at": 1798800944643
+ "at": 1798800958990
 }
