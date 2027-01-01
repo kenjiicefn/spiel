@@ -33,7 +33,7 @@
    "head_sha": "3f60f7ff74a6c3bfba423de5a33a6c1243eac6db",
    "display_title": "Schaufensterbord mit den Ausbauten der Café-Richtung",
    "created_at": "2027-01-01T23:18:55Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +61,7 @@
    "head_sha": "50be16f42821f308822cc69ae070bae2eb8e0b19",
    "display_title": "Merge pull request #556 from kenjiicefn/team/stadt",
    "created_at": "2027-01-01T23:18:49Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -839,5 +839,5 @@
    }
   }
  ],
- "at": 1798845540208
+ "at": 1798845554363
 }
