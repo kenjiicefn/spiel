@@ -144,6 +144,7 @@ func city():
 
 # Strings between the houses of the depot lane, wares along the kerb. People
 # walk close to the left wall, so everything on the ground stays at the road.
+const GATES=[[Vector3(31.24,0,-30.02),0.],[Vector3(5.93,0,46.8),PI/2],[Vector3(42.07,0,46.8),-PI/2]]
 func lane_life():
 	for i in 4: kit.put(["Wimpelkette","Gassenlicht"][i%2],Vector3(24,[5.5,5.1][i%2],[-7.1,-9.4,-11.8,-14.2][i]))
 	for z in [2.6,-2.6]: kit.put("Gassenlicht",Vector3(24,5.3,z))
@@ -151,8 +152,10 @@ func lane_life():
 		for x in [20.,24.,28.]: lamp_spots.append(Vector3(x,.05,z))
 	# Old painted advert on the blank side of the depot.
 	kit.put("Altreklame",Vector3(30.032,0,-25),PI/2)
-	kit.put("Gassentor",Vector3(31.24,0,-30.02))
-	lamp_spots.append(Vector3(31.2,.05,-29.3))
+	# Yard gates close the lane and both rear corners of the market court.
+	for gate in GATES:
+		kit.put("Gassentor",gate[0],gate[1])
+		lamp_spots.append(gate[0]+Vector3(0,.05,.75).rotated(Vector3.UP,gate[1]))
 	# Wall lanterns between the doors, above head height.
 	for z in LANTERNS:
 		for side in [-1,1]:

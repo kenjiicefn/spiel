@@ -55,5 +55,11 @@ func run():
 	# The pavement in front of the new bays stays walkable.
 	for z in range(-19,5):
 		assert(g.city.allowed(Vector2(16.75,z)),"%d"%z)
+	# The yard gates stand where the walkable ground ends, so nobody looks past the last house.
+	for gate in load("res://stadt/strassenraum.gd").GATES:
+		var out=Vector3.BACK.rotated(Vector3.UP,gate[1])
+		for far in [0.,-.5,-1.,-2.]:
+			var at=gate[0]+out*far
+			assert(!g.city.allowed(Vector2(at.x,at.z)))
 	print("STADTRAND OK")
 	quit()
