@@ -47,12 +47,20 @@
    "head_sha": "f38570c52ba609361ffbeddeb1be962c5da91e98",
    "display_title": "Begehbare Fläche für die Wohnungen",
    "created_at": "2027-01-01T12:35:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.519",
+   "combined": true,
+   "file": {
+    "id": 18401566665,
+    "size_in_bytes": 229155944,
+    "expires_at": "2027-01-31T12:36:28Z",
+    "created_at": "2027-01-01T12:36:35Z"
+   }
   },
   {
    "id": 53139226489,
@@ -727,51 +735,7 @@
     "expires_at": "2027-01-31T10:34:43Z",
     "created_at": "2027-01-01T10:34:53Z"
    }
-  },
-  {
-   "id": 53126052171,
-   "run_number": 1904,
-   "head_branch": "team/stadt",
-   "head_sha": "c39ade8cf2b67d577c10db3c293c608fcd2c402e",
-   "display_title": "Gasse am Großmarkt mit alter Kaffeereklame und Hoftor",
-   "created_at": "2027-01-01T10:31:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.499",
-   "combined": true,
-   "file": {
-    "id": 18396516102,
-    "size_in_bytes": 229138753,
-    "expires_at": "2027-01-31T10:33:21Z",
-    "created_at": "2027-01-01T10:33:29Z"
-   }
-  },
-  {
-   "id": 53126052171,
-   "run_number": 1904,
-   "head_branch": "team/stadt",
-   "head_sha": "c39ade8cf2b67d577c10db3c293c608fcd2c402e",
-   "display_title": "Gasse am Großmarkt mit alter Kaffeereklame und Hoftor",
-   "created_at": "2027-01-01T10:31:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.499",
-   "combined": false,
-   "file": {
-    "id": 18395573148,
-    "size_in_bytes": 229138314,
-    "expires_at": "2027-01-31T10:32:55Z",
-    "created_at": "2027-01-01T10:33:05Z"
-   }
   }
  ],
- "at": 1798806936756
+ "at": 1798807006179
 }
