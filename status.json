@@ -47,12 +47,20 @@
    "head_sha": "98da772b2165e90e1ab5aae11dcc722b45f8c2dd",
    "display_title": "Andenken zählen, HUD zeichnet nur bei Bedarf",
    "created_at": "2027-01-01T22:16:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.633",
+   "combined": true,
+   "file": {
+    "id": 18428239712,
+    "size_in_bytes": 241773464,
+    "expires_at": "2027-01-31T22:17:38Z",
+    "created_at": "2027-01-01T22:17:47Z"
+   }
   },
   {
    "id": 53207995999,
@@ -61,12 +69,42 @@
    "head_sha": "ed89053cf9ae85511cd59d56034dc2b0ff7c765f",
    "display_title": "Merge pull request #541 from kenjiicefn/team/spielsystem",
    "created_at": "2027-01-01T22:16:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.632",
+   "combined": true,
+   "file": {
+    "id": 18429525968,
+    "size_in_bytes": 241773464,
+    "expires_at": "2027-01-31T22:17:42Z",
+    "created_at": "2027-01-01T22:17:53Z"
+   }
+  },
+  {
+   "id": 53207995999,
+   "run_number": 2037,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ed89053cf9ae85511cd59d56034dc2b0ff7c765f",
+   "display_title": "Merge pull request #541 from kenjiicefn/team/spielsystem",
+   "created_at": "2027-01-01T22:16:20Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.632",
+   "combined": false,
+   "file": {
+    "id": 18429251011,
+    "size_in_bytes": 241772371,
+    "expires_at": "2027-01-31T22:17:24Z",
+    "created_at": "2027-01-01T22:17:34Z"
+   }
   },
   {
    "id": 53207751473,
@@ -839,5 +877,5 @@
    }
   }
  ],
- "at": 1798841797377
+ "at": 1798841877840
 }
