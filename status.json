@@ -33,12 +33,42 @@
    "head_sha": "a8cb530ba6122ad43d08546e2c9ac61d26373ecc",
    "display_title": "Kino Nova zum Betreten",
    "created_at": "2027-01-01T06:50:24Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.388",
+   "combined": true,
+   "file": {
+    "id": 18385839451,
+    "size_in_bytes": 213484730,
+    "expires_at": "2027-01-31T06:51:44Z",
+    "created_at": "2027-01-01T06:51:53Z"
+   }
+  },
+  {
+   "id": 53102988723,
+   "run_number": 1793,
+   "head_branch": "team/stadt",
+   "head_sha": "a8cb530ba6122ad43d08546e2c9ac61d26373ecc",
+   "display_title": "Kino Nova zum Betreten",
+   "created_at": "2027-01-01T06:50:24Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.388",
+   "combined": false,
+   "file": {
+    "id": 18386647660,
+    "size_in_bytes": 213484291,
+    "expires_at": "2027-01-31T06:51:08Z",
+    "created_at": "2027-01-01T06:51:15Z"
+   }
   },
   {
    "id": 53102984118,
@@ -741,29 +771,7 @@
     "expires_at": "2027-01-31T01:53:29Z",
     "created_at": "2027-01-01T01:53:37Z"
    }
-  },
-  {
-   "id": 53071950848,
-   "run_number": 1770,
-   "head_branch": "team/spielsystem",
-   "head_sha": "91e6fca1d9a25097726a72f4023a7c9174bc96d7",
-   "display_title": "Läden nebenan, 40 Erfolge, Ereignisse für Filialen, neue Touren",
-   "created_at": "2027-01-01T01:52:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.365",
-   "combined": true,
-   "file": {
-    "id": 18374626269,
-    "size_in_bytes": 210471123,
-    "expires_at": "2027-01-31T01:53:26Z",
-    "created_at": "2027-01-01T01:53:33Z"
-   }
   }
  ],
- "at": 1798786316262
+ "at": 1798786329275
 }
