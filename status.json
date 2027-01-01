@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 53074284261,
+   "run_number": 1788,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "f6979acb6ceb6782e8552bb4bddd89bb1212f3dd",
+   "display_title": "Merge pull request #457 from kenjiicefn/team/laden",
+   "created_at": "2027-01-01T02:13:24Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53074081451,
    "run_number": 1787,
    "head_branch": "team/laden",
    "head_sha": "6b10d753abb99cf97b1e0b5c3773ba09a0ce652e",
    "display_title": "Blumen auf den Tischen",
    "created_at": "2027-01-01T02:11:33Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.382",
+   "combined": true,
+   "file": {
+    "id": 18373933916,
+    "size_in_bytes": 210477823,
+    "expires_at": "2027-01-31T02:13:01Z",
+    "created_at": "2027-01-01T02:13:12Z"
+   }
+  },
+  {
+   "id": 53074081451,
+   "run_number": 1787,
+   "head_branch": "team/laden",
+   "head_sha": "6b10d753abb99cf97b1e0b5c3773ba09a0ce652e",
+   "display_title": "Blumen auf den Tischen",
+   "created_at": "2027-01-01T02:11:33Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.382",
+   "combined": false,
+   "file": {
+    "id": 18375336335,
+    "size_in_bytes": 210477379,
+    "expires_at": "2027-01-31T02:12:17Z",
+    "created_at": "2027-01-01T02:12:24Z"
+   }
   },
   {
    "id": 53074075203,
@@ -645,51 +689,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 53070993567,
-   "run_number": 1766,
-   "head_branch": "team/interface",
-   "head_sha": "1d7a1d10dba8e2d820e677d62308a61ebf4b457c",
-   "display_title": "Filialseite mit Hinfahren, Tagesplan, Wünschen und Rangliste",
-   "created_at": "2027-01-01T01:43:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.361",
-   "combined": true,
-   "file": {
-    "id": 18374460191,
-    "size_in_bytes": 207039419,
-    "expires_at": "2027-01-31T01:45:01Z",
-    "created_at": "2027-01-01T01:45:11Z"
-   }
-  },
-  {
-   "id": 53070993567,
-   "run_number": 1766,
-   "head_branch": "team/interface",
-   "head_sha": "1d7a1d10dba8e2d820e677d62308a61ebf4b457c",
-   "display_title": "Filialseite mit Hinfahren, Tagesplan, Wünschen und Rangliste",
-   "created_at": "2027-01-01T01:43:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.361",
-   "combined": false,
-   "file": {
-    "id": 18372624655,
-    "size_in_bytes": 207038786,
-    "expires_at": "2027-01-31T01:44:38Z",
-    "created_at": "2027-01-01T01:44:48Z"
-   }
   }
  ],
- "at": 1798769589536
+ "at": 1798769618057
 }
