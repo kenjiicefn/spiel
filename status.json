@@ -47,12 +47,20 @@
    "head_sha": "688df2c43ecce7ebe1d64bd07148b1b4b17d15a7",
    "display_title": "Hunde, Tauben und eine Katze aus Blender",
    "created_at": "2027-01-01T22:29:30Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.642",
+   "combined": true,
+   "file": {
+    "id": 18429079950,
+    "size_in_bytes": 242362523,
+    "expires_at": "2027-01-31T22:30:35Z",
+    "created_at": "2027-01-01T22:30:42Z"
+   }
   },
   {
    "id": 53209529955,
@@ -795,5 +803,5 @@
    }
   }
  ],
- "at": 1798842581996
+ "at": 1798842654722
 }
