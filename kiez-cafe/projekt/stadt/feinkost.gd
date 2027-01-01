@@ -11,6 +11,9 @@ static func build(shop):
 	shop.add_child(kit)
 	# Separate entrance beside the market. The upper landing joins the rear aisle.
 	kit.put("Feinkost",Vector3.ZERO)
+	# Beams, hanging goods, tiles and the barrel table of the market hall.
+	kit.put("Markthalle",Vector3.ZERO)
+	shop.obstacles.append(Rect2(326.25,-25.85,1.05,1.6))
 	# Tasting island between the shelves and the till, clear on every side.
 	kit.put("Probierinsel",Vector3(ISLAND.x-300,LEVEL,ISLAND.y))
 	shop.obstacles.append(Rect2(ISLAND-Vector2(1.54,.79),Vector2(3.08,1.58)))

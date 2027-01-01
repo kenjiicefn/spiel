@@ -32,7 +32,7 @@ Straße, Häuser, Bäume, Straßenmöbel, Marktläden, Depot, Kaufhäuser, Bus-E
 
 ## Depotgasse, Mosaik und Abteilungsbilder
 
-`gasse.py` baut Wimpelkette, Gassenlicht, Lastenrad, Kistenstapel, Klappschilder und das Mosaik um den Brunnen. Import wie die übrigen Baukastenmodelle:
+`gasse.py` baut Wimpelkette, Gassenlicht, Lastenrad, Kistenstapel, Klappschilder, das Dachgepäck des Kiezkuriers (`Kurierdach`) und das Mosaik um den Brunnen. Import wie die übrigen Baukastenmodelle:
 
     KIEZ_OUT=/tmp/barista python ../tests/stadt/gasse.py [Name ...]
     KIEZ_OUT=/tmp/barista godot --headless -s ../tests/stadt/bausatz_import.gd -- Name ...
@@ -86,3 +86,5 @@ Links vorher, rechts nachher, unterste Reihe Filiale und Kiezkurier neu: `vorsch
 `filialraum.gd` im Testordner prüft Wege, Aufgaben und die Fahrt hin und zurück.
 
 `laeden.py` baut die drei Marktläden `Marktladen0` (Obsthof, Scheune), `Marktladen1` (Rösterei mit Trommelröster) und `Marktladen2` (Backstube mit Steinofen) sowie `Palette` für den Bauhof.
+
+`laeden.py` baut mit `Markthalle` die Ausstattung des Feinkostgeschosses: Balken, Blattfries, hängende Schinken und Kräuter, Fliesenfeld unter der Probierinsel und das Käsefass. Der Standplatz des Fasses ist in `stadt/feinkost.gd` als Hindernis eingetragen.
