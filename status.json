@@ -179,12 +179,20 @@
    "head_sha": "ee1a1a06553ee3082e4ec28030fdea902ed9adde",
    "display_title": "Freigabe und Übersetzung für die Läden nebenan",
    "created_at": "2027-01-01T02:00:44Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.370",
+   "combined": true,
+   "file": {
+    "id": 18373649421,
+    "size_in_bytes": 210477815,
+    "expires_at": "2027-01-31T02:03:02Z",
+    "created_at": "2027-01-01T02:03:12Z"
+   }
   },
   {
    "id": 53072849435,
@@ -787,5 +795,5 @@
    }
   }
  ],
- "at": 1798768969754
+ "at": 1798769003621
 }
