@@ -51,5 +51,18 @@ func run():
 	for k in 3: g._process(.02)
 	assert(coats.call()==0)
 	for a in g.team.staff: assert(a.garment==null and a.wearing==-1)
+	# Companions, shoppers and guests of the branches follow the same calendar.
+	var late=load("res://npc/person.gd").new()
+	root.add_child(late)
+	late.build(4)
+	late.walk(.02,0.)
+	assert(late.wearing==Wardrobe.SUMMER and late.fabric.get_shader_parameter("summer"))
+	# A colour chosen by hand stays, that is a uniform or a player.
+	var guard=load("res://npc/person.gd").new()
+	root.add_child(guard)
+	guard.build(18)
+	guard.fabric.set_shader_parameter("coat",Color("273b52"))
+	guard.walk(.02,0.)
+	assert(guard.garment==null and guard.fabric.get_shader_parameter("coat")==Color("273b52"))
 	print("GARDEROBE OK ",seen.keys())
 	quit()

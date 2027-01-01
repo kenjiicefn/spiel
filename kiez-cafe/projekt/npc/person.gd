@@ -102,6 +102,8 @@ func build(i,role=-1):
 	preload("res://kern/crafts.gd").new(self).shade(0,0,.98,.69)
 	shadow=get_child(-1)
 	if id>=12 and id<=16: load("res://npc/schuerze.gd").fit(self)
+	private=role<0
+	jumper=fabric.get_shader_parameter("coat")
 
 # The face follows what happens to the guest, slowly enough to be read.
 var calm=.5
@@ -223,6 +225,7 @@ func phase_seed(): return fposmod(get_index()*.618+scale.x*7.,1.)
 
 var walk_step=0.
 func walk(dt, speed):
+	if wearing!=Wardrobe.now: change()
 	walk_step=dt
 	var ground=Vector2(position.x,position.z)
 	var distance=ground.distance_to(previous_ground)
@@ -277,6 +280,7 @@ func idle_palm():
 	return Vector3(.125,.965-h,.27) if on_lap else Vector3(.17,1.085,.375)
 
 func sit(amount):
+	if wearing!=Wardrobe.now: change()
 	# Ease hips, arms and knees together at both ends of a seating transition.
 	amount=smoothstep(0.,1.,amount)
 	if seated != amount:
@@ -393,14 +397,23 @@ const Wardrobe=preload("res://npc/garderobe.gd")
 var garment
 var wearing=-1
 var own_style=null
+# Staff, players and everybody with an apron keep what they have on.
+var private=false
+var jumper=null
+func change():
+	# A jumper somebody chose by hand is a uniform or a player's own colour.
+	if !private or apron or (own_style==null and fabric.get_shader_parameter("coat")!=jumper):
+		wearing=Wardrobe.now
+		return
+	Wardrobe.dress(self,get_index()*5+CAST.find(get_meta("atelier")),Wardrobe.now)
+	bundle(Wardrobe.now==Wardrobe.WINTER)
 
 var umbrella
 var raised=0.
 func shelter(s,open_air,dt):
-	var time=Wardrobe.season(s)
-	var winter=time==Wardrobe.WINTER
-	Wardrobe.dress(self,get_index()*5+CAST.find(get_meta("atelier")),time)
-	bundle(winter)
+	Wardrobe.now=Wardrobe.season(s)
+	var winter=Wardrobe.now==Wardrobe.WINTER
+	if wearing!=Wardrobe.now: change()
 	pack(get_index()*7+CAST.find(get_meta("atelier")))
 	carry_luggage()
 	var raining=s.get("weather",0)==2 and !winter
