@@ -16,6 +16,11 @@ void fragment(){
  vec3 up=normalize(n);
  if(kind==0){
   c=mix(sky_low,sky_top,smoothstep(-2.,20.,p.y));
+  // Stars over the glass roofs once it is dark.
+  vec2 cell=floor(p.xz*1.6);
+  float twist=fract(sin(dot(cell,vec2(12.9,78.2)))*43758.5);
+  float point=length(fract(p.xz*1.6)-.5-.3*vec2(twist-.5,fract(twist*7.)-.5));
+  c+=vec3(.9,.92,1.)*step(.9,twist)*smoothstep(.07,.03,point)*smoothstep(25.,26.,p.y)*smoothstep(.7,1.,night);
  }else if(kind==8){
   // Warm panes light up after dark, the others keep the last of the sky.
   vec3 pane=mix(vec3(.2,.29,.34),sky_low,.15+.45*smoothstep(0.,8.,p.y));
@@ -27,6 +32,7 @@ void fragment(){
    if(season==2)c=mix(vec3(.5,.12,.03),vec3(.75,.38,.05),turn)*(.55+c.g*2.2);
    if(season==0&&turn>.72)c=vec3(.86,.55,.58);
   }else if(season==3&&kind!=4)c=mix(c,vec3(.82,.87,.94),smoothstep(.55,.9,abs(up.y)));
+  if(kind==2&&p.y>14.)c=vec3(1.05);
   // Lanterns warm the ground, the roofs fade into the blue.
   vec3 dark=mix(vec3(.46,.37,.33),vec3(.22,.25,.4),smoothstep(0.,5.5,p.y));
   float light=.76+.2*up.y+.1*dot(up,normalize(vec3(.6,0.,.35)));
