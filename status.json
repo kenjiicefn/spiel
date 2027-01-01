@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53215267281,
+   "run_number": 2084,
+   "head_branch": "team/laden",
+   "head_sha": "3f60f7ff74a6c3bfba423de5a33a6c1243eac6db",
+   "display_title": "Schaufensterbord mit den Ausbauten der Café-Richtung",
+   "created_at": "2027-01-01T23:18:55Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53215262163,
+   "run_number": 2083,
+   "head_branch": "team/laden",
+   "head_sha": "3f60f7ff74a6c3bfba423de5a33a6c1243eac6db",
+   "display_title": "Schaufensterbord mit den Ausbauten der Café-Richtung",
+   "created_at": "2027-01-01T23:18:52Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53215255872,
+   "run_number": 2082,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "50be16f42821f308822cc69ae070bae2eb8e0b19",
+   "display_title": "Merge pull request #556 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T23:18:49Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53215070585,
    "run_number": 2081,
    "head_branch": "team/stadt",
@@ -795,51 +837,7 @@
     "expires_at": "2027-01-31T22:57:47Z",
     "created_at": "2027-01-01T22:57:54Z"
    }
-  },
-  {
-   "id": 53212510924,
-   "run_number": 2060,
-   "head_branch": "team/npc",
-   "head_sha": "06560084650d3ce4957e7563b4a6bfcf68913e33",
-   "display_title": "Alle Gäste kleiden sich nach der Jahreszeit",
-   "created_at": "2027-01-01T22:55:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.655",
-   "combined": true,
-   "file": {
-    "id": 18429763360,
-    "size_in_bytes": 243140036,
-    "expires_at": "2027-01-31T22:56:31Z",
-    "created_at": "2027-01-01T22:56:42Z"
-   }
-  },
-  {
-   "id": 53212510924,
-   "run_number": 2060,
-   "head_branch": "team/npc",
-   "head_sha": "06560084650d3ce4957e7563b4a6bfcf68913e33",
-   "display_title": "Alle Gäste kleiden sich nach der Jahreszeit",
-   "created_at": "2027-01-01T22:55:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.655",
-   "combined": false,
-   "file": {
-    "id": 18429184778,
-    "size_in_bytes": 243139594,
-    "expires_at": "2027-01-31T22:56:09Z",
-    "created_at": "2027-01-01T22:56:18Z"
-   }
   }
  ],
- "at": 1798845528664
+ "at": 1798845540208
 }
