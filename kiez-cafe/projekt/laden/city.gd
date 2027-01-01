@@ -109,6 +109,8 @@ func _ready():
 	divider = Node3D.new()
 	add_child(divider)
 	Fit.put(divider,"Trennwand")
+	add_child(memories)
+	memories.hide()
 	wing.build(self)
 	# Keep the serviceware above the work islands and clear of both doors.
 	for j in 3:
@@ -122,6 +124,7 @@ func _ready():
 	street_lighting()
 	Storeys.assign.call_deferred(self)
 
+var memories=preload("res://laden/andenken.gd").new()
 const Storeys=preload("res://laden/etagenlicht.gd")
 # The place of a new lamp is known once its owner has put it there.
 func lamp_added(node):
@@ -488,7 +491,8 @@ func arrange(s,guests):
 		group[1].visible=!group[0].visible
 	winterbar.refresh(s)
 	kitchen.refresh(s)
-	for bay in service_bays: bay.visible=kitchen.annex.visible
+	memories.refresh(s)
+	for bay in service_bays: bay.visible=kitchen.annex.visible and !memories.visible
 	oven_base.visible=kitchen.annex.visible
 	appliances.transform=kitchen.frame(0,kitchen.places[0]) if kitchen.annex.visible else Transform3D.IDENTITY
 	passage.refresh(s)
