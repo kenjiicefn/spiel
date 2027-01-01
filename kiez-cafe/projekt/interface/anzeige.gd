@@ -269,13 +269,7 @@ func purse(x,s,P):
 	else: put("Maximum",x+RIGHT-20,101,15,MUTED,0.,2)
 	bar(x+20,111,RIGHT-40,5,P.fraction(s),MINT)
 
-static func grouped(value):
-	var text=str(absi(int(value)))
-	var out=""
-	while text.length()>3:
-		out="."+text.right(3)+out
-		text=text.left(-3)
-	return ("−" if value<0 else "")+text+out
+static func grouped(value): return preload("res://kern/sprache.gd").grouped(value)
 
 func goal(x,y,entry):
 	glass(Rect2(x,y,RIGHT,60),15)
