@@ -33,12 +33,42 @@
    "head_sha": "c01f563589bbbbcebefd3373306f9a7f5e74f18e",
    "display_title": "Baustelle vor künftigen Filialen, leichtere Dächer",
    "created_at": "2027-01-01T16:40:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.568",
+   "combined": true,
+   "file": {
+    "id": 18412457842,
+    "size_in_bytes": 238149592,
+    "expires_at": "2027-01-31T16:41:34Z",
+    "created_at": "2027-01-01T16:41:45Z"
+   }
+  },
+  {
+   "id": 53167435130,
+   "run_number": 1973,
+   "head_branch": "team/stadt",
+   "head_sha": "c01f563589bbbbcebefd3373306f9a7f5e74f18e",
+   "display_title": "Baustelle vor künftigen Filialen, leichtere Dächer",
+   "created_at": "2027-01-01T16:40:11Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.568",
+   "combined": false,
+   "file": {
+    "id": 18413570002,
+    "size_in_bytes": 238149149,
+    "expires_at": "2027-01-31T16:41:13Z",
+    "created_at": "2027-01-01T16:41:23Z"
+   }
   },
   {
    "id": 53167430115,
@@ -47,12 +77,20 @@
    "head_sha": "c01f563589bbbbcebefd3373306f9a7f5e74f18e",
    "display_title": "Baustelle vor künftigen Filialen, leichtere Dächer",
    "created_at": "2027-01-01T16:40:09Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.567",
+   "combined": true,
+   "file": {
+    "id": 18412886948,
+    "size_in_bytes": 238149615,
+    "expires_at": "2027-01-31T16:41:36Z",
+    "created_at": "2027-01-01T16:41:47Z"
+   }
   },
   {
    "id": 53167422898,
@@ -61,12 +99,42 @@
    "head_sha": "d6d08eaa4fa679af3955859ad97440859e73f5e2",
    "display_title": "Merge pull request #519 from kenjiicefn/team/kern",
    "created_at": "2027-01-01T16:40:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.566",
+   "combined": true,
+   "file": {
+    "id": 18412327592,
+    "size_in_bytes": 238149592,
+    "expires_at": "2027-01-31T16:41:30Z",
+    "created_at": "2027-01-01T16:41:42Z"
+   }
+  },
+  {
+   "id": 53167422898,
+   "run_number": 1971,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d6d08eaa4fa679af3955859ad97440859e73f5e2",
+   "display_title": "Merge pull request #519 from kenjiicefn/team/kern",
+   "created_at": "2027-01-01T16:40:05Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.566",
+   "combined": false,
+   "file": {
+    "id": 18413395846,
+    "size_in_bytes": 238148049,
+    "expires_at": "2027-01-31T16:41:12Z",
+    "created_at": "2027-01-01T16:41:21Z"
+   }
   },
   {
    "id": 53167155991,
@@ -727,73 +795,7 @@
     "expires_at": "2027-01-31T16:08:01Z",
     "created_at": "2027-01-01T16:08:09Z"
    }
-  },
-  {
-   "id": 53163215975,
-   "run_number": 1952,
-   "head_branch": "team/kern",
-   "head_sha": "971a105a74059c40308597f46c185a2a9e5c79fe",
-   "display_title": "Briefe, Handgriffe und größere Bestellungen: Freigaben und Übersetzung",
-   "created_at": "2027-01-01T16:05:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.547",
-   "combined": true,
-   "file": {
-    "id": 18410857449,
-    "size_in_bytes": 237960321,
-    "expires_at": "2027-01-31T16:06:42Z",
-    "created_at": "2027-01-01T16:06:50Z"
-   }
-  },
-  {
-   "id": 53163215975,
-   "run_number": 1952,
-   "head_branch": "team/kern",
-   "head_sha": "971a105a74059c40308597f46c185a2a9e5c79fe",
-   "display_title": "Briefe, Handgriffe und größere Bestellungen: Freigaben und Übersetzung",
-   "created_at": "2027-01-01T16:05:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.547",
-   "combined": false,
-   "file": {
-    "id": 18411361381,
-    "size_in_bytes": 237959872,
-    "expires_at": "2027-01-31T16:06:24Z",
-    "created_at": "2027-01-01T16:06:34Z"
-   }
-  },
-  {
-   "id": 53163210093,
-   "run_number": 1951,
-   "head_branch": "team/kern",
-   "head_sha": "971a105a74059c40308597f46c185a2a9e5c79fe",
-   "display_title": "Briefe, Handgriffe und größere Bestellungen: Freigaben und Übersetzung",
-   "created_at": "2027-01-01T16:05:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.546",
-   "combined": true,
-   "file": {
-    "id": 18411447179,
-    "size_in_bytes": 237960321,
-    "expires_at": "2027-01-31T16:06:51Z",
-    "created_at": "2027-01-01T16:07:00Z"
-   }
   }
  ],
- "at": 1798821625134
+ "at": 1798821713839
 }
