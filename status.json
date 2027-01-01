@@ -33,12 +33,42 @@
    "head_sha": "a58a07b1ee9e9ed319d81a575c19765b1fb3008d",
    "display_title": "Filialseite zeigt die Etappen und die wachsende Baustelle",
    "created_at": "2027-01-01T16:42:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.571",
+   "combined": true,
+   "file": {
+    "id": 18413385360,
+    "size_in_bytes": 238150711,
+    "expires_at": "2027-01-31T16:43:30Z",
+    "created_at": "2027-01-01T16:43:42Z"
+   }
+  },
+  {
+   "id": 53167669262,
+   "run_number": 1976,
+   "head_branch": "team/interface",
+   "head_sha": "a58a07b1ee9e9ed319d81a575c19765b1fb3008d",
+   "display_title": "Filialseite zeigt die Etappen und die wachsende Baustelle",
+   "created_at": "2027-01-01T16:42:04Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.571",
+   "combined": false,
+   "file": {
+    "id": 18411714046,
+    "size_in_bytes": 238150264,
+    "expires_at": "2027-01-31T16:42:55Z",
+    "created_at": "2027-01-01T16:43:02Z"
+   }
   },
   {
    "id": 53167665411,
@@ -47,12 +77,20 @@
    "head_sha": "a58a07b1ee9e9ed319d81a575c19765b1fb3008d",
    "display_title": "Filialseite zeigt die Etappen und die wachsende Baustelle",
    "created_at": "2027-01-01T16:42:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.570",
+   "combined": true,
+   "file": {
+    "id": 18413250647,
+    "size_in_bytes": 238150711,
+    "expires_at": "2027-01-31T16:43:26Z",
+    "created_at": "2027-01-01T16:43:34Z"
+   }
   },
   {
    "id": 53167660583,
@@ -61,12 +99,42 @@
    "head_sha": "58dd07af0bb3c3af8bf2830104fa6f9a70abae70",
    "display_title": "Merge pull request #520 from kenjiicefn/team/stadt",
    "created_at": "2027-01-01T16:42:00Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.569",
+   "combined": true,
+   "file": {
+    "id": 18412897257,
+    "size_in_bytes": 238150713,
+    "expires_at": "2027-01-31T16:43:26Z",
+    "created_at": "2027-01-01T16:43:37Z"
+   }
+  },
+  {
+   "id": 53167660583,
+   "run_number": 1974,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "58dd07af0bb3c3af8bf2830104fa6f9a70abae70",
+   "display_title": "Merge pull request #520 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T16:42:00Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.569",
+   "combined": false,
+   "file": {
+    "id": 18412963120,
+    "size_in_bytes": 238149150,
+    "expires_at": "2027-01-31T16:43:01Z",
+    "created_at": "2027-01-01T16:43:11Z"
+   }
   },
   {
    "id": 53167435130,
@@ -727,51 +795,7 @@
     "expires_at": "2027-01-31T16:11:42Z",
     "created_at": "2027-01-01T16:11:53Z"
    }
-  },
-  {
-   "id": 53163448387,
-   "run_number": 1955,
-   "head_branch": "team/spielsystem",
-   "head_sha": "6ed5db6a8a048333432d5fb8556c1e3fb773056e",
-   "display_title": "Parkplätze und Bus bringen wieder Gäste, Bekanntheit lässt das Café wachsen, Briefe führen die Geschichte weiter",
-   "created_at": "2027-01-01T16:07:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.550",
-   "combined": true,
-   "file": {
-    "id": 18410937682,
-    "size_in_bytes": 237968791,
-    "expires_at": "2027-01-31T16:08:50Z",
-    "created_at": "2027-01-01T16:09:01Z"
-   }
-  },
-  {
-   "id": 53163448387,
-   "run_number": 1955,
-   "head_branch": "team/spielsystem",
-   "head_sha": "6ed5db6a8a048333432d5fb8556c1e3fb773056e",
-   "display_title": "Parkplätze und Bus bringen wieder Gäste, Bekanntheit lässt das Café wachsen, Briefe führen die Geschichte weiter",
-   "created_at": "2027-01-01T16:07:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.550",
-   "combined": false,
-   "file": {
-    "id": 18411292870,
-    "size_in_bytes": 237968346,
-    "expires_at": "2027-01-31T16:08:22Z",
-    "created_at": "2027-01-01T16:08:33Z"
-   }
   }
  ],
- "at": 1798821732132
+ "at": 1798821827664
 }
