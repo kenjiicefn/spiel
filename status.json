@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53121572804,
+   "run_number": 1889,
+   "head_branch": "team/laden",
+   "head_sha": "b36fa40ae346b4268d441c9a22b4febefceda7b2",
+   "display_title": "Mehrere Uhren laufen mit der Spielzeit",
+   "created_at": "2027-01-01T09:49:19Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53121568837,
+   "run_number": 1888,
+   "head_branch": "team/laden",
+   "head_sha": "b36fa40ae346b4268d441c9a22b4febefceda7b2",
+   "display_title": "Mehrere Uhren laufen mit der Spielzeit",
+   "created_at": "2027-01-01T09:49:17Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53119826392,
    "run_number": 1887,
    "head_branch": "cafe-weiterentwicklung",
@@ -729,73 +757,7 @@
     "expires_at": "2027-01-31T08:50:00Z",
     "created_at": "2027-01-01T08:50:08Z"
    }
-  },
-  {
-   "id": 53115095997,
-   "run_number": 1868,
-   "head_branch": "team/stadt",
-   "head_sha": "f425a7a92f1eded7e975156e32552a4dff315747",
-   "display_title": "Jede Jahreszeit am Marktbrunnen",
-   "created_at": "2027-01-01T08:47:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.463",
-   "combined": true,
-   "file": {
-    "id": 18390589619,
-    "size_in_bytes": 217303642,
-    "expires_at": "2027-01-31T08:48:08Z",
-    "created_at": "2027-01-01T08:48:15Z"
-   }
-  },
-  {
-   "id": 53115095997,
-   "run_number": 1868,
-   "head_branch": "team/stadt",
-   "head_sha": "f425a7a92f1eded7e975156e32552a4dff315747",
-   "display_title": "Jede Jahreszeit am Marktbrunnen",
-   "created_at": "2027-01-01T08:47:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.463",
-   "combined": false,
-   "file": {
-    "id": 18391662339,
-    "size_in_bytes": 217303198,
-    "expires_at": "2027-01-31T08:47:52Z",
-    "created_at": "2027-01-01T08:47:59Z"
-   }
-  },
-  {
-   "id": 53115092008,
-   "run_number": 1867,
-   "head_branch": "team/stadt",
-   "head_sha": "f425a7a92f1eded7e975156e32552a4dff315747",
-   "display_title": "Jede Jahreszeit am Marktbrunnen",
-   "created_at": "2027-01-01T08:47:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.462",
-   "combined": true,
-   "file": {
-    "id": 18392265593,
-    "size_in_bytes": 217303646,
-    "expires_at": "2027-01-31T08:48:16Z",
-    "created_at": "2027-01-01T08:48:25Z"
-   }
   }
  ],
- "at": 1798796062296
+ "at": 1798796965269
 }
