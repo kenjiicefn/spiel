@@ -33,7 +33,7 @@
    "head_sha": "302516a5830134d4160a27235a61cdbb2d4dfb76",
    "display_title": "Dart, Flipper und Billard lassen sich spielen",
    "created_at": "2027-01-01T21:15:19Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,12 +61,42 @@
    "head_sha": "0c39b19471360b8593b5bf286a3fef1eff153fba",
    "display_title": "Merge pull request #533 from kenjiicefn/team/spielsystem",
    "created_at": "2027-01-01T21:15:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.608",
+   "combined": true,
+   "file": {
+    "id": 18426531255,
+    "size_in_bytes": 241032575,
+    "expires_at": "2027-01-31T21:16:33Z",
+    "created_at": "2027-01-01T21:16:41Z"
+   }
+  },
+  {
+   "id": 53200744586,
+   "run_number": 2013,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "0c39b19471360b8593b5bf286a3fef1eff153fba",
+   "display_title": "Merge pull request #533 from kenjiicefn/team/spielsystem",
+   "created_at": "2027-01-01T21:15:11Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.608",
+   "combined": false,
+   "file": {
+    "id": 18426018084,
+    "size_in_bytes": 240474506,
+    "expires_at": "2027-01-31T21:16:11Z",
+    "created_at": "2027-01-01T21:16:22Z"
+   }
   },
   {
    "id": 53200531848,
@@ -771,29 +801,7 @@
     "expires_at": "2027-01-31T18:02:38Z",
     "created_at": "2027-01-01T18:02:48Z"
    }
-  },
-  {
-   "id": 53177315105,
-   "run_number": 1993,
-   "head_branch": "team/interface",
-   "head_sha": "91d5bbaaf7b633f2cd9f3198f6426d594e4cb726",
-   "display_title": "Marktseite öffnet sich auch ohne angezielten Stand",
-   "created_at": "2027-01-01T18:01:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.588",
-   "combined": true,
-   "file": {
-    "id": 18416778071,
-    "size_in_bytes": 238320335,
-    "expires_at": "2027-01-31T18:03:04Z",
-    "created_at": "2027-01-01T18:03:15Z"
-   }
   }
  ],
- "at": 1798838133238
+ "at": 1798838215747
 }
