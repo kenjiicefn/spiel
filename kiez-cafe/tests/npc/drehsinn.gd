@@ -4,10 +4,13 @@ extends SceneTree
 # from the wrong side, and comparing winding with normals does not reveal them.
 func _initialize():
 	var count=0
-	for file in DirAccess.get_files_at("res://npc/modelle"):
+	var files=[]
+	for folder in ["res://npc/modelle/","res://npc/tiere/"]:
+		for file in DirAccess.get_files_at(folder): files.append(folder+file)
+	for file in files:
 		var name=file.trim_suffix(".remap")
 		if !name.ends_with(".res"): continue
-		var data=load("res://npc/modelle/"+name).surface_get_arrays(0)
+		var data=load(name).surface_get_arrays(0)
 		var order=data[Mesh.ARRAY_INDEX]
 		if order==null: order=PackedInt32Array(range(data[0].size()))
 		var known={}
@@ -25,7 +28,7 @@ func _initialize():
 				var key=Vector2i(mini(a,b),maxi(a,b))
 				if !edges.has(key): edges[key]=[0,0]
 				edges[key][int(a<b)]+=1
-		for pair in edges.values(): assert(pair[0]+pair[1]!=2 or pair[0]==1,name)
+		for pair in edges.values(): assert(pair[0]+pair[1]!=2 or pair[0]==1,str(name))
 		count+=1
 	assert(count>0)
 	print("DREHSINN npc OK %d Modelle"%count)
