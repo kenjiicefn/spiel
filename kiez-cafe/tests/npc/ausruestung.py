@@ -32,21 +32,34 @@ def wache():
     with at(-.104,1.307,.17):
         box(0,0,0,.062,.112,.03,"20252b/enamel",.008); box(0,.028,.0155,.044,.024,.003,"8bb7a2/enamel",.001); [box(0,-.04+.009*i,.0155,.044,.0035,.003,"5c6062/plain",.001) for i in range(5)]
         tube([(-.021,.05,0),(-.021,.145,0)],.0048,"232324/enamel",9,end=.0036); lathe(.016,.054,0,[(.008,0),(.008,.012),(.006,.014),(0,.014)],"5c6062/metal",12); knob(.022,.045,.0165,.003,"91edaf/lamp",8); tube([(.03,-.02,.004),(.05,-.05,.0),(.045,-.1,-.002),(.02,-.13,-.006)],.0025,"232324/cloth",6)
-ROWS=[(.73,.201,.166,.113),(.8,.197,.169,.108),(.93,.19,.175,.1),(1.08,.177,.169,.085),(1.15,.153,.176,.063),(1.22,.13,.181,.044),(1.34,.113,.171,.035)]
+ROWS=[(.73,.203,.17,.1),(.8,.2,.174,.094),(.93,.195,.18,.083),(1.08,.179,.172,.074),(1.15,.155,.182,.036),(1.22,.131,.187,.02),(1.34,.113,.175,.028)]
 def schuerze():
-    """Uniform apron for the preview cards."""
+    """Uniform apron. Fine rows below the belt, npc/schuerze.gdshader bends them over the thigh."""
+    fine=[]
+    for a,b in zip(ROWS,ROWS[1:]): k=max(1,round((b[0]-a[0])/(.022 if b[0]<1. else .04))); fine+=[tuple(p+(q-p)*i/k for p,q in zip(a,b)) for i in range(k)]
+    fine.append(ROWS[-1]); rows=fine
     def P(r,x,o=0): return (r[1]*x,r[0],r[2]-r[3]*x*x+.003*m.cos(13*x)*(r[0]<1.05)+o)
-    n=20; c="164a40/cloth"
-    for o in(0,-.004):
-        vs=[P(r,-1+2*i/n,o) for i in range(n+1) for r in ROWS]; k=len(ROWS); f=[(k*i+j,k*i+j+k,k*i+j+k+1,k*i+j+1) for i in range(n) for j in range(k-1)]; add(vs,f if o==0 else [q[::-1] for q in f],c)
-    e="ba976c/cloth"; tube([P(ROWS[0],-1+i/10) for i in range(21)],.0032,e,6)
-    for s in(-1,1): tube([P(r,s) for r in ROWS],.0036,e,6)
+    def sheet(rs,xs,o,c,back=True):
+        for q in((o,o-.004) if back else (o,)):
+            vs=[P(r,x,q) for x in xs for r in rs]; k=len(rs); f=[(k*i+j,k*i+j+k,k*i+j+k+1,k*i+j+1) for i in range(len(xs)-1) for j in range(k-1)]; add(vs,f if q==o else [g[::-1] for g in f],c)
+    def row(y):
+        for a,b in zip(ROWS,ROWS[1:]):
+            if a[0]<=y<=b[0]: return tuple(p+(q-p)*(y-a[0])/(b[0]-a[0]) for p,q in zip(a,b))
+    n=20; sheet(rows,[-1+2*i/n for i in range(n+1)],0,"164a40/cloth")
+    e="ba976c/cloth"; tube([P(rows[0],-1+i/10) for i in range(21)],.0032,e,6)
+    for s in(-1,1): tube([P(r,s) for r in rows],.0036,e,6)
     tube([P(ROWS[-1],-1+i/5) for i in range(11)],.004,e,6); tube([P(ROWS[3],-1+i/10) for i in range(21)],.0115,"986136/cloth",8)
     for s in(-1,1):
-        a=P(ROWS[-1],s); tube([a,(s*.119,1.421,.087),(s*.124,1.458,.03),(s*.125,1.46,-.013),(s*.13,1.37,-.11),(0,1.225,-.125),(-s*.147,1.08,-.129)],.011,"ab7042/cloth",8); knob(a[0]*.96,a[1]-.012,a[2]+.012,.008,"dbab63/metal",10)
-        w=P(ROWS[3],s); tube([w]+[(s*.188*m.cos(t),1.08,-.153*m.sin(t)) for t in[(j+1)*PI/19 for j in range(12)]],.012,"986136/cloth",8)
-    tube([(.02,1.08,-.152),(.05,1.0,-.165),(.06,.95,-.158)],.009,"986136/cloth",7,end=.006); tube([(-.02,1.08,-.152),(-.045,1.01,-.165),(-.05,.93,-.158)],.009,"986136/cloth",7,end=.006)
-    box(0,.92,.183,.2,.13,.008,"1b5649/cloth",.003); box(0,.984,.187,.2,.008,.006,"dbab63/cloth",.002); box(0,1.24,.186,.104,.04,.008,"edc580/metal",.003)
+        a=P(ROWS[-1],s); tube([a,(s*.119,1.421,.087),(s*.124,1.458,.03),(s*.125,1.46,-.013),(s*.13,1.37,-.118),(s*.07,1.3,-.139),(0,1.225,-.143),(-s*.075,1.15,-.141),(-s*.147,1.08,-.122)],.011,"ab7042/cloth",8); knob(a[0]*.96,a[1]-.012,a[2]+.012,.008,"dbab63/metal",10)
+        w=P(ROWS[3],s); tube([w]+[(s*.188*m.cos(t),1.08,-.147*m.sin(t)) for t in[(j+1)*PI/19 for j in range(12)]],.012,"986136/cloth",8)
+    tube([(.02,1.08,-.147),(.05,1.0,-.165),(.06,.95,-.158)],.009,"986136/cloth",7,end=.006); tube([(-.02,1.08,-.147),(-.045,1.01,-.165),(-.05,.93,-.158)],.009,"986136/cloth",7,end=.006)
+    # Two pockets sewn on, they follow the cloth row by row.
+    for a,b in((-.56,-.02),(.02,.56)):
+        xs=[a+(b-a)*i/8 for i in range(9)]; rs=[row(.845+.145*j/6) for j in range(7)]; sheet(rs,xs,.007,"1b5649/cloth")
+        tube([P(rs[-1],x,.008) for x in xs],.0035,"dbab63/cloth",6)
+        for x in(a,b): tube([P(r,x,.005) for r in rs],.0028,e,5)
+        tube([P(rs[0],x,.005) for x in xs],.0028,e,5)
+def plakette(): box(0,1.24,.191,.104,.04,.008,"edc580/metal",.003)
 # Knitwear for winter guests in plain white, npc/person.gd dyes it. k: 0 tall, 1 small figure.
 KNIT="f4f1ea/cloth"; RIB="cfcac0/cloth"
 def knit(rows,ribs,depth,c=KNIT,closed=True):
@@ -100,7 +113,7 @@ def schal(k):
             q=[mix(t,1,.0022),mix(t,4,.0022),mix(t+.12,4,.0022),mix(t+.12,1,.0022)]; add(q,[(0,1,2,3)],RIB)
         for i in range(7):
             f=i/6; px=a[1][0]+(a[4][0]-a[1][0])*f; tube([(px,a[1][1]+.004,(a[0][2]+a[1][2])/2),(px+.002*m.sin(i*2),a[1][1]-.03,(a[0][2]+a[1][2])/2+.001)],.0032,[KNIT,RIB][i%2],5,end=.002)
-jobs={"Strickmuetze0":lambda:muetze(0),"Strickmuetze1":lambda:muetze(1),"Schal0":lambda:schal(0),"Schal1":lambda:schal(1),"Namensschild":schild,"Lichtleiste":leiste,"Teller":teller,"Toastteller":toast,"Balken":balken,"Sauger":sauger,"Wischmopp":mopp,"Wachmarke":wache,"Uniformschuerze":schuerze}
+jobs={"Strickmuetze0":lambda:muetze(0),"Strickmuetze1":lambda:muetze(1),"Schal0":lambda:schal(0),"Schal1":lambda:schal(1),"Namensschild":schild,"Lichtleiste":leiste,"Teller":teller,"Toastteller":toast,"Balken":balken,"Sauger":sauger,"Wischmopp":mopp,"Wachmarke":wache,"Uniformschuerze":schuerze,"Plakette":plakette}
 if __name__=="__main__":
     names=sys.argv[1:] or list(jobs)
     if names==["list"]: print(" ".join(jobs)); sys.exit()

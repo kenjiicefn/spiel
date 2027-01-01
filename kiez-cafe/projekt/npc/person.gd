@@ -101,6 +101,7 @@ func build(i,role=-1):
 	scale=Vector3(1.+.046*(i%4),1.+.017*(i%5),1.)
 	preload("res://kern/crafts.gd").new(self).shade(0,0,.98,.69)
 	shadow=get_child(-1)
+	if id>=12 and id<=16: load("res://npc/schuerze.gd").fit(self)
 
 # The face follows what happens to the guest, slowly enough to be read.
 var calm=.5
@@ -128,6 +129,8 @@ var settle=0.
 # Only the two bone shader lifts the feet while the pelvis sinks.
 var jointed=null
 var previous_stride=Vector2.INF
+# The cloth of the uniform, see schuerze.gd.
+var apron
 var previous_reaction=-1.
 
 # Never accumulate animation offsets if a route only updates X and Z.
@@ -247,6 +250,7 @@ func walk(dt, speed):
 	var stride=Vector2(sin(phase),cos(phase))*motion if motion>0. else Vector2.ZERO
 	if previous_stride!=stride:
 		fabric.set_shader_parameter("stride",stride)
+		if apron: apron.set_shader_parameter("stride",stride)
 		previous_stride=stride
 	# Lower the pelvis just enough for the leading leg to reach the floor.
 	var leg=.75 if small() else .775
