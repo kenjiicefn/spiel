@@ -1,5 +1,6 @@
 extends RefCounted
 # Branches, partners and the rival: the places on the left, one in detail.
+const Visit=preload("res://interface/besuch.gd")
 const N=preload("res://spielsystem/netz.gd")
 const RIVAL=6
 # Height of the picture centre and how much of the scene it shows.
@@ -176,9 +177,10 @@ static func leads(u,s,p):
 		var y=308+int(k/2)*101
 		var at=N.employed(s,k)
 		u.box(x,y,426,93,"f0f4f3",12)
-		u.txt(e[0],x+14,y+6,230,28,18)
-		u.txt("Können %d von 5 · %d € am Tag"%[e[1],e[2]],x+14,y+34,270,24,15,u.SOFT)
-		u.txt("%s · %s"%N.TRAITS[e[3]],x+14,y+60,400,24,15,u.GREEN)
+		Visit.portrait(u,Visit.Visits.LEADS[k],x+6,y+5,84)
+		u.txt(e[0],x+98,y+6,180,28,18)
+		u.txt("Können %d von 5 · %d €"%[e[1],e[2]],x+98,y+34,184,24,15,u.SOFT)
+		u.txt("%s · %s"%N.TRAITS[e[3]],x+98,y+62,320,24,15,u.GREEN)
 		var why="Ab Stufe %d"%N.lead_level(k) if u.P.rank(s)<N.lead_level(k) else ("Leitet hier" if at==p else "")
 		u.btn(why if why else ("Tauschen" if at>=0 else "Einsetzen"),x+282,y+10,132,42,func():
 			u.set_meta("net_mode","")
@@ -193,8 +195,9 @@ static func partners(u,s,p):
 		var y=308+k*66
 		var busy=s.net.places.any(func(place): return place.partner==k)
 		u.box(456,y,862,58,"f0f4f3",12)
-		u.txt(e[0],472,y+4,230,26,18)
-		u.txt("Erfahrung %d von 5"%e[1],472,y+30,230,24,15,u.SOFT)
+		Visit.portrait(u,Visit.Visits.PARTNERS[k],464,y+3,54)
+		u.txt(e[0],532,y+4,174,26,18)
+		u.txt("Erfahrung %d von 5"%e[1],532,y+30,174,24,15,u.SOFT)
 		u.txt(e[3],712,y+4,390,50,17,u.SOFT)
 		u.btn("Hat schon einen Laden" if busy else "Vertrag   ·   +%s €"%u.look.grouped(N.entry(p)),1106,y+7,200,44,func():
 			u.set_meta("net_mode","")

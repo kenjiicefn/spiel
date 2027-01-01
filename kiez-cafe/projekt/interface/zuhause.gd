@@ -152,7 +152,7 @@ static func corner_view(u,own,tone,x,y,w,h):
 	var camera=Camera3D.new()
 	view.add_child(camera)
 	var big=own[1]>2 or own[4]>2
-	camera.fov=42
+	camera.fov=60
 	camera.position=Vector3(1.7,1.75,4.1) if big else Vector3(1.3,1.5,3.2)
 	camera.look_at(Vector3(.12,.98 if big else .68,.3))
 	camera.current=true
@@ -303,6 +303,64 @@ static func contract(u):
 	u.btn("Unterschreiben",720,590,370,64,g.home.signed,u.GREEN,22)
 	u.btn("Noch kurz überlegen",720,666,370,48,g.resume,"e2ebe3",17)
 
+# The last letter turns the page: the same paper as on the first morning, now with
+# the own shop on the front and somebody else's advertisement circled in red.
+const ENDING=[[6,["Onkel Heinz hat das Geld aus der Keksdose nie zurückgenommen.","Onkel Heinz sitzt jeden Morgen um acht am selben Platz."]],
+	[2,["Das Rezept von Emil Sanders Frau steht bis heute auf der Karte.","Emil Sander hat sein Rezept zurück und kommt trotzdem jeden Tag."]],
+	[10,["An der Spüle steht R. Wenzel, früher Café Royal. Immer pünktlich.","R. Wenzel, früher Café Royal, trinkt hier abends den letzten Kaffee."]],
+	[9,["Der Apfelbaum im Garten trägt.","Vom Gartenfest spricht die Straße noch immer."]]]
+static func front(u):
+	var g=u.g
+	var s=g.state
+	var told=H.Post.answered(s)
+	if !told.has(11): return g.menu("")
+	u.box(262,58,916,700,"efe7d3",4)
+	write(u,"Kiez-Anzeiger",292,76,856,74,54,"2b2620",1)
+	rule(u,292,152,856,2)
+	write(u,"Titelseite",292,156,300,28,17)
+	write(u,"Ausgabe Lindenviertel",848,156,300,28,17,"2b2620",2)
+	rule(u,292,186,856)
+	photo(u,292,200,560,260)
+	write(u,"Aus dem Keller ganz nach oben",292,468,566,50,34)
+	write(u,"Vor %d Tagen stand das Eckhaus in der Lindenstraße leer. Heute ist das %s aus dem Viertel nicht mehr wegzudenken: %s Bestellungen gingen seitdem über den Tresen."%[s.day,s.brand,u.look.grouped(s.sold)],292,520,560,84,19,"3c352b",0,true)
+	var lines=[]
+	for e in ENDING: if told.has(e[0]): lines.append(u.tr(e[1][told[e[0]][1]]))
+	write(u," ".join(lines),292,606,560,136,18,"4a443b",0,true)
+	u.box(874,200,1,540,"2b2620",0)
+	var cat=s.get("cat",{}).get("home",0)>0
+	var small=[
+		["Katze gefunden" if cat else "Katze gesucht","Hört auf Espresso. Wohnt jetzt im Café." if cat else "Hört noch immer auf Espresso. Oder auch nicht."],
+		["Klavier","Abgeholt. Der vierte Stock bedankt sich."],
+		["Kellerzimmer","Vergeben, an eine ruhige Person mit großen Plänen."]]
+	for i in 3:
+		write(u,small[i][0],894,200+i*96,250,30,21)
+		write(u,small[i][1],894,228+i*96,250,58,17,"4a443b",0,true)
+		rule(u,894,290+i*96,254)
+	# The red circle has moved on.
+	u.box(886,500,270,166,"c8402f",16)
+	u.box(890,504,262,158,"f8f2e2",13)
+	write(u,"Ladenlokal gesucht",904,512,236,32,23)
+	write(u,"Klein genügt, darf ranzig sein. 12.060 € liegen in einer Keksdose. Lina, 19.",904,546,236,106,18,"4a443b",0,true)
+	u.btn("Weiter geht’s",886,682,270,56,u.g.resume,u.GREEN,20)
+
+# The real shop as it stands right now, seen from across the street.
+static func photo(u,x,y,w,d):
+	var holder=SubViewportContainer.new()
+	holder.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	u.place(holder,x,y,w,d)
+	var view=SubViewport.new()
+	view.size=Vector2i(w,d)
+	view.render_target_update_mode=SubViewport.UPDATE_ONCE
+	view.msaa_3d=Viewport.MSAA_4X
+	view.world_3d=u.g.get_world_3d()
+	holder.add_child(view)
+	var camera=Camera3D.new()
+	view.add_child(camera)
+	camera.fov=60
+	camera.position=Vector3(2.9,1.75,10.9)
+	camera.look_at_from_position(camera.position,Vector3(-.9,2.6,5.),Vector3.UP)
+	camera.current=true
+
 # A letter, either the one on the mat or one from the drawer.
 static func letter(u):
 	var g=u.g
@@ -330,6 +388,7 @@ static func letter(u):
 		write(u,"Deine Antwort",350,572,740,26,17,"6b5a3c")
 		write(u,mine[0],350,598,740,36,24)
 		write(u,mine[2],350,636,740,30,19,"4a443b")
+		if at==11: u.btn("Zeitung aufschlagen",720,690,190,44,g.menu.bind("titelseite"),u.GREEN,16)
 	else:
 		for k in 2:
 			var option=e[4+k]
@@ -351,7 +410,8 @@ static func turn(u,id):
 static func answer(u,id,k):
 	u.g.sound.play("letter",.6)
 	u.g.send(H.ORDER+H.Post.FIRST+id*2+k)
-	u.refresh()
+	if id==11 and H.Post.answered(u.g.state).has(11): u.g.menu("titelseite")
+	else: u.refresh()
 
 static func drawer(u):
 	u.g.set_meta("brief",-1)

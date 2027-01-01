@@ -1,7 +1,7 @@
 extends SceneTree
 # Every menu page in a new café and in a finished one: no text wider than its
 # field, no button under the message line or on top of another button.
-const PAGES="freunde finden technik phone terminalbons teamroom security figur admin coffee oven pay abschluss stamm ereignis erfolge abgaben hausrezept karriere marktkorb rechte wartung schichten leitung stellplan machines estate bath terminal production moebel desktop desk atelier depot board layout projects recipes buy team expand decor finance journal market viertel zuhause anzeige kaufvertrag handbook table_menu home slots pause options lobby join"
+const PAGES="freunde finden technik phone terminalbons teamroom security figur admin coffee oven pay abschluss stamm ereignis erfolge abgaben hausrezept karriere marktkorb rechte wartung schichten leitung stellplan machines estate bath terminal production moebel desktop desk atelier depot board layout projects recipes buy team expand decor finance journal market viertel zuhause anzeige kaufvertrag titelseite handbook table_menu home slots pause options lobby join"
 var faults=[]
 var checked=0
 func _initialize(): run.call_deferred()
