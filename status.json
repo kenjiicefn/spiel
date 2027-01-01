@@ -47,12 +47,20 @@
    "head_sha": "40ba50e9fa4785dadfc357ebef565692b266e6b8",
    "display_title": "Briefe lesen und beantworten, Anzeige für die Handgriffe zu Hause",
    "created_at": "2027-01-01T16:10:49Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.552",
+   "combined": true,
+   "file": {
+    "id": 18411187067,
+    "size_in_bytes": 237973725,
+    "expires_at": "2027-01-31T16:12:08Z",
+    "created_at": "2027-01-01T16:12:17Z"
+   }
   },
   {
    "id": 53163857998,
@@ -61,12 +69,42 @@
    "head_sha": "8811f8a9f9397780ff5145d1c5c499d83bf61d96",
    "display_title": "Merge pull request #514 from kenjiicefn/team/spielsystem",
    "created_at": "2027-01-01T16:10:44Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.551",
+   "combined": true,
+   "file": {
+    "id": 18410374633,
+    "size_in_bytes": 237973727,
+    "expires_at": "2027-01-31T16:12:13Z",
+    "created_at": "2027-01-01T16:12:22Z"
+   }
+  },
+  {
+   "id": 53163857998,
+   "run_number": 1956,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "8811f8a9f9397780ff5145d1c5c499d83bf61d96",
+   "display_title": "Merge pull request #514 from kenjiicefn/team/spielsystem",
+   "created_at": "2027-01-01T16:10:44Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.551",
+   "combined": false,
+   "file": {
+    "id": 18410468639,
+    "size_in_bytes": 237968347,
+    "expires_at": "2027-01-31T16:11:42Z",
+    "created_at": "2027-01-01T16:11:53Z"
+   }
   },
   {
    "id": 53163448387,
@@ -793,51 +831,7 @@
     "expires_at": "2027-01-31T12:56:48Z",
     "created_at": "2027-01-01T12:56:57Z"
    }
-  },
-  {
-   "id": 53141363006,
-   "run_number": 1935,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "4b3b0dcdc9919fde470d38a0c3bc757acb6c1dbd",
-   "display_title": "Merge pull request #507 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T12:54:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.530",
-   "combined": true,
-   "file": {
-    "id": 18402171975,
-    "size_in_bytes": 237850362,
-    "expires_at": "2027-01-31T12:56:09Z",
-    "created_at": "2027-01-01T12:56:18Z"
-   }
-  },
-  {
-   "id": 53141363006,
-   "run_number": 1935,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "4b3b0dcdc9919fde470d38a0c3bc757acb6c1dbd",
-   "display_title": "Merge pull request #507 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T12:54:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.530",
-   "combined": false,
-   "file": {
-    "id": 18401504190,
-    "size_in_bytes": 237837116,
-    "expires_at": "2027-01-31T12:55:35Z",
-    "created_at": "2027-01-01T12:55:42Z"
-   }
   }
  ],
- "at": 1798819879413
+ "at": 1798819948208
 }
