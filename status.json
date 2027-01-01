@@ -33,7 +33,7 @@
    "head_sha": "f6b1ce95d499088c2b02150421e0690cbd2c8fff",
    "display_title": "Papiertonne: Einwurf am neuen Platz",
    "created_at": "2027-01-01T23:20:35Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "f6b1ce95d499088c2b02150421e0690cbd2c8fff",
    "display_title": "Papiertonne: Einwurf am neuen Platz",
    "created_at": "2027-01-01T23:20:33Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,12 +61,42 @@
    "head_sha": "cf4afa882d6c700e125ed5f4ca4d022f0cad23e6",
    "display_title": "Merge pull request #557 from kenjiicefn/team/laden",
    "created_at": "2027-01-01T23:20:30Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.680",
+   "combined": true,
+   "file": {
+    "id": 18431786996,
+    "size_in_bytes": 243836551,
+    "expires_at": "2027-01-31T23:21:47Z",
+    "created_at": "2027-01-01T23:21:55Z"
+   }
+  },
+  {
+   "id": 53215455477,
+   "run_number": 2085,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "cf4afa882d6c700e125ed5f4ca4d022f0cad23e6",
+   "display_title": "Merge pull request #557 from kenjiicefn/team/laden",
+   "created_at": "2027-01-01T23:20:30Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.680",
+   "combined": false,
+   "file": {
+    "id": 18430703890,
+    "size_in_bytes": 243836106,
+    "expires_at": "2027-01-31T23:21:30Z",
+    "created_at": "2027-01-01T23:21:39Z"
+   }
   },
   {
    "id": 53215267281,
@@ -839,5 +869,5 @@
    }
   }
  ],
- "at": 1798845646555
+ "at": 1798845727737
 }
