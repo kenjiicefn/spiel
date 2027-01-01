@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53066694461,
+   "run_number": 1756,
+   "head_branch": "team/kern",
+   "head_sha": "5dbc19214e4dea53d10b1138471aab799adb9e3a",
+   "display_title": "Filialen betreten, Licht und Übersetzung",
+   "created_at": "2027-01-01T01:06:04Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53066690025,
+   "run_number": 1755,
+   "head_branch": "team/kern",
+   "head_sha": "5dbc19214e4dea53d10b1138471aab799adb9e3a",
+   "display_title": "Filialen betreten, Licht und Übersetzung",
+   "created_at": "2027-01-01T01:06:02Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53066683616,
+   "run_number": 1754,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "adf4b022b40cb49e7deb60a54c9978f78b6d17b4",
+   "display_title": "Merge pull request #449 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T01:05:58Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53065766051,
    "run_number": 1753,
    "head_branch": "team/stadt",
@@ -617,51 +659,7 @@
     "expires_at": "2027-01-30T13:40:20Z",
     "created_at": "2026-12-31T13:40:29Z"
    }
-  },
-  {
-   "id": 52971960257,
-   "run_number": 1734,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "3fdbdc6e91f4f3d7b319e07bd81968f198c09ffe",
-   "display_title": "Merge pull request #442 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-31T13:20:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.329",
-   "combined": true,
-   "file": {
-    "id": 18332427055,
-    "size_in_bytes": 198360011,
-    "expires_at": "2027-01-30T13:21:34Z",
-    "created_at": "2026-12-31T13:21:43Z"
-   }
-  },
-  {
-   "id": 52971960257,
-   "run_number": 1734,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "3fdbdc6e91f4f3d7b319e07bd81968f198c09ffe",
-   "display_title": "Merge pull request #442 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-31T13:20:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.329",
-   "combined": false,
-   "file": {
-    "id": 18331473797,
-    "size_in_bytes": 198359573,
-    "expires_at": "2027-01-30T13:21:07Z",
-    "created_at": "2026-12-31T13:21:13Z"
-   }
   }
  ],
- "at": 1798765228184
+ "at": 1798765569815
 }
