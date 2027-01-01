@@ -33,12 +33,42 @@
    "head_sha": "3ca40fd63b5d26c2e29c2db86c3c0ff57386e4f7",
    "display_title": "Englische Texte für die Katze Espresso",
    "created_at": "2027-01-01T22:25:03Z",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.637",
+   "combined": true,
+   "file": {
+    "id": 18429621247,
+    "size_in_bytes": 241773999,
+    "expires_at": "2027-01-31T22:26:41Z",
+    "created_at": "2027-01-01T22:26:50Z"
+   }
+  },
+  {
+   "id": 53209036408,
+   "run_number": 2042,
+   "head_branch": "team/kern",
+   "head_sha": "3ca40fd63b5d26c2e29c2db86c3c0ff57386e4f7",
+   "display_title": "Englische Texte für die Katze Espresso",
+   "created_at": "2027-01-01T22:25:03Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.637",
+   "combined": false,
+   "file": {
+    "id": 18429412266,
+    "size_in_bytes": 241773548,
+    "expires_at": "2027-01-31T22:25:56Z",
+    "created_at": "2027-01-01T22:26:06Z"
+   }
   },
   {
    "id": 53209029741,
@@ -823,51 +853,7 @@
     "expires_at": "2027-01-31T21:37:07Z",
     "created_at": "2027-01-01T21:37:16Z"
    }
-  },
-  {
-   "id": 53201242128,
-   "run_number": 2019,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "1ae8f9faee9dd338f1f1652ce44a85b9aaedd5fb",
-   "display_title": "Merge pull request #535 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T21:19:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.614",
-   "combined": true,
-   "file": {
-    "id": 18426631875,
-    "size_in_bytes": 241036408,
-    "expires_at": "2027-01-31T21:20:34Z",
-    "created_at": "2027-01-01T21:20:42Z"
-   }
-  },
-  {
-   "id": 53201242128,
-   "run_number": 2019,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "1ae8f9faee9dd338f1f1652ce44a85b9aaedd5fb",
-   "display_title": "Merge pull request #535 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T21:19:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.614",
-   "combined": false,
-   "file": {
-    "id": 18425009143,
-    "size_in_bytes": 241035985,
-    "expires_at": "2027-01-31T21:20:19Z",
-    "created_at": "2027-01-01T21:20:28Z"
-   }
   }
  ],
- "at": 1798842318891
+ "at": 1798842424634
 }
