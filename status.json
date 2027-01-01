@@ -33,12 +33,42 @@
    "head_sha": "d3899e0fd9958290a5197b43787ccb7b0d860cf6",
    "display_title": "Erinnerungswand mit 16 Andenken aus Blender",
    "created_at": "2027-01-01T22:12:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.628",
+   "combined": true,
+   "file": {
+    "id": 18428122602,
+    "size_in_bytes": 241772506,
+    "expires_at": "2027-01-31T22:13:38Z",
+    "created_at": "2027-01-01T22:13:47Z"
+   }
+  },
+  {
+   "id": 53207521916,
+   "run_number": 2033,
+   "head_branch": "team/laden",
+   "head_sha": "d3899e0fd9958290a5197b43787ccb7b0d860cf6",
+   "display_title": "Erinnerungswand mit 16 Andenken aus Blender",
+   "created_at": "2027-01-01T22:12:20Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.628",
+   "combined": false,
+   "file": {
+    "id": 18428632052,
+    "size_in_bytes": 241772053,
+    "expires_at": "2027-01-31T22:13:29Z",
+    "created_at": "2027-01-01T22:13:40Z"
+   }
   },
   {
    "id": 53207519215,
@@ -61,12 +91,42 @@
    "head_sha": "53c274c7d465b111e3ad3ffc0cb0d7b98d79d253",
    "display_title": "Merge pull request #539 from kenjiicefn/team/kern",
    "created_at": "2027-01-01T22:12:13Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.626",
+   "combined": true,
+   "file": {
+    "id": 18428054837,
+    "size_in_bytes": 241772498,
+    "expires_at": "2027-01-31T22:13:35Z",
+    "created_at": "2027-01-01T22:13:46Z"
+   }
+  },
+  {
+   "id": 53207506101,
+   "run_number": 2031,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "53c274c7d465b111e3ad3ffc0cb0d7b98d79d253",
+   "display_title": "Merge pull request #539 from kenjiicefn/team/kern",
+   "created_at": "2027-01-01T22:12:13Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.626",
+   "combined": false,
+   "file": {
+    "id": 18428591526,
+    "size_in_bytes": 241269524,
+    "expires_at": "2027-01-31T22:13:14Z",
+    "created_at": "2027-01-01T22:13:23Z"
+   }
   },
   {
    "id": 53207277512,
@@ -793,51 +853,7 @@
     "expires_at": "2027-01-31T21:14:46Z",
     "created_at": "2027-01-01T21:14:56Z"
    }
-  },
-  {
-   "id": 53200472241,
-   "run_number": 2010,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d1cd9d6a0685f85f30af2c7667827632c5e29602",
-   "display_title": "Merge pull request #532 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T21:12:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.605",
-   "combined": true,
-   "file": {
-    "id": 18426735201,
-    "size_in_bytes": 240472757,
-    "expires_at": "2027-01-31T21:14:03Z",
-    "created_at": "2027-01-01T21:14:10Z"
-   }
-  },
-  {
-   "id": 53200472241,
-   "run_number": 2010,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d1cd9d6a0685f85f30af2c7667827632c5e29602",
-   "display_title": "Merge pull request #532 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T21:12:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.605",
-   "combined": false,
-   "file": {
-    "id": 18425723922,
-    "size_in_bytes": 240472321,
-    "expires_at": "2027-01-31T21:13:44Z",
-    "created_at": "2027-01-01T21:13:51Z"
-   }
   }
  ],
- "at": 1798841554240
+ "at": 1798841639052
 }
