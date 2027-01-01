@@ -33,12 +33,42 @@
    "head_sha": "302516a5830134d4160a27235a61cdbb2d4dfb76",
    "display_title": "Dart, Flipper und Billard lassen sich spielen",
    "created_at": "2027-01-01T21:15:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.610",
+   "combined": true,
+   "file": {
+    "id": 18426156002,
+    "size_in_bytes": 241032576,
+    "expires_at": "2027-01-31T21:16:40Z",
+    "created_at": "2027-01-01T21:16:50Z"
+   }
+  },
+  {
+   "id": 53200760169,
+   "run_number": 2015,
+   "head_branch": "team/stadt",
+   "head_sha": "302516a5830134d4160a27235a61cdbb2d4dfb76",
+   "display_title": "Dart, Flipper und Billard lassen sich spielen",
+   "created_at": "2027-01-01T21:15:19Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.610",
+   "combined": false,
+   "file": {
+    "id": 18425457876,
+    "size_in_bytes": 241032127,
+    "expires_at": "2027-01-31T21:16:43Z",
+    "created_at": "2027-01-01T21:16:53Z"
+   }
   },
   {
    "id": 53200754905,
@@ -47,12 +77,20 @@
    "head_sha": "302516a5830134d4160a27235a61cdbb2d4dfb76",
    "display_title": "Dart, Flipper und Billard lassen sich spielen",
    "created_at": "2027-01-01T21:15:16Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.609",
+   "combined": true,
+   "file": {
+    "id": 18425908706,
+    "size_in_bytes": 241032571,
+    "expires_at": "2027-01-31T21:16:46Z",
+    "created_at": "2027-01-01T21:16:55Z"
+   }
   },
   {
    "id": 53200744586,
@@ -757,51 +795,7 @@
     "expires_at": "2027-01-31T18:04:25Z",
     "created_at": "2027-01-01T18:04:35Z"
    }
-  },
-  {
-   "id": 53177320808,
-   "run_number": 1994,
-   "head_branch": "team/interface",
-   "head_sha": "91d5bbaaf7b633f2cd9f3198f6426d594e4cb726",
-   "display_title": "Marktseite öffnet sich auch ohne angezielten Stand",
-   "created_at": "2027-01-01T18:01:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.589",
-   "combined": true,
-   "file": {
-    "id": 18417180351,
-    "size_in_bytes": 238320331,
-    "expires_at": "2027-01-31T18:03:03Z",
-    "created_at": "2027-01-01T18:03:13Z"
-   }
-  },
-  {
-   "id": 53177320808,
-   "run_number": 1994,
-   "head_branch": "team/interface",
-   "head_sha": "91d5bbaaf7b633f2cd9f3198f6426d594e4cb726",
-   "display_title": "Marktseite öffnet sich auch ohne angezielten Stand",
-   "created_at": "2027-01-01T18:01:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.589",
-   "combined": false,
-   "file": {
-    "id": 18416152766,
-    "size_in_bytes": 238319945,
-    "expires_at": "2027-01-31T18:02:38Z",
-    "created_at": "2027-01-01T18:02:48Z"
-   }
   }
  ],
- "at": 1798838215747
+ "at": 1798838226145
 }
