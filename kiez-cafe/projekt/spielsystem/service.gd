@@ -2,7 +2,7 @@ extends RefCounted
 
 const Shop = preload("res://spielsystem/sortiment.gd")
 const Progress = preload("res://ausbau/progress.gd")
-const BIN = Vector2(-4.65, 6.85)
+const BIN = Vector2(-6.15, 6.85)
 const WALL = Vector2(5.83,-8.5)
 const BOX = Vector2(3.2,-6.0)
 const LIFE = 180.0
