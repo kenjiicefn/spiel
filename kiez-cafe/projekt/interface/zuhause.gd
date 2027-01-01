@@ -1,0 +1,263 @@
+extends RefCounted
+# Living: five homes on the left, the chosen one on the right. Also the newspaper,
+# the contract and the quiet card that is shown at home.
+const H=preload("res://spielsystem/zuhause.gd")
+const SERIF=preload("res://fonts/serif.ttf")
+const PATH="res://stadt/wohnungen/"
+# Height of the middle, span, turn and tilt of each piece in its small picture.
+const VIEW=[[.5,2.9,.55,.5],[1.05,3.1,.5,.35],[1.05,3.,.5,.35],[.5,2.9,.5,.45],[.55,2.2,.5,.45],[1.05,2.7,.5,.3],[.95,2.3,.3,.2],[0.,2.9,.35,.95]]
+const SPAN=[[.32,1.],[-.05,3.],[.05,1.5],[1.1,3.],[.5,1.7],[.55,2.],[.55,2.2],[1.3,2.6],[1.3,3.4],[1.35,3.5],[1.,3.1],[1.1,3.3],[.45,2.9],[.9,3.],[1.15,3.3]]
+# Where the picture of a whole home is taken from: x, z, turn, pitch.
+const EYE=[[2.7,2.9,.78,-.12],[3.6,3.6,.78,-.1],[5.3,4.6,.72,-.08],[5.6,3.4,.9,-.08],[7.6,5.6,.84,-.08]]
+
+static func show(u,key,value):
+	u.set_meta(key,value)
+	u.refresh()
+
+static func model(name):
+	var part=MeshInstance3D.new()
+	part.mesh=load(PATH+name+".res")
+	part.material_override=preload("res://kern/farbe.gd").coat()
+	return part
+
+static func euro(u,v): return u.look.grouped(v)+" €"
+
+static func page(u):
+	var g=u.g
+	var s=g.state
+	var at=H.data(s).at
+	var shown=clampi(u.get_meta("home_at",at),0,4)
+	u.header("Zuhause","Wer gut wohnt, gut isst und gut schläft, arbeitet am nächsten Tag schneller.")
+	u.txt("Arbeitsqualität heute",900,142,300,26,16,u.SOFT,2)
+	u.txt("%d %%"%H.form(s),1214,136,130,40,29,tone(u,H.form(s)),2)
+	u.meter(1010,182,334,tone(u,H.form(s)),H.form(s)/100.)
+	for h in 5:
+		var y=240+h*98
+		var on=h==shown
+		u.btn("",94,y,318,89,show.bind(u,"home_at",h),u.INK if on else u.PAPER,17).tooltip_text=H.HOMES[h][0]
+		u.txt(H.HOMES[h][0],112,y+9,284,32,21,u.PAPER if on else u.INK)
+		u.txt(H.HOMES[h][1],112,y+38,284,22,14,"b5d5c9" if on else u.SOFT)
+		u.txt("Hier wohnst du" if h==at else ("Gehört dir" if H.owned(s,h) else euro(u,H.HOMES[h][3])),112,y+60,170,22,15,u.GOLD if on else u.GREEN)
+		if !H.owned(s,h): u.txt("Ab Stufe %d"%H.HOMES[h][2],262,y+60,134,22,15,"b5d5c9" if on else u.SOFT,2)
+	u.box(430,240,914,481,u.PAPER,16)
+	if shown==at and !u.get_meta("home_look",false): furnish(u,s)
+	else: estate(u,s,shown)
+
+static func tone(u,v): return u.GREEN if v>=60 else ("b8752b" if v>=40 else "9e372b")
+
+static func furnish(u,s):
+	var g=u.g
+	var h=H.data(s).at
+	u.txt(H.HOMES[h][0],456,250,330,44,27)
+	u.txt(H.WORDS[h],456,290,470,26,16,u.SOFT)
+	u.btn("Nach Hause gehen" if !g.home.inside() else "Du bist zu Hause",1116,256,204,48,g.home.visit,u.GOLD,18,g.home.inside())
+	u.btn("Ansehen",1002,256,106,48,show.bind(u,"home_look",true),"e2ebe3",17)
+	for k in 8:
+		var x=450+k%4*221
+		var y=326+k/4*128
+		var now=H.grade(s,k)
+		u.box(x,y,213,120,"f0f4f4",12)
+		var view=VIEW[k]
+		u.Preview.draw(u,model(H.MODELS[k]+str(now)),x+4,y+4,84,76,view[0],view[1],view[2],view[3])
+		u.txt(H.GRADES[now][k],x+87,y+6,124,44,14,u.INK,0,true)
+		for i in H.HOMES[h][5]+1: u.box(x+91+i*25,y+58,21,6,u.GREEN if i<=now else "d3dcd9",3)
+		var why=H.refusal_item(s,k)
+		var next=mini(H.data(s).items[k]+1,3)
+		u.btn(why if why else "%s   %s"%[u.tr(H.GRADES[next][k]),euro(u,H.COST[k][next])],x+7,y+82,199,32,g.send.bind(H.ORDER+10+k),u.GREEN if why=="" else "e2ebe3",13,why!="" or !g.can_manage(1)).clip_text=true
+	for k in 3:
+		var n=h*3+k
+		var x=450+k*295
+		var own=H.has_extra(s,n)
+		u.box(x,584,285,123,"f0f4f4",12)
+		u.Preview.draw(u,model(H.ART[n]),x+6,590,112,110,SPAN[n][0],SPAN[n][1],.45,.3)
+		u.txt(H.EXTRAS[n][0],x+124,592,154,28,17,u.INK)
+		u.txt("Mehr Komfort, abends entspannen",x+124,619,154,38,13,u.SOFT,0,true)
+		var why=H.refusal_extra(s,n)
+		u.btn(why if why else euro(u,H.EXTRAS[n][1]),x+124,664,152,34,g.send.bind(H.ORDER+20+n),u.GREEN if why=="" else "e2ebe3",15,why!="" or !g.can_manage(1))
+
+static func estate(u,s,h):
+	var g=u.g
+	var at=H.data(s).at
+	u.txt(H.HOMES[h][0],456,250,420,44,27)
+	u.txt(H.WORDS[h],456,290,560,26,16,u.SOFT)
+	scene(u,s,h,448,328,560,378)
+	var rows=[["Wohnkomfort","+%d"%H.HOMES[h][6]],["Nebenkosten am Tag",euro(u,H.HOMES[h][4])],["Möbel bis",["","Ordentlich","Schön","Luxus"][H.HOMES[h][5]]]]
+	for i in rows.size():
+		u.txt(rows[i][0],1030,332+i*38,190,32,17,u.SOFT)
+		u.txt(rows[i][1],1180,332+i*38,140,32,18,u.INK,2)
+	u.txt("Nur hier möglich",1030,458,290,26,15,u.SOFT)
+	for k in 3:
+		u.txt(H.EXTRAS[h*3+k][0],1030,486+k*30,190,28,17)
+		u.txt(euro(u,H.EXTRAS[h*3+k][1]),1180,486+k*30,140,28,16,u.SOFT,2)
+	if h==at:
+		u.btn("Einrichten",1030,646,290,56,show.bind(u,"home_look",false),u.GOLD,19)
+		return
+	u.txt("Deine Möbel ziehen mit um.",1030,606,290,30,15,u.SOFT)
+	var why=H.refusal(s,h)
+	u.btn(why if why else ("Umziehen" if H.owned(s,h) else "Kaufen   ·   "+euro(u,H.HOMES[h][3])),1030,646,290,56,move.bind(u,h),u.GREEN,19,why!="" or !g.can_manage(1))
+
+static func move(u,h):
+	u.set_meta("home_look",false)
+	u.g.send(H.ORDER+h)
+	u.refresh()
+
+# One picture of the furnished rooms, taken with the player's own furniture.
+static func scene(u,s,h,x,y,w,d):
+	var holder=SubViewportContainer.new()
+	holder.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	u.place(holder,x,y,w,d)
+	var view=SubViewport.new()
+	view.size=Vector2i(w,d)
+	view.own_world_3d=true
+	view.transparent_bg=true
+	view.render_target_update_mode=SubViewport.UPDATE_ONCE
+	view.msaa_3d=Viewport.MSAA_4X
+	holder.add_child(view)
+	var plan=load(PATH+"Wohnung%d.res"%h).get_meta("plan")
+	view.add_child(model("Wohnung%d"%h))
+	var outside=model("Aussicht%d"%h)
+	var light=ShaderMaterial.new()
+	light.shader=preload("res://stadt/ausblick.gdshader")
+	outside.material_override=light
+	view.add_child(outside)
+	for k in 8:
+		var part=model(H.MODELS[k]+str(mini(H.data(s).items[k],H.HOMES[h][5])))
+		view.add_child(part)
+		part.position=Vector3(plan.slots[k][0],0,plan.slots[k][1])
+		part.rotation.y=plan.slots[k][2]
+	for k in 3:
+		if !H.has_extra(s,h*3+k): continue
+		var part=model(H.ART[h*3+k])
+		view.add_child(part)
+		part.position=Vector3(plan.extras[k][0],plan.extras[k][1],plan.extras[k][2])
+		part.rotation.y=plan.extras[k][3]
+	for e in plan.lamps:
+		var lamp=OmniLight3D.new()
+		view.add_child(lamp)
+		lamp.position=Vector3(e[0],e[1],e[2])
+		lamp.omni_range=7.5
+		lamp.light_energy=e[3]*1.1
+		lamp.light_color=Color(e[4])
+	var air=WorldEnvironment.new()
+	air.environment=Environment.new()
+	air.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
+	air.environment.ambient_light_color=Color("fff1dc")
+	air.environment.ambient_light_energy=.55
+	view.add_child(air)
+	var camera=Camera3D.new()
+	view.add_child(camera)
+	camera.fov=68
+	camera.position=Vector3(EYE[h][0],1.75,EYE[h][1])
+	camera.rotation=Vector3(EYE[h][3],EYE[h][2],0)
+	camera.current=true
+
+# ------------------------------------------------------------ the story
+
+static func write(u,text,x,y,w,h,size,tint="2b2620",align=0,wrap=false):
+	var label=u.txt(text,x,y,w,h,size,tint,align,wrap)
+	label.add_theme_font_override("font",SERIF)
+	label.add_theme_font_size_override("font_size",size)
+	return label
+
+static func rule(u,x,y,w,h=1): u.box(x,y,w,h,"2b2620",0)
+
+# The morning paper, one advertisement is circled in red.
+static func paper(u):
+	u.box(262,58,916,700,"efe7d3",4)
+	write(u,"Kiez-Anzeiger",292,76,856,74,54,"2b2620",1)
+	rule(u,292,152,856,2)
+	write(u,"Kleinanzeigen",292,156,300,28,17)
+	write(u,"Ausgabe Lindenviertel",848,156,300,28,17,"2b2620",2)
+	rule(u,292,186,856)
+	var small=[
+		["Zu verschenken","Klavier, leicht verstimmt, vierter Stock ohne Aufzug."],
+		["Katze gesucht","Hört auf Espresso. Oder auch nicht."],
+		["Kellerzimmer","Trocken bei Sonnenschein. Nur an ruhige Leute."],
+		["Nachhilfe","Milchschaum für Anfänger. Mitzubringen: Geduld."]]
+	for i in 4:
+		write(u,small[i][0],300,204+i*134,250,30,21)
+		write(u,small[i][1],300,234+i*134,246,84,17,"4a443b",0,true)
+		if i<3: rule(u,300,326+i*134,246)
+	u.box(572,200,576,454,"c8402f",16)
+	u.box(576,204,568,446,"f8f2e2",13)
+	var front=Node3D.new()
+	front.add_child(model("Leerstand"))
+	front.get_child(0).position=Vector3(-.3,0,-6.3)
+	u.Preview.draw(u,front,590,214,540,196,2.05,4.3,-.1,.06)
+	write(u,"Ladenlokal zu verkaufen",600,418,520,46,31)
+	write(u,"Lindenstraße, 84 m², große Fenster, Theke und alte Espressomaschine sind noch drin. Der Vorbesitzer hat aufgegeben. Sofort frei.",600,466,520,92,19,"4a443b",0,true)
+	rule(u,600,566,520)
+	write(u,"12.000 €",600,574,230,62,40,"a8321f")
+	write(u,"Besichtigung heute, Frau Brandt wartet vor der Tür.",836,576,286,58,17,"4a443b",2,true)
+	u.btn("Anzeige ausreißen",742,674,406,60,cut.bind(u),u.GREEN,20)
+	u.btn("Weglegen",572,674,160,60,u.g.resume,"e2ebe3",18)
+
+static func cut(u):
+	var g=u.g
+	g.set_meta("anzeige",true)
+	g.resume()
+	g.message("12.000 €. Genau so viel liegt in der Keksdose, und 60 € dazu.")
+	g.sound.play("letter",.6)
+
+# The contract for the shop.
+static func contract(u):
+	var g=u.g
+	u.box(300,64,840,690,"f6f0e1",4)
+	u.Preview.face(u,31,962,84,150,false,5)
+	write(u,"Kaufvertrag",350,92,560,66,46)
+	write(u,"Ladenlokal Lindenstraße 1, mit Theke, Backofen und Espressomaschine",350,160,590,56,20,"4a443b",0,true)
+	rule(u,350,240,740)
+	write(u,"„Der Letzte hat nach drei Monaten zugemacht. Ich sag’s Ihnen nur.“",350,252,740,40,20,"6b5a3c")
+	var rows=[["Dein Erspartes",euro(u,H.SAVINGS),"2b2620"],["Kaufpreis","−"+euro(u,H.SHOP),"a8321f"],["Bleibt für Bohnen, Milch und Miete",euro(u,H.SAVINGS-H.SHOP),"2b2620"]]
+	for i in 3:
+		write(u,rows[i][0],350,312+i*52,480,44,23,"4a443b")
+		write(u,rows[i][1],830,312+i*52,260,44,26,rows[i][2],2)
+		if i==1: rule(u,350,414,740)
+	write(u,"Gekauft wie gesehen. Die Wohnung bleibt, wie sie ist: feucht und umsonst. Ab heute verdienst du dein Geld selbst.",350,484,740,62,19,"4a443b",0,true)
+	rule(u,350,628,330)
+	write(u,"Unterschrift",350,632,330,26,16,"6b5a3c")
+	u.btn("Unterschreiben",720,590,370,64,g.home.signed,u.GREEN,22)
+	u.btn("Noch kurz überlegen",720,666,370,48,g.resume,"e2ebe3",17)
+
+# ------------------------------------------------------------ over the running game
+
+static func hud(u):
+	var g=u.g
+	var s=g.state
+	var look=u.look
+	var home=g.home
+	if home.wake>=0.:
+		if home.line!="":
+			var wide=look.wide(u.tr(home.line),22)+64.
+			look.glass(Rect2(720-wide*.5,610,wide,58),18)
+			look.put(home.line,720-wide*.5+32,646,22,look.PAPER)
+		look.put("F1   Vorgeschichte überspringen",1416,790,15,look.MUTED,0.,2)
+		return
+	if home.story()<3:
+		var task=home.task()
+		look.glass(Rect2(24,24,372,104),20)
+		look.put(task[0],46,62,22,look.PAPER,328)
+		look.put(task[1],46,94,17,look.GOLD,328)
+		look.put("F1   Vorgeschichte überspringen",1416,790,15,look.MUTED,0.,2)
+		if home.story()>0: look.put(look.grouped(s.money)+" €",1416,58,26,look.GOLD,0.,2,u.TITLE)
+	else:
+		var rest=H.rested(s)
+		var open=0
+		for t in H.TASKS.size(): open+=int(!H.did(s,t))
+		look.glass(Rect2(24,24,372,118),20)
+		if H.evening(s):
+			look.put("Feierabend",46,60,22,look.PAPER,200)
+			look.put("%d %%"%rest,374,60,24,look.GOLD,0.,2,u.TITLE)
+			look.put("Arbeitsqualität morgen",46,88,16,look.MUTED,328)
+			look.bar(46,100,328,6,rest/100.,look.GOLD)
+			look.put("Noch %d Aufgaben vor dem Schlafen"%open if open else "Alles erledigt, ab ins Bett",46,128,15,look.PAPER,328)
+		else:
+			look.put(H.mood(s) if s.minute<=481. else H.HOMES[H.data(s).at][0],46,60,22,look.PAPER,250)
+			look.put("%d %%"%H.form(s),374,60,24,look.GOLD,0.,2,u.TITLE)
+			look.put("Arbeitsqualität heute",46,88,16,look.MUTED,328)
+			look.bar(46,100,328,6,H.form(s)/100.,look.GOLD)
+			look.put("Der Tag beginnt, wenn du das Haus verlässt" if s.minute<=481. else "Abends kochen, duschen, aufräumen, schlafen",46,128,15,look.PAPER,328)
+		look.purse(u.size.x-look.LEFT-look.RIGHT,s,u.P)
+		if g.screens.phone.available(s): g.screens.phone.hud(u)
+	look.prompt(u.get_process_delta_time())
+	look.aim()
