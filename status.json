@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 53109626443,
+   "run_number": 1848,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "809d96788adb7de81ae167fe44cd2a1b615d5a06",
+   "display_title": "Merge pull request #478 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T07:54:33Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53109453577,
    "run_number": 1847,
    "head_branch": "team/stadt",
    "head_sha": "b073ae317d03bc4df4152942a7308d6d29e0c0c9",
    "display_title": "Gassen neben den Marktläden ausgebaut",
    "created_at": "2027-01-01T07:52:44Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.442",
+   "combined": true,
+   "file": {
+    "id": 18389377024,
+    "size_in_bytes": 215018970,
+    "expires_at": "2027-01-31T07:54:14Z",
+    "created_at": "2027-01-01T07:54:24Z"
+   }
+  },
+  {
+   "id": 53109453577,
+   "run_number": 1847,
+   "head_branch": "team/stadt",
+   "head_sha": "b073ae317d03bc4df4152942a7308d6d29e0c0c9",
+   "display_title": "Gassen neben den Marktläden ausgebaut",
+   "created_at": "2027-01-01T07:52:44Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.442",
+   "combined": false,
+   "file": {
+    "id": 18388334572,
+    "size_in_bytes": 215018531,
+    "expires_at": "2027-01-31T07:53:27Z",
+    "created_at": "2027-01-01T07:53:33Z"
+   }
   },
   {
    "id": 53109450813,
@@ -765,51 +809,7 @@
     "expires_at": "2027-01-31T07:25:38Z",
     "created_at": "2027-01-01T07:25:48Z"
    }
-  },
-  {
-   "id": 53106381404,
-   "run_number": 1826,
-   "head_branch": "team/stadt",
-   "head_sha": "1c51ab8b8ec0f4695941c4bd8ed12c2f13a5d522",
-   "display_title": "Im Kino Nova läuft ein Film",
-   "created_at": "2027-01-01T07:22:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.421",
-   "combined": true,
-   "file": {
-    "id": 18388890301,
-    "size_in_bytes": 214159695,
-    "expires_at": "2027-01-31T07:23:54Z",
-    "created_at": "2027-01-01T07:24:02Z"
-   }
-  },
-  {
-   "id": 53106381404,
-   "run_number": 1826,
-   "head_branch": "team/stadt",
-   "head_sha": "1c51ab8b8ec0f4695941c4bd8ed12c2f13a5d522",
-   "display_title": "Im Kino Nova läuft ein Film",
-   "created_at": "2027-01-01T07:22:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.421",
-   "combined": false,
-   "file": {
-    "id": 18387952300,
-    "size_in_bytes": 214159252,
-    "expires_at": "2027-01-31T07:23:39Z",
-    "created_at": "2027-01-01T07:23:49Z"
-   }
   }
  ],
- "at": 1798790043549
+ "at": 1798790095189
 }
