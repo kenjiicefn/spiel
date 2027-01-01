@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 53166862981,
+   "run_number": 1965,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ce7bfa9f5fe719ef7ffe8e76ca1ade495286814c",
+   "display_title": "Merge pull request #517 from kenjiicefn/team/spielsystem",
+   "created_at": "2027-01-01T16:35:19Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53166503944,
    "run_number": 1964,
    "head_branch": "team/spielsystem",
@@ -77,12 +91,20 @@
    "head_sha": "ac39e66539cb6526e5fb3f6aa10c46661bb6400d",
    "display_title": "Drei Etappen bis zur ersten eigenen Filiale",
    "created_at": "2027-01-01T16:32:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.558",
+   "combined": true,
+   "file": {
+    "id": 18413075336,
+    "size_in_bytes": 238147948,
+    "expires_at": "2027-01-31T16:35:01Z",
+    "created_at": "2027-01-01T16:35:10Z"
+   }
   },
   {
    "id": 53164361434,
@@ -787,73 +809,7 @@
     "expires_at": "2027-01-31T13:06:39Z",
     "created_at": "2027-01-01T13:06:51Z"
    }
-  },
-  {
-   "id": 53142368216,
-   "run_number": 1943,
-   "head_branch": "team/kern",
-   "head_sha": "2fded361f239e8d709e0e46fe67d78d82b24585b",
-   "display_title": "Beträge mit Tausenderpunkt in beiden Sprachen",
-   "created_at": "2027-01-01T13:03:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.538",
-   "combined": true,
-   "file": {
-    "id": 18402344001,
-    "size_in_bytes": 237955910,
-    "expires_at": "2027-01-31T13:05:00Z",
-    "created_at": "2027-01-01T13:05:07Z"
-   }
-  },
-  {
-   "id": 53142368216,
-   "run_number": 1943,
-   "head_branch": "team/kern",
-   "head_sha": "2fded361f239e8d709e0e46fe67d78d82b24585b",
-   "display_title": "Beträge mit Tausenderpunkt in beiden Sprachen",
-   "created_at": "2027-01-01T13:03:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.538",
-   "combined": false,
-   "file": {
-    "id": 18403365376,
-    "size_in_bytes": 237955486,
-    "expires_at": "2027-01-31T13:04:49Z",
-    "created_at": "2027-01-01T13:04:58Z"
-   }
-  },
-  {
-   "id": 53142363399,
-   "run_number": 1942,
-   "head_branch": "team/kern",
-   "head_sha": "2fded361f239e8d709e0e46fe67d78d82b24585b",
-   "display_title": "Beträge mit Tausenderpunkt in beiden Sprachen",
-   "created_at": "2027-01-01T13:03:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.537",
-   "combined": true,
-   "file": {
-    "id": 18403360655,
-    "size_in_bytes": 237955928,
-    "expires_at": "2027-01-31T13:05:11Z",
-    "created_at": "2027-01-01T13:05:20Z"
-   }
   }
  ],
- "at": 1798821261210
+ "at": 1798821323380
 }
