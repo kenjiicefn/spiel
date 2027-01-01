@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53166883009,
+   "run_number": 1967,
+   "head_branch": "team/ausbau",
+   "head_sha": "245c8912d21132cbe201c79ffd411aa2d598f840",
+   "display_title": "Level steigen langsamer, damit sie zum Geld passen",
+   "created_at": "2027-01-01T16:35:29Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53166879603,
+   "run_number": 1966,
+   "head_branch": "team/ausbau",
+   "head_sha": "245c8912d21132cbe201c79ffd411aa2d598f840",
+   "display_title": "Level steigen langsamer, damit sie zum Geld passen",
+   "created_at": "2027-01-01T16:35:27Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53166862981,
    "run_number": 1965,
    "head_branch": "cafe-weiterentwicklung",
@@ -765,51 +793,7 @@
     "expires_at": "2027-01-31T13:06:54Z",
     "created_at": "2027-01-01T13:07:04Z"
    }
-  },
-  {
-   "id": 53142552607,
-   "run_number": 1944,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "1eaedfefe2a34237a2d353c0678133ebee46042f",
-   "display_title": "Merge pull request #510 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T13:05:31Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.539",
-   "combined": true,
-   "file": {
-    "id": 18403415364,
-    "size_in_bytes": 237955973,
-    "expires_at": "2027-01-31T13:06:53Z",
-    "created_at": "2027-01-01T13:07:04Z"
-   }
-  },
-  {
-   "id": 53142552607,
-   "run_number": 1944,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "1eaedfefe2a34237a2d353c0678133ebee46042f",
-   "display_title": "Merge pull request #510 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T13:05:31Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.539",
-   "combined": false,
-   "file": {
-    "id": 18403495734,
-    "size_in_bytes": 237955484,
-    "expires_at": "2027-01-31T13:06:39Z",
-    "created_at": "2027-01-01T13:06:51Z"
-   }
   }
  ],
- "at": 1798821323380
+ "at": 1798821334564
 }
