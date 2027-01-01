@@ -33,7 +33,7 @@
    "head_sha": "e68607b8ab08669fc7911d6ff71d568623b0fb8d",
    "display_title": "Seite Zuhause, Kiez-Anzeiger und Kaufvertrag",
    "created_at": "2027-01-01T12:54:50Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "e68607b8ab08669fc7911d6ff71d568623b0fb8d",
    "display_title": "Seite Zuhause, Kiez-Anzeiger und Kaufvertrag",
    "created_at": "2027-01-01T12:54:48Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -771,29 +771,7 @@
     "expires_at": "2027-01-31T11:04:02Z",
     "created_at": "2027-01-01T11:04:10Z"
    }
-  },
-  {
-   "id": 53129321182,
-   "run_number": 1915,
-   "head_branch": "team/stadt",
-   "head_sha": "f09a7fa18af9c30401ee2e87456edcf17577eef4",
-   "display_title": "Keine Doppelgänger mehr in den Filialen",
-   "created_at": "2027-01-01T11:03:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.510",
-   "combined": true,
-   "file": {
-    "id": 18397553291,
-    "size_in_bytes": 229142017,
-    "expires_at": "2027-01-31T11:04:38Z",
-    "created_at": "2027-01-01T11:04:47Z"
-   }
   }
  ],
- "at": 1798808093548
+ "at": 1798808103506
 }
