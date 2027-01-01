@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53109453577,
+   "run_number": 1847,
+   "head_branch": "team/stadt",
+   "head_sha": "b073ae317d03bc4df4152942a7308d6d29e0c0c9",
+   "display_title": "Gassen neben den Marktläden ausgebaut",
+   "created_at": "2027-01-01T07:52:44Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53109450813,
+   "run_number": 1846,
+   "head_branch": "team/stadt",
+   "head_sha": "b073ae317d03bc4df4152942a7308d6d29e0c0c9",
+   "display_title": "Gassen neben den Marktläden ausgebaut",
+   "created_at": "2027-01-01T07:52:42Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53109445165,
+   "run_number": 1845,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "f33459261cd264585e9af087ab990a771ad70c31",
+   "display_title": "Merge pull request #477 from kenjiicefn/team/ausbau",
+   "created_at": "2027-01-01T07:52:39Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53109288182,
    "run_number": 1844,
    "head_branch": "team/ausbau",
@@ -99,12 +141,42 @@
    "head_sha": "dcfe08565ca3d6c85ffc69e072eb97a0672cae87",
    "display_title": "Merge pull request #476 from kenjiicefn/team/kern",
    "created_at": "2027-01-01T07:50:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.437",
+   "combined": true,
+   "file": {
+    "id": 18389212744,
+    "size_in_bytes": 214384024,
+    "expires_at": "2027-01-31T07:52:37Z",
+    "created_at": "2027-01-01T07:52:44Z"
+   }
+  },
+  {
+   "id": 53109280002,
+   "run_number": 1842,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "dcfe08565ca3d6c85ffc69e072eb97a0672cae87",
+   "display_title": "Merge pull request #476 from kenjiicefn/team/kern",
+   "created_at": "2027-01-01T07:50:59Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.437",
+   "combined": false,
+   "file": {
+    "id": 18389293539,
+    "size_in_bytes": 214161212,
+    "expires_at": "2027-01-31T07:51:56Z",
+    "created_at": "2027-01-01T07:52:07Z"
+   }
   },
   {
    "id": 53109091902,
@@ -721,51 +793,7 @@
     "expires_at": "2027-01-31T07:24:16Z",
     "created_at": "2027-01-01T07:24:25Z"
    }
-  },
-  {
-   "id": 53106367555,
-   "run_number": 1824,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "7610a3d0e8806570ed6142acd854729715412b51",
-   "display_title": "Merge pull request #470 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T07:22:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.419",
-   "combined": true,
-   "file": {
-    "id": 18388835720,
-    "size_in_bytes": 214159696,
-    "expires_at": "2027-01-31T07:23:56Z",
-    "created_at": "2027-01-01T07:24:05Z"
-   }
-  },
-  {
-   "id": 53106367555,
-   "run_number": 1824,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "7610a3d0e8806570ed6142acd854729715412b51",
-   "display_title": "Merge pull request #470 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T07:22:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.419",
-   "combined": false,
-   "file": {
-    "id": 18388900293,
-    "size_in_bytes": 214169915,
-    "expires_at": "2027-01-31T07:23:24Z",
-    "created_at": "2027-01-01T07:23:32Z"
-   }
   }
  ],
- "at": 1798789959657
+ "at": 1798789972725
 }
