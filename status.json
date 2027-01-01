@@ -33,12 +33,42 @@
    "head_sha": "7e5d0b5fd447a0f49a169de49b5d62436b862252",
    "display_title": "Automatisches Grafikprofil in den Einstellungen",
    "created_at": "2027-01-01T17:19:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.586",
+   "combined": true,
+   "file": {
+    "id": 18415066605,
+    "size_in_bytes": 238320211,
+    "expires_at": "2027-01-31T17:20:36Z",
+    "created_at": "2027-01-01T17:20:46Z"
+   }
+  },
+  {
+   "id": 53172180842,
+   "run_number": 1991,
+   "head_branch": "team/interface",
+   "head_sha": "7e5d0b5fd447a0f49a169de49b5d62436b862252",
+   "display_title": "Automatisches Grafikprofil in den Einstellungen",
+   "created_at": "2027-01-01T17:19:14Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.586",
+   "combined": false,
+   "file": {
+    "id": 18415166219,
+    "size_in_bytes": 238319767,
+    "expires_at": "2027-01-31T17:20:09Z",
+    "created_at": "2027-01-01T17:20:18Z"
+   }
   },
   {
    "id": 53172176878,
@@ -809,29 +839,7 @@
     "expires_at": "2027-01-31T16:39:00Z",
     "created_at": "2027-01-01T16:39:09Z"
    }
-  },
-  {
-   "id": 53167150693,
-   "run_number": 1969,
-   "head_branch": "team/kern",
-   "head_sha": "2e2d33474f7ddb108fc42446442345ea6d579804",
-   "display_title": "Ältere Spielstände behalten ihr Level",
-   "created_at": "2027-01-01T16:37:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.564",
-   "combined": true,
-   "file": {
-    "id": 18412032988,
-    "size_in_bytes": 238148499,
-    "expires_at": "2027-01-31T16:39:12Z",
-    "created_at": "2027-01-01T16:39:22Z"
-   }
   }
  ],
- "at": 1798824049975
+ "at": 1798824061094
 }
