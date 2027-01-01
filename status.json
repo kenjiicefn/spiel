@@ -33,12 +33,42 @@
    "head_sha": "f3d5c1be3bd86f942afbbc491f6b2128059def0d",
    "display_title": "Blumen Mira, Buchhaus und Plattenladen zum Betreten",
    "created_at": "2027-01-01T02:08:17Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.379",
+   "combined": true,
+   "file": {
+    "id": 18374103220,
+    "size_in_bytes": 210477819,
+    "expires_at": "2027-01-31T02:09:55Z",
+    "created_at": "2027-01-01T02:10:05Z"
+   }
+  },
+  {
+   "id": 53073711774,
+   "run_number": 1784,
+   "head_branch": "team/stadt",
+   "head_sha": "f3d5c1be3bd86f942afbbc491f6b2128059def0d",
+   "display_title": "Blumen Mira, Buchhaus und Plattenladen zum Betreten",
+   "created_at": "2027-01-01T02:08:17Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.379",
+   "combined": false,
+   "file": {
+    "id": 18375250380,
+    "size_in_bytes": 210476335,
+    "expires_at": "2027-01-31T02:09:03Z",
+    "created_at": "2027-01-01T02:09:10Z"
+   }
   },
   {
    "id": 53073707734,
@@ -771,5 +801,5 @@
    }
   }
  ],
- "at": 1798769305527
+ "at": 1798769430277
 }
