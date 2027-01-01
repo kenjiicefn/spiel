@@ -5,6 +5,8 @@ func run():
 	root.add_child(g)
 	g.set_process(false)
 	g.open_slot(0)
+	# The story of the empty shop comes first.
+	if g.get("home")!=null and g.home.story()==0: g.home.skip()
 	assert(g.lesson.active)
 	g.lesson.finish(g)
 	assert(g.state.extra==[[9,null,0,-1]])
