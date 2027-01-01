@@ -12,6 +12,10 @@ func run():
 	var spring=g.city.find_child("Fruehling",true,false)
 	var autumn=g.city.find_child("Herbst",true,false)
 	var winter=g.city.find_child("Winter",true,false)
+	var summer=g.city.find_child("Sommer",true,false)
+	# Something else stands at the fountain in each of the three warm seasons.
+	for row in [[spring,"Tulpenkiste"],[summer,"Sonnenblumen"],[autumn,"Kuerbisecke"]]:
+		assert(row[0].get_children().any(func(node): return node.name.begins_with(row[1])),row[1])
 	var count=func(kit): return kit.get_children().reduce(func(n,node): return n+node.get_meta("orte").size(),0)
 	print("Laub ",count.call(autumn),"   Schnee ",count.call(winter))
 	assert(count.call(spring)>12 and count.call(autumn)>20 and count.call(winter)>20)
@@ -26,6 +30,7 @@ func run():
 		assert(spring.visible==bloom and is_equal_approx(paint.get_shader_parameter("spring"),float(bloom)))
 		# The fountain freezes: no jet, no drop, no water, but ice and small firs.
 		for water in g.get_tree().get_nodes_in_group("springbrunnen"): assert(water.visible==(row[3]==0.))
+		assert(summer.visible==(row[0]==8))
 		assert(autumn.visible==(row[2]>0.) and winter.visible==(row[3]>0.))
 	assert(g.get_tree().get_nodes_in_group("springbrunnen").size()==4)
 	for kind in ["Eisbrunnen","Tannentopf"]: assert(winter.get_children().any(func(node): return node.name.begins_with(kind)),kind)
