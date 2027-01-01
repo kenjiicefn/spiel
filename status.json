@@ -33,7 +33,7 @@
    "head_sha": "083808de3f28cc6107f5a42165b948d34a8f62d6",
    "display_title": "Merge pull request #481 from kenjiicefn/team/kern",
    "created_at": "2027-01-01T08:16:46Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -809,51 +809,7 @@
     "expires_at": "2027-01-31T07:43:38Z",
     "created_at": "2027-01-01T07:43:46Z"
    }
-  },
-  {
-   "id": 53108202560,
-   "run_number": 1835,
-   "head_branch": "team/ausbau",
-   "head_sha": "42b619b3441c85302e70fbdcce475d1a1af2a906",
-   "display_title": "Lesesalon trägt die gemeinsame Uniform",
-   "created_at": "2027-01-01T07:40:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.430",
-   "combined": true,
-   "file": {
-    "id": 18389446582,
-    "size_in_bytes": 214076629,
-    "expires_at": "2027-01-31T07:41:42Z",
-    "created_at": "2027-01-01T07:41:52Z"
-   }
-  },
-  {
-   "id": 53108202560,
-   "run_number": 1835,
-   "head_branch": "team/ausbau",
-   "head_sha": "42b619b3441c85302e70fbdcce475d1a1af2a906",
-   "display_title": "Lesesalon trägt die gemeinsame Uniform",
-   "created_at": "2027-01-01T07:40:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.430",
-   "combined": false,
-   "file": {
-    "id": 18389041703,
-    "size_in_bytes": 214076187,
-    "expires_at": "2027-01-31T07:41:16Z",
-    "created_at": "2027-01-01T07:41:24Z"
-   }
   }
  ],
- "at": 1798791411673
+ "at": 1798791441311
 }
