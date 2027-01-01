@@ -47,12 +47,20 @@
    "head_sha": "684f860b1e0e6118fabbe758691900779fbde546",
    "display_title": "Stadtuhren gehen richtig, Hofladen mit echter Marmelade",
    "created_at": "2027-01-01T09:53:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.489",
+   "combined": true,
+   "file": {
+    "id": 18394198147,
+    "size_in_bytes": 227304147,
+    "expires_at": "2027-01-31T09:54:32Z",
+    "created_at": "2027-01-01T09:54:40Z"
+   }
   },
   {
    "id": 53121975817,
@@ -61,12 +69,42 @@
    "head_sha": "efb58842f66422ad95a7cd817181a92c8b255229",
    "display_title": "Merge pull request #493 from kenjiicefn/team/npc",
    "created_at": "2027-01-01T09:53:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.488",
+   "combined": true,
+   "file": {
+    "id": 18395290370,
+    "size_in_bytes": 227304168,
+    "expires_at": "2027-01-31T09:54:33Z",
+    "created_at": "2027-01-01T09:54:41Z"
+   }
+  },
+  {
+   "id": 53121975817,
+   "run_number": 1893,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "efb58842f66422ad95a7cd817181a92c8b255229",
+   "display_title": "Merge pull request #493 from kenjiicefn/team/npc",
+   "created_at": "2027-01-01T09:53:18Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.488",
+   "combined": false,
+   "file": {
+    "id": 18394018044,
+    "size_in_bytes": 226981702,
+    "expires_at": "2027-01-31T09:54:10Z",
+    "created_at": "2027-01-01T09:54:19Z"
+   }
   },
   {
    "id": 53121792174,
@@ -727,73 +765,7 @@
     "expires_at": "2027-01-31T09:05:17Z",
     "created_at": "2027-01-01T09:05:27Z"
    }
-  },
-  {
-   "id": 53116639358,
-   "run_number": 1874,
-   "head_branch": "team/spielsystem",
-   "head_sha": "a8c489364630d6cc7e2af097de1b8f798d173ea6",
-   "display_title": "Aus Winterbeleuchtung wird Lichtergirlande",
-   "created_at": "2027-01-01T09:02:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.469",
-   "combined": true,
-   "file": {
-    "id": 18391299359,
-    "size_in_bytes": 217303872,
-    "expires_at": "2027-01-31T09:03:49Z",
-    "created_at": "2027-01-01T09:03:59Z"
-   }
-  },
-  {
-   "id": 53116639358,
-   "run_number": 1874,
-   "head_branch": "team/spielsystem",
-   "head_sha": "a8c489364630d6cc7e2af097de1b8f798d173ea6",
-   "display_title": "Aus Winterbeleuchtung wird Lichtergirlande",
-   "created_at": "2027-01-01T09:02:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.469",
-   "combined": false,
-   "file": {
-    "id": 18391773917,
-    "size_in_bytes": 217303429,
-    "expires_at": "2027-01-31T09:03:23Z",
-    "created_at": "2027-01-01T09:03:32Z"
-   }
-  },
-  {
-   "id": 53116635333,
-   "run_number": 1873,
-   "head_branch": "team/spielsystem",
-   "head_sha": "a8c489364630d6cc7e2af097de1b8f798d173ea6",
-   "display_title": "Aus Winterbeleuchtung wird Lichtergirlande",
-   "created_at": "2027-01-01T09:02:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.468",
-   "combined": true,
-   "file": {
-    "id": 18392511414,
-    "size_in_bytes": 217303877,
-    "expires_at": "2027-01-31T09:03:36Z",
-    "created_at": "2027-01-01T09:03:44Z"
-   }
   }
  ],
- "at": 1798797224378
+ "at": 1798797291264
 }
