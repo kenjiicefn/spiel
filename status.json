@@ -33,12 +33,42 @@
    "head_sha": "971dc97cb099b7f86beecb0ccfe776998c2c8915",
    "display_title": "Markthalle im Feinkostgeschoss und Dachgepäck für den Kiezkurier",
    "created_at": "2027-01-01T07:07:57Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.406",
+   "combined": true,
+   "file": {
+    "id": 18387906199,
+    "size_in_bytes": 214169479,
+    "expires_at": "2027-01-31T07:09:22Z",
+    "created_at": "2027-01-01T07:09:30Z"
+   }
+  },
+  {
+   "id": 53104807688,
+   "run_number": 1811,
+   "head_branch": "team/stadt",
+   "head_sha": "971dc97cb099b7f86beecb0ccfe776998c2c8915",
+   "display_title": "Markthalle im Feinkostgeschoss und Dachgepäck für den Kiezkurier",
+   "created_at": "2027-01-01T07:07:57Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.406",
+   "combined": false,
+   "file": {
+    "id": 18386659656,
+    "size_in_bytes": 214169040,
+    "expires_at": "2027-01-31T07:08:43Z",
+    "created_at": "2027-01-01T07:08:51Z"
+   }
   },
   {
    "id": 53104803074,
@@ -47,12 +77,20 @@
    "head_sha": "971dc97cb099b7f86beecb0ccfe776998c2c8915",
    "display_title": "Markthalle im Feinkostgeschoss und Dachgepäck für den Kiezkurier",
    "created_at": "2027-01-01T07:07:55Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.405",
+   "combined": true,
+   "file": {
+    "id": 18388065634,
+    "size_in_bytes": 214169480,
+    "expires_at": "2027-01-31T07:09:31Z",
+    "created_at": "2027-01-01T07:09:39Z"
+   }
   },
   {
    "id": 53104797441,
@@ -793,51 +831,7 @@
     "expires_at": "2027-01-31T06:49:41Z",
     "created_at": "2027-01-01T06:49:50Z"
    }
-  },
-  {
-   "id": 53074284261,
-   "run_number": 1788,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "f6979acb6ceb6782e8552bb4bddd89bb1212f3dd",
-   "display_title": "Merge pull request #457 from kenjiicefn/team/laden",
-   "created_at": "2027-01-01T02:13:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.383",
-   "combined": true,
-   "file": {
-    "id": 18373564913,
-    "size_in_bytes": 210477821,
-    "expires_at": "2027-01-31T02:14:40Z",
-    "created_at": "2027-01-01T02:14:49Z"
-   }
-  },
-  {
-   "id": 53074284261,
-   "run_number": 1788,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "f6979acb6ceb6782e8552bb4bddd89bb1212f3dd",
-   "display_title": "Merge pull request #457 from kenjiicefn/team/laden",
-   "created_at": "2027-01-01T02:13:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.383",
-   "combined": false,
-   "file": {
-    "id": 18373599800,
-    "size_in_bytes": 210477381,
-    "expires_at": "2027-01-31T02:14:17Z",
-    "created_at": "2027-01-01T02:14:27Z"
-   }
   }
  ],
- "at": 1798787314832
+ "at": 1798787395115
 }
