@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53105513476,
+   "run_number": 1814,
+   "head_branch": "team/kern",
+   "head_sha": "f7fe4db606dc06db150b8bd85da558a1e82b25f7",
+   "display_title": "Übersetzungen für die Eigenarten der Bewerber",
+   "created_at": "2027-01-01T07:14:40Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53105509570,
+   "run_number": 1813,
+   "head_branch": "team/kern",
+   "head_sha": "f7fe4db606dc06db150b8bd85da558a1e82b25f7",
+   "display_title": "Übersetzungen für die Eigenarten der Bewerber",
+   "created_at": "2027-01-01T07:14:37Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53105017169,
    "run_number": 1812,
    "head_branch": "cafe-weiterentwicklung",
@@ -841,5 +869,5 @@
    }
   }
  ],
- "at": 1798787486291
+ "at": 1798787685331
 }
