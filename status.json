@@ -33,7 +33,7 @@
    "head_sha": "1c51ab8b8ec0f4695941c4bd8ed12c2f13a5d522",
    "display_title": "Im Kino Nova läuft ein Film",
    "created_at": "2027-01-01T07:22:45Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "1c51ab8b8ec0f4695941c4bd8ed12c2f13a5d522",
    "display_title": "Im Kino Nova läuft ein Film",
    "created_at": "2027-01-01T07:22:43Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -795,5 +795,5 @@
    }
   }
  ],
- "at": 1798788168742
+ "at": 1798788177260
 }
