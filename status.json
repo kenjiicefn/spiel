@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 53141817766,
+   "run_number": 1941,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "02d90dfabba89db3800b8a38ace35caedf720087",
+   "display_title": "Merge pull request #509 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T12:59:10Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53141636606,
    "run_number": 1940,
    "head_branch": "team/stadt",
    "head_sha": "e1110b88bfe5568330723ed723205a17eca3b97a",
    "display_title": "Penthouse weiter eingerichtet und Test für alle Wohnungen",
    "created_at": "2027-01-01T12:57:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.535",
+   "combined": true,
+   "file": {
+    "id": 18402223402,
+    "size_in_bytes": 237954963,
+    "expires_at": "2027-01-31T12:58:49Z",
+    "created_at": "2027-01-01T12:59:00Z"
+   }
+  },
+  {
+   "id": 53141636606,
+   "run_number": 1940,
+   "head_branch": "team/stadt",
+   "head_sha": "e1110b88bfe5568330723ed723205a17eca3b97a",
+   "display_title": "Penthouse weiter eingerichtet und Test für alle Wohnungen",
+   "created_at": "2027-01-01T12:57:21Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.535",
+   "combined": false,
+   "file": {
+    "id": 18401994131,
+    "size_in_bytes": 237954535,
+    "expires_at": "2027-01-31T12:58:15Z",
+    "created_at": "2027-01-01T12:58:23Z"
+   }
   },
   {
    "id": 53141633935,
@@ -47,12 +91,20 @@
    "head_sha": "e1110b88bfe5568330723ed723205a17eca3b97a",
    "display_title": "Penthouse weiter eingerichtet und Test für alle Wohnungen",
    "created_at": "2027-01-01T12:57:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.534",
+   "combined": true,
+   "file": {
+    "id": 18402736057,
+    "size_in_bytes": 237954964,
+    "expires_at": "2027-01-31T12:58:39Z",
+    "created_at": "2027-01-01T12:58:50Z"
+   }
   },
   {
    "id": 53141629751,
@@ -61,12 +113,42 @@
    "head_sha": "4f7abeeddbe59d52b153a9cdb30bb76ae4e0aa22",
    "display_title": "Merge pull request #508 from kenjiicefn/team/interface",
    "created_at": "2027-01-01T12:57:17Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.533",
+   "combined": true,
+   "file": {
+    "id": 18402711117,
+    "size_in_bytes": 237954961,
+    "expires_at": "2027-01-31T12:58:48Z",
+    "created_at": "2027-01-01T12:58:56Z"
+   }
+  },
+  {
+   "id": 53141629751,
+   "run_number": 1938,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4f7abeeddbe59d52b153a9cdb30bb76ae4e0aa22",
+   "display_title": "Merge pull request #508 from kenjiicefn/team/interface",
+   "created_at": "2027-01-01T12:57:17Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.533",
+   "combined": false,
+   "file": {
+    "id": 18403075076,
+    "size_in_bytes": 237849921,
+    "expires_at": "2027-01-31T12:58:12Z",
+    "created_at": "2027-01-01T12:58:21Z"
+   }
   },
   {
    "id": 53141370779,
@@ -727,73 +809,7 @@
     "expires_at": "2027-01-31T12:34:39Z",
     "created_at": "2027-01-01T12:34:48Z"
    }
-  },
-  {
-   "id": 53138801063,
-   "run_number": 1919,
-   "head_branch": "team/kern",
-   "head_sha": "a7b6b648d2c337d5e7c6013e0eba26c5ae12f1df",
-   "display_title": "Englische Texte für Zuhause und Vorgeschichte",
-   "created_at": "2027-01-01T12:31:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.514",
-   "combined": true,
-   "file": {
-    "id": 18400847855,
-    "size_in_bytes": 229150090,
-    "expires_at": "2027-01-31T12:33:06Z",
-    "created_at": "2027-01-01T12:33:17Z"
-   }
-  },
-  {
-   "id": 53138801063,
-   "run_number": 1919,
-   "head_branch": "team/kern",
-   "head_sha": "a7b6b648d2c337d5e7c6013e0eba26c5ae12f1df",
-   "display_title": "Englische Texte für Zuhause und Vorgeschichte",
-   "created_at": "2027-01-01T12:31:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.514",
-   "combined": false,
-   "file": {
-    "id": 18401351816,
-    "size_in_bytes": 229149695,
-    "expires_at": "2027-01-31T12:32:26Z",
-    "created_at": "2027-01-01T12:32:35Z"
-   }
-  },
-  {
-   "id": 53138797496,
-   "run_number": 1918,
-   "head_branch": "team/kern",
-   "head_sha": "a7b6b648d2c337d5e7c6013e0eba26c5ae12f1df",
-   "display_title": "Englische Texte für Zuhause und Vorgeschichte",
-   "created_at": "2027-01-01T12:31:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.513",
-   "combined": true,
-   "file": {
-    "id": 18400394820,
-    "size_in_bytes": 229150090,
-    "expires_at": "2027-01-31T12:32:44Z",
-    "created_at": "2027-01-01T12:32:55Z"
-   }
   }
  ],
- "at": 1798808247374
+ "at": 1798808364262
 }
