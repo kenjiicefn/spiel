@@ -75,12 +75,20 @@
    "head_sha": "91e6fca1d9a25097726a72f4023a7c9174bc96d7",
    "display_title": "Läden nebenan, 40 Erfolge, Ereignisse für Filialen, neue Touren",
    "created_at": "2027-01-01T01:52:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.365",
+   "combined": true,
+   "file": {
+    "id": 18374626269,
+    "size_in_bytes": 210471123,
+    "expires_at": "2027-01-31T01:53:26Z",
+    "created_at": "2027-01-01T01:53:33Z"
+   }
   },
   {
    "id": 53071916587,
@@ -719,5 +727,5 @@
    }
   }
  ],
- "at": 1798768364842
+ "at": 1798768426413
 }
