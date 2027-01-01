@@ -33,12 +33,42 @@
    "head_sha": "7ac648a866a53ad0aa4f554d4ea40875616cb9ff",
    "display_title": "Gäste kommen an, bevor sie das Café betreten",
    "created_at": "2027-01-01T16:03:29Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.544",
+   "combined": true,
+   "file": {
+    "id": 18411277232,
+    "size_in_bytes": 237956589,
+    "expires_at": "2027-01-31T16:04:49Z",
+    "created_at": "2027-01-01T16:04:59Z"
+   }
+  },
+  {
+   "id": 53162977398,
+   "run_number": 1949,
+   "head_branch": "team/npc",
+   "head_sha": "7ac648a866a53ad0aa4f554d4ea40875616cb9ff",
+   "display_title": "Gäste kommen an, bevor sie das Café betreten",
+   "created_at": "2027-01-01T16:03:29Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.544",
+   "combined": false,
+   "file": {
+    "id": 18411386819,
+    "size_in_bytes": 237956145,
+    "expires_at": "2027-01-31T16:04:28Z",
+    "created_at": "2027-01-01T16:04:39Z"
+   }
   },
   {
    "id": 53162974117,
@@ -47,12 +77,20 @@
    "head_sha": "7ac648a866a53ad0aa4f554d4ea40875616cb9ff",
    "display_title": "Gäste kommen an, bevor sie das Café betreten",
    "created_at": "2027-01-01T16:03:28Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.543",
+   "combined": true,
+   "file": {
+    "id": 18411182613,
+    "size_in_bytes": 237956589,
+    "expires_at": "2027-01-31T16:04:45Z",
+    "created_at": "2027-01-01T16:04:53Z"
+   }
   },
   {
    "id": 53142765295,
@@ -757,51 +795,7 @@
     "expires_at": "2027-01-31T12:40:16Z",
     "created_at": "2027-01-01T12:40:25Z"
    }
-  },
-  {
-   "id": 53139455740,
-   "run_number": 1928,
-   "head_branch": "team/stadt",
-   "head_sha": "1bfeda2cafc4470ec8aa4115a25f1997ab96485f",
-   "display_title": "Fünf Wohnungen, 32 Möbel und 15 Extras als Blender-Modelle",
-   "created_at": "2027-01-01T12:37:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.523",
-   "combined": true,
-   "file": {
-    "id": 18401437355,
-    "size_in_bytes": 237836455,
-    "expires_at": "2027-01-31T12:38:56Z",
-    "created_at": "2027-01-01T12:39:05Z"
-   }
-  },
-  {
-   "id": 53139455740,
-   "run_number": 1928,
-   "head_branch": "team/stadt",
-   "head_sha": "1bfeda2cafc4470ec8aa4115a25f1997ab96485f",
-   "display_title": "Fünf Wohnungen, 32 Möbel und 15 Extras als Blender-Modelle",
-   "created_at": "2027-01-01T12:37:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.523",
-   "combined": false,
-   "file": {
-    "id": 18401182962,
-    "size_in_bytes": 237836015,
-    "expires_at": "2027-01-31T12:38:06Z",
-    "created_at": "2027-01-01T12:38:14Z"
-   }
   }
  ],
- "at": 1798819428985
+ "at": 1798819506032
 }
