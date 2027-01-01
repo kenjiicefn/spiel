@@ -11,6 +11,15 @@ const MESS=9
 const NEWS=10
 const TIN=11
 const EXTRA=12
+const LETTER=15
+# Three moves for each evening task. The marker runs over the bar, a press inside
+# the golden field is a good one. Whoever lets it run through still gets the task done.
+const MOVES=[["Schneiden","Umrühren","Anrichten"],["Wasser aufdrehen","Temperatur treffen","Abtrocknen"],["Kleidung","Kartons","Abwasch"],["Sortieren","Aufhängen","Zusammenlegen"],["Hinsetzen","Durchatmen","Abschalten"],["Öffnen","Prüfen","Abheften"]]
+const FIELD=[.62,.4,.74]
+const SPAN=.085
+const PACE=[.85,1.,1.15]
+# Move, place of the marker, good ones so far, glow of the last press.
+var beat=[]
 # Lines over the first minute in bed.
 const LINES=["Fünf Jahre Tassen gespült. In Cafés, die anderen gehören.","Die Heizung klopft, und über dir läuft der ganze Kiez vorbei.","Heute stehst du für dich selbst auf."]
 var shown=""
@@ -105,7 +114,7 @@ func piece(name,x,y,z,turn):
 # Everything that changes the furniture of the room.
 func key():
 	var h=Home.data(g.state)
-	return str([h.at,h.items,h.extra,h.done&~16,h.story])
+	return str([h.at,h.items,h.extra,h.done&~16,h.story,Home.Post.open(g.state)])
 
 func goal(id,x,z,height,text,order=-1): goals.append([id,x,z,height,text,order])
 
@@ -194,6 +203,10 @@ func furnish():
 		goal(BED,bed[0]+sin(bed[2])*1.1,bed[1]+cos(bed[2])*1.1,1.2,"Schlafen gehen",50)
 		var desk=plan.slots[4]
 		if Home.did(s,5): goal(DESK,desk[0]+sin(desk[2])*.45,desk[1]+cos(desk[2])*.45,1.15,"Einrichten")
+	if Home.Post.open(s)>=0:
+		var mat=by_door()
+		parts.append(piece("Brief",mat.x,.0,mat.y,0.))
+		goal(LETTER,mat.x,mat.y,.75,"Brief lesen")
 	goal(DOOR,plan.out[0],plan.out[1],1.6,"Hinausgehen")
 	for e in goals:
 		var mark=Tag.label(room,"",Vector3(e[1],e[3],e[2]),.05,"fff3d2")
@@ -201,6 +214,14 @@ func furnish():
 		mark.set_meta("moebel",true)
 		spots.append(mark)
 	for part in parts: part.set_meta("moebel",true)
+
+# A free place on the floor close to the door.
+func by_door():
+	var door=Vector2(plan.out[0],plan.out[1]-.35)
+	for step in [1.,1.25,.8,1.5,1.8]:
+		for side in [1,-1]:
+			if clear(spot(at)+door+Vector2(side*step,0)): return door+Vector2(side*step,0)
+	return door+Vector2(0,-1.)
 
 # Small plates show what is left to do, in the story only the next step.
 func plates():
@@ -211,13 +232,17 @@ func plates():
 		if id==NEWS: on=!g.get_meta("anzeige",false)
 		if id==TIN: on=g.get_meta("anzeige",false)
 		if id==BED: on=Home.evening(s)
+		if id==LETTER: on=true
 		if id==DOOR: on=story() in [1,2]
 		if id<BED and !Home.evening(s): on=false
 		if id==MESS and !Home.evening(s): on=false
-		spots[i].visible=on and g.page=="" and !still()
+		spots[i].visible=on and g.page=="" and !still() and busy<0
 		if on: write(spots[i],g.tr(goals[i][4])+("   +%d"%Home.worth(s,goals[i][5]-40) if goals[i][5]>=40 and goals[i][5]<46 else ""))
 
 func use():
+	if busy>=0 and beat and !still():
+		strike()
+		return
 	if still() or aim<0:
 		if agent_near(): g.menu("kaufvertrag")
 		return
@@ -227,10 +252,34 @@ func use():
 		DESK: g.menu("zuhause")
 		NEWS: g.menu("anzeige")
 		BED: sleep()
+		LETTER:
+			g.set_meta("brief",-1)
+			g.menu("brief")
 		_:
 			if busy<0:
 				busy=aim
 				work=0.
+				beat=[0,0.,0,0.] if e[5]>=40 and e[5]<46 else []
+
+func strike():
+	var good=absf(beat[1]-FIELD[beat[0]])<=SPAN
+	beat[2]+=int(good)
+	beat[3]=1. if good else -1.
+	g.sound.play("sale" if good else "click",.35)
+	advance()
+
+# The next move, after the third the task counts.
+func advance():
+	if goals[busy][0]==MESS:
+		var bits=room.get_children().filter(func(n): return str(n.name) in ["Kleiderhaufen","Pizzastapel","Abwasch"])
+		if beat[0]<bits.size(): bits[beat[0]].hide()
+	beat[0]+=1
+	beat[1]=0.
+	if beat[0]<3: return
+	var order=goals[busy][5]+30*int(beat[2]==3)
+	busy=-1
+	beat=[]
+	g.send(Home.ORDER+order)
 
 func sleep():
 	if !Home.evening(g.state):
@@ -363,7 +412,14 @@ func update(dt):
 			best=score
 			aim=k
 	if busy>=0:
-		if aim!=busy: busy=-1
+		if aim!=busy:
+			busy=-1
+			beat=[]
+			shown=""
+		elif beat:
+			beat[1]+=dt*PACE[beat[0]]
+			beat[3]=move_toward(beat[3],0.,dt*2.5)
+			if beat[1]>=1.: advance()
 		else:
 			work+=dt
 			if work>=WORK:
@@ -375,7 +431,8 @@ func update(dt):
 	if aim<0: return
 	g.target=-15
 	g.hint.show()
-	if busy>=0: g.hint.text="%s   ·   %d %%"%[g.tr(goals[busy][4]),roundi(work/WORK*100)]
+	if busy>=0 and beat: g.hint.hide()
+	elif busy>=0: g.hint.text="%s   ·   %d %%"%[g.tr(goals[busy][4]),roundi(work/WORK*100)]
 	else:
 		g.hint.text="E   ·   "+g.tr(goals[aim][4])
 		if goals[aim][0]==BED and Home.evening(g.state): g.hint.text+="   ·   "+g.tr("Arbeitsqualität morgen %d %%")%Home.rested(g.state)

@@ -353,9 +353,15 @@ def zeitung():
 def keksdose():
     turn(0,0,0,[(0,0),(95,0),(100,8),(100,150),(95,156),(0,156)],"2f5a63/enamel",32); [lathe(0,h,0,[(.1005,0),(.103,.004),(.1005,.008)],GOLD,32) for h in(.02,.14)]; turn(.0,.156,0,[(0,0),(104,0),(106,8),(104,26),(80,36),(0,40)],"c8452f/enamel",32); turn(0,.194,0,[(0,0),(14,0),(18,14),(0,24)],GOLD,14); [lathe_f(.098*m.sin(a),.085,.098*m.cos(a),.001,.001,GOLD,5) for a in(0,)]; box(0,.085,.1,.1,.05,.004,"fff3d2/plain",.001); [box(0,.095-i*.016,.1025,.07,.005,.001,"6b6252/plain",0) for i in range(2)]
     with at(.16,0,.06,.4): [box(.002*i,.006+.011*i,0,.15,.01,.075,["8fb08a","d9a05f","9fb8c8"][i%3]+"/plain",.002,.08*(i%3)) for i in range(4)]; box(.002,.03,0,.03,.05,.08,"efe3cb/plain",.001)
+def brief():
+    # A letter on the doormat, sealed, with a stamp and two lines of address.
+    box(0,.008,0,.74,.016,.44,"6b4a30/cloth",.006); [box(0,.017,-.2+i*.05,.7,.004,.018,"83603f/cloth",.002) for i in range(9)]; [box(s*.35,.0185,0,.016,.003,.42,"2f5a63/cloth",.001) for s in(-1,1)]
+    with at(.02,.024,.01,.22):
+        box(0,0,0,.3,.006,.2,"f3ead6/plain",.002); box(0,.0035,0,.286,.0012,.186,"fbf5e6/plain",.001); box(.115,.0045,-.064,.038,.0012,.046,"a8321f/plain",0); box(.115,.0053,-.064,.03,.0008,.038,"f0c9a0/plain",0)
+        [box(-.02,.0045,.01+i*.026,[.13,.11,.09][i],.0008,.006,"2b2620/plain",0) for i in range(3)]; [box(-.1,.0045,-.075+i*.011,.06,.0006,.004,"8c877a/plain",0) for i in range(2)]; [tube([(.03+j*.02-.01,.0048,-.07+i*.014),(.03+j*.02,.0048,-.076+i*.014),(.03+j*.02+.01,.0048,-.07+i*.014)],.0012,"5b6a70/plain",4) for i in range(3) for j in range(3)]
 ROW=["Bett","Kueche","Bad","Sofa","Schreibtisch","Schrank","Licht","Teppich"]
 things={"%s%d"%(n,k):(lambda f=f,k=k:f(k)) for n,f in zip(ROW,(bett,kueche,bad,sofa,schreibtisch,schrank,licht,teppich)) for k in range(4)}
 EXTRA=[["Heizluefter","Lichterkette","Poster"],["Buecherwand","Plattenspieler","Zimmerjungle"],["Kicker","Boxsack","Heimkino"],["Kamin","Fluegel","Sauna"],["Whirlpool","Aquarium","Goldbar"]]
-things.update({n:globals()[n.lower()] for row in EXTRA for n in row}); things.update(Kleiderhaufen=kleiderhaufen,Pizzastapel=pizzastapel,Abwasch=abwasch,Zeitung=zeitung,Keksdose=keksdose)
+things.update({n:globals()[n.lower()] for row in EXTRA for n in row}); things.update(Kleiderhaufen=kleiderhaufen,Pizzastapel=pizzastapel,Abwasch=abwasch,Zeitung=zeitung,Brief=brief,Keksdose=keksdose)
 if __name__=="__main__":
     for n in sys.argv[1:] or list(things): R.seed(sum(map(ord,n))); things[n](); save(n)

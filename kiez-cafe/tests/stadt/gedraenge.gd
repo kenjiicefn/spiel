@@ -32,7 +32,7 @@ func run():
 	var counted={}
 	for n in g.city.find_children("*","MultiMeshInstance3D",true,false):
 		var kind=str(n.name).get_slice("_",0)
-		if !(kind in KIT) or !n.has_meta("orte") or str(n.name).ends_with("_fern"): continue
+		if !(kind in KIT) or !n.has_meta("orte") or str(n.name).ends_with("_fern") or str(n.name).ends_with("_weit"): continue
 		var points=outline(n.multimesh.mesh)
 		for t in n.get_meta("orte"):
 			things.append([kind,foot(points,n.global_transform*t)])
