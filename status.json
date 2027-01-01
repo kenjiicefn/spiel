@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 53129517332,
+   "run_number": 1917,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "1ba8295974187f1410b678a795004fe846b70bc9",
+   "display_title": "Merge pull request #501 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T11:05:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53129325858,
    "run_number": 1916,
    "head_branch": "team/stadt",
@@ -77,12 +91,20 @@
    "head_sha": "f09a7fa18af9c30401ee2e87456edcf17577eef4",
    "display_title": "Keine Doppelgänger mehr in den Filialen",
    "created_at": "2027-01-01T11:03:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.510",
+   "combined": true,
+   "file": {
+    "id": 18397553291,
+    "size_in_bytes": 229142017,
+    "expires_at": "2027-01-31T11:04:38Z",
+    "created_at": "2027-01-01T11:04:47Z"
+   }
   },
   {
    "id": 53128544332,
@@ -743,51 +765,7 @@
     "expires_at": "2027-01-31T10:04:44Z",
     "created_at": "2027-01-01T10:04:54Z"
    }
-  },
-  {
-   "id": 53122174489,
-   "run_number": 1896,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "9561e4a5d90eefda77f4c757fa9f174197509b42",
-   "display_title": "Merge pull request #494 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T09:55:13Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.491",
-   "combined": true,
-   "file": {
-    "id": 18394227532,
-    "size_in_bytes": 227304147,
-    "expires_at": "2027-01-31T09:56:44Z",
-    "created_at": "2027-01-01T09:56:55Z"
-   }
-  },
-  {
-   "id": 53122174489,
-   "run_number": 1896,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "9561e4a5d90eefda77f4c757fa9f174197509b42",
-   "display_title": "Merge pull request #494 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T09:55:13Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.491",
-   "combined": false,
-   "file": {
-    "id": 18393969811,
-    "size_in_bytes": 227303728,
-    "expires_at": "2027-01-31T09:56:07Z",
-    "created_at": "2027-01-01T09:56:16Z"
-   }
   }
  ],
- "at": 1798801487263
+ "at": 1798801515017
 }
