@@ -38,7 +38,7 @@ static func stage(view,focus,span,tilt):
 static func face(ui,id,x,y,size,staff=false,role=-1):
 	var avatar=preload("res://npc/person.gd").new()
 	avatar.build(id,role)
-	if staff and role<0: preload("res://npc/schuerze.gd").fit(avatar,.92 if id%2 else 1.)
+	if staff and role<0: preload("res://npc/schuerze.gd").fit(avatar,true)
 	draw(ui,avatar,x,y,size,size,(1.41 if id%2 else 1.53)*avatar.scale.y,.69,-.21,.02)
 
 static func dish(ui,id,x,y,size):
