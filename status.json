@@ -33,12 +33,42 @@
    "head_sha": "f4e39b1700f9fc9f6ea056468374edfb13a63486",
    "display_title": "Rucksäcke, Umhängetaschen, Kopfhörer und Westen",
    "created_at": "2027-01-01T07:05:33Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.403",
+   "combined": true,
+   "file": {
+    "id": 18386988334,
+    "size_in_bytes": 213678584,
+    "expires_at": "2027-01-31T07:07:02Z",
+    "created_at": "2027-01-01T07:07:12Z"
+   }
+  },
+  {
+   "id": 53104558043,
+   "run_number": 1808,
+   "head_branch": "team/npc",
+   "head_sha": "f4e39b1700f9fc9f6ea056468374edfb13a63486",
+   "display_title": "Rucksäcke, Umhängetaschen, Kopfhörer und Westen",
+   "created_at": "2027-01-01T07:05:33Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.403",
+   "combined": false,
+   "file": {
+    "id": 18387875900,
+    "size_in_bytes": 213678141,
+    "expires_at": "2027-01-31T07:06:30Z",
+    "created_at": "2027-01-01T07:06:40Z"
+   }
   },
   {
    "id": 53104552936,
@@ -823,51 +853,7 @@
     "expires_at": "2027-01-31T02:12:48Z",
     "created_at": "2027-01-01T02:12:57Z"
    }
-  },
-  {
-   "id": 53074070811,
-   "run_number": 1785,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0a5ae0062ecb0a5ec49c7f318dd1dc5cbb6bbd8c",
-   "display_title": "Merge pull request #455 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T02:11:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.380",
-   "combined": true,
-   "file": {
-    "id": 18374469506,
-    "size_in_bytes": 210477821,
-    "expires_at": "2027-01-31T02:12:50Z",
-    "created_at": "2027-01-01T02:13:00Z"
-   }
-  },
-  {
-   "id": 53074070811,
-   "run_number": 1785,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0a5ae0062ecb0a5ec49c7f318dd1dc5cbb6bbd8c",
-   "display_title": "Merge pull request #455 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T02:11:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.380",
-   "combined": false,
-   "file": {
-    "id": 18374438232,
-    "size_in_bytes": 210476277,
-    "expires_at": "2027-01-31T02:12:15Z",
-    "created_at": "2027-01-01T02:12:22Z"
-   }
   }
  ],
- "at": 1798787225069
+ "at": 1798787245723
 }
