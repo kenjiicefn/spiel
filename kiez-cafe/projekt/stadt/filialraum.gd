@@ -218,7 +218,7 @@ func open(p):
 		chief=figure([31,8,19,26][local],[2,5,11,8][local],plan.lead[0],plan.lead[1],plan.lead[2],["6f8f5a","5a3f34","c8603a","7a2733"][local])
 		if local==0: Apron.fit(chief,false,"d8b9a0")
 	elif place.kind==2 or place.lead>=0:
-		var who=place.partner+3 if place.kind==2 else place.lead
+		var who=preload("res://spielsystem/besuche.gd").face(place)
 		chief=figure(who,who%12,plan.lead[0],plan.lead[1],plan.lead[2],"e9dfc8")
 	var wish=Net.demand(s,p)/float(maxi(1,Net.PLACES[p][4])) if local<0 else .8
 	var hour=clampf(1.-absf(s.minute-780.)/620.,.35,1.)
@@ -396,7 +396,7 @@ func report():
 	var next=Net.upcoming(at,s.day)
 	if day[1]>day[0]*.15: return "%s · %s"%[name,g.tr("%d Gäste gehen heute leer aus, uns fehlen Hände")%day[1]]
 	if Net.quality(s,at)<Net.PLACES[at][6]: return "%s · %s"%[name,g.tr("Die Gäste hier erwarten besseren Kaffee")]
-	if next and next[1]<=3: return "%s · %s"%[name,g.tr("In %d Tagen: %s")%[next[1],g.tr(next[0][0])]]
+	if next and next[1]<=3: return "%s · %s"%[name,g.tr("Morgen   ·   %s")%g.tr(next[0][0]) if next[1]==1 else g.tr("In %d Tagen: %s")%[next[1],g.tr(next[0][0])]]
 	return "%s · %s"%[name,g.tr("Heute rechnen wir mit %d Gästen und %+d €")%[day[0],day[6]]]
 
 func enter():
@@ -429,7 +429,10 @@ func use():
 		g.send(Local.ORDER+shop(at)*3+aim)
 		return
 	if aim==3: leave()
-	elif aim==4: g.message(report())
+	elif aim==4:
+		# Shops next door only have a word to spare.
+		if shop(at)>=0: g.message(report())
+		else: g.menu("besuch")
 	elif aim>=0 and busy<0:
 		busy=aim
 		work=0.
