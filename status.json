@@ -69,12 +69,42 @@
    "head_sha": "b918f68f895d2f240435365f2d6a6a228573def7",
    "display_title": "Merge pull request #461 from kenjiicefn/team/spielsystem",
    "created_at": "2027-01-01T06:54:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.392",
+   "combined": true,
+   "file": {
+    "id": 18387625675,
+    "size_in_bytes": 213485890,
+    "expires_at": "2027-01-31T06:55:33Z",
+    "created_at": "2027-01-01T06:55:41Z"
+   }
+  },
+  {
+   "id": 53103379796,
+   "run_number": 1797,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b918f68f895d2f240435365f2d6a6a228573def7",
+   "display_title": "Merge pull request #461 from kenjiicefn/team/spielsystem",
+   "created_at": "2027-01-01T06:54:07Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.392",
+   "combined": false,
+   "file": {
+    "id": 18387372112,
+    "size_in_bytes": 213485151,
+    "expires_at": "2027-01-31T06:54:53Z",
+    "created_at": "2027-01-01T06:55:02Z"
+   }
   },
   {
    "id": 53103192393,
@@ -741,51 +771,7 @@
     "expires_at": "2027-01-31T02:02:17Z",
     "created_at": "2027-01-01T02:02:29Z"
    }
-  },
-  {
-   "id": 53072863428,
-   "run_number": 1776,
-   "head_branch": "team/kern",
-   "head_sha": "ee1a1a06553ee3082e4ec28030fdea902ed9adde",
-   "display_title": "Freigabe und Übersetzung für die Läden nebenan",
-   "created_at": "2027-01-01T02:00:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.371",
-   "combined": true,
-   "file": {
-    "id": 18372919869,
-    "size_in_bytes": 210477820,
-    "expires_at": "2027-01-31T02:02:19Z",
-    "created_at": "2027-01-01T02:02:28Z"
-   }
-  },
-  {
-   "id": 53072863428,
-   "run_number": 1776,
-   "head_branch": "team/kern",
-   "head_sha": "ee1a1a06553ee3082e4ec28030fdea902ed9adde",
-   "display_title": "Freigabe und Übersetzung für die Läden nebenan",
-   "created_at": "2027-01-01T02:00:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.371",
-   "combined": false,
-   "file": {
-    "id": 18374252603,
-    "size_in_bytes": 207053803,
-    "expires_at": "2027-01-31T02:01:29Z",
-    "created_at": "2027-01-01T02:01:36Z"
-   }
   }
  ],
- "at": 1798786537414
+ "at": 1798786552079
 }
