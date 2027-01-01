@@ -33,7 +33,7 @@
    "head_sha": "de8cc68de3fcde03360c5bf3d72c362b37f038e4",
    "display_title": "Schatten: weniger Aufwand in der Ferne",
    "created_at": "2027-01-01T23:15:06Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,12 +47,20 @@
    "head_sha": "de8cc68de3fcde03360c5bf3d72c362b37f038e4",
    "display_title": "Schatten: weniger Aufwand in der Ferne",
    "created_at": "2027-01-01T23:15:03Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.672",
+   "combined": true,
+   "file": {
+    "id": 18431601259,
+    "size_in_bytes": 243162259,
+    "expires_at": "2027-01-31T23:16:29Z",
+    "created_at": "2027-01-01T23:16:39Z"
+   }
   },
   {
    "id": 53213997268,
@@ -757,51 +765,7 @@
     "expires_at": "2027-01-31T22:48:25Z",
     "created_at": "2027-01-01T22:48:34Z"
    }
-  },
-  {
-   "id": 53211145567,
-   "run_number": 2057,
-   "head_branch": "team/npc",
-   "head_sha": "1abfe2649f4b52b4303196dcabe7a2011ab14ef9",
-   "display_title": "Mäntel, Röcke, Kleider und Sommershirts nach Jahreszeit",
-   "created_at": "2027-01-01T22:43:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.652",
-   "combined": true,
-   "file": {
-    "id": 18429403109,
-    "size_in_bytes": 243139153,
-    "expires_at": "2027-01-31T22:44:38Z",
-    "created_at": "2027-01-01T22:44:48Z"
-   }
-  },
-  {
-   "id": 53211145567,
-   "run_number": 2057,
-   "head_branch": "team/npc",
-   "head_sha": "1abfe2649f4b52b4303196dcabe7a2011ab14ef9",
-   "display_title": "Mäntel, Röcke, Kleider und Sommershirts nach Jahreszeit",
-   "created_at": "2027-01-01T22:43:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.652",
-   "combined": false,
-   "file": {
-    "id": 18430242629,
-    "size_in_bytes": 243138706,
-    "expires_at": "2027-01-31T22:44:13Z",
-    "created_at": "2027-01-01T22:44:23Z"
-   }
   }
  ],
- "at": 1798845311467
+ "at": 1798845410079
 }
