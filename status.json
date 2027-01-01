@@ -33,12 +33,42 @@
    "head_sha": "42b619b3441c85302e70fbdcce475d1a1af2a906",
    "display_title": "Lesesalon trägt die gemeinsame Uniform",
    "created_at": "2027-01-01T07:40:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.430",
+   "combined": true,
+   "file": {
+    "id": 18389446582,
+    "size_in_bytes": 214076629,
+    "expires_at": "2027-01-31T07:41:42Z",
+    "created_at": "2027-01-01T07:41:52Z"
+   }
+  },
+  {
+   "id": 53108202560,
+   "run_number": 1835,
+   "head_branch": "team/ausbau",
+   "head_sha": "42b619b3441c85302e70fbdcce475d1a1af2a906",
+   "display_title": "Lesesalon trägt die gemeinsame Uniform",
+   "created_at": "2027-01-01T07:40:19Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.430",
+   "combined": false,
+   "file": {
+    "id": 18389041703,
+    "size_in_bytes": 214076187,
+    "expires_at": "2027-01-31T07:41:16Z",
+    "created_at": "2027-01-01T07:41:24Z"
+   }
   },
   {
    "id": 53108198431,
@@ -61,12 +91,42 @@
    "head_sha": "205b823a692b4c492ba202f0c6fcacbee3459034",
    "display_title": "Merge pull request #473 from kenjiicefn/team/interface",
    "created_at": "2027-01-01T07:40:10Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.428",
+   "combined": true,
+   "file": {
+    "id": 18387929811,
+    "size_in_bytes": 214076628,
+    "expires_at": "2027-01-31T07:41:37Z",
+    "created_at": "2027-01-01T07:41:47Z"
+   }
+  },
+  {
+   "id": 53108185084,
+   "run_number": 1833,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "205b823a692b4c492ba202f0c6fcacbee3459034",
+   "display_title": "Merge pull request #473 from kenjiicefn/team/interface",
+   "created_at": "2027-01-01T07:40:10Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.428",
+   "combined": false,
+   "file": {
+    "id": 18387969211,
+    "size_in_bytes": 214088515,
+    "expires_at": "2027-01-31T07:41:03Z",
+    "created_at": "2027-01-01T07:41:13Z"
+   }
   },
   {
    "id": 53107916626,
@@ -771,29 +831,7 @@
     "expires_at": "2027-01-31T07:15:27Z",
     "created_at": "2027-01-01T07:15:36Z"
    }
-  },
-  {
-   "id": 53105509570,
-   "run_number": 1813,
-   "head_branch": "team/kern",
-   "head_sha": "f7fe4db606dc06db150b8bd85da558a1e82b25f7",
-   "display_title": "Übersetzungen für die Eigenarten der Bewerber",
-   "created_at": "2027-01-01T07:14:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.408",
-   "combined": true,
-   "file": {
-    "id": 18388400434,
-    "size_in_bytes": 214169855,
-    "expires_at": "2027-01-31T07:15:54Z",
-    "created_at": "2027-01-01T07:16:02Z"
-   }
   }
  ],
- "at": 1798789249246
+ "at": 1798789334965
 }
