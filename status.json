@@ -47,12 +47,20 @@
    "head_sha": "1699a8a52616af61230267ccaaec78a500d05579",
    "display_title": "Vorschau nutzt die neue Schürze",
    "created_at": "2027-01-01T07:37:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.426",
+   "combined": true,
+   "file": {
+    "id": 18389650080,
+    "size_in_bytes": 214088958,
+    "expires_at": "2027-01-31T07:39:31Z",
+    "created_at": "2027-01-01T07:39:41Z"
+   }
   },
   {
    "id": 53107909245,
@@ -757,51 +765,7 @@
     "expires_at": "2027-01-31T07:10:47Z",
     "created_at": "2027-01-01T07:10:55Z"
    }
-  },
-  {
-   "id": 53104807688,
-   "run_number": 1811,
-   "head_branch": "team/stadt",
-   "head_sha": "971dc97cb099b7f86beecb0ccfe776998c2c8915",
-   "display_title": "Markthalle im Feinkostgeschoss und Dachgepäck für den Kiezkurier",
-   "created_at": "2027-01-01T07:07:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.406",
-   "combined": true,
-   "file": {
-    "id": 18387906199,
-    "size_in_bytes": 214169479,
-    "expires_at": "2027-01-31T07:09:22Z",
-    "created_at": "2027-01-01T07:09:30Z"
-   }
-  },
-  {
-   "id": 53104807688,
-   "run_number": 1811,
-   "head_branch": "team/stadt",
-   "head_sha": "971dc97cb099b7f86beecb0ccfe776998c2c8915",
-   "display_title": "Markthalle im Feinkostgeschoss und Dachgepäck für den Kiezkurier",
-   "created_at": "2027-01-01T07:07:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.406",
-   "combined": false,
-   "file": {
-    "id": 18386659656,
-    "size_in_bytes": 214169040,
-    "expires_at": "2027-01-31T07:08:43Z",
-    "created_at": "2027-01-01T07:08:51Z"
-   }
   }
  ],
- "at": 1798789158506
+ "at": 1798789195316
 }
