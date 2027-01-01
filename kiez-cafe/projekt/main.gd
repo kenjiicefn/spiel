@@ -57,8 +57,11 @@ func refresh_stations():
 	POINTS[2]=city.station_point(FRONT[2])
 	grill_point=city.station_point(team.tools3d.GRILL)
 
+# The branches from inside, each in its own stretch of the map beyond x=500.
+var branches=preload("res://stadt/filialraum.gd").new()
 var vault_remaining=0.
 func stride(d):
+	if pos.x>500: return branches.walk(pos,d)
 	if shops and (pos.x>300 or pos.y>21.3 or (pos.x>16 and pos.x<18.3 and pos.y< -19.)):
 		return shops.walk(pos,d)
 	if vault_remaining>0.: return pos
@@ -187,6 +190,7 @@ func _ready():
 		n.build(i+27)
 		passers.append(n)
 	shops=city.get("retail")
+	branches.g=self
 	fill_market()
 	for l in [hud, hint, note, tracker, performance_label]:
 		ui.add_child(l)
@@ -784,6 +788,7 @@ func _input(e):
 			message("Folge der Aufgabe links im Bild.")
 			return
 		match target:
+			-14: branches.use()
 			-13: send(212+sanitary_target)
 			-12: menu("table_menu")
 			-11: shops.take()
@@ -1126,6 +1131,7 @@ func _process(dt):
 				hint.show()
 			elif jump_height==0 and Seating.trial(self)!="":
 				hint.text+="   /   F · Probesitzen"
+	branches.update(dt)
 	if controls.pad and hint.visible: hint.text=controls.named(tr(hint.text))
 	if playing and host and (!build.active or online) and (page not in ["pause", "options","figur","intro","graduation"] or online):
 		state.time += dt
@@ -1185,7 +1191,8 @@ func _process(dt):
 		if snap or height<=0.: a.position.y=dest.y
 		if !snap and height<.03 and old_position.distance_squared_to(dest)>.000001 and city.allowed(p):
 			var visual=Vector2(a.position.x,a.position.z)
-			if p.x>300: visual.x+=300
+			if p.x>500: visual=p
+			elif p.x>300: visual.x+=300
 			elif p.x>90: visual.x+=100
 			elif p.x< -180: visual.x-=200
 			# Network updates may straddle a corner. Never animate through the intervening wall.
@@ -1602,6 +1609,8 @@ func role_for_order(i):
 	if i>=1000 and i<1070: return 4
 	# Branches: tasting and settings need the purse, the rest the building permit.
 	if i>=1300 and i<1560: return 4
+	# Everybody on a visit may lend a hand.
+	if i>=1560 and i<1600: return 0
 	# Direction of the café, then the talents of the team.
 	if i>=1600 and i<1640: return 2 if i>=1620 else 4
 	# Answers to the regulars may cost money.

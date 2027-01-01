@@ -128,7 +128,9 @@ void fragment(){
  vec3 c=COLOR.rgb;
  vec3 n=abs(norm);
  vec2 uv=n.y>.65?p.xz:(n.z>.65?p.xy:p.zy);
- bool brick=p.y<4. && p.z<-4.81 && p.z>-5.2 && (finish_id==0.||finish_id==6.);
+ // The branches lie far out on the map, none of the rules for places here apply.
+ bool branch=p.x>500.;
+ bool brick=!branch && p.y<4. && p.z<-4.81 && p.z>-5.2 && (finish_id==0.||finish_id==6.);
  bool floorboard=(p.y<.01||abs(p.y-4.6)<.008)&&p.x> -6.&&p.x<12.&&p.z<6.&&p.z> -5.;
  bool house=masonry>.5&&!lit;
  bool timber=!house && (finish_id==0.||finish_id==4.) && !brick && (finish_id==4.||floorboard||(c.r>c.b*1.48&&c.r<.84));
@@ -184,7 +186,8 @@ void fragment(){
  // Department stores and market stalls are rooms, not weathered street masonry.
  bool room=(p.z>23.1&&p.z<33.95&&(abs(p.x-11.6)<4.6||abs(p.x-36.4)<4.6))||(p.z>37.&&p.z<47.&&p.x>8.&&p.x<40.&&p.y<4.2);
  float ao=.53+.47*smoothstep(.0,.45,p.y);
- if(room&&n.y>.65) ao=.92;
+ if((room||branch)&&n.y>.65) ao=.94;
+ else if(branch) ao=.7+.3*ao;
  if(p.y<.03&&p.z<6.&&p.x<12.&&p.z> -5.){
   ao=1.-.52*exp(-abs(p.z+1.)*1.85)*(1.-smoothstep(3.6,4.6,abs(p.x+.4)))-.39*exp(-abs(p.z+4.4)*2.)-.31*exp(-abs(abs(p.x)-6.)*3.);
  }
@@ -247,5 +250,7 @@ void fragment(){
   vec2 tilt=pool*ring*.2*normalize(away+.0001);
   NORMAL=normalize(mix(NORMAL,(VIEW_MATRIX*vec4(tilt.x,1.,tilt.y,0.)).xyz,pool));
  }
+ // No open sky to mirror in there.
+ if(branch) SPECULAR*=.3;
  EMISSION=lit?c:vec3(0.);
 }
