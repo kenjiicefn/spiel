@@ -33,12 +33,42 @@
    "head_sha": "ac39e66539cb6526e5fb3f6aa10c46661bb6400d",
    "display_title": "Drei Etappen bis zur ersten eigenen Filiale",
    "created_at": "2027-01-01T16:32:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.559",
+   "combined": true,
+   "file": {
+    "id": 18412622692,
+    "size_in_bytes": 238147950,
+    "expires_at": "2027-01-31T16:33:58Z",
+    "created_at": "2027-01-01T16:34:07Z"
+   }
+  },
+  {
+   "id": 53166503944,
+   "run_number": 1964,
+   "head_branch": "team/spielsystem",
+   "head_sha": "ac39e66539cb6526e5fb3f6aa10c46661bb6400d",
+   "display_title": "Drei Etappen bis zur ersten eigenen Filiale",
+   "created_at": "2027-01-01T16:32:23Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.559",
+   "combined": false,
+   "file": {
+    "id": 18413021119,
+    "size_in_bytes": 238147512,
+    "expires_at": "2027-01-31T16:33:17Z",
+    "created_at": "2027-01-01T16:33:25Z"
+   }
   },
   {
    "id": 53166499483,
@@ -825,5 +855,5 @@
    }
   }
  ],
- "at": 1798821173127
+ "at": 1798821261210
 }
