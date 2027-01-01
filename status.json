@@ -33,7 +33,7 @@
    "head_sha": "b25ea33c9f8fc543adadc3838b3aaefd9c3c8800",
    "display_title": "Anzeige für Dart, Flipper und Billard",
    "created_at": "2027-01-01T21:17:15Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,12 +47,20 @@
    "head_sha": "b25ea33c9f8fc543adadc3838b3aaefd9c3c8800",
    "display_title": "Anzeige für Dart, Flipper und Billard",
    "created_at": "2027-01-01T21:17:13Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.612",
+   "combined": true,
+   "file": {
+    "id": 18426475883,
+    "size_in_bytes": 241036500,
+    "expires_at": "2027-01-31T21:18:22Z",
+    "created_at": "2027-01-01T21:18:29Z"
+   }
   },
   {
    "id": 53200982966,
@@ -795,5 +803,5 @@
    }
   }
  ],
- "at": 1798838238564
+ "at": 1798838321623
 }
