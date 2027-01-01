@@ -33,12 +33,42 @@
    "head_sha": "d6b6a3cf04f36e634bddfb70e606f4ada2312f6b",
    "display_title": "Bewerber mit Eigenart und Vorgeschichte",
    "created_at": "2027-01-01T07:18:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.415",
+   "combined": true,
+   "file": {
+    "id": 18387898793,
+    "size_in_bytes": 214170553,
+    "expires_at": "2027-01-31T07:20:27Z",
+    "created_at": "2027-01-01T07:20:36Z"
+   }
+  },
+  {
+   "id": 53105910449,
+   "run_number": 1820,
+   "head_branch": "team/spielsystem",
+   "head_sha": "d6b6a3cf04f36e634bddfb70e606f4ada2312f6b",
+   "display_title": "Bewerber mit Eigenart und Vorgeschichte",
+   "created_at": "2027-01-01T07:18:15Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.415",
+   "combined": false,
+   "file": {
+    "id": 18388690339,
+    "size_in_bytes": 214170109,
+    "expires_at": "2027-01-31T07:19:02Z",
+    "created_at": "2027-01-01T07:19:10Z"
+   }
   },
   {
    "id": 53105905479,
@@ -767,5 +797,5 @@
    }
   }
  ],
- "at": 1798788008509
+ "at": 1798788047966
 }
