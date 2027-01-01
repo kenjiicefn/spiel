@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53162977398,
+   "run_number": 1949,
+   "head_branch": "team/npc",
+   "head_sha": "7ac648a866a53ad0aa4f554d4ea40875616cb9ff",
+   "display_title": "Gäste kommen an, bevor sie das Café betreten",
+   "created_at": "2027-01-01T16:03:29Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53162974117,
+   "run_number": 1948,
+   "head_branch": "team/npc",
+   "head_sha": "7ac648a866a53ad0aa4f554d4ea40875616cb9ff",
+   "display_title": "Gäste kommen an, bevor sie das Café betreten",
+   "created_at": "2027-01-01T16:03:28Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53142765295,
    "run_number": 1947,
    "head_branch": "cafe-weiterentwicklung",
@@ -773,73 +801,7 @@
     "expires_at": "2027-01-31T12:38:06Z",
     "created_at": "2027-01-01T12:38:14Z"
    }
-  },
-  {
-   "id": 53139451699,
-   "run_number": 1927,
-   "head_branch": "team/stadt",
-   "head_sha": "1bfeda2cafc4470ec8aa4115a25f1997ab96485f",
-   "display_title": "Fünf Wohnungen, 32 Möbel und 15 Extras als Blender-Modelle",
-   "created_at": "2027-01-01T12:37:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.522",
-   "combined": true,
-   "file": {
-    "id": 18401885926,
-    "size_in_bytes": 237836452,
-    "expires_at": "2027-01-31T12:38:50Z",
-    "created_at": "2027-01-01T12:38:59Z"
-   }
-  },
-  {
-   "id": 53139442759,
-   "run_number": 1926,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "47b2cb817a21b192ad008e363f5128e8d419b742",
-   "display_title": "Merge pull request #504 from kenjiicefn/team/laden",
-   "created_at": "2027-01-01T12:37:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.521",
-   "combined": true,
-   "file": {
-    "id": 18401334899,
-    "size_in_bytes": 237836453,
-    "expires_at": "2027-01-31T12:38:42Z",
-    "created_at": "2027-01-01T12:38:51Z"
-   }
-  },
-  {
-   "id": 53139442759,
-   "run_number": 1926,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "47b2cb817a21b192ad008e363f5128e8d419b742",
-   "display_title": "Merge pull request #504 from kenjiicefn/team/laden",
-   "created_at": "2027-01-01T12:37:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.521",
-   "combined": false,
-   "file": {
-    "id": 18401447212,
-    "size_in_bytes": 229155498,
-    "expires_at": "2027-01-31T12:38:07Z",
-    "created_at": "2027-01-01T12:38:17Z"
-   }
   }
  ],
- "at": 1798808947671
+ "at": 1798819419191
 }
