@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 53209529955,
+   "run_number": 2046,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b79b26d2687c04a5543d61b740cb8493c5983f21",
+   "display_title": "Merge pull request #544 from kenjiicefn/team/spielsystem",
+   "created_at": "2027-01-01T22:29:25Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53209305817,
    "run_number": 2045,
    "head_branch": "team/spielsystem",
@@ -795,51 +809,7 @@
     "expires_at": "2027-01-31T21:40:31Z",
     "created_at": "2027-01-01T21:40:40Z"
    }
-  },
-  {
-   "id": 53203457885,
-   "run_number": 2024,
-   "head_branch": "team/spielsystem",
-   "head_sha": "b768ddd2fc0ab8c8cc9ae4c85343725ece9a08b7",
-   "display_title": "Das Team hat eigene Anliegen, Franchise wächst in sechs Städte",
-   "created_at": "2027-01-01T21:37:49Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.619",
-   "combined": true,
-   "file": {
-    "id": 18427206728,
-    "size_in_bytes": 241062512,
-    "expires_at": "2027-01-31T21:39:09Z",
-    "created_at": "2027-01-01T21:39:18Z"
-   }
-  },
-  {
-   "id": 53203457885,
-   "run_number": 2024,
-   "head_branch": "team/spielsystem",
-   "head_sha": "b768ddd2fc0ab8c8cc9ae4c85343725ece9a08b7",
-   "display_title": "Das Team hat eigene Anliegen, Franchise wächst in sechs Städte",
-   "created_at": "2027-01-01T21:37:49Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.619",
-   "combined": false,
-   "file": {
-    "id": 18426951844,
-    "size_in_bytes": 241062068,
-    "expires_at": "2027-01-31T21:38:46Z",
-    "created_at": "2027-01-01T21:38:55Z"
-   }
   }
  ],
- "at": 1798842561761
+ "at": 1798842571393
 }
