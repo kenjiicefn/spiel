@@ -165,7 +165,7 @@ func open(p):
 	for k in mini(plan.staff.size(),maxi(1,place.staff)):
 		var a=figure(9+(p*3+k)%8,[9,6,3,0,7,2][(p+k*2)%6],plan.staff[k][0],plan.staff[k][1],0.,Net.LOOKS[s.net.get("look",0)][1] if s.net.get("look",0) else COATS[p])
 		crew.append(a)
-	if local>=0: chief=figure([31,8,19][local],[2,5,11][local],plan.lead[0],plan.lead[1],plan.lead[2],["6f8f5a","5a3f34","c8603a"][local])
+	if local>=0: chief=figure([31,8,19,26][local],[2,5,11,8][local],plan.lead[0],plan.lead[1],plan.lead[2],["6f8f5a","5a3f34","c8603a","7a2733"][local])
 	elif place.kind==2 or place.lead>=0:
 		var who=place.partner+3 if place.kind==2 else place.lead
 		chief=figure(who,who%12,plan.lead[0],plan.lead[1],plan.lead[2],"e9dfc8")
@@ -242,7 +242,8 @@ func report():
 	var s=g.state
 	if shop(at)>=0:
 		var i=shop(at)
-		var spent=Local.data(s).spent[i]
+		var all=Local.data(s).spent
+		var spent=all[i] if i<all.size() else 0
 		return "%s · %s"%[Local.SHOPS[i][1],g.tr(["Schön, dass du da bist. Was darf es sein?","Danke für deine Treue, das hilft uns sehr","Ohne dich gäbe es uns hier nicht mehr"][int(spent>=100)+int(spent>=600)])]
 	var place=s.net.places[at]
 	var day=Net.forecast(s)[at]
@@ -267,7 +268,7 @@ func doors():
 	g.get_tree().set_group("posies","visible",Local.left(g.state,0)>0)
 	if !g.playing or g.page!="" or g.build.active or g.lesson.active or g.jump_height>0. or absf(g.pos.y-14.)>9.: return
 	# A parcel for the same house comes first.
-	if g.state.carrier==g.multiplayer.get_unique_id() or !(g.target in [-1,6,7]): return
+	if g.state.carrier==g.multiplayer.get_unique_id() or !(g.target in [-1,5,6,7]): return
 	var face=Vector2(-sin(g.yaw),-cos(g.yaw))
 	for i in Local.SHOPS.size():
 		var d=Local.SHOPS[i][3]-g.pos

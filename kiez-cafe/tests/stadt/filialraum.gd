@@ -65,7 +65,7 @@ func run():
 		assert(r.at<0 and g.pos==r.home and g.city.allowed(g.pos))
 	# The shops next door: closed for beginners, then three offers each.
 	var L=load("res://spielsystem/nachbarn.gd")
-	for i in 3:
+	for i in L.SHOPS.size():
 		var p=6+i
 		var credit=s.xp_credit
 		s.xp_credit=0
