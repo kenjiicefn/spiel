@@ -350,7 +350,7 @@ def tannentopf(fern=False):
             if (i+j)%3==0: p=P(.72); ball(p[0],p[1]+.02,p[2],.085*(.5+l),.02,.085*(.5+l),SNOW,6 if fern else 10,3 if fern else 5)
             if (i*2+j)%5==0: p=P(.97); ball(p[0]+o[0]*.02,p[1]-.07,p[2]+o[1]*.02,.042,.042,.042,["b23a45/enamel","dbab63/metal","f0e4c8/enamel"][(i+j)%3],*((7,5) if fern else (14,9))); fern or lathe(p[0]+o[0]*.02,p[1]-.032,p[2]+o[1]*.02,[(.01,0),(.01,.022)],BRASS,7)
     for i in range(0,78,2 if fern else 1):
-        t=i/77; a=t*m.tau*6.5; y=.42+1.22*t; r=(.62*(1-t)**.9+.09); ball(r*m.sin(a),y-.06*(1-t),r*m.cos(a),.016,.021,.016,"ffdd93/lamp",4 if fern else 6,3 if fern else 4)
+        t=i/77; a=t*m.tau*6.5; y=.42+1.22*t; r=(.66*(1-t)**.9+.1); ball(r*m.sin(a),y-.06*(1-t),r*m.cos(a),*((.034,.04,.034) if fern else (.023,.029,.023)),"ffdd93/lamp",4 if fern else 6,3 if fern else 4)
     star=[((.1 if q%2==0 else .042)*m.sin(q*PI/5),top+.06+(.1 if q%2==0 else .042)*m.cos(q*PI/5)) for q in range(10)][::-1]
     prism(star,-.014,.014,"dbab63/metal")
 
@@ -422,7 +422,26 @@ def kuerbisecke():
     x,z=-.4,.16; box(x,.012,z,.15,.024,.15,IRON,.004); [box(x+a*.06,.12,z+b*.06,.011,.2,.011,IRON,.003) for a in(-1,1) for b in(-1,1)]; lathe(x,.22,z,[(.1,0),(.1,.012),(.03,.06),(.016,.085),(0,.087)],IRON,18); tube([(x-.03,.29,z),(x-.025,.34,z),(x+.025,.34,z),(x+.03,.29,z)],.005,IRON,6)
     lathe(x,.024,z,[(0,0),(.034,0),(.034,.085),(0,.088)],"f4e6c6/enamel",16); ball(x,.13,z,.011,.022,.011,"ffd07a/lamp",9,7)
 
-jobs={"Tulpenkiste":tulpenkiste,"Sonnenblumen":sonnenblumen,"Kuerbisecke":kuerbisecke,"Eisbrunnen":eisbrunnen,"Tannentopf":tannentopf,"Tannentopf_fern":lambda:tannentopf(True),"Hofseite":hofseite,"Kurierdach":kurierdach,"Wandlaterne":wandlaterne,"Westschild":westschild,"Ampelkorb":ampelkorb,"Wimpelkette":wimpel,"Gassenlicht":gassenlicht,"Lastenrad":lastenrad,"Kistenstapel0":lambda:kistenstapel(0),"Kistenstapel1":lambda:kistenstapel(1),"Klappschild0":lambda:klappschild(0),"Klappschild1":lambda:klappschild(1),"Mosaik":mosaik}
+def schmuckgirlande(w,art):
+    """The bought garland of the cafe outside winter: blossoms in the warm seasons, lime leaves and physalis in autumn."""
+    n=int(w*9); line=lambda t:(w*(t-.5),-.39*abs(m.sin(t*m.tau))); tube([(*line(i/n),0) for i in range(n+1)],.02,"5b4a30/wood",6)
+    for i in range(n*6):
+        t=(i+.5)/(n*6); x,y=line(t); a=i*2.4; tone=(["5f8f45","77a552","4c7a3f"] if art==0 else ["c9642a","dc9a35","a8452a","8a7a35"])
+        blade((x,y+.014*m.sin(a),.014*m.cos(a)),PI/2-a if art else a,R.uniform(-.5,.9),R.uniform(.1,.15),R.uniform(.06,.09),tone[i%len(tone)]+"/cloth")
+    for i in range(n):
+        t=(i+.5)/n; x,y=line(t); ball(x,y-.07,.1,.02,.026,.02,"ffdd93/lamp",7,5)
+        if i%2==0:
+            q=x+R.uniform(-.03,.03); z=.085; y-=.015
+            if art==0:
+                c=["f3b7c4","fbeedd","e8796f"][i//2%3]
+                with at(q,y,z,0,PI/2):
+                    for ring in(0,1):
+                        for k in range(6): b=m.tau*(k+.5*ring)/6; blade((.012*m.sin(b),.006*ring,.012*m.cos(b)),PI/2-b,-.25-.45*ring,.085-.022*ring,.062-.014*ring,shade(c,1-.07*ring)+"/cloth")
+                    ball(0,.016,0,.017,.012,.017,"e7b23c/cloth",9,5)
+            elif i%4==0:
+                lathe(q,y-.13,z-.03,[(0,0),(.018,.012),(.045,.05),(.05,.075),(.036,.105),(.01,.125),(0,.127)],"d9652a/cloth",10); tube([(q,y-.01,z-.03),(q,y+.02,z-.05)],.005,"5b4a30/wood",4)
+
+jobs={"Bluetengirlande586":lambda:schmuckgirlande(5.86,0),"Bluetengirlande392":lambda:schmuckgirlande(3.92,0),"Laubgirlande586":lambda:schmuckgirlande(5.86,1),"Laubgirlande392":lambda:schmuckgirlande(3.92,1),"Tulpenkiste":tulpenkiste,"Sonnenblumen":sonnenblumen,"Kuerbisecke":kuerbisecke,"Eisbrunnen":eisbrunnen,"Tannentopf":tannentopf,"Tannentopf_fern":lambda:tannentopf(True),"Hofseite":hofseite,"Kurierdach":kurierdach,"Wandlaterne":wandlaterne,"Westschild":westschild,"Ampelkorb":ampelkorb,"Wimpelkette":wimpel,"Gassenlicht":gassenlicht,"Lastenrad":lastenrad,"Kistenstapel0":lambda:kistenstapel(0),"Kistenstapel1":lambda:kistenstapel(1),"Klappschild0":lambda:klappschild(0),"Klappschild1":lambda:klappschild(1),"Mosaik":mosaik}
 if __name__=="__main__":
     names=sys.argv[1:] or list(jobs)
     if names==["list"]: print(" ".join(jobs)); sys.exit()

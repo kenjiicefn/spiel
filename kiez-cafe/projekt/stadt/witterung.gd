@@ -79,7 +79,7 @@ func leaves(season,dry):
 const Kit=preload("res://stadt/bausatz.gd")
 const Management=preload("res://spielsystem/management.gd")
 
-func refresh(s,seasonal={}):
+func refresh(s,seasonal={},garlands=[]):
 	var mode=s.get("weather",0)
 	var season=Management.season(s)
 	if look!=[season,mode]:
@@ -87,6 +87,7 @@ func refresh(s,seasonal={}):
 		look=[season,mode]
 		Kit.season(season,mode==2)
 		for id in seasonal: seasonal[id].visible=id==season
+		for i in garlands.size(): garlands[i].visible=i==maxi(0,season-1)
 		if is_inside_tree(): get_tree().set_group("springbrunnen","visible",season!=3)
 	if DisplayServer.get_name()=="headless": return
 	if mode==2 and season==3: mode=3
