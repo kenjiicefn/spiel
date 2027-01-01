@@ -33,7 +33,7 @@
    "head_sha": "b768ddd2fc0ab8c8cc9ae4c85343725ece9a08b7",
    "display_title": "Das Team hat eigene Anliegen, Franchise wächst in sechs Städte",
    "created_at": "2027-01-01T21:37:49Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +61,7 @@
    "head_sha": "29f25d8cb5eea3d798a8c877b375caab9f699c73",
    "display_title": "Merge pull request #536 from kenjiicefn/team/kern",
    "created_at": "2027-01-01T21:37:45Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -793,51 +793,7 @@
     "expires_at": "2027-01-31T18:13:00Z",
     "created_at": "2027-01-01T18:13:09Z"
    }
-  },
-  {
-   "id": 53178556514,
-   "run_number": 2001,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "55883fc2f22d8be6c6b78861d65c5ee9b7eb971b",
-   "display_title": "Merge pull request #529 from kenjiicefn/team/spielsystem",
-   "created_at": "2027-01-01T18:11:41Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.596",
-   "combined": true,
-   "file": {
-    "id": 18416374185,
-    "size_in_bytes": 240417196,
-    "expires_at": "2027-01-31T18:12:48Z",
-    "created_at": "2027-01-01T18:12:55Z"
-   }
-  },
-  {
-   "id": 53178556514,
-   "run_number": 2001,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "55883fc2f22d8be6c6b78861d65c5ee9b7eb971b",
-   "display_title": "Merge pull request #529 from kenjiicefn/team/spielsystem",
-   "created_at": "2027-01-01T18:11:41Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.596",
-   "combined": false,
-   "file": {
-    "id": 18417850890,
-    "size_in_bytes": 238324154,
-    "expires_at": "2027-01-31T18:12:41Z",
-    "created_at": "2027-01-01T18:12:50Z"
-   }
   }
  ],
- "at": 1798839473008
+ "at": 1798839482255
 }
