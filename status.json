@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53208004735,
+   "run_number": 2039,
+   "head_branch": "team/interface",
+   "head_sha": "98da772b2165e90e1ab5aae11dcc722b45f8c2dd",
+   "display_title": "Andenken zählen, HUD zeichnet nur bei Bedarf",
+   "created_at": "2027-01-01T22:16:25Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53208001255,
+   "run_number": 2038,
+   "head_branch": "team/interface",
+   "head_sha": "98da772b2165e90e1ab5aae11dcc722b45f8c2dd",
+   "display_title": "Andenken zählen, HUD zeichnet nur bei Bedarf",
+   "created_at": "2027-01-01T22:16:23Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53207995999,
+   "run_number": 2037,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ed89053cf9ae85511cd59d56034dc2b0ff7c765f",
+   "display_title": "Merge pull request #541 from kenjiicefn/team/spielsystem",
+   "created_at": "2027-01-01T22:16:20Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53207751473,
    "run_number": 2036,
    "head_branch": "team/spielsystem",
@@ -795,73 +837,7 @@
     "expires_at": "2027-01-31T21:17:55Z",
     "created_at": "2027-01-01T21:18:02Z"
    }
-  },
-  {
-   "id": 53200760169,
-   "run_number": 2015,
-   "head_branch": "team/stadt",
-   "head_sha": "302516a5830134d4160a27235a61cdbb2d4dfb76",
-   "display_title": "Dart, Flipper und Billard lassen sich spielen",
-   "created_at": "2027-01-01T21:15:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.610",
-   "combined": true,
-   "file": {
-    "id": 18426156002,
-    "size_in_bytes": 241032576,
-    "expires_at": "2027-01-31T21:16:40Z",
-    "created_at": "2027-01-01T21:16:50Z"
-   }
-  },
-  {
-   "id": 53200760169,
-   "run_number": 2015,
-   "head_branch": "team/stadt",
-   "head_sha": "302516a5830134d4160a27235a61cdbb2d4dfb76",
-   "display_title": "Dart, Flipper und Billard lassen sich spielen",
-   "created_at": "2027-01-01T21:15:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.610",
-   "combined": false,
-   "file": {
-    "id": 18425457876,
-    "size_in_bytes": 241032127,
-    "expires_at": "2027-01-31T21:16:43Z",
-    "created_at": "2027-01-01T21:16:53Z"
-   }
-  },
-  {
-   "id": 53200754905,
-   "run_number": 2014,
-   "head_branch": "team/stadt",
-   "head_sha": "302516a5830134d4160a27235a61cdbb2d4dfb76",
-   "display_title": "Dart, Flipper und Billard lassen sich spielen",
-   "created_at": "2027-01-01T21:15:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.609",
-   "combined": true,
-   "file": {
-    "id": 18425908706,
-    "size_in_bytes": 241032571,
-    "expires_at": "2027-01-31T21:16:46Z",
-    "created_at": "2027-01-01T21:16:55Z"
-   }
   }
  ],
- "at": 1798841767463
+ "at": 1798841797377
 }
