@@ -47,12 +47,20 @@
    "head_sha": "1e041259dc0ebb490ac769cc742aef569c1f21f9",
    "display_title": "Katze Espresso und eine Miete, die mitwächst",
    "created_at": "2027-01-01T22:27:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.639",
+   "combined": true,
+   "file": {
+    "id": 18428039398,
+    "size_in_bytes": 241776088,
+    "expires_at": "2027-01-31T22:28:46Z",
+    "created_at": "2027-01-01T22:28:56Z"
+   }
   },
   {
    "id": 53209298462,
@@ -839,5 +847,5 @@
    }
   }
  ],
- "at": 1798842460152
+ "at": 1798842551729
 }
