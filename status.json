@@ -33,7 +33,7 @@
    "head_sha": "3835201dbe163dfc550bbba84ead1074dd188469",
    "display_title": "Bewerbungen zeigen Eigenart und Vorgeschichte",
    "created_at": "2027-01-01T07:21:01Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -793,51 +793,7 @@
     "expires_at": "2027-01-31T06:58:02Z",
     "created_at": "2027-01-01T06:58:12Z"
    }
-  },
-  {
-   "id": 53103618751,
-   "run_number": 1800,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "78d40119c9a686d6593aca5ad44dfe38baae223d",
-   "display_title": "Merge pull request #462 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T06:56:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.395",
-   "combined": true,
-   "file": {
-    "id": 18387760382,
-    "size_in_bytes": 213485935,
-    "expires_at": "2027-01-31T06:58:01Z",
-    "created_at": "2027-01-01T06:58:11Z"
-   }
-  },
-  {
-   "id": 53103618751,
-   "run_number": 1800,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "78d40119c9a686d6593aca5ad44dfe38baae223d",
-   "display_title": "Merge pull request #462 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T06:56:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.395",
-   "combined": false,
-   "file": {
-    "id": 18386887788,
-    "size_in_bytes": 213485448,
-    "expires_at": "2027-01-31T06:57:21Z",
-    "created_at": "2027-01-01T06:57:31Z"
-   }
   }
  ],
- "at": 1798788064654
+ "at": 1798788073009
 }
