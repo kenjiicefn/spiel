@@ -33,12 +33,42 @@
    "head_sha": "2dc25eca090183cb7b3c74c6522978505fe7094f",
    "display_title": "Marktbesucher mit eigenen Wegen, Tütendruck ohne Naht",
    "created_at": "2027-01-01T08:14:57Z",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.451",
+   "combined": true,
+   "file": {
+    "id": 18390930779,
+    "size_in_bytes": 215028990,
+    "expires_at": "2027-01-31T08:16:11Z",
+    "created_at": "2027-01-01T08:16:18Z"
+   }
+  },
+  {
+   "id": 53111733358,
+   "run_number": 1856,
+   "head_branch": "team/kern",
+   "head_sha": "2dc25eca090183cb7b3c74c6522978505fe7094f",
+   "display_title": "Marktbesucher mit eigenen Wegen, Tütendruck ohne Naht",
+   "created_at": "2027-01-01T08:14:57Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.451",
+   "combined": false,
+   "file": {
+    "id": 18391220248,
+    "size_in_bytes": 215028543,
+    "expires_at": "2027-01-31T08:15:49Z",
+    "created_at": "2027-01-01T08:15:58Z"
+   }
   },
   {
    "id": 53111729885,
@@ -61,12 +91,42 @@
    "head_sha": "efb7dd191d84d5c5fcd04212496a2862d8353523",
    "display_title": "Merge pull request #480 from kenjiicefn/team/produkte",
    "created_at": "2027-01-01T08:14:52Z",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.449",
+   "combined": true,
+   "file": {
+    "id": 18390187481,
+    "size_in_bytes": 215028990,
+    "expires_at": "2027-01-31T08:16:16Z",
+    "created_at": "2027-01-01T08:16:24Z"
+   }
+  },
+  {
+   "id": 53111725265,
+   "run_number": 1854,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "efb7dd191d84d5c5fcd04212496a2862d8353523",
+   "display_title": "Merge pull request #480 from kenjiicefn/team/produkte",
+   "created_at": "2027-01-01T08:14:52Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.449",
+   "combined": false,
+   "file": {
+    "id": 18390771564,
+    "size_in_bytes": 215028706,
+    "expires_at": "2027-01-31T08:15:45Z",
+    "created_at": "2027-01-01T08:15:54Z"
+   }
   },
   {
    "id": 53111423558,
@@ -839,5 +899,5 @@
    }
   }
  ],
- "at": 1798791307571
+ "at": 1798791390525
 }
