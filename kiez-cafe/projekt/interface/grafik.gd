@@ -4,6 +4,13 @@ static func select(u,value,key):
 	u.g.preference(value,key)
 	u.refresh()
 
+static func choose(u,level):
+	u.g.options.set_value("game","graphics_auto",level<0)
+	if level>=0: u.g.preference(level,"graphics")
+	else: u.g.apply_options()
+	u.g.options.save("user://settings.cfg")
+	u.refresh()
+
 static func show(u):
 	var g=u.g
 	var profiles=g.Graphics
@@ -11,10 +18,12 @@ static func show(u):
 	var limit=profiles.limit(g.options)
 	var dark="20473e"
 	u.box(581,58,804,690,"0c2723f5",26)
-	u.txt("B I L D   /   L E I S T U N G",624,101,650,44,19,u.GOLD)
-	u.txt("Grafikprofil",624,170,600,65,41,u.PAPER)
+	var auto=profiles.automatic(g.options)
+	u.txt("Grafikprofil",624,101,600,65,41,u.PAPER)
+	u.txt("Das Spiel misst die Bildrate und wählt selbst. Gerade läuft %s."%u.tr(profiles.NAMES[i]) if auto else "Fest eingestellt. Automatisch passt das Profil an deinen Rechner an.",624,172,718,60,18,u.MINT,0,true)
+	u.btn("Automatisch",624,253,170,49,choose.bind(u,-1),u.GOLD if auto else dark,18)
 	for j in 4:
-		u.btn(profiles.NAMES[j],624+182*j,253,172,49,select.bind(u,j,"graphics"),u.GOLD if i==j else dark,18)
+		u.btn(profiles.NAMES[j],804+136*j,253,128,49,choose.bind(u,j),u.GOLD if i==j and !auto else dark,18)
 	u.box(624,324,718,114,"173a32",12)
 	var data=[["3D-Auflösung","%d %%"%roundi(profiles.SCALE[i]*100)],["Kantenglättung",["Aus","Aus","2× MSAA","4× MSAA"][i]],["Sonnenschatten","Aus" if i==0 else "%d m"%profiles.RANGE[i]]]
 	for j in 3:
@@ -31,8 +40,7 @@ static func bindings(u):
 	var c=u.g.controls
 	var dark="20473e"
 	u.box(581,58,804,690,"0c2723f5",26)
-	u.txt("S T E U E R U N G",624,96,660,38,19,u.GOLD)
-	u.txt("Tastatur",624,145,420,58,38,u.PAPER)
+	u.txt("Tastatur",624,140,420,58,38,u.PAPER)
 	u.btn("Zurücksetzen",1125,150,217,46,c.reset.bind(u.g),dark,18)
 	for i in 6:
 		var x=624+(i%2)*367
