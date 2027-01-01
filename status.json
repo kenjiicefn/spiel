@@ -33,12 +33,42 @@
    "head_sha": "f865ababfd414445a4b375039aaee0847a7d849f",
    "display_title": "Seiten für Anliegen und andere Städte mit Deutschlandkarte",
    "created_at": "2027-01-01T21:39:32Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.622",
+   "combined": true,
+   "file": {
+    "id": 18426483764,
+    "size_in_bytes": 241266319,
+    "expires_at": "2027-01-31T21:40:59Z",
+    "created_at": "2027-01-01T21:41:09Z"
+   }
+  },
+  {
+   "id": 53203655973,
+   "run_number": 2027,
+   "head_branch": "team/interface",
+   "head_sha": "f865ababfd414445a4b375039aaee0847a7d849f",
+   "display_title": "Seiten für Anliegen und andere Städte mit Deutschlandkarte",
+   "created_at": "2027-01-01T21:39:32Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.622",
+   "combined": false,
+   "file": {
+    "id": 18426413834,
+    "size_in_bytes": 241265877,
+    "expires_at": "2027-01-31T21:40:37Z",
+    "created_at": "2027-01-01T21:40:48Z"
+   }
   },
   {
    "id": 53203650925,
@@ -61,12 +91,42 @@
    "head_sha": "783f41ea6484025244785a73d04ea7b8fd485fbd",
    "display_title": "Merge pull request #537 from kenjiicefn/team/spielsystem",
    "created_at": "2027-01-01T21:39:25Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.620",
+   "combined": true,
+   "file": {
+    "id": 18427690639,
+    "size_in_bytes": 241266320,
+    "expires_at": "2027-01-31T21:41:00Z",
+    "created_at": "2027-01-01T21:41:11Z"
+   }
+  },
+  {
+   "id": 53203643427,
+   "run_number": 2025,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "783f41ea6484025244785a73d04ea7b8fd485fbd",
+   "display_title": "Merge pull request #537 from kenjiicefn/team/spielsystem",
+   "created_at": "2027-01-01T21:39:25Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.620",
+   "combined": false,
+   "file": {
+    "id": 18427031773,
+    "size_in_bytes": 241062068,
+    "expires_at": "2027-01-31T21:40:31Z",
+    "created_at": "2027-01-01T21:40:40Z"
+   }
   },
   {
    "id": 53203457885,
@@ -771,29 +831,7 @@
     "expires_at": "2027-01-31T18:14:28Z",
     "created_at": "2027-01-01T18:14:38Z"
    }
-  },
-  {
-   "id": 53178774870,
-   "run_number": 2005,
-   "head_branch": "team/interface",
-   "head_sha": "27f4e6c83a9cee0b2b4edf67e3c1896ea123c505",
-   "display_title": "Zockerecke und große Anschaffungen kaufen",
-   "created_at": "2027-01-01T18:13:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.600",
-   "combined": true,
-   "file": {
-    "id": 18416937825,
-    "size_in_bytes": 240420103,
-    "expires_at": "2027-01-31T18:14:59Z",
-    "created_at": "2027-01-01T18:15:09Z"
-   }
   }
  ],
- "at": 1798839597244
+ "at": 1798839682750
 }
