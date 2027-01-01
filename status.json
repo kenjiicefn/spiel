@@ -47,12 +47,20 @@
    "head_sha": "61babaf835022c9ef3993c9f0b13e9abd06a2870",
    "display_title": "Blumenladen mit echten Ranken, Kerzen im Gewölbe, Eistafel im Park",
    "created_at": "2027-01-01T10:03:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.492",
+   "combined": true,
+   "file": {
+    "id": 18394649988,
+    "size_in_bytes": 228513457,
+    "expires_at": "2027-01-31T10:04:44Z",
+    "created_at": "2027-01-01T10:04:54Z"
+   }
   },
   {
    "id": 53122174489,
@@ -757,51 +765,7 @@
     "expires_at": "2027-01-31T09:07:33Z",
     "created_at": "2027-01-01T09:07:43Z"
    }
-  },
-  {
-   "id": 53116835898,
-   "run_number": 1877,
-   "head_branch": "team/stadt",
-   "head_sha": "eae62a9becf61d7ba6ac1e260320f706f37a8865",
-   "display_title": "Girlande mit Jahreszeiten, hellere Tannen, Obsthof",
-   "created_at": "2027-01-01T09:04:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.472",
-   "combined": true,
-   "file": {
-    "id": 18392766003,
-    "size_in_bytes": 217794179,
-    "expires_at": "2027-01-31T09:05:27Z",
-    "created_at": "2027-01-01T09:05:34Z"
-   }
-  },
-  {
-   "id": 53116835898,
-   "run_number": 1877,
-   "head_branch": "team/stadt",
-   "head_sha": "eae62a9becf61d7ba6ac1e260320f706f37a8865",
-   "display_title": "Girlande mit Jahreszeiten, hellere Tannen, Obsthof",
-   "created_at": "2027-01-01T09:04:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.472",
-   "combined": false,
-   "file": {
-    "id": 18392093787,
-    "size_in_bytes": 217793734,
-    "expires_at": "2027-01-31T09:05:08Z",
-    "created_at": "2027-01-01T09:05:15Z"
-   }
   }
  ],
- "at": 1798797826939
+ "at": 1798797907001
 }
