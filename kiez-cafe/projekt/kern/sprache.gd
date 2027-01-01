@@ -18,6 +18,24 @@ var longest=1
 # Only filled by the tests: texts that still contain unknown words.
 static var gaps=null
 
+# "7140 € fehlen" reads as "7.140 € fehlen".
+static var amount=RegEx.create_from_string("(?<![\\d.,])\\d{4,}(?= €)")
+static func euros(text):
+	text=str(text)
+	if !("€" in text): return text
+	var hits=amount.search_all(text)
+	hits.reverse()
+	for hit in hits: text=text.left(hit.get_start())+grouped(hit.get_string().to_int())+text.substr(hit.get_end())
+	return text
+
+static func grouped(value):
+	var text=str(absi(int(value)))
+	var out=""
+	while text.length()>3:
+		out="."+text.right(3)+out
+		text=text.left(-3)
+	return ("−" if value<0 else "")+text+out
+
 static func current():
 	return "en" if active else "de"
 
@@ -95,7 +113,7 @@ func pattern(german,english):
 		while end<german.length() and german[end] in "+-0123456789.": end+=1
 		if end>=german.length(): return
 		if german[end] in "ds": 
-			expression+="(.+?)" if german[end]=="s" else "([+\\-−]?\\d+)"
+			expression+="(.+?)" if german[end]=="s" else "([+\\-−]?(?:\\d{1,3}(?:\\.\\d{3})+|\\d+))"
 			kinds.append(german[end])
 		elif german[end]=="f":
 			expression+="([+\\-−]?\\d+(?:[.,]\\d+)?)"
@@ -143,6 +161,7 @@ func convert_text(text,depth=0):
 		for i in p[3].size():
 			var value=hit.get_string(i+1)
 			if p[3][i]=="s": value=convert_text(value,depth+1)
+			elif p[3][i]=="d": value=value.replace(".",",")
 			result=put(result,value)
 		return result.replace("\u0001","%")
 	for mark in SPLIT:
