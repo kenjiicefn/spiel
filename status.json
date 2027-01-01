@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53071466966,
+   "run_number": 1768,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "265112b0a9473dcd8707983e23f62f03c3ae0d1c",
+   "display_title": "Merge pull request #452 from kenjiicefn/team/ausbau",
+   "created_at": "2027-01-01T01:47:59Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 53071437820,
+   "run_number": 1767,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "81840ff3b6d1416bfe5d1c185219e0328de2c38e",
+   "display_title": "Merge pull request #451 from kenjiicefn/team/laden",
+   "created_at": "2027-01-01T01:47:42Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53070993567,
    "run_number": 1766,
    "head_branch": "team/interface",
@@ -691,95 +719,7 @@
     "expires_at": "2027-01-30T13:49:07Z",
     "created_at": "2026-12-31T13:49:16Z"
    }
-  },
-  {
-   "id": 52975980828,
-   "run_number": 1746,
-   "head_branch": "team/interface",
-   "head_sha": "2bc8ef7f079acfaebed9158784525b83586d9db2",
-   "display_title": "Dienstplan mit Porträts, Motivation und Arbeitszeit",
-   "created_at": "2026-12-31T13:48:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.341",
-   "combined": true,
-   "file": {
-    "id": 18334642415,
-    "size_in_bytes": 198365001,
-    "expires_at": "2027-01-30T13:49:32Z",
-    "created_at": "2026-12-31T13:49:42Z"
-   }
-  },
-  {
-   "id": 52975976914,
-   "run_number": 1745,
-   "head_branch": "team/kern",
-   "head_sha": "d3e349598f3cfceb77198a86b35f4bf324f5dac4",
-   "display_title": "Englische Texte für den Dienstplan",
-   "created_at": "2026-12-31T13:48:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.340",
-   "combined": true,
-   "file": {
-    "id": 18334058915,
-    "size_in_bytes": 198364961,
-    "expires_at": "2027-01-30T13:49:39Z",
-    "created_at": "2026-12-31T13:49:48Z"
-   }
-  },
-  {
-   "id": 52975976914,
-   "run_number": 1745,
-   "head_branch": "team/kern",
-   "head_sha": "d3e349598f3cfceb77198a86b35f4bf324f5dac4",
-   "display_title": "Englische Texte für den Dienstplan",
-   "created_at": "2026-12-31T13:48:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.340",
-   "combined": false,
-   "file": {
-    "id": 18333329331,
-    "size_in_bytes": 198364793,
-    "expires_at": "2027-01-30T13:48:55Z",
-    "created_at": "2026-12-31T13:49:01Z"
-   }
-  },
-  {
-   "id": 52975970468,
-   "run_number": 1744,
-   "head_branch": "team/kern",
-   "head_sha": "d3e349598f3cfceb77198a86b35f4bf324f5dac4",
-   "display_title": "Englische Texte für den Dienstplan",
-   "created_at": "2026-12-31T13:48:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.339",
-   "combined": true,
-   "file": {
-    "id": 18333134020,
-    "size_in_bytes": 198364960,
-    "expires_at": "2027-01-30T13:49:19Z",
-    "created_at": "2026-12-31T13:49:25Z"
-   }
   }
  ],
- "at": 1798767988289
+ "at": 1798768090283
 }
