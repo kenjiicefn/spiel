@@ -35,8 +35,12 @@ def grid(name,rows,n,point,colours,shade,closed=False,uv=False):
         f.material_index=shade(f.index//n,f.index%n)
     if uv:
         layer=mesh.uv_layers.new()
-        for loop in mesh.loops:
-            layer.data[loop.index].uv=coords[loop.vertex_index]
+        for f in mesh.polygons:
+            # The label reads the right way round on the back as well.
+            back=f.index<(rows-1)*n and n//4<=f.index%n<3*n//4
+            for i in f.loop_indices:
+                x,y=coords[mesh.loops[i].vertex_index]
+                layer.data[i].uv=(1-x if back else x,y)
 
 def fruit(x,y,z,r,c):
     b.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=r*.001,location=v(x,y,z))
