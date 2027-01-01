@@ -1,7 +1,7 @@
 extends SceneTree
 # Presses random enabled buttons on every page while days pass. Any script error
 # is printed by the engine, broken state values stop the run here.
-const PAGES=["desk","buy","team","finance","recipes","expand","board","projects","atelier","layout","decor","journal","phone","ereignis","erfolge","abgaben","hausrezept","karriere","stamm","winter","wartung","schichten","leitung","machines","estate","bath","production","moebel","viertel","security","technik","teamroom","rechte","baking","depot","coffee","oven","pay","terminal","table_menu","marktkorb","finden","handbook","stellplan","desktop","","pause","options","figur"]
+const PAGES=["kaffee","netz","richtung","eigenschaften","market","desk","buy","team","finance","recipes","expand","board","projects","atelier","layout","decor","journal","phone","ereignis","erfolge","abgaben","hausrezept","karriere","stamm","winter","wartung","schichten","leitung","machines","estate","bath","production","moebel","viertel","security","technik","teamroom","rechte","baking","depot","coffee","oven","pay","terminal","table_menu","marktkorb","finden","handbook","stellplan","desktop","","pause","options","figur"]
 const SKIP=["Hauptmenü","Beenden","Löschen","Spiel beenden","Vollbild","Speichern & Hauptmenü","Zum Hauptmenü"]
 func _initialize(): run.call_deferred()
 func run():

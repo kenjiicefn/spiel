@@ -60,7 +60,8 @@ func update(g,dt,volume):
 	splash(g,volume)
 
 func splash(g,volume):
-	var near=g.playing and volume>.01 and g.cam.position.y<6. and g.cam.position.distance_to(FOUNTAIN)<17.
+	# The frozen fountain is silent.
+	var near=g.playing and (floori((g.state.get("day",1)-1)/7.)%4!=3) and volume>.01 and g.cam.position.y<6. and g.cam.position.distance_to(FOUNTAIN)<17.
 	if water==null:
 		if !near: return
 		water=AudioStreamPlayer3D.new()
