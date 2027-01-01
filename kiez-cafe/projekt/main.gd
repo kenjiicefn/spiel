@@ -1639,6 +1639,9 @@ func role_for_order(i):
 	if i>=1600 and i<1640: return 2 if i>=1620 else 4
 	# Answers to the regulars may cost money.
 	if i>=1640 and i<1664: return 1
+	# The team opens up to whoever looks after it, other cities are an investment.
+	if i>=1676 and i<1680: return 2
+	if i>=70000 and i<70060: return 4
 	# Flowers, books, records and films from next door.
 	if i>=1664 and i<1676: return 1
 	# Home: going to bed ends the day for all, buying needs the purse, tasks are for everybody.
