@@ -773,29 +773,7 @@
     "expires_at": "2027-01-31T10:04:14Z",
     "created_at": "2027-01-01T10:04:23Z"
    }
-  },
-  {
-   "id": 53123021860,
-   "run_number": 1897,
-   "head_branch": "team/stadt",
-   "head_sha": "61babaf835022c9ef3993c9f0b13e9abd06a2870",
-   "display_title": "Blumenladen mit echten Ranken, Kerzen im Gewölbe, Eistafel im Park",
-   "created_at": "2027-01-01T10:03:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.492",
-   "combined": true,
-   "file": {
-    "id": 18394649988,
-    "size_in_bytes": 228513457,
-    "expires_at": "2027-01-31T10:04:44Z",
-    "created_at": "2027-01-01T10:04:54Z"
-   }
   }
  ],
- "at": 1798801643213
+ "at": 1798803769581
 }
