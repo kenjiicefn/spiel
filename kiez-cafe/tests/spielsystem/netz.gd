@@ -156,6 +156,16 @@ func run():
 	for p in s.net.claims: assert(!s.net.places[p].kind and N.price_of(s,p)>N.PLACES[p][2])
 	s.net.claims=[]
 	s.day-=200
+	# A partner who moves in ends the claim of the other chain.
+	var saved=s.net.places[5]
+	s.net.places[5]=N.empty()
+	s.net.claims=[5]
+	s.network|=32
+	for place in s.net.places: if place.kind==1: place.rep=90
+	var free=range(6).filter(func(k): return !s.net.places.any(func(place): return place.partner==k))[0]
+	s.minute=600.
+	assert("startet" in g.biz.action(s,O+120+5*20+free,1) and !N.claimed(s,5))
+	s.net.places[5]=saved
 	assert(N.league(s).size()>=4 and N.league(s).filter(func(row): return row[2]).size()==1)
 	assert("Koralle" in g.biz.action(s,O+256,1) and s.net.look==3)
 	# Squeezed for long enough a partner leaves and the brand suffers.

@@ -139,5 +139,21 @@ func run():
 	s.event_next=30
 	E.morning(s)
 	assert(s.event.is_empty())
+	# Branch events need the right shop and change its reputation.
+	for p in 6: s.net.places[p]=E.District.Net.empty()
+	for id in E.BRANCH: assert(!E.suits(s,id))
+	s.net.places[3]=E.District.Net.open_place(s,1)
+	assert(E.suits(s,18) and E.suits(s,19) and !E.suits(s,16))
+	for k in 3:
+		s.event={}
+		s.money=900
+		s.net.places[3].rep=50
+		E.announce(s,18,s.day)
+		E.choose(g,s,k,1)
+		var before=s.money
+		s.minute=601.
+		E.step(g,s)
+		assert(s.net.places[3].rep==50+E.BRANCH[18][1][k][0] and s.event.stage==2)
+		assert(s.money==before+E.money(s,E.BRANCH[18][1][k][1]))
 	print("EREIGNISSE OK")
 	quit()

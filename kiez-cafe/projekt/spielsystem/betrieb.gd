@@ -2,6 +2,7 @@ extends RefCounted
 const Workshop=preload("res://spielsystem/werkstatt.gd")
 const District=preload("res://spielsystem/viertel.gd")
 const Tours=preload("res://spielsystem/touren.gd")
+const Local=preload("res://spielsystem/nachbarn.gd")
 const Coffee=preload("res://spielsystem/kaffee.gd")
 const Ausbau=preload("res://ausbau/ausbau.gd")
 const Goal=preload("res://spielsystem/schichtziel.gd")
@@ -189,7 +190,7 @@ func income(s, w):
 	return game.get_ref().PRICE[w]+M.Recipe.surcharge(s,w)+int(M.has_site(s,0) and w in [2,3,4,5,6,7,8,9,14,15])+int(w>=8 and s.projects[4])+(mini(1,floori(s.special_sales[w-4]/10.)) if w>=4 else 0)+int(w<2 and s.permits[5])+int(s.tips)+s.pricing+M.Concept.price(s,w)
 # Once per guest, on top of the bill.
 static func tip(s):
-	return M.Concept.tip(s,1+2*int(s.level)+3*int(s.terrace)+2*int(s.projects[1])+2*int(M.has_site(s,5))+floori(s.mastery/5.))
+	return M.Concept.tip(s,1+Local.tip(s)+2*int(s.level)+3*int(s.terrace)+2*int(s.projects[1])+2*int(M.has_site(s,5))+floori(s.mastery/5.))
 func interval(s):
 	return [2.4, 4.0, 7.0][s.pricing]
 func guest_card(s,index):
@@ -438,6 +439,7 @@ func needs_help(s):
 
 func action(s, i, actor = 1):
 	if i in [Coffee.ORDER+70,Coffee.ORDER+71]: return Service.batch(self,s,i-Coffee.ORDER-70,4)
+	if i>=Local.ORDER and i<Local.ORDER+9: return Local.action(game.get_ref(),s,i)
 	if i>=M.Stories.ORDER and i<M.Stories.ORDER+24: return M.Stories.action(game.get_ref(),s,i)
 	if i>=M.Concept.ORDER and i<M.Concept.ORDER+40: return M.Concept.action(game.get_ref(),s,i)
 	if i>=Tours.Net.ORDER and i<Tours.Net.ORDER+260: return Tours.Net.action(game.get_ref(),s,i)

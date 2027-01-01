@@ -36,7 +36,8 @@ func run():
 	T.step(g,s)
 	assert(s.money==money-T.FUEL+T.TOURS[0][4])
 	# Each tour is worth more than its ingredients cost in the shop.
-	for k in 3:
+	for k in T.TOURS.size():
+		if k==T.SUPPLY: continue
 		var cost=0.
 		for j in 4: cost+=T.TOURS[k][3][j]*[.56,1.17,.6,1.1][j]
 		assert(T.TOURS[k][4]>cost+T.FUEL,str(k))
