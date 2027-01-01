@@ -915,7 +915,7 @@ func _process(dt):
 		save()
 	timer -= dt
 	note.visible = timer > 0
-	note.text = controls.named(tr(msg))
+	note.text = controls.named(tr(Sprache.euros(msg)))
 	hud.visible = playing and page == ""
 	hint.hide()
 	if host and playing: Hygiene.update(self)
