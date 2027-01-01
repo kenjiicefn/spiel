@@ -44,7 +44,7 @@ func run():
 			var items=[]
 			items.resize(8)
 			items.fill(full*3)
-			g.state.home={"at":h,"owned":31,"items":items,"extra":32767*full,"done":0,"form":70,"bed":false,"story":3}
+			g.state.home={"at":h,"owned":31,"items":items,"extra":33554431*full,"done":0,"form":70,"bed":false,"story":3}
 			g.state.minute=1200.
 			g.state.open=false
 			g.home.enter_home()

@@ -10,8 +10,22 @@ const DOOR=8
 const MESS=9
 const NEWS=10
 const TIN=11
-const EXTRA=12
+const EXTRA=20
 const LETTER=15
+const GAME=16
+const Corner=preload("res://stadt/zockerecke.gd")
+const Arcade=preload("res://stadt/kiezkurier.gd")
+# Ground the gaming corner needs: middle x, z, width and depth for desk, computer, chair and truss.
+const DESKS=[[-.06,.37,1.15,.7],[-.06,.37,1.15,.7],[0.,.4,1.84,.78],[0.,.43,2.1,.86]]
+# How far in front of a wide piece its sign stands.
+const AHEAD={"Sportwagen":2.2,"Billardtisch":.9,"Modellbahn":.9}
+var corner
+var arcade
+var ray
+var sitting=false
+var seat=0.
+var nudge=0.
+var moving=[]
 # Three moves for each evening task. The marker runs over the bar, a press inside
 # the golden field is a good one. Whoever lets it run through still gets the task done.
 const MOVES=[["Schneiden","Umrühren","Anrichten"],["Wasser aufdrehen","Temperatur treffen","Abtrocknen"],["Kleidung","Kartons","Abwasch"],["Sortieren","Aufhängen","Zusammenlegen"],["Hinsetzen","Durchatmen","Abschalten"],["Öffnen","Prüfen","Abheften"]]
@@ -40,7 +54,7 @@ func story(): return Home.data(g.state).story if g.playing else 3
 # The day stands still until the shop is bought, and in the morning until you leave.
 func paused():
 	return story()<3 or sleeping or (inside() and g.state.minute<=481. and !g.online)
-func still(): return wake>=0. or sleeping
+func still(): return wake>=0. or sleeping or sitting
 
 func visit():
 	if g.lesson.active or g.build.active: g.message("Erst fertig werden")
@@ -98,6 +112,11 @@ func close():
 	shown=""
 	goals=[]
 	bulb=[]
+	moving=[]
+	sitting=false
+	corner=null
+	arcade=null
+	ray=null
 
 func piece(name,x,y,z,turn):
 	var part=MeshInstance3D.new()
@@ -114,7 +133,7 @@ func piece(name,x,y,z,turn):
 # Everything that changes the furniture of the room.
 func key():
 	var h=Home.data(g.state)
-	return str([h.at,h.items,h.extra,h.done&~16,h.story,Home.Post.open(g.state)])
+	return str([h.at,h.items,h.extra,h.done&~16,h.story,Home.Post.open(g.state),Home.parts(g.state),Home.corner(g.state).tone,Home.corner(g.state).best>=Arcade.TABLE[0][1]])
 
 func goal(id,x,z,height,text,order=-1): goals.append([id,x,z,height,text,order])
 
@@ -176,13 +195,16 @@ func furnish():
 	for k in 8:
 		var e=plan.slots[k]
 		parts.append(piece(Home.MODELS[k]+str(Home.grade(s,k)),e[0],.0,e[1],e[2]))
-	for k in 3:
-		if !Home.has_extra(s,at*3+k): continue
+	moving=[]
+	var own=Home.extras_of(at)
+	for k in own.size():
+		if !Home.has_extra(s,own[k]): continue
 		var e=plan.extras[k]
-		parts.append(piece(Home.ART[at*3+k],e[0],e[1],e[2],e[3]))
+		parts.append(piece(Home.ART[own[k]],e[0],e[1],e[2],e[3]))
+		dress(parts[-1],Home.ART[own[k]])
 		plan.solid.append_array(plan.foot[k])
-		var ahead=Vector2(sin(e[3]),cos(e[3]))*.5
-		if home.story>2: goal(EXTRA+k,e[0]+ahead.x,e[2]+ahead.y,1.5,Home.EXTRAS[at*3+k][0],44)
+		var ahead=Vector2(sin(e[3]),cos(e[3]))*AHEAD.get(Home.ART[own[k]],.5)
+		if home.story>2: goal(EXTRA+k,e[0]+ahead.x,e[2]+ahead.y,1.5,Home.EXTRAS[own[k]][0],44)
 	if !Home.did(s,2):
 		for k in 3: parts.append(piece(["Kleiderhaufen","Pizzastapel","Abwasch"][k],plan.mess[k][0],plan.mess[k][1],plan.mess[k][2],plan.mess[k][3]))
 	if home.story<3:
@@ -207,6 +229,7 @@ func furnish():
 		var mat=by_door()
 		parts.append(piece("Brief",mat.x,.0,mat.y,0.))
 		goal(LETTER,mat.x,mat.y,.75,"Brief lesen")
+	set_corner()
 	goal(DOOR,plan.out[0],plan.out[1],1.6,"Hinausgehen")
 	for e in goals:
 		var mark=Tag.label(room,"",Vector3(e[1],e[3],e[2]),.05,"fff3d2")
@@ -214,6 +237,177 @@ func furnish():
 		mark.set_meta("moebel",true)
 		spots.append(mark)
 	for part in parts: part.set_meta("moebel",true)
+
+# What belongs to a big purchase: the lamp over the table, the train, the glowing floor.
+func dress(part,name):
+	var bits=[]
+	match name:
+		"Billardtisch": bits=[["Billardlampe",null]]
+		"Modellbahn":
+			for k in 3: bits.append(["Zug" if k==0 else "Waggon",null])
+		"DjPult": bits=[["DjPultL",0.],["Bodenrahmen",null],["Tanzboden",1.]]
+		"Sportwagen": moving.append([part,"turn"])
+	for k in bits.size():
+		var bit=MeshInstance3D.new()
+		bit.name=bits[k][0]
+		bit.mesh=load("res://stadt/wohnungen/%s.res"%bits[k][0])
+		bit.material_override=preload("res://kern/farbe.gd").coat(true)
+		bit.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		bit.layers=LAYER
+		part.add_child(bit)
+		if bits[k][1]!=null:
+			bit.material_override=Corner.glow("res://stadt/leuchten.gdshader",5)
+			bit.material_override.set_shader_parameter("tiles",bits[k][1])
+		if bits[k][0] in ["Bodenrahmen","Tanzboden"]: bit.position.z=2.25
+		if name=="Modellbahn": moving.append([bit,"train",.16*k])
+	if name=="DjPult":
+		var lamp=OmniLight3D.new()
+		part.add_child(lamp)
+		lamp.position=Vector3(0,.7,2.1)
+		lamp.omni_range=3.2
+		lamp.light_energy=.9
+		lamp.light_cull_mask=LAYER|1
+		moving.append([lamp,"disco"])
+
+# The little train on its track, see oval() in tests/stadt/anschaffungen.py.
+static func track(way):
+	var a=.39
+	var r=.47
+	var d=fposmod(way,4.*a+TAU*r)
+	if d<2.*a: return Transform3D(Basis(),Vector3(d-a,0,r))
+	d-=2.*a
+	if d<PI*r: return Transform3D(Basis(Vector3.UP,d/r),Vector3(a+r*sin(d/r),0,r*cos(d/r)))
+	d-=PI*r
+	if d<2.*a: return Transform3D(Basis(Vector3.UP,PI),Vector3(a-d,0,-r))
+	d=(d-2.*a)/r
+	return Transform3D(Basis(Vector3.UP,PI+d),Vector3(-a-r*sin(d),0,-r*cos(d)))
+
+func animate():
+	for e in moving:
+		if !is_instance_valid(e[0]): continue
+		match e[1]:
+			"turn": e[0].rotation.y=g.tick*.22
+			"train":
+				e[0].transform=track(g.tick*.34-e[2])
+				e[0].position.y=.782
+			"disco": e[0].light_color=Color.from_hsv(fmod(floorf(g.tick*2.)*.37,1.),.7,1.)
+
+# Desk, screen and lights on their place, with the game on the screen.
+func set_corner():
+	corner=null
+	arcade=null
+	ray=null
+	var s=g.state
+	var own=Home.parts(s)
+	if own.max()==0 or Home.data(s).story<3: return
+	var z=Home.corner(s)
+	corner=Corner.build(own,z.tone,z.best>=Arcade.TABLE[0][1])
+	corner.set_meta("moebel",true)
+	room.add_child(corner)
+	var e=plan.zock
+	corner.position=Vector3(e[0],0,e[1])
+	corner.rotation.y=e[2]
+	for part in corner.get_children(): part.layers=LAYER
+	var desk=maxi(own[1]-1,0)
+	var need=[]
+	if own[1]: need.append(DESKS[desk])
+	if own[0]: need.append([Corner.TOWER[desk],.33,.3,.55])
+	if own[2]: need.append([0.,1.02,.5,.5])
+	if own[4]>2: need.append([0.,.1,[1.98,2.36][own[4]-3],.25])
+	var along=Vector2(cos(e[2]),-sin(e[2])).round()
+	var ahead=Vector2(sin(e[2]),cos(e[2])).round()
+	for b in need:
+		var mid=Vector2(e[0],e[1])+along*b[0]+ahead*b[1]
+		var half=(along*b[2]+ahead*b[3]).abs()*.5
+		plan.solid.append([mid.x-half.x,mid.y-half.y,half.x*2.,half.y*2.])
+	if own[4]>1:
+		ray=OmniLight3D.new()
+		corner.add_child(ray)
+		ray.position=Vector3(0,1.5 if own[4]>2 else .9,.75)
+		ray.omni_range=3.4
+		ray.light_energy=[0.,0.,.7,1.,1.3][own[4]]
+		ray.light_cull_mask=LAYER|1
+		shine()
+	if own[1]:
+		arcade=Arcade.new()
+		arcade.set_meta("moebel",true)
+		room.add_child(arcade)
+		arcade.setup(desk,maxi(own[0]-1,0),z.best)
+		corner.get_meta("screen").set_shader_parameter("picture",arcade.get_texture())
+		if !own[0]: corner.get_meta("screen").set_shader_parameter("dark",1.)
+	var spot_at=Vector2(e[0],e[1])+ahead*.95
+	goal(GAME,spot_at.x,spot_at.y,1.55,"Zocken" if Home.can_play(s) else "Zockerecke ausbauen")
+
+# The light in the room follows the colour, in rainbow it wanders.
+func shine():
+	var tone=Corner.TONES[Home.corner(g.state).tone]
+	ray.light_color=Color(tone) if tone else Color.from_hsv(fmod(g.tick*.13,1.),.75,1.)
+
+# Straight from the menu into the chair.
+func to_corner():
+	if !inside() or arcade==null or !Home.can_play(g.state) or g.page!="": return
+	sit()
+
+func sit():
+	sitting=true
+	seat=0.
+	for mark in spots: mark.hide()
+	arcade.mode="title"
+	arcade.hint=g.controls.named(g.tr("E   ·   Losfahren")+"        "+g.tr("Esc   ·   Aufstehen"))
+	arcade.picture()
+	g.message("")
+
+func stand_up():
+	sitting=false
+	shown=""
+
+# Keys while the player sits in front of the screen, nothing else hears them.
+func pressed(e):
+	if !sitting: return false
+	if e is InputEventMouseButton:
+		if e.pressed and e.button_index==MOUSE_BUTTON_LEFT: fire()
+		return true
+	if !(e is InputEventKey): return false
+	if e.keycode in [KEY_F3,KEY_F11]: return false
+	if !e.pressed or e.echo: return true
+	var keys=g.controls.keys
+	# The cross of the gamepad arrives as Q and F, see kern/steuerung.gd.
+	var cross=e.device==g.controls.RELAYED
+	if e.keycode==KEY_ESCAPE: stand_up()
+	elif e.keycode in [keys[2],KEY_LEFT] or (cross and e.keycode==KEY_Q): arcade.steer(-1)
+	elif e.keycode in [keys[3],KEY_RIGHT] or (cross and e.keycode==KEY_F): arcade.steer(1)
+	elif e.keycode in [KEY_E,KEY_ENTER,keys[0],keys[5],KEY_UP]: fire()
+	return true
+
+func fire():
+	if arcade.mode=="run": arcade.hop()
+	elif seat>=1.: arcade.begin()
+
+func game(dt):
+	seat=minf(1.,seat+dt*1.9)
+	var was=arcade.mode
+	if g.controls.device>=0:
+		var tilt=Input.get_joy_axis(g.controls.device,JOY_AXIS_LEFT_X)
+		if absf(tilt)>.6 and absf(nudge)<=.6: arcade.steer(int(signf(tilt)))
+		nudge=tilt
+	arcade.play(dt)
+	for key in arcade.heard: g.sound.play(key,.3)
+	arcade.heard.clear()
+	if was=="run" and arcade.mode=="over":
+		arcade.best=maxi(arcade.best,arcade.score)
+		arcade.picture()
+		g.send(Home.ORDER+Home.ROUND+int(arcade.score/10))
+		if !sitting: return
+	for part in corner.get_children():
+		if str(part.name).begins_with("Stuhl"): part.visible=seat<.45
+	# The eyes settle so that the picture fills most of the view.
+	var area=Corner.AREA[Home.part(g.state,1)-1]
+	var high=tan(deg_to_rad(g.cam.fov*.5))
+	var wide=high*g.get_viewport().get_visible_rect().size.aspect()
+	var away=maxf(area[3]/(1.24*high),area[2]/(1.72*wide))
+	var to=corner.global_transform*Transform3D(Basis(),Vector3(area[0]+area[2]*.5,area[1]-area[3]*.5+.02,.28+away))
+	var t=smoothstep(0.,1.,seat)
+	g.cam.global_transform=g.cam.global_transform.interpolate_with(to,t)
 
 # A free place on the floor close to the door.
 func by_door():
@@ -236,6 +430,7 @@ func plates():
 		if id==DOOR: on=story() in [1,2]
 		if id<BED and !Home.evening(s): on=false
 		if id==MESS and !Home.evening(s): on=false
+		if id==GAME: on=Home.evening(s) and Home.corner(s).rounds==0
 		spots[i].visible=on and g.page=="" and !still() and busy<0
 		if on: write(spots[i],g.tr(goals[i][4])+("   +%d"%Home.worth(s,goals[i][5]-40) if goals[i][5]>=40 and goals[i][5]<46 else ""))
 
@@ -252,6 +447,11 @@ func use():
 		DESK: g.menu("zuhause")
 		NEWS: g.menu("anzeige")
 		BED: sleep()
+		GAME:
+			if Home.can_play(g.state): sit()
+			else:
+				g.screens.set_meta("home_look","zock")
+				g.menu("zuhause")
 		LETTER:
 			g.set_meta("brief",-1)
 			g.menu("brief")
@@ -380,6 +580,7 @@ func update(dt):
 	if !g.playing:
 		wake=-1.
 		sleeping=false
+		sitting=false
 	if h<0:
 		if at>=0: close()
 		street(dt)
@@ -393,12 +594,17 @@ func update(dt):
 		enter_home()
 		h=number(g.pos)
 	if h!=at: open(h)
-	elif shown!=key(): furnish()
+	elif shown!=key() and !sitting: furnish()
 	look_out()
 	var here=g.pos-spot(h)
 	for mark in spots: mark.rotation.y=atan2(here.x-mark.position.x,here.y-mark.position.z)
 	if bulb and at==0: bulb[0].light_energy=bulb[0].get_meta("power")*(.72 if fmod(g.tick,7.3)<.09 or fmod(g.tick+.25,7.3)<.05 else 1.)
 	if wake>=0.: dream(dt)
+	animate()
+	if is_instance_valid(ray) and Home.corner(g.state).tone==5: shine()
+	if sitting:
+		game(dt)
+		return
 	aim=-1
 	plates()
 	if g.page!="" or g.build.active or still(): return
