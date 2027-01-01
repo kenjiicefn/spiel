@@ -6,7 +6,6 @@ import sys, os, json
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[os.path.join(HERE,"..","laden"),HERE]
 from einbau import *
 from bausatz import out
-SKY="cfe6ef/lamp"
 plan={}
 def begin(w,d,h): plan.clear(); plan.update(size=[w,d],height=h,block=[],seats=[],stand=[],staff=[],lead=[],spots=[],lamps=[],glass=[],way=[])
 def block(x,z,w,d): plan["block"].append([x-w/2,z-d/2,w,d])
@@ -36,16 +35,14 @@ def wall(side,tone,gaps=(),skirt="5a3a28/wood",dado=None):
             e=min(l/2,g[0]-g[2]/2); box((x+e)/2,.06,.012,e-x,.12,.024,skirt,.006)
             if dado: box((x+e)/2,.56,.01,e-x,.88,.02,dado,.004); box((x+e)/2,1.01,.018,e-x,.04,.036,skirt,.008)
             x=g[0]+g[2]/2
-def pane(side,x,y,w,h,tone,bars=2,cross=1,sky=SKY,view=None):
-    """Window in a gap with its view outside."""
+def pane(side,x,y,w,h,tone,bars=2,cross=1):
+    """Window in a gap. What lies outside comes from aussichten.py."""
     place,_=frame(side)
     with at(*place):
         for s in(-1,1): box(x+s*(w/2-.035),y+h/2,-.08,.07,h,.16,tone,.01); box(x,y+h/2+s*(h/2-.035),-.08,w,.07,.16,tone,.01)
         for i in range(1,bars): box(x-w/2+w*i/bars,y+h/2,-.08,.045,h,.07,tone,.008)
         for i in range(1,cross+1): box(x,y+h*i/(cross+1),-.08,w,.04,.07,tone,.008)
         box(x,y-.02,.05,w+.16,.045,.24,tone,.012)
-        box(x,y+h/2,-4.2,w*3.2+2,h*2.6+1,.05,sky,0)
-        if view: view(x,y,w,h)
 def boards(tone,wide=.19):
     w,d=plan["size"]; box(0,-.1,0,w+.4,.12,d+.4,"4a2f20/base",0)
     n=int(w/wide); q=w/n
@@ -62,13 +59,13 @@ def tiles(a,c,s=.6,mat="stone",rule=lambda i,j:(i+j)%2):
 def ceiling(tone,beams=0,c=W):
     w,d=plan["size"]; h=plan["height"]; box(0,h+.08,0,w+.4,.16,d+.4,tone,0)
     for i in range(beams): box(-w/2+w*(i+.5)/beams,h-.07,0,.13,.15,d,c,.014)
-def entrance(tone,metal=GOLD,lit="d9e9ec/lamp"):
-    """Double door in a 1.9 m gap of the front wall."""
+def entrance(tone,metal=GOLD,lit=None):
+    """Double door in a 1.9 m gap of the front wall, glazed or with a lit pane."""
     with at(*frame("front")[0]):
         for s in(-1,1):
             box(s*.95,1.2,-.06,.1,2.4,.24,tone,.014); box(s*.45,.25,-.08,.82,.42,.05,tone,.01)
             for k in(-1,1): box(s*.45+k*.39,1.17,-.08,.07,2.24,.06,tone,.01)
-            box(s*.45,2.27,-.08,.82,.09,.06,tone,.01); box(s*.45,1.34,-.1,.74,1.76,.01,lit,0)
+            box(s*.45,2.27,-.08,.82,.09,.06,tone,.01); lit and box(s*.45,1.34,-.1,.74,1.76,.01,lit,0)
             tube([(s*.13,.95,-.05),(s*.13,.98,.03),(s*.13,1.42,.03),(s*.13,1.45,-.05)],.013,metal,10)
         box(0,2.38,-.06,2.,.09,.24,tone,.014); box(0,.008,.55,1.7,.016,.9,"3b3a37/cloth",.006); box(0,.0165,.55,1.56,.002,.76,"6d6558/cloth",.001)
 
@@ -159,15 +156,9 @@ def staff(x,z): plan["staff"].append([x,z,0])
 def westend():
     """Family cafe: wallpaper, play corner, mixed chairs."""
     begin(11,9,3.2); boards("c99a63"); ceiling("f6efe0/plain",7,"d9b98a/wood")
-    def houses(x,y,w,h):
-        for i in range(5):
-            c=["d99a6a","e8d2a4","b8664a","9db0a0","d9b27c"][i]; X=x-w*1.1+i*w*.55; H=h*(.9+.25*((i*3)%4)/3); box(X,y+H/2-.9,-3.6,w*.53,H+.8,.3,c+"/plain",0); prism_roof(X,y+H-.5,-3.6,w*.56,.5)
-            for r in range(3):
-                for q in(-1,1): box(X+q*w*.13,y-.1+r*.62,-3.43,w*.13,.36,.03,"fff3d8/lamp",0)
-        for i in range(3): X=x-w*.8+i*w*.8; rod((X,y-1.5,-2.6),(X,y+.3,-2.6),.12,"6b4a30/wood"); crown(X,y+.7,-2.6,.62,"6b9a4a",12)
     win=[(-3.2,.85,2.3,1.75),(3.2,.85,2.3,1.75)]
-    wall("front","efd9a6/plain",win+[(0,0,1.9,2.4)],"f4ead2/wood","fbf3e0/wood"); [pane("front",g[0],g[1],g[2],g[3],"f7efdc/wood",3,1,view=houses) for g in win]; entrance("3f7566/wood")
-    wall("back","e3b567/plain",(),"f4ead2/wood","fbf3e0/wood"); wall("left","efd9a6/plain",(),"f4ead2/wood","fbf3e0/wood"); wall("right","efd9a6/plain",[(1.6,.85,2.3,1.75)],"f4ead2/wood","fbf3e0/wood"); pane("right",1.6,.85,2.3,1.75,"f7efdc/wood",3,1,view=houses)
+    wall("front","efd9a6/plain",win+[(0,0,1.9,2.4)],"f4ead2/wood","fbf3e0/wood"); [pane("front",g[0],g[1],g[2],g[3],"f7efdc/wood",3,1) for g in win]; entrance("3f7566/wood")
+    wall("back","e3b567/plain",(),"f4ead2/wood","fbf3e0/wood"); wall("left","efd9a6/plain",(),"f4ead2/wood","fbf3e0/wood"); wall("right","efd9a6/plain",[(1.6,.85,2.3,1.75)],"f4ead2/wood","fbf3e0/wood"); pane("right",1.6,.85,2.3,1.75,"f7efdc/wood",3,1)
     # Wallpaper: little printed twigs above the panelling.
     for side in("left","right"):
         with at(*frame(side)[0]):
@@ -211,10 +202,7 @@ def bahnhof():
     begin(14,6,3.3); tiles("cfd3cf","3e4f57",.5,rule=lambda i,j:(i%4==0 or j%4==0))
     w=14
     wall("front","2f4750/enamel",[(0,0,1.9,2.4),(-4.2,.9,4.2,1.9),(4.2,.9,4.2,1.9)],INK)
-    def track(x,y,w,h):
-        box(x,y-.95,-3.3,w*3,.5,1.2,"9a9488/stone",.02); box(x,y-.69,-2.75,w*3,.02,.12,"f0c84a/enamel",.002)
-        for i in range(9): X=x-w*1.2+i*w*.3; rod((X,y-.8,-3.9),(X,y+2.3,-3.9),.1,"2f4750/enamel"); tube([(X,y+1.5,-3.9),(X+.25,y+2.05,-3.9),(X+w*.3,y+2.2,-3.9)],.035,"2f4750/enamel",6)
-    for x in(-4.2,4.2): pane("front",x,.9,4.2,1.9,IRON,4,1,"bcd6e0/lamp",track)
+    for x in(-4.2,4.2): pane("front",x,.9,4.2,1.9,IRON,4,1)
     entrance(IRON,"d9b04a/metal")
     wall("back","d9d2c0/plain",(),INK); wall("left","a5563d/plain",(),INK); wall("right","a5563d/plain",(),INK)
     with at(0,0,-3):
@@ -261,10 +249,8 @@ def universitaet():
     begin(12,10,3.6); tiles("b9b6ad","aeaba2",1.,"stone"); ceiling("b5b2a9/plain")
     for i in range(5): box(-5+i*2.5,3.5,0,.28,.2,10,"a19e95/stone",.02)
     for z in(-3.2,-.1,3.): tube([(-6,3.32,z),(6,3.32,z)],.09,"d9702e/enamel",14); [turn(-5+q*2,3.32,z,[(96,-20),(104,-20),(104,20),(96,20)],STEEL,18) for q in range(6)]
-    def campus(x,y,w,h):
-        box(x,y-.55,-3.9,w*3,.9,.2,"7da35a/plain",0); box(x-w*.3,y+.55,-3.7,w*.9,2.,.3,"c9b99a/plain",0); prism([(x-w*.8,y+1.55),(x+w*.2,y+1.55),(x-w*.3,y+2.1)],-3.75,-3.5,"b5a482/plain"); [rod((x-w*.62+i*w*.16,y-.4,-3.45),(x-w*.62+i*w*.16,y+1.5,-3.45),.13,"efe6d2/plain") for i in range(5)]; [(rod((x+q*w*.62,y-1,-2.8),(x+q*w*.62,y+.5,-2.8),.14,"6b4a30/wood"),crown(x+q*w*.62,y+1.,-2.8,.75,"d98a3a",14)) for q in(-1,1)]
     win=[(-3.7,.7,2.9,2.3),(3.7,.7,2.9,2.3)]
-    wall("front","c6c3ba/plain",win+[(0,0,1.9,2.4)],"6f6d66/stone"); [pane("front",g[0],g[1],g[2],g[3],INK,3,1,view=campus) for g in win]; entrance("d9702e/enamel",STEEL)
+    wall("front","c6c3ba/plain",win+[(0,0,1.9,2.4)],"6f6d66/stone"); [pane("front",g[0],g[1],g[2],g[3],INK,3,1) for g in win]; entrance("d9702e/enamel",STEEL)
     wall("back","c6c3ba/plain",(),"6f6d66/stone"); wall("left","c6c3ba/plain",(),"6f6d66/stone"); wall("right","2f5a63/plain",(),"6f6d66/stone")
     # Wall of books, with a ladder on a rail.
     with at(*frame("left")[0]):
@@ -309,14 +295,10 @@ def stuhl_at(x,z,s,c):
 def buero():
     """Glass and marble bar below the towers."""
     begin(13,9,3.8); tiles("e9e6df","dedad1",1.,"stone"); ceiling("26343a/plain")
-    def towers(x,y,w,h):
-        for i in range(7):
-            H=[3.6,5.2,2.7,4.4,6.,3.1,4.8][i]; X=x-w*1.3+i*w*.43; c=["6f8fa0","87a5b3","5a7888","9bb5c0","4f6c7c"][i%5]; box(X,y+H/2-2.2,-3.5-.2*(i%3),w*.37,H,.3,c+"/metal",.01)
-            for r in range(int(H/.34)): box(X,y-2.05+r*.34,-3.34-.2*(i%3),w*.33,.2,.02,("dff2f7" if (r*3+i)%4 else "ffe6ac")+"/lamp",0)
     left=[(-2.95,.06,2.75,3.3),(0,.06,2.75,3.3),(2.95,.06,2.75,3.3)]; fr=[(-4,.06,3.6,3.3),(4,.06,3.6,3.3)]
     wall("left","3a474c/enamel",left,IRON); wall("front","3a474c/enamel",fr+[(0,0,1.9,2.4)],IRON)
-    for g in left: pane("left",*g,IRON,2,0,view=towers)
-    for g in fr: pane("front",*g,IRON,3,0,view=towers)
+    for g in left: pane("left",*g,IRON,2,0)
+    for g in fr: pane("front",*g,IRON,3,0)
     entrance(IRON,GOLD); wall("right","efece5/stone",(),GOLD); wall("back","26343a/plain",(),GOLD)
     # Marble slabs with veins, brass joints.
     with at(*frame("right")[0]):
@@ -347,14 +329,10 @@ def buero():
 def stadtpark():
     """Timber pavilion, open to the meadow on three sides."""
     begin(11,10,2.7); boards("b58a5c",.24)
-    def meadow(x,y,w,h):
-        box(x,y-.55,-3.95,w*3.2+1,1.5,.3,"86b25a/plain",0); [ball(x-w*1.3+i*w*.5,y-.05,-3.7,w*.42,.5,.2,tint("78a552",i)+"/plain",16,8) for i in range(6)]
-        for i in range(4): X=x-w*1.05+i*w*.7; rod((X,y-1,-2.9-.2*(i%2)),(X,y+1.,-2.9-.2*(i%2)),.16,"6b4a30/wood"); crown(X,y+1.55,-2.9-.2*(i%2),.95,["5f9440","7aa84a"][i%2],16)
-        for i in range(12): knob(x-w+i*w*.18,y-.12+.1*(i%3),-2.5,.05,["f0c75a","e87f6a","fff5de"][i%3]+"/plain",8)
     T="f3f0e4/wood"; G="4f8a5c/wood"
     side=[(-3.25,.55,2.9,2.0),(0,.55,2.9,2.0),(3.25,.55,2.9,2.0)]; fr=[(-3.3,.55,3.6,2.),(3.3,.55,3.6,2.)]
-    for q in("left","right"): wall(q,T,side,G,None); [pane(q,*g,T,3,0,view=meadow) for g in side]
-    wall("front",T,fr+[(0,0,1.9,2.4)],G); [pane("front",*g,T,4,0,view=meadow) for g in fr]; entrance(G); wall("back","dfe8cf/plain",(),G,T)
+    for q in("left","right"): wall(q,T,side,G,None); [pane(q,*g,T,3,0) for g in side]
+    wall("front",T,fr+[(0,0,1.9,2.4)],G); [pane("front",*g,T,4,0) for g in fr]; entrance(G); wall("back","dfe8cf/plain",(),G,T)
     # Open tent roof: rafters to a lantern in the middle.
     for a,c in(((-5.6,-5.1),(5.6,-5.1)),((5.6,-5.1),(5.6,5.1)),((5.6,5.1),(-5.6,5.1)),((-5.6,5.1),(-5.6,-5.1))):
         vs=[(a[0],2.7,a[1]),(c[0],2.7,c[1]),(c[0]*.14,4.3,c[1]*.14),(a[0]*.14,4.3,a[1]*.14)]; up=[(x,y+.1,z) for x,y,z in vs]; add(vs+up,[(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)],"d9b98a/wood")
@@ -454,15 +432,13 @@ def bunch(x,y,z,h,r,cs,n=9,seed=0):
         if i%2: tube([(x,y,z),(x+q*1.1*m.cos(a+.6),y+H*.55,z+q*1.1*m.sin(a+.6)),(x+(q+.07)*m.cos(a+.6),y+H*.6,z+(q+.07)*m.sin(a+.6))],.012,LEAF[(i+1)%3],4,.003)
 def bucket(x,y,z,cs,c="8fa3a0/metal",s=1.,seed=0):
     turn(x,y,z,[(0,0),(95*s,0),(135*s,270*s),(142*s,275*s),(128*s,275*s),(120*s,240*s),(0,240*s)],c,22); bunch(x,y+.26*s,z,.36*s,.17*s,cs,11,seed)
-def street(x,y,w,h):
-    for i in range(4): X=x-w*.9+i*w*.6; box(X,y+1.,-3.6,w*.58,4.2,.3,["d99a6a","e8d2a4","b8664a","9db0a0"][i]+"/plain",0); [box(X+q*w*.14,y+.2+r*.9,-3.43,w*.14,.5,.03,"fff3d8/lamp",0) for q in(-1,1) for r in range(2)]
 RED,YEL,CRE,PNK,ORA,VIO=[c+"/plain" for c in("c9405a","f0c24b","f6ebd6","e58fa6","e8833a","9a6bb5")]
 
 def blumen():
     """Blumen Mira: greenhouse roof, zinc buckets on steps, a binding table."""
     begin(9,8,3.2); tiles("c98f6c","b87f5e",.4,"stone"); w,d=9,8
     wall("back","dfe6d3/plain",(),"5d7a58/wood","cfdcc2/wood"); wall("left","dfe6d3/plain",(),"5d7a58/wood","cfdcc2/wood"); wall("right","dfe6d3/plain",(),"5d7a58/wood","cfdcc2/wood")
-    win=[(-2.8,.5,2.6,2.3),(2.8,.5,2.6,2.3)]; wall("front","dfe6d3/plain",win+[(0,0,1.9,2.4)],"5d7a58/wood"); [pane("front",*g,"5d7a58/wood",3,1,view=street) for g in win]; entrance("5d7a58/wood")
+    win=[(-2.8,.5,2.6,2.3),(2.8,.5,2.6,2.3)]; wall("front","dfe6d3/plain",win+[(0,0,1.9,2.4)],"5d7a58/wood"); [pane("front",*g,"5d7a58/wood",3,1) for g in win]; entrance("5d7a58/wood")
     # Glass ridge on white rafters, vines climb along them.
     for s in(-1,1): box(s*2.35,3.95,0,4.95,.03,8.2,"bfdcea/lamp",0,0,0,-s*.32)
     for k in range(9):
@@ -504,7 +480,7 @@ def buecher():
     """Buchhaus: two storeys of shelves, gallery rail, reading chairs, a lectern."""
     begin(11,9,4.4); boards("8a5a38",.14); ceiling("efe3cb/plain",5,"5b3826/wood")
     O="6b432b/wood"
-    win=[(-3.3,.5,2.8,2.5),(3.3,.5,2.8,2.5)]; wall("front","2f4a46/plain",win+[(0,0,1.9,2.4)],O); [pane("front",*g,O,4,2,view=street) for g in win]; entrance(O)
+    win=[(-3.3,.5,2.8,2.5),(3.3,.5,2.8,2.5)]; wall("front","2f4a46/plain",win+[(0,0,1.9,2.4)],O); [pane("front",*g,O,4,2) for g in win]; entrance(O)
     for side in("back","left","right"): wall(side,"2f4a46/plain",(),O)
     def cases(l,seed,cut=None):
         n=int(l/1.1); q=l/n
@@ -558,13 +534,13 @@ def buecher():
 def platten():
     """Record shop: crates of vinyl, sleeves on the wall, a listening bench."""
     begin(9,8,3.3); tiles("2b2f36","e2dccd",.5,"stone"); ceiling("23272e/plain")
-    win=[(-2.8,.6,2.6,2.1),(2.8,.6,2.6,2.1)]; wall("front","e0a13a/plain",win+[(0,0,1.9,2.4)],INK); [pane("front",*g,INK,2,0,view=street) for g in win]; entrance("c8452f/enamel",STEEL)
+    win=[(-2.8,.6,2.6,2.1),(2.8,.6,2.6,2.1)]; wall("front","e0a13a/plain",win+[(0,0,1.9,2.4)],INK); [pane("front",*g,INK,2,0) for g in win]; entrance("c8452f/enamel",STEEL)
     for side in("back","left","right"): wall(side,{"back":"2f5a63","left":"e0a13a","right":"c8603a"}[side]+"/plain",(),INK)
     P6=["c8452f","e0a13a","2f5a63","efe6d2","6b3f54","3f7566"]
     def sleeve(x,y,z,k,s=.32):
         a,c,e=P6[k%6],P6[(k*5+2)%6],P6[(k*3+4)%6]; c=P6[(k+3)%6] if c==a else c
-        box(x,y,z,s,s,.012,a+"/plain",.002); q=k%4
-        with at(x,y,z+.007):
+        box(x,y,z,s,s,.012,"f4ead6/plain",.002); box(x,y,z+.0055,s-.02,s-.02,.004,a+"/plain",0); q=k%4
+        with at(x,y,z+.0085):
             if q==0: lathe_f(0,0,0,s*.32,.004,c+"/plain",26); lathe_f(0,0,.003,s*.16,.004,e+"/plain",22)
             elif q==1: [box(0,-s*.28+i*s*.14,0,s*.72,s*.06,.003,(c if i%2 else e)+"/plain",0) for i in range(5)]
             elif q==2: prism([(-s*.36,-s*.3),(s*.36,-s*.3),(0,s*.34)],0,.003,c+"/plain"); lathe_f(s*.14,s*.2,.003,s*.09,.004,e+"/plain",18)
@@ -613,7 +589,7 @@ def kino():
             X=-4.95+i*1.1; Z=1.75+j*1.02
             for r,c in((.46,"c79a4a"),(.36,"6d1f2c"),(.26,"c79a4a"),(.16,"243f46")): prism_fan(X,Z,r,c+"/cloth",.003+.0012*(.5-r)*10)
     ceiling("2a2030/plain")
-    win=[(-3.3,.7,2.8,2.2),(3.3,.7,2.8,2.2)]; wall("front",WN,win+[(0,0,1.9,2.4)],"3a2018/wood",CR); [pane("front",*g,"3a2018/wood",3,0,view=street) for g in win]; entrance("3a2018/wood")
+    win=[(-3.3,.7,2.8,2.2),(3.3,.7,2.8,2.2)]; wall("front",WN,win+[(0,0,1.9,2.4)],"3a2018/wood",CR); [pane("front",*g,"3a2018/wood",3,0) for g in win]; entrance("3a2018/wood")
     for side in("left","right"): wall(side,WN,(),"3a2018/wood")
     wall("back","201a26/plain",(),"1b1519/wood")
     # Screen: a cup lands on the moon, seen over the roofs of the city.

@@ -7,6 +7,7 @@ const Net=preload("res://spielsystem/netz.gd")
 const Local=preload("res://spielsystem/nachbarn.gd")
 const Person=preload("res://npc/person.gd")
 const Apron=preload("res://npc/schuerze.gd")
+const Management=preload("res://spielsystem/management.gd")
 const Tag=preload("res://laden/arbeitsplatz.gd")
 const FIRST=600.
 const STEP=60.
@@ -25,6 +26,8 @@ var guests=[]
 var visitor
 var chief
 var train
+# Paint of the world outside the windows.
+var view
 # The cup in the film of the cinema and its flame.
 var film=[]
 var home=Vector2(0,7.2)
@@ -124,6 +127,7 @@ func close():
 	visitor=null
 	chief=null
 	train=null
+	view=null
 	film=[]
 	aim=-1
 	busy=-1
@@ -165,6 +169,17 @@ func open(p):
 	shell.material_override=preload("res://kern/farbe.gd").coat(true)
 	shell.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	room.add_child(shell)
+	view=null
+	if ResourceLoader.exists("res://stadt/filialen/Blick%d.res"%p):
+		var outside=MeshInstance3D.new()
+		outside.name="Ausblick"
+		outside.mesh=load("res://stadt/filialen/Blick%d.res"%p)
+		view=ShaderMaterial.new()
+		view.shader=preload("res://stadt/ausblick.gdshader")
+		outside.material_override=view
+		outside.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		room.add_child(outside)
+		look_out()
 	for e in plan.glass:
 		var pane=Kit.pane(room,Vector3(e[0],e[1],e[2]),Vector3(e[3],e[4],.012))
 		pane.rotation.y=e[5]
@@ -229,6 +244,17 @@ func open(p):
 		if part is Light3D: part.light_cull_mask=LAYER|1
 		elif !(part is Label3D): part.layers=LAYER
 	for sun in g.city.find_children("*","DirectionalLight3D",true,false): sun.light_cull_mask&=~LAYER
+
+# Time of day, weather and season as the sky over the city has them.
+func look_out():
+	var sky=g.city.sky_env.sky.sky_material
+	var evening=bool(g.state.evening)
+	var glow=maxf(g.city.sunset,g.city.dusk)
+	view.set_shader_parameter("sky_top",sky.sky_top_color)
+	view.set_shader_parameter("sky_low",sky.sky_horizon_color)
+	view.set_shader_parameter("night",1.-.35*glow if evening else .3*glow)
+	view.set_shader_parameter("daylight",Color("ffffff" if g.state.get("weather",0)==0 else "c9d2da").lerp(Color("ffc39a"),glow))
+	view.set_shader_parameter("season",Management.season(g.state))
 
 # The film: a cup takes off behind the roofs, rests on the moon and flies on.
 # Returns place on the screen, tilt, size and whether the engine burns.
@@ -388,6 +414,7 @@ func update(dt):
 		visitor.rotation.y=lerp_angle(visitor.rotation.y,pose[1],1.-exp(-8.*dt))
 		visitor.walk(dt,float(pose[2]))
 	if film: play_film()
+	if view: look_out()
 	if train:
 		# Comes in, waits at the platform and leaves, once every 48 seconds.
 		var t=fposmod(g.state.time,48.)

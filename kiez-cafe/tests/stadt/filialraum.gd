@@ -37,6 +37,17 @@ func run():
 		assert(r.which(g.pos)==p and r.clear(g.pos),str(p))
 		g._process(.05)
 		assert(r.at==p and is_instance_valid(r.room))
+		# Every window looks out on a street, a park or the city. The cellar has none.
+		var outside=r.room.find_child("Ausblick",true,false)
+		assert((outside!=null)==(p!=5),"view %d"%p)
+		if outside:
+			assert(r.view.get_shader_parameter("night")<.5)
+			s.evening=true
+			g.city._process(0.)
+			r.look_out()
+			assert(r.view.get_shader_parameter("night")>.6)
+			s.evening=false
+			r.look_out()
 		assert(r.crew.all(func(a): return a.apron),"staff without apron %d"%p)
 		# Nobody meets a double while twelve faces are enough.
 		var seen=(r.guests+([r.visitor] if r.visitor else [])).map(func(a): return a.get_meta("atelier"))
