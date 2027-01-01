@@ -77,12 +77,20 @@
    "head_sha": "1abfe2649f4b52b4303196dcabe7a2011ab14ef9",
    "display_title": "Mäntel, Röcke, Kleider und Sommershirts nach Jahreszeit",
    "created_at": "2027-01-01T22:43:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.651",
+   "combined": true,
+   "file": {
+    "id": 18429912798,
+    "size_in_bytes": 243139152,
+    "expires_at": "2027-01-31T22:46:57Z",
+    "created_at": "2027-01-01T22:47:08Z"
+   }
   },
   {
    "id": 53211136541,
@@ -759,5 +767,5 @@
    }
   }
  ],
- "at": 1798843501014
+ "at": 1798843640863
 }
