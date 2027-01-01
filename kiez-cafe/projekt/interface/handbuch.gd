@@ -17,7 +17,7 @@ const TOPICS=[
 	["Stadt und Märkte","Tab  /  Stadtplan","Wähle ein Ziel auf dem Stadtplan. Im Depot aufs Regalfach zielen. E legt Ware in den Korb, G legt sie zurück. An der Kasse mit E bezahlen.","journal","karte navigation supermarkt wegweiser depot wohnen wohnwerk bauhof korb"],
 	["Kellerbad","Lager  /  Treppe","Gehe im Lager zur Treppe hinunter. Schau auf die Tür und drücke F zum Öffnen oder Schließen.","bath","toilette wc klo spiegel bad"],
 	["Rezepte","M  /  Speisekarte  /  Backwaren","Prüfe, wie viele Gäste du für die nächste Lizenz bedienen musst und welches Gerät du brauchst.","recipes","essen gebäck kuchen donut toast panino"],
-	["Zugriffsrechte","M  /  Personal  /  Zugriffsrechte","Der Host vergibt Einkauf, Personal und Bauen einzeln. Nur der Host speichert das gemeinsame Café und entfernt Gäste.","rechte","koop online multiplayer freunde berechtigungen"],
+	["Zugriffsrechte","M  /  Personal  /  Rechte","Der Host vergibt Einkauf, Personal und Bauen einzeln. Nur der Host speichert das gemeinsame Café und entfernt Gäste.","rechte","koop online multiplayer freunde berechtigungen"],
 	["Spielstand löschen","Hauptmenü  /  Einzelspieler","Blättere mit Weitere durch zwölf Plätze. Wähle beim richtigen Café Löschen und bestätige erst nach Prüfung der Nummer.","","speichern slots save"],
 	["Online spielen","Hauptmenü  /  Online","Alle brauchen dieselbe Version und Serveradresse. Der Host eröffnet das Café und teilt den Code aus dem Pausenmenü sowie das Spielpasswort.","","koop freunde multiplayer server lan"],
 	["Kasse B","Theke  /  Express","Lies den Artikel am zweiten Display ab. Nimm das fertige Produkt und drücke hinter Kasse B auf E. Die Kartenzahlung ist in der Übergabe enthalten.","","bon mitnehmen express zweite kasse"],
@@ -37,6 +37,8 @@ const TOPICS=[
 	["Steuer & Versicherung","M  /  Finanzen  /  Steuer & Versicherung","Jeden siebten Tag wird die Steuer abgebucht. Die Versicherung begrenzt Wasserschäden und beginnt zwei Tage nach dem Abschluss.","abgaben","wochensteuer schutz schaden"],
 	["Zeigen und zurufen","Im Koop  /  Mausrad und Tasten 1 bis 4","Mausrad drücken markiert die Stelle, auf die du schaust, für alle. Am Gamepad ist es LT. Mit 1 bis 4 gibst du einen kurzen Zuruf, der über deiner Figur erscheint.","","koop mitspieler markieren ping chat hilfe freunde"],
 	["Tasten & Gamepad","Einstellungen  /  Tasten & Gamepad","Wähle ein Feld und drücke die gewünschte Taste. Linker Stick zum Laufen, rechter Stick zum Umsehen. Mit A interagierst du, mit X springst du.","options","controller steuerung tastatur belegung"],
+	["Anliegen und Vertrauen","M  /  Personal  /  Anliegen","Alle paar Tage hat jemand aus dem Team etwas auf dem Herzen. Antworte innerhalb von drei Tagen. Ab Vertrauen 50 und 90 bekommst du dauerhafte Vorteile.","anliegen","mika noa sam jule stimmung wunsch sorgen"],
+	["Andere Städte","M  /  Stadt  /  Andere Städte","Ab Stufe 52 kaufst du Lizenzgebiete in ganz Deutschland. Schnelles Wachstum drückt die Qualität, ein Team vor Ort hebt sie. Schlechte Läden schließen wieder.","staedte","franchise leipzig hamburg köln stuttgart frankfurt münchen lizenz"],
 ]
 # One model for each topic, in the same order.
 const MODELS=[
@@ -75,6 +77,8 @@ const MODELS=[
 	"npc/blender/Tischbuch.scn",
 	"interface/modelle/Zurufblase.res",
 	"interface/modelle/HbGamepad.res",
+	"produkte/bar/Porzellan.scn",
+	"interface/modelle/KarteLand.res",
 ]
 const ROWS=8
 var picture

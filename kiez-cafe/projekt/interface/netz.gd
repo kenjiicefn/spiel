@@ -24,7 +24,7 @@ static func page(u):
 	var s=u.g.state
 	var at=u.get_meta("net_place",0)
 	var days=N.forecast(s)
-	var sum=0
+	var sum=N.Cities.total(s)
 	for day in days: sum+=day[6]
 	u.header("Filialen","Eigene Läden führen, Partner auswählen und die Konkurrenz im Blick behalten.")
 	u.txt("Marke %d   ·   Heute voraussichtlich %+d €"%[s.net.brand,sum],844,150,500,44,19,u.GREEN if sum>=0 else "9e372b",2)
