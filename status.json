@@ -47,12 +47,20 @@
    "head_sha": "c39ade8cf2b67d577c10db3c293c608fcd2c402e",
    "display_title": "Gasse am Großmarkt mit alter Kaffeereklame und Hoftor",
    "created_at": "2027-01-01T10:31:55Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.498",
+   "combined": true,
+   "file": {
+    "id": 18396097082,
+    "size_in_bytes": 229138755,
+    "expires_at": "2027-01-31T10:33:08Z",
+    "created_at": "2027-01-01T10:33:16Z"
+   }
   },
   {
    "id": 53125146732,
@@ -757,51 +765,7 @@
     "expires_at": "2027-01-31T09:22:16Z",
     "created_at": "2027-01-01T09:22:25Z"
    }
-  },
-  {
-   "id": 53118428854,
-   "run_number": 1883,
-   "head_branch": "team/kern",
-   "head_sha": "60f31ab4776e738fbd7a658b3530cffde0bdd7df",
-   "display_title": "Packungsbilder ohne Naht",
-   "created_at": "2027-01-01T09:19:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.478",
-   "combined": true,
-   "file": {
-    "id": 18393251250,
-    "size_in_bytes": 226959878,
-    "expires_at": "2027-01-31T09:20:59Z",
-    "created_at": "2027-01-01T09:21:10Z"
-   }
-  },
-  {
-   "id": 53118428854,
-   "run_number": 1883,
-   "head_branch": "team/kern",
-   "head_sha": "60f31ab4776e738fbd7a658b3530cffde0bdd7df",
-   "display_title": "Packungsbilder ohne Naht",
-   "created_at": "2027-01-01T09:19:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.478",
-   "combined": false,
-   "file": {
-    "id": 18393695561,
-    "size_in_bytes": 226959433,
-    "expires_at": "2027-01-31T09:20:19Z",
-    "created_at": "2027-01-01T09:20:30Z"
-   }
   }
  ],
- "at": 1798799571979
+ "at": 1798799607776
 }
