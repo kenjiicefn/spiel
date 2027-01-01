@@ -186,7 +186,43 @@ def mosaik():
             else: c="cbbca2"
             sett(r0,r1,a0,a1,shade(c,R.choice((.88,.93,.98,1.03,1.08))))
 
-jobs={"Wandlaterne":wandlaterne,"Westschild":westschild,"Ampelkorb":ampelkorb,"Wimpelkette":wimpel,"Gassenlicht":gassenlicht,"Lastenrad":lastenrad,"Kistenstapel0":lambda:kistenstapel(0),"Kistenstapel1":lambda:kistenstapel(1),"Klappschild0":lambda:klappschild(0),"Klappschild1":lambda:klappschild(1),"Mosaik":mosaik}
+def kurierdach():
+    """Roof of the café's own van: rack, crates, bread basket and a big cup.
+    +x is forward, the roof sheet of the van lies at y=2.09."""
+    Y=2.1; ST="8d9699/metal"; OAK="a8753f/wood"; INKT="233230/enamel"
+    for s in(-1,1):
+        tube([(.85,Y+.0,s*.6),(.85,Y+.13,s*.6),(-2.15,Y+.13,s*.6),(-2.15,Y,s*.6)],.02,INKT,8); tube([(-.45,Y+.13,s*.6),(-.45,Y+.34,s*.6),(-2.12,Y+.34,s*.6),(-2.12,Y+.13,s*.6)],.016,INKT,8)
+        for x in(-1.65,-.95,-.1,.4): tube([(x,Y-.02,s*.6),(x,Y+.13,s*.6)],.018,INKT,8); box(x,Y+.005,s*.6,.1,.03,.09,INKT,.008)
+    for i in range(9): box(.72-i*.34,Y+.12,0,.035,.03,1.2,INKT,.006)
+    tube([(-2.12,Y+.34,-.6),(-2.12,Y+.34,.6)],.016,INKT,8)
+    # Three crates with bean bags, milk cans and bread.
+    def crate(x,z,l,d,h):
+        for s in(-1,1):
+            for j in range(3): box(x,Y+.19+j*h/3,z+s*d/2,l,h/3-.02,.018,OAK,.004); box(x+s*l/2,Y+.19+j*h/3,z,.018,h/3-.02,d,OAK,.004)
+            for q in(-1,1): box(x+s*(l/2-.025),Y+.14+h/2,z+q*(d/2-.025),.04,h,.04,"7f5630/wood",.004)
+        box(x,Y+.15,z,l-.02,.02,d-.02,OAK,.003)
+    crate(-.85,-.27,.62,.46,.26); crate(-.85,.27,.62,.46,.26); crate(-1.65,0,.72,.98,.26)
+    for i in range(4): box(-1.07+.15*i,Y+.34,-.27+.02*(i%2),.13,.34,.3,["2c5b50","b98a55","2c5b50","d8c39a"][i]+"/cloth",.035,0,0,.06*(i%2-.5)); box(-1.07+.15*i,Y+.5,-.27,.1,.03,.24,"efe3c8/cloth",.008)
+    for i in range(3): lathe(-1.02+i*.18,Y+.16,.27,[(0,0),(.075,0),(.078,.02),(.078,.24),(.05,.3),(.05,.34),(.06,.345),(.06,.37),(0,.375)],"b9c2c4/metal",18); tube([(-1.08+i*.18,Y+.42,.27),(-1.02+i*.18,Y+.58,.27),(-.96+i*.18,Y+.42,.27)],.008,ST,6)
+    for i in range(7):
+        a=.5*((i*3)%4-1.5); x=-1.9+.25*(i%3); z=-.3+.3*(i//3)+.06*(i%2)
+        with at(x,Y+.37+.05*(i%2),z,a): lathe_x(0,0,0,.3,.07,["c98a45","b87436","d79c58"][i%3]+"/plaster")
+    # The cup that everybody recognises.
+    with at(.28,Y+.16,0):
+        lathe(0,0,0,[(0,0),(.3,0),(.43,.05),(.45,.07),(.43,.075),(.28,.03),(0,.03)],"f6efe0/enamel",40); lathe(0,.055,0,[(.405,0),(.425,.006),(.43,.014),(.41,.008)],"2c5b50/enamel",40)
+        lathe(0,.03,0,[(0,0),(.15,0),(.17,.03),(.25,.16),(.3,.34),(.315,.52),(.3,.525),(.285,.47),(0,.47)],"f6efe0/enamel",40)
+        lathe(0,.33,0,[(.296,0),(.3035,.01),(.3115,.1),(.307,.11)],"2c5b50/enamel",40)
+        lathe(0,.505,0,[(.287,0),(0,.004)],"6a3f22/plaster",36); lathe(0,.512,0,[(.2,0),(0,.003)],"c48a55/plaster",30)
+        for i in range(3): lathe(.07-i*.07,.5165,0,[(.085-.018*i,0),(0,.002)],"f3e2c6/plaster",18)
+        for s in(-1,): tube([(.0,.42,s*.3),(.0,.44,s*.44),(.0,.3,s*.49),(.0,.17,s*.4),(.0,.16,s*.25)],.034,"f6efe0/enamel",12)
+        # Steam as three bent ribbons.
+        for k in(-1,0,1): tube([(k*.09,.56,k*.06),(k*.09+.04,.68,k*.06),(k*.09-.04,.8,k*.06),(k*.09+.03,.92+.05*(k==0),k*.06)],.022,"dfe9e6/plaster",8,.006)
+    for s in(-1,1): tube([(.28+.3*s,Y+.13,-.35),(.28+.3*s,Y+.19,0),(.28+.3*s,Y+.13,.35)],.012,INKT,6)
+def lathe_x(x,y,z,l,r,c):
+    """Loaf lying along x."""
+    with at(x,y,z,0,0,-m.pi/2): lathe(0,-l/2,0,[(0,0),(r*.55,.015),(r*.95,l*.2),(r,l*.5),(r*.95,l*.8),(r*.55,l-.015),(0,l)],c,14)
+
+jobs={"Kurierdach":kurierdach,"Wandlaterne":wandlaterne,"Westschild":westschild,"Ampelkorb":ampelkorb,"Wimpelkette":wimpel,"Gassenlicht":gassenlicht,"Lastenrad":lastenrad,"Kistenstapel0":lambda:kistenstapel(0),"Kistenstapel1":lambda:kistenstapel(1),"Klappschild0":lambda:klappschild(0),"Klappschild1":lambda:klappschild(1),"Mosaik":mosaik}
 if __name__=="__main__":
     names=sys.argv[1:] or list(jobs)
     if names==["list"]: print(" ".join(jobs)); sys.exit()

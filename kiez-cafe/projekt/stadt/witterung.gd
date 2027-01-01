@@ -31,6 +31,10 @@ func _ready():
 		var mat=StandardMaterial3D.new()
 		mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
 		mat.albedo_color=Color(.75,.86,.98,.44) if layer==rain else Color(.94,.97,1.,.92)
+		# Drops and flakes right in front of the eyes fade out.
+		mat.distance_fade_mode=BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+		mat.distance_fade_min_distance=.3
+		mat.distance_fade_max_distance=1.1
 		layer.material_override=mat
 		layer.draw_pass_1=load("res://stadt/modelle/%s.res"%("Regentropfen" if layer==rain else "Schneeflocke"))
 		if layer==snow: mat.billboard_mode=BaseMaterial3D.BILLBOARD_PARTICLES

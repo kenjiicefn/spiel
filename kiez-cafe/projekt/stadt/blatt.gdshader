@@ -17,7 +17,10 @@ void vertex(){
  vec3 axis=normalize(vec3(cos(k*39.),.35,sin(k*39.)));
  mat3 pose=turn(axis,TIME*(1.1+k*1.7)+k*57.);
  // Swinging from side to side, wider the lighter it falls.
- VERTEX=pose*VERTEX+axis.zyx*2.2*sin(TIME*(.9+k)+k*31.);
+ vec3 way=axis.zyx*2.2*sin(TIME*(.9+k)+k*31.);
+ // Right in front of the eyes a leaf would cover the view, so it shrinks away.
+ float near=distance((MODEL_MATRIX*vec4(way,1.)).xyz,CAMERA_POSITION_WORLD);
+ VERTEX=pose*VERTEX*smoothstep(.45,1.5,near)+way;
  NORMAL=pose*NORMAL;
  tone=mix(tone0,tone1,fract(k*7.3));
 }

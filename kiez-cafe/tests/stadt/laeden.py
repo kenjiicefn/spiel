@@ -383,6 +383,80 @@ def feinkost():
     say("AUSGANG",18.125,6.95,-28.83,.24,PI/2)
 def prism_arrow(x,y,z):
     with at(x,y,z): prism([(-.022,-.09),(.022,-.09),(.022,.02),(.07,.02),(0,.1),(-.07,.02),(-.022,.02)],0,.01,"ffedc5/enamel")
+def markthalle():
+    """Market hall fittings of the upper floor: beams, frieze, hanging hams and herbs, tiled floor and a barrel table.
+    Same origin as Feinkost, floor at 4.12, ceiling at 7.70."""
+    F=4.12; oak,dark,brass,g,C="935c39/wood","6b4128/wood","dbab62/metal","193d36/enamel","f3e6cb/enamel"
+    # Two long beams between the lamps, cross beams and corbels at the walls.
+    for x in(22.,26.):
+        box(x,7.56,-24.9,.24,.28,9.66,dark,.02)
+        for z in(-29.6,-20.35):
+            e=-1 if z<-25 else 1
+            with at(x,0,z): prism([(-.1,7.42),(.1,7.42),(.07,7.18),(-.07,7.18)],-.11,.11,oak); box(0,7.16,0,.17,.05,.26,brass,.008)
+    for z in(-21.1,-23.7,-26.35,-28.95): box(24,7.63,z,11.5,.13,.16,oak,.012)
+    # Frieze with laurel leaves between two brass lines under a crown moulding.
+    def frieze(x,z,l,turn):
+        with at(x,0,z,turn):
+            box(0,7.45,.012,l,.4,.03,g,.004); box(0,7.27,.034,l,.02,.02,brass,.004); box(0,7.6,.034,l,.02,.02,brass,.004); box(0,7.655,.05,l,.09,.1,oak,.018)
+            n=int(l/.62)
+            for i in range(n):
+                X=-l/2+.31+(l-.62)*i/(n-1)
+                if i%4==2: lathe_z(X,7.44,.03,.085,.012,C); box(X,7.44,.045,.05,.05,.01,brass,.01,roll=m.pi/4); continue
+                rod((X-.24,7.435,.032),(X+.24,7.435,.032),.007,"c9b27c/enamel",5)
+                for q in range(4):
+                    for e in(-1,1): blade((X-.2+.12*q,7.435,.032),0,e*.75,.105,.042,["7fa06e","5f8a63"][q%2]+"/enamel")
+    frieze(24.05,-29.79,11.6,0); frieze(29.86,-25,9.5,-PI/2); frieze(18.13,-23.9,7.6,PI/2)
+    # Cream and green tiles carry the tasting island.
+    for i in range(14):
+        for j in range(9):
+            edge=i in(0,13) or j in(0,8)
+            box(21.17+.343*i,F+.004,-26.17+.343*j,.335,.012,.335,("2c5b50" if edge else ["e9dfc8","8f4a3a" if (i%4==1 and j%4==3) else "4d7a6d"][(i+j)%2])+"/stone",.003)
+    # Goods on hooks along both beams, high enough to walk below.
+    def hook(x,z,y): tube([(x,7.1,z),(x,y+.03,z),(x+.02,y,z),(x,y-.02,z)],.005,"51605c/metal",5)
+    for x in(22.,26.):
+        for z in(-26.15,-23.45): rod((x,7.42,z),(x,7.1,z),.022,brass,7); ball(x,7.1,z,.026,.026,.026,brass,8,6)
+        rod((x,7.1,-26.3),(x,7.1,-23.3),.034,brass,10)
+        for i in range(11):
+            z=-26.05+i*.25; k=(i*3+(x>24)*2)%5; y=6.98
+            hook(x,z,y)
+            if k==0:   # Ham with its rind and a paper tag.
+                lathe(x,y-.56,z,[(0,0),(.05,.008),(.1,.06),(.118,.15),(.1,.27),(.055,.38),(.026,.45),(.03,.5),(0,.53)],"9c4a32/cloth",16); lathe(x,y-.545,z,[(.085,.03),(.123,.15),(.104,.27),(.09,.27),(.07,.1)],"d9b083/cloth",16); box(x+.05,y-.16,z+.03,.05,.08,.004,C,.001,.4)
+            elif k==1: # Three salamis.
+                for q in(-1,0,1):
+                    lathe(x+q*.055,y-.42-.03*(q==0),z,[(0,0),(.02,.01),(.029,.05),(.029,.34),(.018,.39),(0,.4)],["7b2f2a","8d3b2f","6d2826"][q+1]+"/cloth",10); [lathe(x+q*.055,y-.36+.09*w,z,[(.0305,0),(.0305,.006)],"f0e4cb/cloth",10) for w in range(4)]
+            elif k==2: # Braid of garlic.
+                tube([(x,y,z),(x+.01,y-.2,z),(x,y-.42,z)],.012,"cdb98a/cloth",6)
+                for q in range(9): a=q*2.3; ball(x+.045*m.cos(a),y-.08-.04*q,z+.045*m.sin(a),.033,.03,.033,["f4ecdd","e9d9cf"][q%2]+"/enamel",9,6)
+            elif k==3: # Bunch of herbs, tied with string.
+                lathe(x,y-.1,z,[(.018,0),(.022,.03),(.016,.1)],"cdb98a/cloth",8)
+                for q in range(13): a=q*2.4; r=.03+.07*((q*5)%7)/7; tube([(x,y-.06,z),(x+r*.5*m.cos(a),y-.22,z+r*.5*m.sin(a)),(x+r*m.cos(a),y-.4-.02*(q%3),z+r*m.sin(a))],.011,["6f8f5a","59794c","86a06a"][q%3]+"/enamel",5,.003)
+            else:      # String of chillies.
+                tube([(x,y,z),(x,y-.44,z)],.005,"cdb98a/cloth",5)
+                for q in range(14): a=q*2.1; tube([(x,y-.05-.028*q,z),(x+.045*m.cos(a),y-.07-.028*q,z+.045*m.sin(a)),(x+.06*m.cos(a),y-.12-.028*q,z+.06*m.sin(a))],.012,["b3261e","c9402a","8f1d1b"][q%3]+"/enamel",5,.003)
+    # Barrel with cheese wheels beside two crates of wine.
+    def barrel(x,z):
+        lathe(x,F,z,[(0,0),(.27,0),(.285,.01),(.325,.25),(.34,.43),(.325,.61),(.285,.85),(.27,.86),(.262,.835),(0,.835)],oak,28)
+        for a in range(28): w=a*m.tau/28; tube([(x+.288*m.sin(w),F+.01,z+.288*m.cos(w)),(x+.328*m.sin(w),F+.25,z+.328*m.cos(w)),(x+.343*m.sin(w),F+.43,z+.343*m.cos(w)),(x+.328*m.sin(w),F+.61,z+.328*m.cos(w)),(x+.288*m.sin(w),F+.85,z+.288*m.cos(w))],.0025,dark,3)
+        for y,r in((.05,.3),(.24,.329),(.6,.329),(.79,.3)): lathe(x,F+y,z,[(r-.01,0),(r+.006,.002),(r+.008,.04),(r-.01,.042)],"51605c/metal",28)
+    barrel(26.75,-24.75); T=F+.86
+    lathe(26.75,T,-24.75,[(0,0),(.4,0),(.41,.008),(.41,.03),(.4,.038),(0,.038)],"a9743f/wood",36); T+=.038
+    def wheel(x,y,z,r,h,c): lathe(x,y,z,[(0,0),(r-.012,0),(r,.014),(r,h-.014),(r-.012,h),(0,h)],c,28); lathe(x,y+h,z,[(r*.55,0),(0,.002)],C,20); lathe(x,y+h+.001,z,[(r*.2,0),(0,.002)],"b9573f/enamel",5)
+    wheel(26.62,T,-24.82,.2,.11,"e0a83e/cloth"); wheel(26.62,T+.113,-24.82,.17,.1,"c9782a/cloth"); wheel(26.64,T+.216,-24.83,.12,.08,"efe3c8/cloth")
+    with at(26.98,T,-24.58,.6): prism([(0,0),(.16,0),(.16,.1),(0,.1)],-.04,.04,"efc765/cloth"); box(.08,.05,0,.164,.02,.084,"c9782a/cloth",.002)
+    lathe(26.93,T,-24.95,[(0,0),(.04,0),(.04,.17),(.034,.2),(.014,.235),(.014,.3),(.018,.3),(.018,.315),(0,.315)],"2c4a36/enamel",16); lathe(26.93,T+.06,-24.95,[(.0405,0),(.0405,.08)],C,16)
+    for n,(x,z,y,turn) in enumerate(((26.72,-25.5,0,.12),(26.7,-25.48,.3,-.1))):
+        with at(x,F+y,z,turn):
+            box(0,.012,0,.62,.024,.4,oak,.004)
+            for e in(-1,1):
+                for q in range(2): box(0,.08+.12*q,e*.2,.62,.1,.016,["b98350","a8733f"][q]+"/wood",.004); box(e*.31,.08+.12*q,0,.016,.1,.4,"b98350/wood",.004)
+                for w in(-1,1): box(e*.288,.13,w*.178,.036,.25,.036,dark,.004)
+            for i in range(4):
+                for j in range(2):
+                    with at(-.21+.14*i,.03,-.09+.18*j): lathe(0,0,0,[(0,0),(.04,0),(.04,.17),(.034,.2),(.014,.235),(.014,.3),(.018,.3),(.018,.315),(0,.315)] if n else [(0,0),(.04,0),(.04,.17),(0,.2)],["2c4a36","5a1f2b","2c4a36","6d5a2a"][(i+j)%4]+"/enamel",14)
+def lathe_z(x,y,z,r,d,c):
+    """Flat rosette facing +z."""
+    with at(x,y,z,0,m.pi/2): lathe(0,0,0,[(r,0),(r,d*.6),(r*.9,d),(0,d)],c,20)
+
 def feinkostregal():
     """Four shelves, goods and customers on the -z side."""
     oak,brass="935c39/wood","dbab62/metal"
@@ -1016,7 +1090,7 @@ def schneeflocke():
 TITLES=["OBSTHOF","RÖSTEREI","BACKSTUBE"]
 jobs={**{"Marktladen%d"%k:(lambda k=k:marktladen(k)) for k in range(3)},**{"Markttitel%d"%i:(lambda t=t:markttitel(t)) for i,t in enumerate(TITLES)},"Saftkarton":saftkarton,"Vorratsglas":vorratsglas,"Dose":dose,"Milchflasche":milchflasche,"Teigrollen":teigrollen,
  **{"Endregal%d"%i:(lambda t=t:endregal(t)) for i,t in enumerate(["Obst","Roest","Brot"])},
- "Palette":palette,"Poller":poller,"Depot":depot,"Feinkost":feinkost,"Feinkostregal":feinkostregal,"Probierinsel":probierinsel,"Rueckwand0":lambda:rueckwand(0),"Rueckwand1":lambda:rueckwand(1),"Kaufhaus0":lambda:kaufhaus(0),"Kaufhaus1":lambda:kaufhaus(1),"Etage0":lambda:etage(0),"Etage1":lambda:etage(1),
+ "Palette":palette,"Poller":poller,"Depot":depot,"Feinkost":feinkost,"Markthalle":markthalle,"Feinkostregal":feinkostregal,"Probierinsel":probierinsel,"Rueckwand0":lambda:rueckwand(0),"Rueckwand1":lambda:rueckwand(1),"Kaufhaus0":lambda:kaufhaus(0),"Kaufhaus1":lambda:kaufhaus(1),"Etage0":lambda:etage(0),"Etage1":lambda:etage(1),
  "Vanladung":van_ladung,"Vantuer0":lambda:van_tuer(-1),"Vantuer1":lambda:van_tuer(1),"Vanblinker0":lambda:van_blinker(-1),"Vanblinker1":lambda:van_blinker(1),
  "Businnen":bus_innen,"Busteile":bus_teile,"Busrad":bus_rad,"Busblinker":bus_blinker,"GlasBus":bus_glas,
  "Parkbucht":parkbucht,"Rollstuhlplatz":rollstuhl,"Radstaender":radstaender,"Beetlampe":beetlampe,"Haltestelle":haltestelle,"Wartelicht":wartelicht,"GlasWarte":wartescheibe,"Autoblinker":autoblinker,"Terrassentisch":terrassentisch,

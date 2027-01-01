@@ -23,6 +23,8 @@ func build(city):
 	van=city.cars[6].duplicate(0)
 	add_child(van)
 	van.name="Kiezkurier"
+	# Rack, crates and the big cup make it the van of the café.
+	preload("res://stadt/bausatz.gd").single(van,"Kurierdach")
 	for part in van.get_children():
 		if part.get_class()=="Node3D" and part.get_child_count()==1 and "Axle" in part.get_child(0).name: axles.append(part)
 	for line in [OUT,TURN,HOME]:
