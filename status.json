@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 53170404239,
+   "run_number": 1986,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "0424735e4a2b927c3df6cb5c9b417bdd7c9d1bac",
+   "display_title": "Merge pull request #524 from kenjiicefn/team/interface",
+   "created_at": "2027-01-01T17:04:53Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53170183088,
    "run_number": 1985,
    "head_branch": "team/interface",
@@ -839,29 +853,7 @@
     "expires_at": "2027-01-31T16:33:17Z",
     "created_at": "2027-01-01T16:33:25Z"
    }
-  },
-  {
-   "id": 53166499483,
-   "run_number": 1963,
-   "head_branch": "team/spielsystem",
-   "head_sha": "ac39e66539cb6526e5fb3f6aa10c46661bb6400d",
-   "display_title": "Drei Etappen bis zur ersten eigenen Filiale",
-   "created_at": "2027-01-01T16:32:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.558",
-   "combined": true,
-   "file": {
-    "id": 18413075336,
-    "size_in_bytes": 238147948,
-    "expires_at": "2027-01-31T16:35:01Z",
-    "created_at": "2027-01-01T16:35:10Z"
-   }
   }
  ],
- "at": 1798823090682
+ "at": 1798823118017
 }
