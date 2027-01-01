@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53213676154,
+   "run_number": 2075,
+   "head_branch": "team/ausbau",
+   "head_sha": "10d349cbfccbc4c762c6019ce8c0d02a237c3a2e",
+   "display_title": "Salonteam behält seine Arbeitskleidung",
+   "created_at": "2027-01-01T23:05:16Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53213671729,
+   "run_number": 2074,
+   "head_branch": "team/ausbau",
+   "head_sha": "10d349cbfccbc4c762c6019ce8c0d02a237c3a2e",
+   "display_title": "Salonteam behält seine Arbeitskleidung",
+   "created_at": "2027-01-01T23:05:14Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53213664911,
+   "run_number": 2073,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "bf27468fa3b19c978c3cfc881404b4a42d577f3f",
+   "display_title": "Merge pull request #553 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T23:05:11Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53213430684,
    "run_number": 2072,
    "head_branch": "team/stadt",
@@ -721,51 +763,7 @@
     "expires_at": "2027-01-31T22:42:40Z",
     "created_at": "2027-01-01T22:42:49Z"
    }
-  },
-  {
-   "id": 53210050252,
-   "run_number": 2052,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "1b989adefccd5e1b0335497920cf53b16e61bece",
-   "display_title": "Merge pull request #546 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T22:33:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.647",
-   "combined": true,
-   "file": {
-    "id": 18430115764,
-    "size_in_bytes": 242363002,
-    "expires_at": "2027-01-31T22:35:20Z",
-    "created_at": "2027-01-01T22:35:29Z"
-   }
-  },
-  {
-   "id": 53210050252,
-   "run_number": 2052,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "1b989adefccd5e1b0335497920cf53b16e61bece",
-   "display_title": "Merge pull request #546 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T22:33:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.647",
-   "combined": false,
-   "file": {
-    "id": 18429417085,
-    "size_in_bytes": 242362560,
-    "expires_at": "2027-01-31T22:34:39Z",
-    "created_at": "2027-01-01T22:34:49Z"
-   }
   }
  ],
- "at": 1798844712863
+ "at": 1798844722356
 }
