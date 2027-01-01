@@ -14,7 +14,7 @@ const PAST=[
 	["Rechnet im Kopf schneller als die Kasse.","Kennt nach einer Woche jeden Stammgast beim Namen.","Studiert abends und nimmt jede Schicht mit.","Hat einen kleinen Laden geführt und jeden Cent gezählt.","Hat auf einem Ausflugsschiff bedient, auch bei Sturm."],
 	["Sucht einen festen Platz und packt überall mit an.","Repariert lieber den Besen, als einen neuen zu kaufen.","Läuft Marathon, das merkt man beim Wischen.","Hat im Krankenhaus gelernt, was sauber heißt.","Hat ein ganzes Theater in Schuss gehalten."]
 ]
-const FIT=["Kühlschrank","Matcha-Station","Kuchenvitrine","Heißgetränke-Bar","Lagerhalle","Lesesalon","Kasse II","Kasse III","Winterbeleuchtung"]
+const FIT=["Kühlschrank","Matcha-Station","Kuchenvitrine","Heißgetränke-Bar","Lagerhalle","Lesesalon","Kasse II","Kasse III","Lichtergirlande"]
 const COST=[280,380,460,520,900,1600,780,1100,95]
 const REQUIRE=[-1,0,0,0,-1,-1,5,6,-1]
 const ING=["Bohnen","Vollmilch","Teig","Käse","Haferdrink","Mandeldrink","Matcha","Beeren"]
