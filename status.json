@@ -33,12 +33,42 @@
    "head_sha": "de8cc68de3fcde03360c5bf3d72c362b37f038e4",
    "display_title": "Schatten: weniger Aufwand in der Ferne",
    "created_at": "2027-01-01T23:15:06Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.673",
+   "combined": true,
+   "file": {
+    "id": 18430039845,
+    "size_in_bytes": 243162305,
+    "expires_at": "2027-01-31T23:16:42Z",
+    "created_at": "2027-01-01T23:16:51Z"
+   }
+  },
+  {
+   "id": 53214820784,
+   "run_number": 2078,
+   "head_branch": "team/kern",
+   "head_sha": "de8cc68de3fcde03360c5bf3d72c362b37f038e4",
+   "display_title": "Schatten: weniger Aufwand in der Ferne",
+   "created_at": "2027-01-01T23:15:06Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.673",
+   "combined": false,
+   "file": {
+    "id": 18431821170,
+    "size_in_bytes": 243161815,
+    "expires_at": "2027-01-31T23:16:13Z",
+    "created_at": "2027-01-01T23:16:24Z"
+   }
   },
   {
    "id": 53214814235,
@@ -767,5 +797,5 @@
    }
   }
  ],
- "at": 1798845410079
+ "at": 1798845422535
 }
