@@ -33,12 +33,42 @@
    "head_sha": "265112b0a9473dcd8707983e23f62f03c3ae0d1c",
    "display_title": "Merge pull request #452 from kenjiicefn/team/ausbau",
    "created_at": "2027-01-01T01:47:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.363",
+   "combined": true,
+   "file": {
+    "id": 18374391025,
+    "size_in_bytes": 207039404,
+    "expires_at": "2027-01-31T01:48:59Z",
+    "created_at": "2027-01-01T01:49:06Z"
+   }
+  },
+  {
+   "id": 53071466966,
+   "run_number": 1768,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "265112b0a9473dcd8707983e23f62f03c3ae0d1c",
+   "display_title": "Merge pull request #452 from kenjiicefn/team/ausbau",
+   "created_at": "2027-01-01T01:47:59Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.363",
+   "combined": false,
+   "file": {
+    "id": 18374340627,
+    "size_in_bytes": 207037313,
+    "expires_at": "2027-01-31T01:48:56Z",
+    "created_at": "2027-01-01T01:49:04Z"
+   }
   },
   {
    "id": 53071437820,
@@ -675,51 +705,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52975986383,
-   "run_number": 1747,
-   "head_branch": "team/interface",
-   "head_sha": "2bc8ef7f079acfaebed9158784525b83586d9db2",
-   "display_title": "Dienstplan mit Porträts, Motivation und Arbeitszeit",
-   "created_at": "2026-12-31T13:48:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.342",
-   "combined": true,
-   "file": {
-    "id": 18334721329,
-    "size_in_bytes": 198365041,
-    "expires_at": "2027-01-30T13:49:43Z",
-    "created_at": "2026-12-31T13:49:53Z"
-   }
-  },
-  {
-   "id": 52975986383,
-   "run_number": 1747,
-   "head_branch": "team/interface",
-   "head_sha": "2bc8ef7f079acfaebed9158784525b83586d9db2",
-   "display_title": "Dienstplan mit Porträts, Motivation und Arbeitszeit",
-   "created_at": "2026-12-31T13:48:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.342",
-   "combined": false,
-   "file": {
-    "id": 18333203954,
-    "size_in_bytes": 198365015,
-    "expires_at": "2027-01-30T13:49:07Z",
-    "created_at": "2026-12-31T13:49:16Z"
-   }
   }
  ],
- "at": 1798768090283
+ "at": 1798768158160
 }
