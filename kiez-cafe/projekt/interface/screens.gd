@@ -258,6 +258,7 @@ func key():
 	if g.page=="viertel": return str([s.money,s.day,s.minute>=1200,s.district,s.get("interior",0),s.campaign,s.ad_today,district.live(g)])
 	if g.page=="security": return str([s.money,s.get("security",0),s.get("safety_stats",[]),s.get("guard_shift",0),s.get("guard_active",false),s.get("guard_log",[])])
 	if g.page=="ereignis" and s.has("event"): return str([s.day,s.event,s.event_log,s.event_next,s.money,g.can_manage(1)])
+	if g.page=="brief": return str([s.home.get("post",{}),s.money,g.can_manage(1)])
 	if g.page=="erfolge": return str([s.get("awards",{}),s.sold,s.day,s.cleared,s.money])
 	if g.page=="abgaben" and s.has("tax_base"): return str([s.day,s.tax_base,s.insured,g.can_manage(1)])
 	if g.page in ["richtung","eigenschaften"] and s.has("concept"): return preload("res://interface/konzept.gd").key(s,g)
@@ -344,6 +345,9 @@ func refresh():
 	if name in ["anzeige","kaufvertrag"]:
 		if name=="anzeige": Living.paper(self)
 		else: Living.contract(self)
+		return
+	if name=="brief":
+		Living.letter(self)
 		return
 	if name=="zuhause":
 		shell("journal")
@@ -835,7 +839,7 @@ func step(dt):
 	if g.page=="phone": phone.tick(g)
 	if g.page == "":
 		queue_redraw()
-	elif g.page in ["phone","hausrezept","kaffee","netz","zuhause","richtung","eigenschaften","ereignis","erfolge","abgaben","marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
+	elif g.page in ["phone","hausrezept","kaffee","netz","zuhause","brief","richtung","eigenschaften","ereignis","erfolge","abgaben","marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()

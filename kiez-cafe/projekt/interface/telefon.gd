@@ -71,6 +71,10 @@ static func messages(g):
 		for guest in tales.waiting(s).slice(0,3):
 			var chapter=tales.open(s,guest)
 			out.append(["erzählt%d.%d"%[guest,chapter],tales.Regulars.NAMES[guest],tales.LIST[guest][chapter][0],tales.LIST[guest][chapter][1],false,"Antworten","stamm"])
+	var post=g.biz.Home.get_script_constant_map().get("Post")
+	if post!=null and post.open(s)>=0:
+		var id=post.open(s)
+		out.append(["brief%d"%id,post.LIST[id][0],"Zuhause liegt ein Brief","Er wartet auf der Matte an deiner Wohnungstür.",false,"Zuhause","zuhause"])
 	if g.biz.has_method("shift_goal"):
 		var goal=g.biz.shift_goal(s)
 		if goal[3]: out.append(["ziel%d"%s.shift,"Karriere","Schichtziel geschafft","+%d XP für %s."%[goal[4],goal[0]],false,"Karriere","karriere"])

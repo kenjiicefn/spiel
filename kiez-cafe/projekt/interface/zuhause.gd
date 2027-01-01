@@ -52,6 +52,7 @@ static func furnish(u,s):
 	u.txt(H.WORDS[h],456,290,470,26,16,u.SOFT)
 	u.btn("Nach Hause gehen" if !g.home.inside() else "Du bist zu Hause",1116,256,204,48,g.home.visit,u.GOLD,18,g.home.inside())
 	u.btn("Ansehen",1002,256,106,48,show.bind(u,"home_look",true),"e2ebe3",17)
+	if H.data(s).get("post",{}): u.btn("Briefe",888,256,106,48,drawer.bind(u),"e2ebe3",17)
 	for k in 8:
 		var x=450+k%4*221
 		var y=326+k/4*128
@@ -219,6 +220,74 @@ static func contract(u):
 	u.btn("Unterschreiben",720,590,370,64,g.home.signed,u.GREEN,22)
 	u.btn("Noch kurz überlegen",720,666,370,48,g.resume,"e2ebe3",17)
 
+# A letter, either the one on the mat or one from the drawer.
+static func letter(u):
+	var g=u.g
+	var s=g.state
+	var post=H.Post
+	var told=post.answered(s)
+	var known=told.keys()
+	var fresh=post.open(s)
+	if fresh>=0 and g.home.inside(): known.append(fresh)
+	if known.is_empty(): return g.menu("")
+	var at=g.get_meta("brief",-1)
+	if !(at in known): at=known[-1]
+	g.set_meta("brief",at)
+	var e=post.LIST[at]
+	u.box(300,64,840,690,"f6f0e1",4)
+	u.Preview.draw(u,model(e[3]),900,80,206,196,({"Abwasch":.1,"Zeitung":.02,"Keksdose":.12,"Kueche1":1.05,"Heizluefter":.25,"Kleiderhaufen":.15}).get(e[3],.6),({"Abwasch":1.,"Kueche1":3.6,"Zeitung":.6,"Keksdose":.55,"Heizluefter":.8,"Kleiderhaufen":1.3,"Goldbar":3.2,"Kamin":2.8,"Bett1":3.6,"Schreibtisch2":2.2}).get(e[3],1.6),.5,.4)
+	write(u,e[0],350,96,540,30,20,"6b5a3c")
+	write(u,e[1],350,126,540,66,44)
+	if told.has(at): write(u,"Beantwortet an Tag %d"%told[at][0],350,194,540,28,17,"6b5a3c")
+	rule(u,350,284,740)
+	write(u,e[2],350,304,740,226,24,"3c352b",0,true)
+	if told.has(at):
+		rule(u,350,560,740)
+		var mine=e[4+told[at][1]]
+		write(u,"Deine Antwort",350,572,740,26,17,"6b5a3c")
+		write(u,mine[0],350,598,740,36,24)
+		write(u,mine[2],350,636,740,30,19,"4a443b")
+	else:
+		for k in 2:
+			var option=e[4+k]
+			var cost=post.Stories.price(g,s,option)
+			var why=post.refusal(g,s,at,k)
+			var button=u.btn(option[0],350+k*375,566,365,62,answer.bind(u,at,k),u.GREEN if why=="" else "e2ebe3",19,why!="" or !g.can_manage(1))
+			button.clip_text=true
+			write(u,why if why else (euro(u,cost) if cost else "Kostet nichts"),350+k*375,632,365,28,17,"6b5a3c",1)
+	var place=known.find(at)
+	if known.size()>1:
+		u.btn("Älterer Brief",350,690,170,44,turn.bind(u,known[maxi(0,place-1)]),"e2ebe3",16,place==0)
+		u.btn("Neuerer Brief",530,690,170,44,turn.bind(u,known[mini(known.size()-1,place+1)]),"e2ebe3",16,place==known.size()-1)
+	u.btn("Weglegen",920,690,170,44,g.resume,"e2ebe3",16)
+
+static func turn(u,id):
+	u.g.set_meta("brief",id)
+	u.refresh()
+
+static func answer(u,id,k):
+	u.g.sound.play("letter",.6)
+	u.g.send(H.ORDER+H.Post.FIRST+id*2+k)
+	u.refresh()
+
+static func drawer(u):
+	u.g.set_meta("brief",-1)
+	u.g.menu("brief")
+
+# The bar of an evening task: three moves, the golden field and the running marker.
+static func moves(u,home):
+	var look=u.look
+	var beat=home.get("beat")
+	if home.busy<0 or beat==null or beat.is_empty(): return
+	var t=home.goals[home.busy][5]-40
+	look.glass(Rect2(500,560,440,118),20)
+	look.put(home.MOVES[t][beat[0]],526,600,24,look.PAPER,290)
+	look.put("E",914,600,20,look.GOLD,0.,2,u.TITLE)
+	look.fill(Rect2(526,622,388,16),Color(1,1,1,.13),8)
+	look.fill(Rect2(526+388*(home.FIELD[beat[0]]-home.SPAN),622,388*home.SPAN*2,16),Color(look.GOLD,.9),8)
+	look.fill(Rect2(523+388*beat[1],614,6,32),Color("9fe0b8") if beat[3]>0. else (Color("e88b76") if beat[3]<0. else Color.WHITE),3)
+	for k in 3: look.fill(Rect2(526+k*24,654,18,5),look.GOLD if k<beat[2] else Color(1,1,1,.2),2)
+
 # ------------------------------------------------------------ over the running game
 
 static func hud(u):
@@ -259,5 +328,6 @@ static func hud(u):
 			look.put("Der Tag beginnt, wenn du das Haus verlässt" if s.minute<=481. else "Abends kochen, duschen, aufräumen, schlafen",46,128,15,look.PAPER,328)
 		look.purse(u.size.x-look.LEFT-look.RIGHT,s,u.P)
 		if g.screens.phone.available(s): g.screens.phone.hud(u)
+	moves(u,home)
 	look.prompt(u.get_process_delta_time())
 	look.aim()

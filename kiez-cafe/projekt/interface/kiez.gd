@@ -118,7 +118,7 @@ func reach(u,data):
 	u.txt("Warum Gäste kommen",460,254,500,46,25)
 	u.txt("%d Punkte"%data.appeal(s),1140,254,175,46,23,u.GREEN,2)
 	for i in list.size():
-		var y=304+i*mini(49,floori(250./list.size()))
+		var y=297+i*mini(49,floori(250./list.size()))
 		var points=list[i][1]
 		u.txt(list[i][0],460,y,170,40,19)
 		u.txt(list[i][2],622,y,342,40,16,u.SOFT)
