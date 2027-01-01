@@ -597,7 +597,7 @@ func ask(i:int,receipt:int=-1):
 	if branches.may_help(i,poses[id][0]):
 		message.rpc_id(id,order(i,id))
 		return
-	if i>=1740 and i<1750:
+	if (i>=1740 and i<1750) or (i>=1770 and i<1776):
 		message.rpc_id(id,order(i,id))
 		return
 	if i in [1270,1271]:
@@ -653,7 +653,7 @@ func basket():
 	var combo = [item]
 	# Word gets around: a known café serves more people who eat and drink.
 	var rank=Progress.rank(state)
-	if n >= 5 and (n % 3 == 2 or (rank>=20 and n%6==3) or (rank>=35 and n%6==0)):
+	if n >= 5 and (n % 3 == 2 or (rank>=20 and n%6==3) or (rank>=35 and n%6==0) or (rank>=50 and n%6==4)):
 		combo.append(n % 2 if item >= 2 else (3 if state.oven and n % 2 else 2))
 	return combo
 func wanted():
@@ -1636,7 +1636,7 @@ func role_for_order(i):
 	# Flowers, books, records and films from next door.
 	if i>=1664 and i<1676: return 1
 	# Home: going to bed ends the day for all, buying needs the purse, tasks are for everybody.
-	if i>=1700 and i<1764: return 0 if i>=1740 and i<1750 else 1
+	if i>=1700 and i<1804: return 0 if (i>=1740 and i<1750) or (i>=1770 and i<1776) else 1
 	# New machines and the roaster are investments, settings belong to the menu.
 	if i>=1200 and i<1270: return 1 if i>=1262 else 4
 	if i>=110 and i<158: return 8
