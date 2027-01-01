@@ -27,12 +27,12 @@
  ],
  "runs": [
   {
-   "id": 53219503043,
-   "run_number": 2093,
-   "head_branch": "team/stadt",
-   "head_sha": "b8e0b2ff029b7647ef3af4f54231e167b7be8d13",
-   "display_title": "Ereignisse und Werbung stehen wirklich auf der Straße",
-   "created_at": "2027-01-01T23:56:51Z",
+   "id": 53219703948,
+   "run_number": 2096,
+   "head_branch": "team/laden",
+   "head_sha": "b8e51a0c4989b45e796a8aedd8358c7c390011b5",
+   "display_title": "Buden der Ereignisse sind feste Hindernisse",
+   "created_at": "2027-01-01T23:58:44Z",
    "status": "in_progress",
    "conclusion": null,
    "actor": {
@@ -41,18 +41,98 @@
    "common": false
   },
   {
-   "id": 53219498081,
-   "run_number": 2092,
-   "head_branch": "team/stadt",
-   "head_sha": "b8e0b2ff029b7647ef3af4f54231e167b7be8d13",
-   "display_title": "Ereignisse und Werbung stehen wirklich auf der Straße",
-   "created_at": "2027-01-01T23:56:48Z",
+   "id": 53219699411,
+   "run_number": 2095,
+   "head_branch": "team/laden",
+   "head_sha": "b8e51a0c4989b45e796a8aedd8358c7c390011b5",
+   "display_title": "Buden der Ereignisse sind feste Hindernisse",
+   "created_at": "2027-01-01T23:58:42Z",
    "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
    "common": false
+  },
+  {
+   "id": 53219695270,
+   "run_number": 2094,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "0ea939c1b386434c857830d9ed452e87c0ebc068",
+   "display_title": "Merge pull request #560 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T23:58:39Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 53219503043,
+   "run_number": 2093,
+   "head_branch": "team/stadt",
+   "head_sha": "b8e0b2ff029b7647ef3af4f54231e167b7be8d13",
+   "display_title": "Ereignisse und Werbung stehen wirklich auf der Straße",
+   "created_at": "2027-01-01T23:56:51Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.688",
+   "combined": true,
+   "file": {
+    "id": 18433361401,
+    "size_in_bytes": 248429967,
+    "expires_at": "2027-01-31T23:58:11Z",
+    "created_at": "2027-01-01T23:58:21Z"
+   }
+  },
+  {
+   "id": 53219503043,
+   "run_number": 2093,
+   "head_branch": "team/stadt",
+   "head_sha": "b8e0b2ff029b7647ef3af4f54231e167b7be8d13",
+   "display_title": "Ereignisse und Werbung stehen wirklich auf der Straße",
+   "created_at": "2027-01-01T23:56:51Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.688",
+   "combined": false,
+   "file": {
+    "id": 18432414994,
+    "size_in_bytes": 248429495,
+    "expires_at": "2027-01-31T23:58:15Z",
+    "created_at": "2027-01-01T23:58:24Z"
+   }
+  },
+  {
+   "id": 53219498081,
+   "run_number": 2092,
+   "head_branch": "team/stadt",
+   "head_sha": "b8e0b2ff029b7647ef3af4f54231e167b7be8d13",
+   "display_title": "Ereignisse und Werbung stehen wirklich auf der Straße",
+   "created_at": "2027-01-01T23:56:48Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.687",
+   "combined": true,
+   "file": {
+    "id": 18433157678,
+    "size_in_bytes": 248429970,
+    "expires_at": "2027-01-31T23:58:17Z",
+    "created_at": "2027-01-01T23:58:28Z"
+   }
   },
   {
    "id": 53219491932,
@@ -757,51 +837,7 @@
     "expires_at": "2027-01-31T23:06:28Z",
     "created_at": "2027-01-01T23:06:38Z"
    }
-  },
-  {
-   "id": 53213430684,
-   "run_number": 2072,
-   "head_branch": "team/stadt",
-   "head_sha": "dfb2526a4626bd167631e85ccf74218a463907f4",
-   "display_title": "Filialleitung ansprechen öffnet das Gespräch",
-   "created_at": "2027-01-01T23:03:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.667",
-   "combined": true,
-   "file": {
-    "id": 18431570411,
-    "size_in_bytes": 243160158,
-    "expires_at": "2027-01-31T23:04:49Z",
-    "created_at": "2027-01-01T23:05:00Z"
-   }
-  },
-  {
-   "id": 53213430684,
-   "run_number": 2072,
-   "head_branch": "team/stadt",
-   "head_sha": "dfb2526a4626bd167631e85ccf74218a463907f4",
-   "display_title": "Filialleitung ansprechen öffnet das Gespräch",
-   "created_at": "2027-01-01T23:03:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.667",
-   "combined": false,
-   "file": {
-    "id": 18430474414,
-    "size_in_bytes": 243159718,
-    "expires_at": "2027-01-31T23:04:11Z",
-    "created_at": "2027-01-01T23:04:21Z"
-   }
   }
  ],
- "at": 1798847904340
+ "at": 1798847935832
 }
