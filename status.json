@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 53210050252,
+   "run_number": 2052,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "1b989adefccd5e1b0335497920cf53b16e61bece",
+   "display_title": "Merge pull request #546 from kenjiicefn/team/interface",
+   "created_at": "2027-01-01T22:33:43Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53209786014,
    "run_number": 2051,
    "head_branch": "team/interface",
@@ -795,73 +809,7 @@
     "expires_at": "2027-01-31T22:13:14Z",
     "created_at": "2027-01-01T22:13:23Z"
    }
-  },
-  {
-   "id": 53207277512,
-   "run_number": 2030,
-   "head_branch": "team/kern",
-   "head_sha": "128c7b438cd1dec7c238463e175ddda221807b49",
-   "display_title": "Ein Viertel weniger Rechenzeit pro Bild",
-   "created_at": "2027-01-01T22:10:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.625",
-   "combined": true,
-   "file": {
-    "id": 18428133121,
-    "size_in_bytes": 241269968,
-    "expires_at": "2027-01-31T22:11:34Z",
-    "created_at": "2027-01-01T22:11:41Z"
-   }
-  },
-  {
-   "id": 53207277512,
-   "run_number": 2030,
-   "head_branch": "team/kern",
-   "head_sha": "128c7b438cd1dec7c238463e175ddda221807b49",
-   "display_title": "Ein Viertel weniger Rechenzeit pro Bild",
-   "created_at": "2027-01-01T22:10:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.625",
-   "combined": false,
-   "file": {
-    "id": 18428567042,
-    "size_in_bytes": 241269522,
-    "expires_at": "2027-01-31T22:11:34Z",
-    "created_at": "2027-01-01T22:11:46Z"
-   }
-  },
-  {
-   "id": 53207272680,
-   "run_number": 2029,
-   "head_branch": "team/kern",
-   "head_sha": "128c7b438cd1dec7c238463e175ddda221807b49",
-   "display_title": "Ein Viertel weniger Rechenzeit pro Bild",
-   "created_at": "2027-01-01T22:10:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.624",
-   "combined": true,
-   "file": {
-    "id": 18427564586,
-    "size_in_bytes": 241270000,
-    "expires_at": "2027-01-31T22:11:43Z",
-    "created_at": "2027-01-01T22:11:53Z"
-   }
   }
  ],
- "at": 1798842818181
+ "at": 1798842831282
 }
