@@ -33,12 +33,42 @@
    "head_sha": "1e041259dc0ebb490ac769cc742aef569c1f21f9",
    "display_title": "Katze Espresso und eine Miete, die mitwächst",
    "created_at": "2027-01-01T22:27:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.640",
+   "combined": true,
+   "file": {
+    "id": 18429152072,
+    "size_in_bytes": 241776051,
+    "expires_at": "2027-01-31T22:28:57Z",
+    "created_at": "2027-01-01T22:29:08Z"
+   }
+  },
+  {
+   "id": 53209305817,
+   "run_number": 2045,
+   "head_branch": "team/spielsystem",
+   "head_sha": "1e041259dc0ebb490ac769cc742aef569c1f21f9",
+   "display_title": "Katze Espresso und eine Miete, die mitwächst",
+   "created_at": "2027-01-01T22:27:23Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.640",
+   "combined": false,
+   "file": {
+    "id": 18428294880,
+    "size_in_bytes": 241775624,
+    "expires_at": "2027-01-31T22:28:30Z",
+    "created_at": "2027-01-01T22:28:41Z"
+   }
   },
   {
    "id": 53209302277,
@@ -69,12 +99,42 @@
    "head_sha": "5376a343aaf901484ff3ec4e4aa9473dce6c6d78",
    "display_title": "Merge pull request #543 from kenjiicefn/team/kern",
    "created_at": "2027-01-01T22:27:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.638",
+   "combined": true,
+   "file": {
+    "id": 18429382748,
+    "size_in_bytes": 241776071,
+    "expires_at": "2027-01-31T22:29:02Z",
+    "created_at": "2027-01-01T22:29:11Z"
+   }
+  },
+  {
+   "id": 53209298462,
+   "run_number": 2043,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "5376a343aaf901484ff3ec4e4aa9473dce6c6d78",
+   "display_title": "Merge pull request #543 from kenjiicefn/team/kern",
+   "created_at": "2027-01-01T22:27:19Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.638",
+   "combined": false,
+   "file": {
+    "id": 18429307340,
+    "size_in_bytes": 241773552,
+    "expires_at": "2027-01-31T22:28:22Z",
+    "created_at": "2027-01-01T22:28:33Z"
+   }
   },
   {
    "id": 53209036408,
@@ -779,73 +839,7 @@
     "expires_at": "2027-01-31T21:38:46Z",
     "created_at": "2027-01-01T21:38:55Z"
    }
-  },
-  {
-   "id": 53203454781,
-   "run_number": 2023,
-   "head_branch": "team/spielsystem",
-   "head_sha": "b768ddd2fc0ab8c8cc9ae4c85343725ece9a08b7",
-   "display_title": "Das Team hat eigene Anliegen, Franchise wächst in sechs Städte",
-   "created_at": "2027-01-01T21:37:48Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.618",
-   "combined": true,
-   "file": {
-    "id": 18427600853,
-    "size_in_bytes": 241062512,
-    "expires_at": "2027-01-31T21:39:07Z",
-    "created_at": "2027-01-01T21:39:18Z"
-   }
-  },
-  {
-   "id": 53203449090,
-   "run_number": 2022,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "29f25d8cb5eea3d798a8c877b375caab9f699c73",
-   "display_title": "Merge pull request #536 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T21:37:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.617",
-   "combined": true,
-   "file": {
-    "id": 18427176288,
-    "size_in_bytes": 241062511,
-    "expires_at": "2027-01-31T21:39:10Z",
-    "created_at": "2027-01-01T21:39:21Z"
-   }
-  },
-  {
-   "id": 53203449090,
-   "run_number": 2022,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "29f25d8cb5eea3d798a8c877b375caab9f699c73",
-   "display_title": "Merge pull request #536 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T21:37:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.617",
-   "combined": false,
-   "file": {
-    "id": 18427455639,
-    "size_in_bytes": 241046306,
-    "expires_at": "2027-01-31T21:38:51Z",
-    "created_at": "2027-01-01T21:39:02Z"
-   }
   }
  ],
- "at": 1798842551729
+ "at": 1798842561761
 }
