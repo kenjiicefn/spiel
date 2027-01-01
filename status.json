@@ -77,12 +77,20 @@
    "head_sha": "0d994712eec0664b6316c31bb02779b29211c7e9",
    "display_title": "Marktplatz wird wie draußen beleuchtet",
    "created_at": "2027-01-01T08:38:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.456",
+   "combined": true,
+   "file": {
+    "id": 18390983676,
+    "size_in_bytes": 216447254,
+    "expires_at": "2027-01-31T08:39:54Z",
+    "created_at": "2027-01-01T08:40:05Z"
+   }
   },
   {
    "id": 53114208507,
@@ -855,5 +863,5 @@
    }
   }
  ],
- "at": 1798792804470
+ "at": 1798792814353
 }
