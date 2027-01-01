@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 53104807688,
+   "run_number": 1811,
+   "head_branch": "team/stadt",
+   "head_sha": "971dc97cb099b7f86beecb0ccfe776998c2c8915",
+   "display_title": "Markthalle im Feinkostgeschoss und Dachgepäck für den Kiezkurier",
+   "created_at": "2027-01-01T07:07:57Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53104803074,
+   "run_number": 1810,
+   "head_branch": "team/stadt",
+   "head_sha": "971dc97cb099b7f86beecb0ccfe776998c2c8915",
+   "display_title": "Markthalle im Feinkostgeschoss und Dachgepäck für den Kiezkurier",
+   "created_at": "2027-01-01T07:07:55Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53104797441,
    "run_number": 1809,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "c17431fd36d71816ab6a754b642d7ce2fa599baf",
    "display_title": "Merge pull request #465 from kenjiicefn/team/npc",
    "created_at": "2027-01-01T07:07:51Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -809,51 +837,7 @@
     "expires_at": "2027-01-31T02:14:17Z",
     "created_at": "2027-01-01T02:14:27Z"
    }
-  },
-  {
-   "id": 53074081451,
-   "run_number": 1787,
-   "head_branch": "team/laden",
-   "head_sha": "6b10d753abb99cf97b1e0b5c3773ba09a0ce652e",
-   "display_title": "Blumen auf den Tischen",
-   "created_at": "2027-01-01T02:11:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.382",
-   "combined": true,
-   "file": {
-    "id": 18373933916,
-    "size_in_bytes": 210477823,
-    "expires_at": "2027-01-31T02:13:01Z",
-    "created_at": "2027-01-01T02:13:12Z"
-   }
-  },
-  {
-   "id": 53074081451,
-   "run_number": 1787,
-   "head_branch": "team/laden",
-   "head_sha": "6b10d753abb99cf97b1e0b5c3773ba09a0ce652e",
-   "display_title": "Blumen auf den Tischen",
-   "created_at": "2027-01-01T02:11:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.382",
-   "combined": false,
-   "file": {
-    "id": 18375336335,
-    "size_in_bytes": 210477379,
-    "expires_at": "2027-01-31T02:12:17Z",
-    "created_at": "2027-01-01T02:12:24Z"
-   }
   }
  ],
- "at": 1798787273575
+ "at": 1798787284389
 }
