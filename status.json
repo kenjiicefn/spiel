@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53119629362,
+   "run_number": 1886,
+   "head_branch": "team/stadt",
+   "head_sha": "27a2e77cec0b315a5fa420b9be7ef7d67a8d3110",
+   "display_title": "Glasdächer mit echtem Himmel, Bahnhofsuhr mit Spielzeit",
+   "created_at": "2027-01-01T09:30:51Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53119624518,
+   "run_number": 1885,
+   "head_branch": "team/stadt",
+   "head_sha": "27a2e77cec0b315a5fa420b9be7ef7d67a8d3110",
+   "display_title": "Glasdächer mit echtem Himmel, Bahnhofsuhr mit Spielzeit",
+   "created_at": "2027-01-01T09:30:48Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53118646482,
    "run_number": 1884,
    "head_branch": "cafe-weiterentwicklung",
@@ -729,51 +757,7 @@
     "expires_at": "2027-01-31T08:43:07Z",
     "created_at": "2027-01-01T08:43:16Z"
    }
-  },
-  {
-   "id": 53114435794,
-   "run_number": 1865,
-   "head_branch": "team/kern",
-   "head_sha": "0f3d8161d88b4d42025c50582fcc75d0a42e49c2",
-   "display_title": "Härtetest für die begehbare Welt",
-   "created_at": "2027-01-01T08:40:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.460",
-   "combined": true,
-   "file": {
-    "id": 18392055905,
-    "size_in_bytes": 216447231,
-    "expires_at": "2027-01-31T08:41:49Z",
-    "created_at": "2027-01-01T08:41:59Z"
-   }
-  },
-  {
-   "id": 53114435794,
-   "run_number": 1865,
-   "head_branch": "team/kern",
-   "head_sha": "0f3d8161d88b4d42025c50582fcc75d0a42e49c2",
-   "display_title": "Härtetest für die begehbare Welt",
-   "created_at": "2027-01-01T08:40:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.460",
-   "combined": false,
-   "file": {
-    "id": 18392005149,
-    "size_in_bytes": 216446796,
-    "expires_at": "2027-01-31T08:41:28Z",
-    "created_at": "2027-01-01T08:41:38Z"
-   }
   }
  ],
- "at": 1798795371221
+ "at": 1798795859062
 }
