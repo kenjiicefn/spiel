@@ -1,0 +1,92 @@
+extends SceneTree
+# The six branch rooms: reachable ground, seats and jobs, the trip there and
+# back, and what a visit changes.
+const Human=preload("res://npc/person.gd")
+func _initialize(): run.call_deferred()
+func flood(r,p,start):
+	var step=.12
+	var seen={}
+	var open=[Vector2i((start/step).round())]
+	seen[open[0]]=true
+	while !open.is_empty():
+		var c=open.pop_back()
+		for d in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+			var n=c+d
+			if seen.has(n) or !r.clear(r.middle(p)+Vector2(n)*step): continue
+			seen[n]=true
+			open.append(n)
+	return seen.keys().map(func(c): return Vector2(c)*step)
+func run():
+	var g=load("res://game.tscn").instantiate()
+	root.add_child(g)
+	g.set_process(false)
+	g.shot=true
+	g.start(false)
+	g.lesson.active=false
+	var N=load("res://spielsystem/netz.gd")
+	var s=g.state
+	var r=g.branches
+	var cafe=g.pos
+	r.travel(0)
+	assert(g.pos==cafe,"no shop, no trip")
+	s.minute=780.
+	for p in 6:
+		s.net.places[p]=N.open_place(s,1)
+		s.net.places[p].merge({"kind":2 if p==3 else 1,"ready":0,"rep":70,"partner":2 if p==3 else -1,"lead":-1 if p==3 else p,"staff":2},true)
+		r.travel(p)
+		assert(r.which(g.pos)==p and r.clear(g.pos),str(p))
+		g._process(.05)
+		assert(r.at==p and is_instance_valid(r.room))
+		assert(g.Ausbau.world(g.pos)==Vector3(g.pos.x,0,g.pos.y))
+		var ground=flood(r,p,Vector2(0,r.doorstep(p)))
+		assert(ground.size()>600,"%d only %d"%[p,ground.size()])
+		for e in r.plan.spots+[[0,r.plan.size[1]/2.],[r.plan.lead[0],r.plan.lead[1]]]:
+			var near=ground.map(func(c): return c.distance_to(Vector2(e[0],e[1]))).min()
+			assert(near<1.6,"%d %s %.2f"%[p,e,near])
+		# Guests on their way do not walk through furniture.
+		for k in 200:
+			var pose=r.stroll(r.plan.way,k*.25)
+			if pose[2]: assert(ground.any(func(c): return c.distance_to(pose[0])<.45),"%d way %s"%[p,pose[0]])
+		assert(r.plan.lamps.size()<=8 and r.guests.size()<=r.plan.seats.size()+r.plan.stand.size())
+		# All three jobs.
+		var rep=s.net.places[p].rep
+		var wish=N.demand(s,p)
+		for k in 3:
+			assert(!(g.biz.action(s,N.HELP+p*4+k,7) in ["Heute schon erledigt","Gerade geschlossen"]))
+			assert(g.biz.action(s,N.HELP+p*4+k,1)=="Heute schon erledigt")
+		if p==3: assert(s.net.places[p].seen==N.quality(s,p) and s.net.places[p].check==s.day,str(s.net.places[p]," ",N.quality(s,p)," ",s.day))
+		else: assert(s.net.places[p].rep==rep+3 and N.demand(s,p)>wish,"%d rep %d %d demand %d %d"%[p,rep,s.net.places[p].rep,wish,N.demand(s,p)])
+		g._process(.05)
+		assert(!r.spots.any(func(mark): return mark.visible))
+		r.leave()
+		g._process(.05)
+		assert(r.at<0 and g.pos==r.home and g.city.allowed(g.pos))
+	await process_frame
+	assert(!g.get_children().any(func(n): return str(n.name).begins_with("Filialraum")),"rooms are gone again")
+	# Working takes a moment in front of the spot.
+	s.day+=1
+	r.travel(5)
+	var goal=sheet_spot(r,5)
+	g.pos=r.middle(5)+goal[0]
+	g.yaw=goal[1]
+	g._process(.05)
+	assert(g.target==-14 and r.aim==0,str(r.aim))
+	r.use()
+	for k in 60: g._process(.05)
+	assert(N.helped(s,5)==1)
+	# A sold shop sends everybody home.
+	s.net.places[5]=N.empty()
+	g._process(.05)
+	assert(g.pos==r.home)
+	assert(g.role_for_order(N.HELP+5)==0)
+	print("FILIALRAUM OK")
+	quit()
+func sheet_spot(r,p):
+	var e=r.sheet(p).get_meta("plan").spots[0]
+	var spot=Vector2(e[0],e[1])
+	for k in 32:
+		var from=spot+Vector2.from_angle(k*TAU/32.)*1.1
+		if r.clear(r.middle(p)+from):
+			var d=spot-from
+			return [from,atan2(-d.x,-d.y)]
+	return [spot,0.]

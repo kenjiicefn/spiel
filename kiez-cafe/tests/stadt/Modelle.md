@@ -74,3 +74,13 @@ Links vorher, rechts nachher, unterste Reihe Filiale und Kiezkurier neu: `vorsch
 `stadt/witterung.gd` meldet Jahreszeit und Schneefall an `Kit.season()`. `bausatz.gdshader` lässt damit im Frühling einen Teil der Bäume blühen, färbt die Kronen im Herbst, blendet das Laub im Winter aus und legt Schnee auf Flächen unter freiem Himmel; auf der Fahrbahn bleiben die Fahrspuren frei. Kronen erkennt der Shader am halben Alphawert der Farbe (`TREE` in `strassenraum.gd`), alle anderen Pflanzen bleiben unverändert.
 
 `Blatt` ist das einzelne fallende Blatt (`blatt.gdshader`, `witterung.gd`). `strasse.py` baut dazu `Bluetenblatt0`, `Bluetenblatt1`, `Herbstlaub0`, `Herbstlaub1` (Laub um die Baumscheibe) und `Schneehaufen0`, `Schneehaufen1` (geräumter Schnee am Bordstein). Test: `jahreszeiten.gd`.
+
+## Filialen von innen
+
+`filialraeume.py` baut die sechs begehbaren Räume (`stadt/filialen/Raum0.res` bis `Raum5.res`) und den Zug hinter den Fenstern des Bahnhofs (`Zug.res`). Laufwege, Sitzplätze, Lampen und Arbeitsplätze schreibt das Skript als JSON neben das Modell; der Import legt sie als `plan` im Modell ab. Im Verzeichnis `kiez-cafe/projekt`:
+
+    KIEZ_OUT=/tmp/barista python ../tests/stadt/filialraeume.py
+    KIEZ_OUT=/tmp/barista KIEZ_DEST=res://stadt/filialen/ godot --headless -s ../tests/laden/einbau_import.gd -- Zug Raum0 Raum1 Raum2 Raum3 Raum4 Raum5
+    KIEZ_OUT=/tmp/barista godot --headless -s ../tests/stadt/filialraeume_import.gd
+
+`filialraum.gd` im Testordner prüft Wege, Aufgaben und die Fahrt hin und zurück.

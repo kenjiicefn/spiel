@@ -1,0 +1,292 @@
+extends RefCounted
+# The branches from inside. Each room owns a stretch of the map beyond x=500
+# and only exists while somebody stands in it. The mesh brings its walking plan,
+# seats, lamps and the three places where something can be done.
+const Kit=preload("res://laden/einbau.gd")
+const Net=preload("res://spielsystem/netz.gd")
+const Person=preload("res://npc/person.gd")
+const Tag=preload("res://laden/arbeitsplatz.gd")
+const FIRST=600.
+const STEP=60.
+const LAYER=1<<13
+const BODY=.24
+const WORK=2.2
+# Team colours per shop.
+const COATS=["3f7566","2f6a78","d9702e","26343a","4f8a5c","4a2c1c"]
+var g
+var room
+var at=-1
+var plan={}
+var spots=[]
+var crew=[]
+var guests=[]
+var visitor
+var chief
+var train
+var home=Vector2(0,7.2)
+var aim=-1
+var busy=-1
+var work=0.
+
+static func middle(p): return Vector2(FIRST+p*STEP,0)
+static func which(pos): return clampi(roundi((pos.x-FIRST)/STEP),0,Net.PLACES.size()-1) if pos.x>500 else -1
+
+static func refusal(s,p):
+	var place=s.net.places[p]
+	if !place.kind: return "Filiale fehlt"
+	return "Umbau bis Tag %d"%place.ready if Net.building(s,p) else ""
+
+func travel(p):
+	var why=refusal(g.state,p)
+	if why or g.lesson.active or g.build.active:
+		g.message(why if why else "Erst fertig werden")
+		return
+	if g.seat_camera!=null: g.toggle_seat("")
+	if g.pos.x<500: home=Vector2(0,7.2)
+	arrive(middle(p)+Vector2(0,doorstep(p)),0.)
+	g.menu("")
+	g.message("%s · %s"%[Net.PLACES[p][0],Net.occasion(p,g.state.day)[0] if Net.occasion(p,g.state.day) else "Alltag"])
+
+static func sheet(p): return load("res://stadt/filialen/Raum%d.res"%p)
+static func doorstep(p): return sheet(p).get_meta("plan").size[1]/2.-1.1
+
+func arrive(spot,yaw):
+	g.pos=spot
+	g.yaw=yaw
+	g.pitch=0.
+	g.jump_height=0.
+	g.jump_speed=0.
+	g.support_height=0.
+	veil()
+
+# A short dark moment hides the trip and the loading.
+func veil():
+	if g.shot: return
+	var layer=CanvasLayer.new()
+	layer.layer=5
+	g.add_child(layer)
+	var dark=ColorRect.new()
+	dark.color=Color("0d1a18")
+	dark.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dark.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	layer.add_child(dark)
+	var fade=g.create_tween()
+	fade.tween_interval(.15)
+	fade.tween_property(dark,"modulate:a",0.,.45)
+	fade.tween_callback(layer.queue_free)
+
+func leave():
+	arrive(home,0.)
+
+func clear(p):
+	var id=which(p)
+	if id<0: return false
+	var data=plan if id==at else sheet(id).get_meta("plan")
+	var q=p-middle(id)
+	if absf(q.x)>data.size[0]/2.-BODY-.06 or absf(q.y)>data.size[1]/2.-BODY-.06: return false
+	for b in data.block:
+		if Rect2(b[0],b[1],b[2],b[3]).grow(BODY-.04).has_point(q): return false
+	return true
+
+func walk(p,d): return p+d if clear(p+d) else p
+
+func close():
+	if is_instance_valid(room): room.queue_free()
+	room=null
+	at=-1
+	plan={}
+	spots=[]
+	crew=[]
+	guests=[]
+	visitor=null
+	chief=null
+	train=null
+	aim=-1
+	busy=-1
+
+func figure(i,role,x,z,turn,tone=""):
+	var a=Person.new()
+	room.add_child(a)
+	a.build(i,role)
+	a.position=Vector3(x,0,z)
+	a.rotation.y=turn
+	if tone: a.fabric.set_shader_parameter("coat",Color(tone))
+	return a
+
+func open(p):
+	close()
+	at=p
+	var s=g.state
+	var mesh=sheet(p)
+	plan=mesh.get_meta("plan")
+	room=Node3D.new()
+	room.name="Filialraum"
+	g.add_child(room)
+	room.position=Vector3(middle(p).x,0,middle(p).y)
+	var shell=MeshInstance3D.new()
+	shell.mesh=mesh
+	shell.material_override=preload("res://kern/farbe.gd").coat(true)
+	shell.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	room.add_child(shell)
+	for e in plan.glass:
+		var pane=Kit.pane(room,Vector3(e[0],e[1],e[2]),Vector3(e[3],e[4],.012))
+		pane.rotation.y=e[5]
+	for e in plan.lamps:
+		var lamp=OmniLight3D.new()
+		room.add_child(lamp)
+		lamp.position=Vector3(e[0],e[1],e[2])
+		lamp.omni_range=6.5
+		lamp.omni_attenuation=.9
+		lamp.light_energy=e[3]*.95
+		lamp.light_color=Color(e[4])
+	# Team, manager or partner, and as many guests as the day brings.
+	var place=s.net.places[p]
+	for k in mini(plan.staff.size(),maxi(1,place.staff)):
+		var a=figure(9+(p*3+k)%8,[9,6,3,0,7,2][(p+k*2)%6],plan.staff[k][0],plan.staff[k][1],0.,Net.LOOKS[s.net.get("look",0)][1] if s.net.get("look",0) else COATS[p])
+		crew.append(a)
+	if place.kind==2 or place.lead>=0:
+		var who=place.partner+3 if place.kind==2 else place.lead
+		chief=figure(who,who%12,plan.lead[0],plan.lead[1],plan.lead[2],"e9dfc8")
+	var wish=Net.demand(s,p)/float(maxi(1,Net.PLACES[p][4]))
+	var hour=clampf(1.-absf(s.minute-780.)/620.,.35,1.)
+	for list in [plan.seats,plan.stand]:
+		for k in list.size():
+			if hash([p,s.day,k,list==plan.seats])%100>=90.*minf(1.,wish*.75)*hour: continue
+			var e=list[k]
+			var a=figure(12+(s.day*5+k*7+p*11+(40 if list==plan.stand else 0))%36,-1,e[0],e[1],e[2])
+			if list==plan.seats:
+				a.position.y=e[3]
+				a.sit(1.)
+			guests.append(a)
+	if !plan.way.is_empty():
+		visitor=figure(24+(s.day+p)%18,-1,plan.way[0][0],plan.way[0][1],PI)
+	if p==1:
+		train=Node3D.new()
+		room.add_child(train)
+		var coach=MeshInstance3D.new()
+		coach.mesh=load("res://stadt/filialen/Zug.res")
+		coach.material_override=preload("res://kern/farbe.gd").coat(true)
+		coach.rotation.y=PI
+		train.add_child(coach)
+	for k in 3:
+		var mark=Tag.label(room,"",Vector3(plan.spots[k][0],1.98,plan.spots[k][1]),.06,"fff3d2")
+		mark.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+		mark.outline_size=12
+		mark.outline_modulate=Color("1b2b28")
+		mark.visibility_range_end=6.5
+		spots.append(mark)
+	refresh()
+	# The sun stays outside: everything in here sits on a layer of its own.
+	for part in room.find_children("*","VisualInstance3D",true,false):
+		if part is Light3D: part.light_cull_mask=LAYER|1
+		elif !(part is Label3D): part.layers=LAYER
+	for sun in g.city.find_children("*","DirectionalLight3D",true,false): sun.light_cull_mask&=~LAYER
+
+func refresh():
+	var done=Net.helped(g.state,at)
+	for k in spots.size():
+		spots[k].visible=!(done&(1<<k))
+		spots[k].text=g.tr(Net.JOBS[at][k])
+
+# Where a visitor is on the way to the counter and back.
+static func stroll(way,time):
+	var length=0.
+	for i in way.size()-1: length+=Vector2(way[i][0],way[i][1]).distance_to(Vector2(way[i+1][0],way[i+1][1]))
+	var t=fposmod(time,length/.55+13.)
+	var gone=t*1.1
+	var back=false
+	if gone>length:
+		if gone<length+11.: return [Vector2(way[-1][0],way[-1][1]),PI,false,false]
+		gone=2.*length-(gone-11.)
+		back=true
+	if gone<0.: return [Vector2(way[0][0],way[0][1]),0.,false,true]
+	for i in way.size()-1:
+		var a=Vector2(way[i][0],way[i][1])
+		var b=Vector2(way[i+1][0],way[i+1][1])
+		var l=a.distance_to(b)
+		if gone<=l or i==way.size()-2:
+			var d=(a-b) if back else (b-a)
+			return [a.lerp(b,clampf(gone/l,0.,1.)),atan2(d.x,d.y),true,false]
+		gone-=l
+	return [Vector2(way[0][0],way[0][1]),0.,false,true]
+
+func report():
+	var s=g.state
+	var place=s.net.places[at]
+	var day=Net.forecast(s)[at]
+	var name=Net.PARTNERS[place.partner][0] if place.kind==2 else Net.LEADS[place.lead][0]
+	if place.kind==2 and place.get("wish",-1)>=0: return "%s %s"%[name,g.tr(Net.WISHES[place.wish][0])]
+	if place.kind==2:
+		return "%s · %s"%[name,g.tr("Die Gebühr drückt gerade sehr" if place.mood<45 else ("Läuft gut, schau dich ruhig um" if place.mood>=65 else "Es geht, mehr Freiheit wäre schön"))]
+	var next=Net.upcoming(at,s.day)
+	if day[1]>day[0]*.15: return "%s · %s"%[name,g.tr("%d Gäste gehen heute leer aus, uns fehlen Hände")%day[1]]
+	if Net.quality(s,at)<Net.PLACES[at][6]: return "%s · %s"%[name,g.tr("Die Gäste hier erwarten besseren Kaffee")]
+	if next and next[1]<=3: return "%s · %s"%[name,g.tr("In %d Tagen: %s")%[next[1],g.tr(next[0][0])]]
+	return "%s · %s"%[name,g.tr("Heute rechnen wir mit %d Gästen und %+d €")%[day[0],day[6]]]
+
+func use():
+	if aim==3: leave()
+	elif aim==4: g.message(report())
+	elif aim>=0 and busy<0:
+		busy=aim
+		work=0.
+
+func update(dt):
+	var p=which(g.pos) if g.playing else -1
+	if p<0:
+		if at>=0: close()
+		return
+	if refusal(g.state,p):
+		leave()
+		return
+	if p!=at: open(p)
+	var here=g.pos-middle(p)
+	for a in crew+guests+([chief] if chief else []):
+		a.walk(dt,0.)
+		a.express(a.calm,0.,dt)
+	if chief:
+		var d=here-Vector2(chief.position.x,chief.position.z)
+		if d.length()<3.2: chief.rotation.y=lerp_angle(chief.rotation.y,atan2(d.x,d.y),1.-exp(-4.*dt))
+	if visitor:
+		var pose=stroll(plan.way,g.state.time)
+		visitor.visible=!pose[3] and pose[0].distance_squared_to(here)>.16
+		visitor.position=Vector3(pose[0].x,0,pose[0].y)
+		visitor.rotation.y=lerp_angle(visitor.rotation.y,pose[1],1.-exp(-8.*dt))
+		visitor.walk(dt,float(pose[2]))
+	if train:
+		# Comes in, waits at the platform and leaves, once every 48 seconds.
+		var t=fposmod(g.state.time,48.)
+		var x=0.
+		if t<7.: x=-34.*pow(1.-t/7.,2.)
+		elif t>19.: x=34.*pow(minf(1.,(t-19.)/7.),2.)
+		train.position=Vector3(x,.15,plan.size[1]/2.+4.05)
+		train.visible=t<27.
+	aim=-1
+	if g.page!="" or g.build.active: return
+	refresh()
+	var face=Vector2(-sin(g.yaw),-cos(g.yaw))
+	var best=.35
+	var goals=plan.spots.duplicate()
+	goals.append([0,plan.size[1]/2.])
+	goals.append([chief.position.x,chief.position.z] if chief else [INF,INF])
+	for k in goals.size():
+		if k<3 and !spots[k].visible: continue
+		var d=Vector2(goals[k][0],goals[k][1])-here
+		if !d.is_finite() or d.length()>(2.3 if k!=3 else 1.7): continue
+		var score=d.normalized().dot(face)-.1*d.length() if d.length()>.35 else .8
+		if score>best:
+			best=score
+			aim=k
+	if busy>=0:
+		if aim!=busy: busy=-1
+		else:
+			work+=dt
+			if work>=WORK:
+				g.send(Net.HELP+at*4+busy)
+				busy=-1
+	if aim<0: return
+	g.target=-14
+	g.hint.show()
+	if busy>=0: g.hint.text="%s   ·   %d %%"%[g.tr(Net.JOBS[at][busy]),roundi(work/WORK*100)]
+	elif aim<3: g.hint.text="E   ·   "+g.tr(Net.JOBS[at][aim])
+	else: g.hint.text="E   ·   "+(g.tr("Zurück zum Café") if aim==3 else g.tr("Mit %s sprechen")%(Net.PARTNERS[g.state.net.places[at].partner][0] if g.state.net.places[at].kind==2 else Net.LEADS[g.state.net.places[at].lead][0]))

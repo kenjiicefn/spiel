@@ -199,8 +199,8 @@ func hall(shop):
 			var scale_factor=minf(1.,minf(.62/half.x,.60/half.y))
 			art.scale=Vector3.ONE*scale_factor
 			var r=Vector2(.66,.64)
-			var stand=preload("res://stadt/markt/Sockel.scn").instantiate()
-			room.add_child(stand)
+			var stand=Kit.single(room,"Palette") if shop==1 else preload("res://stadt/markt/Sockel.scn").instantiate()
+			if shop==0: room.add_child(stand)
 			stand.position=p
 			if kind in PAINTABLE:
 				var rail=preload("res://stadt/markt/farbkarte.scn").instantiate()

@@ -262,8 +262,8 @@ func stall(x, z, title):
 	var tone = {"OBSTHOF": "477253", "RÖSTEREI": "984535", "BACKSTUBE": "b5782e"}[title]
 	var kind=["OBSTHOF","RÖSTEREI","BACKSTUBE"].find(title)
 	# Glazed neighbourhood stores, street-facing entrance and central aisle.
-	kit.put("Marktladen",Vector3(x,0,z),0.,tone)
-	kit.put("Markttitel%d"%kind,Vector3(x,0,z))
+	kit.put("Marktladen%d"%kind,Vector3(x,0,z),0.,tone)
+	kit.put("Markttitel%d"%kind,Vector3(x,0,z-.07))
 	var facade=preload("res://stadt/markt/Schaufenster.scn").instantiate()
 	add_child(facade)
 	facade.position=Vector3(x,0,z-4.65)
@@ -301,7 +301,8 @@ func stall(x, z, title):
 	block(x,z+2.86,4.,1.)
 	market_register(Vector3(x-.66,1.041,z+2.86),0.,title)
 	for i in 3: kit.put(["Dose","Milchflasche","Teigrollen"][i],Vector3(x+.61+i*.38,1.085,z+2.86),PI)
-	for s in [-1,1]:
+	# The roaster and the oven stand where the others keep a second shelf.
+	for s in [[-1,1],[-1],[1]][kind]:
 		for j in 3:
 			for k in 8: kit.put("Vorratsglas",Vector3(x+2.55*s+(k-3.5)*.25,1.355+j*.46,z+4.39),.1*sin(k*5+j),["d3b17a","e9dcbb","7a4632"][(k/3+j)%3])
 	block(x,z+4.68,9.65,.12)

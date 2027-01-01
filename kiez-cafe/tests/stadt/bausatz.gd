@@ -20,7 +20,7 @@ func run():
 		assert(node.material_override in [Kit.material(0),Kit.material(1),Kit.material(2)])
 		assert(node.multimesh.use_colors and node.multimesh.instance_count>0)
 		kinds[str(node.name).get_slice("_",0)]=true
-	for kind in ["Fahrbahn","Gully","Muelleimer","Laterne","Ampel","Baum0","Marktladen","Depot","Poller"]: assert(kinds.has(kind),kind)
+	for kind in ["Fahrbahn","Gully","Muelleimer","Laterne","Ampel","Baum0","Marktladen0","Depot","Poller"]: assert(kinds.has(kind),kind)
 	# Seated guests, the counter and the plates keep their heights.
 	var table=Kit.mesh("Terrassentisch").get_aabb()
 	assert(table.size.z>1.9 and table.size.z<2.4)
