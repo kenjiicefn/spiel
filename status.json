@@ -33,7 +33,7 @@
    "head_sha": "91d5bbaaf7b633f2cd9f3198f6426d594e4cb726",
    "display_title": "Marktseite öffnet sich auch ohne angezielten Stand",
    "created_at": "2027-01-01T18:01:38Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -823,51 +823,7 @@
     "expires_at": "2027-01-31T16:41:36Z",
     "created_at": "2027-01-01T16:41:47Z"
    }
-  },
-  {
-   "id": 53167422898,
-   "run_number": 1971,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d6d08eaa4fa679af3955859ad97440859e73f5e2",
-   "display_title": "Merge pull request #519 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T16:40:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.566",
-   "combined": true,
-   "file": {
-    "id": 18412327592,
-    "size_in_bytes": 238149592,
-    "expires_at": "2027-01-31T16:41:30Z",
-    "created_at": "2027-01-01T16:41:42Z"
-   }
-  },
-  {
-   "id": 53167422898,
-   "run_number": 1971,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d6d08eaa4fa679af3955859ad97440859e73f5e2",
-   "display_title": "Merge pull request #519 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T16:40:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.566",
-   "combined": false,
-   "file": {
-    "id": 18413395846,
-    "size_in_bytes": 238148049,
-    "expires_at": "2027-01-31T16:41:12Z",
-    "created_at": "2027-01-01T16:41:21Z"
-   }
   }
  ],
- "at": 1798826503531
+ "at": 1798826513088
 }
