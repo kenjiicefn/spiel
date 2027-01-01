@@ -82,6 +82,11 @@ void fragment(){
    vec3 petal=mix(vec3(.98,.6,.6),vec3(1.1,.88,.82),hollow(p.xz*9.+p.y*7.));
    c=mix(c,petal*(.72+.4*smoothstep(2.2,5.2,p.y)),spring*bloom);
   }
+  // Window boxes and hanging baskets: fir twigs with red berries over the winter.
+  if(crown<.5&&snow>0.&&p.y>2.2){
+   if(c.r>c.g*1.05)c=hash(floor(p.xz*16.)+floor(p.y*16.))>.62?vec3(.5,.035,.03):vec3(.045,.13,.075);
+   else c*=vec3(.62,.72,.95);
+  }
   if(crown>.5&&autumn>0.){
    // Limes turn from the outside in, every tree at its own pace.
    float turn=hollow(p.xz*1.7+p.y*1.3)*.7+hollow(floor(p.xz*.18)*7.3)*.5;
