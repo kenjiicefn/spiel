@@ -33,12 +33,42 @@
    "head_sha": "d4c99d9bf6fca23ff39051bc1c20b7dddb57aebb",
    "display_title": "Zugriffsrechte erklärt, Kassen mit Bild, Auswahl klar erkennbar",
    "created_at": "2027-01-01T10:53:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.508",
+   "combined": true,
+   "file": {
+    "id": 18397496782,
+    "size_in_bytes": 229142076,
+    "expires_at": "2027-01-31T10:54:51Z",
+    "created_at": "2027-01-01T10:55:00Z"
+   }
+  },
+  {
+   "id": 53128316297,
+   "run_number": 1913,
+   "head_branch": "team/interface",
+   "head_sha": "d4c99d9bf6fca23ff39051bc1c20b7dddb57aebb",
+   "display_title": "Zugriffsrechte erklärt, Kassen mit Bild, Auswahl klar erkennbar",
+   "created_at": "2027-01-01T10:53:40Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.508",
+   "combined": false,
+   "file": {
+    "id": 18397520741,
+    "size_in_bytes": 229141633,
+    "expires_at": "2027-01-31T10:54:36Z",
+    "created_at": "2027-01-01T10:54:44Z"
+   }
   },
   {
    "id": 53128313432,
@@ -47,7 +77,7 @@
    "head_sha": "d4c99d9bf6fca23ff39051bc1c20b7dddb57aebb",
    "display_title": "Zugriffsrechte erklärt, Kassen mit Bild, Auswahl klar erkennbar",
    "created_at": "2027-01-01T10:53:38Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -727,51 +757,7 @@
     "expires_at": "2027-01-31T09:54:10Z",
     "created_at": "2027-01-01T09:54:19Z"
    }
-  },
-  {
-   "id": 53121792174,
-   "run_number": 1892,
-   "head_branch": "team/npc",
-   "head_sha": "8e1646c89d8775867b13a617732e96d6c877e6f3",
-   "display_title": "Geschirr steht auf den Terrassentischen",
-   "created_at": "2027-01-01T09:51:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.487",
-   "combined": true,
-   "file": {
-    "id": 18393524320,
-    "size_in_bytes": 226982142,
-    "expires_at": "2027-01-31T09:52:50Z",
-    "created_at": "2027-01-01T09:53:00Z"
-   }
-  },
-  {
-   "id": 53121792174,
-   "run_number": 1892,
-   "head_branch": "team/npc",
-   "head_sha": "8e1646c89d8775867b13a617732e96d6c877e6f3",
-   "display_title": "Geschirr steht auf den Terrassentischen",
-   "created_at": "2027-01-01T09:51:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.487",
-   "combined": false,
-   "file": {
-    "id": 18393623454,
-    "size_in_bytes": 226981733,
-    "expires_at": "2027-01-31T09:52:23Z",
-    "created_at": "2027-01-01T09:52:33Z"
-   }
   }
  ],
- "at": 1798800835063
+ "at": 1798800911821
 }
