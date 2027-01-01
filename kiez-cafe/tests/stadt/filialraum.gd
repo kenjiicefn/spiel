@@ -48,6 +48,8 @@ func run():
 			var pose=r.stroll(r.plan.way,k*.25)
 			if pose[2]: assert(ground.any(func(c): return c.distance_to(pose[0])<.45),"%d way %s"%[p,pose[0]])
 		assert(r.plan.lamps.size()<=8 and r.guests.size()<=r.plan.seats.size()+r.plan.stand.size())
+		# Teammates help where they stand, and only there.
+		assert(r.may_help(N.HELP+p*4+1,g.pos) and !r.may_help(N.HELP+((p+1)%6)*4,g.pos) and !r.may_help(N.HELP+p*4,cafe))
 		# All three jobs.
 		var rep=s.net.places[p].rep
 		var wish=N.demand(s,p)
@@ -61,6 +63,44 @@ func run():
 		r.leave()
 		g._process(.05)
 		assert(r.at<0 and g.pos==r.home and g.city.allowed(g.pos))
+	# The shops next door: closed for beginners, then three offers each.
+	var L=load("res://spielsystem/nachbarn.gd")
+	for i in 3:
+		var p=6+i
+		var credit=s.xp_credit
+		s.xp_credit=0
+		if L.Progress.rank(s)<L.SHOPS[i][2]: assert(r.refusal(s,p)!="" and L.closed(s,i) in g.biz.action(s,L.ORDER+i*3,1))
+		s.xp_credit=maxi(credit,L.Progress.threshold(40))
+		g.pos=L.SHOPS[i][3]+Vector2(0,-1. if L.SHOPS[i][3].y>14. else 1.)
+		g.yaw=PI if L.SHOPS[i][3].y>14. else 0.
+		assert(g.city.allowed(g.pos),"door %d"%i)
+		g.target=-1
+		r.doors()
+		assert(r.door==i and g.target==-14,"door %d"%i)
+		r.use()
+		assert(r.which(g.pos)==p and r.clear(g.pos))
+		g._process(.05)
+		var ground=flood(r,p,Vector2(0,r.doorstep(p)))
+		assert(ground.size()>500,"%d only %d"%[p,ground.size()])
+		for e in r.plan.spots+[[0,r.plan.size[1]/2.]]:
+			assert(ground.map(func(c): return c.distance_to(Vector2(e[0],e[1]))).min()<1.6,"%d %s"%[p,e])
+		for k in 200:
+			var pose=r.stroll(r.plan.way,k*.25)
+			if pose[2]: assert(ground.any(func(c): return c.distance_to(pose[0])<.45),"%d way %s"%[p,pose[0]])
+		assert(r.chief and r.plan.lamps.size()<=8)
+		for k in 3:
+			s.money=1000
+			var points=L.points(s)
+			var tip=g.biz.tip(s)
+			assert(L.OFFERS[i][k][0] in g.biz.action(s,L.ORDER+i*3+k,1))
+			assert(s.money==1000-L.OFFERS[i][k][1])
+			assert(L.points(s)>=points and (i+k>0 or g.biz.tip(s)>tip))
+			s.money=1000
+			assert(!(L.OFFERS[i][k][0] in g.biz.action(s,L.ORDER+i*3+k,1)) and s.money==1000,"nothing twice")
+		s.day+=2
+		r.leave()
+		g._process(.05)
+		assert(r.at<0 and g.city.allowed(g.pos) and get_nodes_in_group("posies").all(func(v): return v.visible==(L.left(s,0)>0)))
 	await process_frame
 	assert(!g.get_children().any(func(n): return str(n.name).begins_with("Filialraum")),"rooms are gone again")
 	# Working takes a moment in front of the spot.

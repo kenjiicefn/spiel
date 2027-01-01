@@ -4,6 +4,7 @@ extends RefCounted
 # seats, lamps and the three places where something can be done.
 const Kit=preload("res://laden/einbau.gd")
 const Net=preload("res://spielsystem/netz.gd")
+const Local=preload("res://spielsystem/nachbarn.gd")
 const Person=preload("res://npc/person.gd")
 const Tag=preload("res://laden/arbeitsplatz.gd")
 const FIRST=600.
@@ -24,14 +25,24 @@ var visitor
 var chief
 var train
 var home=Vector2(0,7.2)
+var facing=0.
+# The shop whose door is in front of us, or -1.
+var door=-1
 var aim=-1
 var busy=-1
 var work=0.
 
+# A teammate may finish a job in the shop they are standing in.
+func may_help(order,pos): return order>=Net.HELP and order<Net.HELP+4*Net.PLACES.size() and which(pos)==int((order-Net.HELP)/4)
+
 static func middle(p): return Vector2(FIRST+p*STEP,0)
-static func which(pos): return clampi(roundi((pos.x-FIRST)/STEP),0,Net.PLACES.size()-1) if pos.x>500 else -1
+static func which(pos): return clampi(roundi((pos.x-FIRST)/STEP),0,Net.PLACES.size()+Local.SHOPS.size()-1) if pos.x>500 else -1
+
+# Rooms from number six on are the shops next door.
+static func shop(p): return p-Net.PLACES.size()
 
 static func refusal(s,p):
+	if shop(p)>=0: return Local.closed(s,shop(p))
 	var place=s.net.places[p]
 	if !place.kind: return "Filiale fehlt"
 	return "Umbau bis Tag %d"%place.ready if Net.building(s,p) else ""
@@ -42,9 +53,18 @@ func travel(p):
 		g.message(why if why else "Erst fertig werden")
 		return
 	if g.seat_camera!=null: g.toggle_seat("")
-	if g.pos.x<500: home=Vector2(0,7.2)
+	if g.pos.x<500:
+		home=Vector2(0,7.2)
+		facing=0.
+		if shop(p)>=0:
+			var at_door=Local.SHOPS[shop(p)][3]
+			facing=0. if at_door.y>14. else PI
+			home=at_door+Vector2(0,-.9 if at_door.y>14. else .9)
 	arrive(middle(p)+Vector2(0,doorstep(p)),0.)
 	g.menu("")
+	if shop(p)>=0:
+		g.message(Local.SHOPS[shop(p)][0])
+		return
 	g.message("%s · %s"%[Net.PLACES[p][0],Net.occasion(p,g.state.day)[0] if Net.occasion(p,g.state.day) else "Alltag"])
 
 static func sheet(p): return load("res://stadt/filialen/Raum%d.res"%p)
@@ -76,7 +96,7 @@ func veil():
 	fade.tween_callback(layer.queue_free)
 
 func leave():
-	arrive(home,0.)
+	arrive(home,facing)
 
 func clear(p):
 	var id=which(p)
@@ -140,14 +160,16 @@ func open(p):
 		lamp.light_energy=e[3]*.95
 		lamp.light_color=Color(e[4])
 	# Team, manager or partner, and as many guests as the day brings.
-	var place=s.net.places[p]
+	var local=shop(p)
+	var place=s.net.places[p] if local<0 else {"staff":1,"kind":3,"lead":0}
 	for k in mini(plan.staff.size(),maxi(1,place.staff)):
 		var a=figure(9+(p*3+k)%8,[9,6,3,0,7,2][(p+k*2)%6],plan.staff[k][0],plan.staff[k][1],0.,Net.LOOKS[s.net.get("look",0)][1] if s.net.get("look",0) else COATS[p])
 		crew.append(a)
-	if place.kind==2 or place.lead>=0:
+	if local>=0: chief=figure([31,8,19][local],[2,5,11][local],plan.lead[0],plan.lead[1],plan.lead[2],["6f8f5a","5a3f34","c8603a"][local])
+	elif place.kind==2 or place.lead>=0:
 		var who=place.partner+3 if place.kind==2 else place.lead
 		chief=figure(who,who%12,plan.lead[0],plan.lead[1],plan.lead[2],"e9dfc8")
-	var wish=Net.demand(s,p)/float(maxi(1,Net.PLACES[p][4]))
+	var wish=Net.demand(s,p)/float(maxi(1,Net.PLACES[p][4])) if local<0 else .8
 	var hour=clampf(1.-absf(s.minute-780.)/620.,.35,1.)
 	for list in [plan.seats,plan.stand]:
 		for k in list.size():
@@ -169,7 +191,7 @@ func open(p):
 		coach.rotation.y=PI
 		train.add_child(coach)
 	for k in 3:
-		var mark=Tag.label(room,"",Vector3(plan.spots[k][0],1.98,plan.spots[k][1]),.06,"fff3d2")
+		var mark=Tag.label(room,"",Vector3(plan.spots[k][0],1.98,plan.spots[k][1]),.06 if local<0 else .05,"fff3d2")
 		mark.billboard=BaseMaterial3D.BILLBOARD_ENABLED
 		mark.outline_size=12
 		mark.outline_modulate=Color("1b2b28")
@@ -183,6 +205,12 @@ func open(p):
 	for sun in g.city.find_children("*","DirectionalLight3D",true,false): sun.light_cull_mask&=~LAYER
 
 func refresh():
+	if shop(at)>=0:
+		for k in spots.size():
+			var offer=Local.OFFERS[shop(at)][k]
+			spots[k].visible=!(offer[3]==2 and Local.owned(g.state,shop(at),k))
+			spots[k].text="%s · %d €"%[g.tr(offer[0]),offer[1]]
+		return
 	var done=Net.helped(g.state,at)
 	for k in spots.size():
 		spots[k].visible=!(done&(1<<k))
@@ -212,6 +240,10 @@ static func stroll(way,time):
 
 func report():
 	var s=g.state
+	if shop(at)>=0:
+		var i=shop(at)
+		var spent=Local.data(s).spent[i]
+		return "%s · %s"%[Local.SHOPS[i][1],g.tr(["Schön, dass du da bist. Was darf es sein?","Danke für deine Treue, das hilft uns sehr","Ohne dich gäbe es uns hier nicht mehr"][int(spent>=100)+int(spent>=600)])]
 	var place=s.net.places[at]
 	var day=Net.forecast(s)[at]
 	var name=Net.PARTNERS[place.partner][0] if place.kind==2 else Net.LEADS[place.lead][0]
@@ -224,7 +256,35 @@ func report():
 	if next and next[1]<=3: return "%s · %s"%[name,g.tr("In %d Tagen: %s")%[next[1],g.tr(next[0][0])]]
 	return "%s · %s"%[name,g.tr("Heute rechnen wir mit %d Gästen und %+d €")%[day[0],day[6]]]
 
+func enter():
+	var i=door
+	if g.shot or Local.closed(g.state,i)=="": travel(Net.PLACES.size()+i)
+	else: g.message(Local.closed(g.state,i))
+
+# Front doors of the neighbours, seen from the pavement.
+func doors():
+	door=-1
+	g.get_tree().set_group("posies","visible",Local.left(g.state,0)>0)
+	if !g.playing or g.page!="" or g.build.active or g.lesson.active or g.jump_height>0. or absf(g.pos.y-14.)>9.: return
+	# A parcel for the same house comes first.
+	if g.state.carrier==g.multiplayer.get_unique_id() or !(g.target in [-1,6,7]): return
+	var face=Vector2(-sin(g.yaw),-cos(g.yaw))
+	for i in Local.SHOPS.size():
+		var d=Local.SHOPS[i][3]-g.pos
+		if d.length()>1.9 or d.normalized().dot(face)<.7: continue
+		door=i
+		g.target=-14
+		g.hint.show()
+		var why=Local.closed(g.state,i)
+		g.hint.text=why if why else "E   ·   %s"%(g.tr("%s betreten")%Local.SHOPS[i][0])
+
 func use():
+	if at<0:
+		if door>=0: enter()
+		return
+	if shop(at)>=0 and aim>=0 and aim<3:
+		g.send(Local.ORDER+shop(at)*3+aim)
+		return
 	if aim==3: leave()
 	elif aim==4: g.message(report())
 	elif aim>=0 and busy<0:
@@ -235,6 +295,7 @@ func update(dt):
 	var p=which(g.pos) if g.playing else -1
 	if p<0:
 		if at>=0: close()
+		doors()
 		return
 	if refusal(g.state,p):
 		leave()
@@ -288,5 +349,7 @@ func update(dt):
 	g.target=-14
 	g.hint.show()
 	if busy>=0: g.hint.text="%s   ·   %d %%"%[g.tr(Net.JOBS[at][busy]),roundi(work/WORK*100)]
+	elif aim<3 and shop(at)>=0: g.hint.text="E   ·   %s   ·   %s"%[spots[aim].text,g.tr(Local.OFFERS[shop(at)][aim][2])]
 	elif aim<3: g.hint.text="E   ·   "+g.tr(Net.JOBS[at][aim])
+	elif shop(at)>=0: g.hint.text="E   ·   "+(g.tr("Hinausgehen") if aim==3 else g.tr("Mit %s sprechen")%Local.SHOPS[shop(at)][1])
 	else: g.hint.text="E   ·   "+(g.tr("Zurück zum Café") if aim==3 else g.tr("Mit %s sprechen")%(Net.PARTNERS[g.state.net.places[at].partner][0] if g.state.net.places[at].kind==2 else Net.LEADS[g.state.net.places[at].lead][0]))
