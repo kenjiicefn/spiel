@@ -77,12 +77,20 @@
    "head_sha": "6b4ae21e92eb60adb0d84a7056c40e577b3e7129",
    "display_title": "Regeln für Zockerecke und große Anschaffungen",
    "created_at": "2027-01-01T18:09:49Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.594",
+   "combined": true,
+   "file": {
+    "id": 18417143159,
+    "size_in_bytes": 238324599,
+    "expires_at": "2027-01-31T18:11:17Z",
+    "created_at": "2027-01-01T18:11:26Z"
+   }
   },
   {
    "id": 53178315544,
@@ -831,29 +839,7 @@
     "expires_at": "2027-01-31T17:00:24Z",
     "created_at": "2027-01-01T17:00:33Z"
    }
-  },
-  {
-   "id": 53169688670,
-   "run_number": 1978,
-   "head_branch": "team/kern",
-   "head_sha": "987a5f24a12afe3266b92d3067760cad83273571",
-   "display_title": "Übersetzungen für Handbuch, Ereignisse und Kaffeestation",
-   "created_at": "2027-01-01T16:59:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.573",
-   "combined": true,
-   "file": {
-    "id": 18412889268,
-    "size_in_bytes": 238150917,
-    "expires_at": "2027-01-31T17:00:20Z",
-    "created_at": "2027-01-01T17:00:27Z"
-   }
   }
  ],
- "at": 1798827085751
+ "at": 1798827096046
 }
