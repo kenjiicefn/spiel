@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53200531848,
+   "run_number": 2012,
+   "head_branch": "team/spielsystem",
+   "head_sha": "341bfcf74921db7dc4cccbfeff42b084936b201e",
+   "display_title": "Regeln für Dart, Flipper und Billard zu Hause",
+   "created_at": "2027-01-01T21:13:21Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53200525123,
+   "run_number": 2011,
+   "head_branch": "team/spielsystem",
+   "head_sha": "341bfcf74921db7dc4cccbfeff42b084936b201e",
+   "display_title": "Regeln für Dart, Flipper und Billard zu Hause",
+   "created_at": "2027-01-01T21:13:18Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53200472241,
    "run_number": 2010,
    "head_branch": "cafe-weiterentwicklung",
@@ -743,73 +771,7 @@
     "expires_at": "2027-01-31T17:20:09Z",
     "created_at": "2027-01-01T17:20:18Z"
    }
-  },
-  {
-   "id": 53172176878,
-   "run_number": 1990,
-   "head_branch": "team/interface",
-   "head_sha": "7e5d0b5fd447a0f49a169de49b5d62436b862252",
-   "display_title": "Automatisches Grafikprofil in den Einstellungen",
-   "created_at": "2027-01-01T17:19:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.585",
-   "combined": true,
-   "file": {
-    "id": 18414613409,
-    "size_in_bytes": 238320210,
-    "expires_at": "2027-01-31T17:20:29Z",
-    "created_at": "2027-01-01T17:20:38Z"
-   }
-  },
-  {
-   "id": 53172171482,
-   "run_number": 1989,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "17f016bf1d160adea5055d02a25e8b5a3d1e224a",
-   "display_title": "Merge pull request #525 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T17:19:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.584",
-   "combined": true,
-   "file": {
-    "id": 18413319505,
-    "size_in_bytes": 238320211,
-    "expires_at": "2027-01-31T17:20:16Z",
-    "created_at": "2027-01-01T17:20:23Z"
-   }
-  },
-  {
-   "id": 53172171482,
-   "run_number": 1989,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "17f016bf1d160adea5055d02a25e8b5a3d1e224a",
-   "display_title": "Merge pull request #525 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T17:19:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.584",
-   "combined": false,
-   "file": {
-    "id": 18414682845,
-    "size_in_bytes": 238319202,
-    "expires_at": "2027-01-31T17:20:04Z",
-    "created_at": "2027-01-01T17:20:13Z"
-   }
   }
  ],
- "at": 1798837986247
+ "at": 1798838007335
 }
