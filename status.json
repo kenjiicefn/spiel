@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53111220916,
+   "run_number": 1850,
+   "head_branch": "team/npc",
+   "head_sha": "cac976cadf90ee4e10b0183d9f713c0a0c887d47",
+   "display_title": "Besucher auf dem Markt gehen echte Wege",
+   "created_at": "2027-01-01T08:10:02Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53111216099,
+   "run_number": 1849,
+   "head_branch": "team/npc",
+   "head_sha": "cac976cadf90ee4e10b0183d9f713c0a0c887d47",
+   "display_title": "Besucher auf dem Markt gehen echte Wege",
+   "created_at": "2027-01-01T08:10:00Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53109626443,
    "run_number": 1848,
    "head_branch": "cafe-weiterentwicklung",
@@ -810,28 +838,6 @@
    },
    "common": true,
    "version": "0.10.422",
-   "combined": true,
-   "file": {
-    "id": 18387509076,
-    "size_in_bytes": 214159684,
-    "expires_at": "2027-01-31T07:26:44Z",
-    "created_at": "2027-01-01T07:26:53Z"
-   }
-  },
-  {
-   "id": 53106590268,
-   "run_number": 1827,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "107abdfece58399e4c680fd0170ab27e3e7eb3e0",
-   "display_title": "Merge pull request #471 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T07:24:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.422",
    "combined": false,
    "file": {
     "id": 18388801021,
@@ -841,5 +847,5 @@
    }
   }
  ],
- "at": 1798790199219
+ "at": 1798791008824
 }
