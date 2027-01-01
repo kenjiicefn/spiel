@@ -13,8 +13,11 @@ func _initialize():
 	if "--technik" in OS.get_cmdline_user_args():
 		keys=["Presse","Deckel","Linse","Kaesetoast","Grillspuren","Kuehlfach","Auszug","Brotstapel","Ladeschale","Handscanner"]
 	if "--kaffeetechnik" in OS.get_cmdline_user_args():
-		keys=["Siebtraeger1","Siebtraeger2","Siebtraeger3","Muehle1","Muehle2","Muehle3","Roester"]
+		keys=["Siebtraeger1","Siebtraeger2","Siebtraeger3","Siebtraeger4","Siebtraeger5","Muehle1","Muehle2","Muehle3","Roester"]
 	if "--richtung" in OS.get_cmdline_user_args(): keys=["Becherstation","Filterbar","Brotregal"]
+	# Names after the switch import only those models.
+	var only=Array(OS.get_cmdline_user_args()).filter(func(word): return word in keys)
+	if only: keys=only
 	for key in keys:
 		var doc=GLTFDocument.new()
 		var state=GLTFState.new()
