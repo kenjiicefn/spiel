@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53116436659,
+   "run_number": 1871,
+   "head_branch": "team/kern",
+   "head_sha": "c8b1ddc881fe3f0ace5ba6793ffed60772246773",
+   "display_title": "Übersetzung für die Lichtergirlande",
+   "created_at": "2027-01-01T09:00:35Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53116432338,
+   "run_number": 1870,
+   "head_branch": "team/kern",
+   "head_sha": "c8b1ddc881fe3f0ace5ba6793ffed60772246773",
+   "display_title": "Übersetzung für die Lichtergirlande",
+   "created_at": "2027-01-01T09:00:33Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53115257178,
    "run_number": 1869,
    "head_branch": "cafe-weiterentwicklung",
@@ -795,29 +823,7 @@
     "expires_at": "2027-01-31T08:11:28Z",
     "created_at": "2027-01-01T08:11:38Z"
    }
-  },
-  {
-   "id": 53109626443,
-   "run_number": 1848,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "809d96788adb7de81ae167fe44cd2a1b615d5a06",
-   "display_title": "Merge pull request #478 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T07:54:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.443",
-   "combined": true,
-   "file": {
-    "id": 18388854348,
-    "size_in_bytes": 215018974,
-    "expires_at": "2027-01-31T07:55:54Z",
-    "created_at": "2027-01-01T07:56:04Z"
-   }
   }
  ],
- "at": 1798793421763
+ "at": 1798794042111
 }
