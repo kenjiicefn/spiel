@@ -39,8 +39,9 @@ def booth(stripe,sign):
         for z in (-620,620):
             rod((x,240,z-26),(x,240,z+26),240,oak,30); rod((x,240,z-32),(x,240,z+32),205,dark,30); rod((x,240,z-40),(x,240,z+40),46,brass,16)
             for k in range(8): a=m.tau*k/8; rod((x,240,z),(x+215*m.cos(a),240+215*m.sin(a),z),16,oak,8)
-    box(0,1800,600,1500,240,40,dark,14)
-    for s in (-1,1): rod((s*600,1915,600),(s*600,2200,590),8,brass,6)
+    # The name stands on the edge of the awning and leaves the face below free.
+    box(0,2330,800,1500,240,40,dark,14); [box(0,2330+k*122,800,1510,8,46,brass,2) for k in (-1,1)]
+    for s in (-1,1): rod((s*600,2215,800),(s*600,2110,800),14,brass,10); rod((s*600,2400,785),(s*600,2235,420),9,brass,8)
     for x in (-700,0,700):
         rod((x,2380,120),(x,2150,120),6,dark,6); lathe(x,2030,120,[(0,0),(46,24),(56,70),(30,110),(0,124)],"ffd890",16); lathe(x,2110,120,[(120,0),(40,70),(0,80)],green,18)
 

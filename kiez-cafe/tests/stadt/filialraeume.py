@@ -692,6 +692,13 @@ def kino():
     for x,z in((-2.6,3.9),(2.6,3.9)): turn(x,3.3,z,[(0,0),(160,40),(330,160),(340,190),(320,190),(0,120)],GOLD,32); turn(x,3.33,z,[(0,0),(140,40),(300,150),(0,130)],"ffe6b8/lamp",28); rod((x,3.45,z),(x,4.6,z),.03,GOLD); lampe(x,3.1,z,1.25,"ffd9a0")
     lampe(-4.6,2.8,-2.4,.55,"ffc890"); lampe(4.6,2.8,-2.4,.55,"ffc890"); lampe(0,2.6,-5.,1.05,"a8c8ee"); lampe(-3.6,2.3,2.,.7,"ffd9a0")
     plan["lead"]=[-3.3,1.9,0]; way((0,6.1),(.2,4.4),(-1.9,4.2),(-2.6,3.6)); spot(-3.,3.2); spot(0,-5.3); spot(4.6,4.9)
+def hinweis():
+    """Plate behind a short note, one metre wide, filialraum.gd stretches it to the words."""
+    box(0,0,-.006,1,.116,.012,"1b2b28/enamel",.004); box(0,.0605,-.006,1,.005,.014,"d9a861/metal",.001); box(0,-.0605,-.006,1,.005,.014,"d9a861/metal",.001)
+    for s in(-1,1): box(s*.5,0,-.006,.006,.126,.014,"d9a861/metal",.001)
+def hinweisspitze():
+    """Small arrow below the plate, points at the spot."""
+    prism([(-.034,-.06),(.034,-.06),(0,-.104)],-.011,.001,"d9a861/metal"); prism([(-.022,-.0575),(.022,-.0575),(0,-.0895)],.001,.002,"1b2b28/enamel")
 def filmtasse():
     """The hero of the film in Kino Nova, flat, moved by filialraum.gd."""
     F="d1432f/lamp"; prism([(-.28,.22),(.28,.22),(.19,-.25),(-.19,-.25)],0,.005,F); tube([(.27,.15,.003),(.43,.13,.003),(.4,-.06,.003),(.22,-.1,.003)],.006,F,5)
@@ -715,7 +722,7 @@ def zug():
         box(c*5,1.45,0,9.9,2.5,.1,"b33a2e/enamel",.05); box(c*5,2.78,0,9.7,.2,.08,"9aa3a4/metal",.03); box(c*5,1.0,.055,9.9,.16,.01,"f3f0e4/enamel",.002)
         for i in range(7): box(c*5-3.9+i*1.3,1.95,.056,1.0,.75,.012,"ffe9b8/lamp" if i not in(1,5) else "f3f0e4/enamel",.01); i not in(1,5) and i%2==0 and (ball(c*5-3.9+i*1.3,1.85,.064,.13,.17,.004,"3a4a50/plain",12,7),box(c*5-3.9+i*1.3,1.65,.064,.42,.16,.004,"3a4a50/plain",.02))
         box(c*5,.12,0,9.6,.2,.08,INK,.01)
-rooms={"Zug":zug,"Raum0":westend,"Raum1":bahnhof,"Raum2":universitaet,"Raum3":buero,"Raum4":stadtpark,"Raum5":altstadt,"Raum6":blumen,"Raum7":buecher,"Raum8":platten,"Raum9":kino,"Filmtasse":filmtasse,"Filmflamme":filmflamme,"Tischstrauss":tischstrauss}
+rooms={"Zug":zug,"Raum0":westend,"Raum1":bahnhof,"Raum2":universitaet,"Raum3":buero,"Raum4":stadtpark,"Raum5":altstadt,"Raum6":blumen,"Raum7":buecher,"Raum8":platten,"Raum9":kino,"Hinweis":hinweis,"Hinweisspitze":hinweisspitze,"Filmtasse":filmtasse,"Filmflamme":filmflamme,"Tischstrauss":tischstrauss}
 if __name__=="__main__":
     for n in sys.argv[1:] or list(rooms):
         plan.clear(); R.seed(sum(map(ord,n))); rooms[n](); save(n)

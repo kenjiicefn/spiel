@@ -37,6 +37,10 @@ func run():
 		assert(r.which(g.pos)==p and r.clear(g.pos),str(p))
 		g._process(.05)
 		assert(r.at==p and is_instance_valid(r.room))
+		assert(r.crew.all(func(a): return a.apron),"staff without apron %d"%p)
+		# Nobody meets a double while twelve faces are enough.
+		var seen=(r.guests+([r.visitor] if r.visitor else [])).map(func(a): return a.get_meta("atelier"))
+		for a in seen: assert(seen.count(a)<=ceili(seen.size()/12.),"%d double %s"%[p,a])
 		assert(g.Ausbau.world(g.pos)==Vector3(g.pos.x,0,g.pos.y))
 		var ground=flood(r,p,Vector2(0,r.doorstep(p)))
 		assert(ground.size()>600,"%d only %d"%[p,ground.size()])

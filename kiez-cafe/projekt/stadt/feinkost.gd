@@ -75,6 +75,7 @@ static func build(shop):
 	var clerk=preload("res://npc/person.gd").new()
 	shop.add_child(clerk)
 	clerk.build(5)
+	preload("res://npc/schuerze.gd").fit(clerk,false,"8a3a2a")
 	clerk.position=desk+Vector3(0,0,-.846)
 	shop.cashiers.append(clerk)
 	kit.finish()
