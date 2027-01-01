@@ -1319,6 +1319,8 @@ func fill_market():
 		city.add_child(actor)
 		actor.build(i + 13)
 		neighbours.append(actor)
+		# The three traders wear the colour of their shop, the depot its own green.
+		if i<3 or i==13: preload("res://npc/schuerze.gd").fit(actor,false,["477253","984535","b5782e",""][mini(i,3)])
 		# Stationary staff need their pose only once.
 		if i>=6 and i<13: continue
 		if i==13: actor.position=Vector3(24.47,0,-29.28)
