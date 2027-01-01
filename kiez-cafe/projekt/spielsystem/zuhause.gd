@@ -3,10 +3,11 @@ extends RefCounted
 # later come better homes, furniture in four grades and three extras for each home.
 # What happens there in the evening decides how well the next day at work goes.
 const Progress=preload("res://ausbau/progress.gd")
+const Post=preload("res://spielsystem/post.gd")
 # 0-4 buy or move, 10-17 furniture, 20-34 extras, 40-45 evening tasks,
-# 50 go to sleep, 60-62 the story.
+# 50 go to sleep, 60-62 the story, 70-75 a task done with care, from 80 answers to letters.
 const ORDER=1700
-const LAST=1763
+const LAST=1804
 const SAVINGS=12060
 const SHOP=12000
 # Name, place, level, price, costs a day, best furniture grade, comfort.
@@ -34,7 +35,9 @@ const EXTRAS=[
 const ART=["Heizluefter","Lichterkette","Poster","Buecherwand","Plattenspieler","Zimmerjungle","Kicker","Boxsack","Heimkino","Kamin","Fluegel","Sauna","Whirlpool","Aquarium","Goldbar"]
 # Evening tasks: name, piece of furniture (or -1 for the mess), points, points per grade.
 const TASKS=[["Abendessen kochen",1,6,2],["Duschen",2,5,2],["Aufräumen",-1,5,0],["Wäsche machen",5,4,1],["Entspannen",3,5,2],["Rechnungen sortieren",4,3,1]]
-const FRESH={"at":0,"owned":1,"items":[0,0,0,0,0,0,0,0],"extra":0,"done":0,"form":50,"bed":false,"story":3}
+const FRESH={"at":0,"owned":1,"items":[0,0,0,0,0,0,0,0],"extra":0,"done":0,"form":50,"bed":false,"story":3,"good":0,"post":{}}
+# What a task brings on top if every move was right.
+const CARE=2
 
 static func init(s):
 	s.merge({"home":FRESH.duplicate(true)})
@@ -58,6 +61,7 @@ static func worth(s,t): return TASKS[t][2]+TASKS[t][3]*(grade(s,TASKS[t][1]) if 
 static func rested(s):
 	var sum=32+4*grade(s,0)+HOMES[data(s).at][6]+extras(s)+int(grade(s,6)>1)+int(grade(s,7)>1)
 	for t in TASKS.size(): sum+=worth(s,t)*int(did(s,t))
+	for t in TASKS.size(): sum+=CARE*int(data(s).get("good",0)&(1<<t)!=0)
 	return clampi(sum,0,100)
 
 # 50 is an ordinary day, as before there was a home.
@@ -76,6 +80,7 @@ static func night(g,s):
 	home.form=rested(s) if home.bed else 20
 	home.bed=false
 	home.done=0
+	home.good=0
 	if costs(s): g.biz.charge(s,costs(s))
 
 static func refusal(s,h):
@@ -96,7 +101,7 @@ static func action(g,s,order,actor):
 	init(s)
 	var i=order-ORDER
 	var home=s.home
-	if i>=60: return story(g,s,i-60,actor)
+	if i>=60 and i<70: return story(g,s,i-60,actor)
 	if home.story<3: return "Erst den Laden kaufen"
 	if i<5:
 		var why=refusal(s,i)
@@ -121,11 +126,14 @@ static func action(g,s,order,actor):
 		g.biz.charge(s,EXTRAS[i-20][1])
 		home.extra|=1<<(i-20)
 		return "%s aufgestellt"%EXTRAS[i-20][0]
-	if i>=40 and i<40+TASKS.size():
-		var t=i-40
+	if i>=Post.FIRST and i<Post.FIRST+2*Post.LIST.size(): return Post.action(g,s,i-Post.FIRST)
+	var care=i>=70 and i<70+TASKS.size()
+	if care or (i>=40 and i<40+TASKS.size()):
+		var t=i-(70 if care else 40)
 		if did(s,t): return "Heute schon erledigt"
 		home.done|=1<<t
-		return "%s   ·   +%d Arbeitsqualität"%[TASKS[t][0],worth(s,t)]
+		if care: home.good|=1<<t
+		return ("%s   ·   +%d Arbeitsqualität, alles perfekt" if care else "%s   ·   +%d Arbeitsqualität")%[TASKS[t][0],worth(s,t)+CARE*int(care)]
 	if i==50:
 		if !evening(s): return "Schlafen geht erst nach Feierabend"
 		home.bed=true

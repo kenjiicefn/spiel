@@ -21,6 +21,10 @@ func run():
 	s.time=30.
 	district.route(s)
 	assert(s.travel[1][2]==0)
+	# A planned trip stays, the next guest without one takes the bus.
+	district.route(s)
+	assert(s.travel[1][2]==0)
+	s.travel.clear()
 	s.time=69.
 	district.route(s)
 	assert(s.travel[1][0].y>10.)

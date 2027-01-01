@@ -56,7 +56,12 @@ static func factors(s):
 		["Sitzkomfort",mini(10,comfort),"Sessel, Sofas und Hocker, höchstens 10"],
 		["Marke",Net.brand_points(s),"Ruf deiner Filialen und Partner"],
 		["Konkurrenz",Net.rival_points(s),"Preise und Kaffee im Vergleich"],
-		["Nachbarn",Local.points(s),"Sträuße, Bücher und Platten der Läden nebenan"]]
+		["Nachbarn",Local.points(s),"Sträuße, Bücher und Platten der Läden nebenan"],
+		["Bekanntheit",known(s),"Ein Punkt je 40 Verkäufe, höchstens 20"]]
+
+static func known(s): return mini(20,int(s.sold/40.))
+# More hands behind the counter let more of the interest through the door.
+static func most(support): return .12+.09*support
 
 # Upholstered pieces of the furniture range and their points.
 const COMFORT={7:2,15:3,16:4,17:1,18:1}
@@ -104,7 +109,7 @@ static func bottleneck(s):
 	if now[0]>=now[1]-1: return ["Nur noch ein Platz frei","Weitere Tische bringen mehr Laufkundschaft."]
 	if now[3]>now[2]: return ["Schlange zu lang","Mehr Personal, Terminals oder die zweite Kasse helfen."]
 	if s.minute>=1170.: return ["Kurz vor Ladenschluss","Ab 19:30 Uhr kommen weniger Gäste."]
-	if appeal(s)*.009>.12+.065*now[2]: return ["Kasse und Personal","Es kämen mehr Gäste, als ihr bedienen könnt."]
+	if appeal(s)*.009>most(now[2]): return ["Kasse und Personal","Es kämen mehr Gäste, als ihr bedienen könnt."]
 	return ["Kein Engpass","Jede neue Attraktion bringt direkt mehr Gäste."]
 
 static func demand(s):
@@ -117,12 +122,12 @@ static func demand(s):
 	var interest=appeal(s)*.009
 	if !s.get("campaign",[]).is_empty() and s.ad_today[2]>0:
 		interest+=(.09 if s.campaign[3]==90 else .045)/(1.+.4*s.ad_repeats)
-	var boost=minf(.12+.065*support,interest)-.085*load
+	var boost=minf(most(support),interest)-.085*load
 	# Wind down gradually over the last half hour before 20:00.
 	boost-=.25*clampf((s.minute-1170.)/30.,0.,1.)
 	if busy>=capacity: return 1.35
 	if busy>=capacity-1: boost=minf(0.,boost)
-	return clampf(1.-boost,.57,1.3)
+	return clampf(1.-boost,.42,1.3)
 
 static func action(g,s,i,actor):
 	if actor!=1: return "Nur die Caféleitung"
@@ -265,26 +270,85 @@ static func hold(s):
 		var key=latest[bay]
 		var trip=s.travel[key]
 		var visit=s.visits[key]
-		var stays=key==int(s.sold+s.lost)%12
+		var stays=key==int(s.sold+s.lost)%12 or expected(s,key)
 		if !visit.is_empty() and visit[0]>=trip[1]:
 			var loft=visit.size()>3 and visit[3][0].x>90
 			stays=s.time<visit[0]+(52. if loft else (29. if visit[1]>=0 else 6.))+(absf(trip[0].x+2.2)+2.)/1.35+4.2
 		if stays and s.parking_until[bay]>s.time: s.parking_until[bay]=maxf(s.parking_until[bay],s.time+6.)
 
-# The next guests set out early, so nobody has to appear at the door.
+# Came by bus or car for a visit that is still ahead.
+static func expected(s,key):
+	var trip=s.get("travel",{}).get(key,[])
+	return trip.size()==3 and posmod(key-int(s.sold+s.lost),12)<=AHEAD and trip[1]>s.time-240. and (s.visits[key].is_empty() or trip[1]>s.visits[key][0])
+
+# When somebody has left the street after the last visit, back in the bus or
+# car, in a shop or at the end of the road.
+static func gone(s,key):
+	var visit=s.visits[key]
+	if visit.is_empty(): return 0.
+	var trip=s.get("travel",{}).get(key,[])
+	if trip.size()==3 and trip[1]<=visit[0]:
+		var kerb=away(s,key)+(absf(trip[0].x+2.2)+2.)/1.35
+		# The car has to be out of sight before its owner comes again.
+		return maxf(kerb+5.,s.parking_until[trip[2]]+16.) if trip[2]>=0 else kerb+12.+(60. if owns(s,6) else 90.)
+	return away(s,key)+50.
+
+static func rode(s,key):
+	var trip=s.get("travel",{}).get(key,[])
+	return trip.size()==3 and !s.visits[key].is_empty() and trip[1]<=s.visits[key][0]
+
+# Sets out on foot. Who left by car or bus last time gets home first, the old
+# trip is kept that long.
+static func walk_in(s,key,start,line):
+	s.coming[key]=[start,line]
+	if !rode(s,key): return
+	s.coming[key]=[maxf(start,gone(s,key)),line,s.travel[key]]
+	s.travel.erase(key)
+
+# A seat in the next bus or a free bay, early enough for a turn at this time.
+# Returns the trip, or null while it is too soon to decide.
+static func seat(s,key,k,due):
+	var t=s.time
+	if gone(s,key)>t: return []
+	if owns(s,4):
+		var period=60. if owns(s,6) else 90.
+		var stop=floorf((t-11.35)/period+1.)*period+11.35
+		if stop>t+.6 and stop<=due+2. and !s.travel.values().any(func(trip): return absf(trip[1]-stop)<.1): return [Vector2(8.4,10.22),stop,-1]
+	if owns(s,0):
+		for i in (4 if owns(s,3) else 2):
+			if s.parking_until[i]>t: continue
+			if k>2: return null
+			s.parking_until[i]=t+71.
+			return [Vector2([-3.1,3.1,-13.6,-19.][i],9.88),t+7.,i]
+	return []
+
+# The next guests set out early, so nobody has to appear at the door. Six, or
+# the long way to the door would limit every café to forty guests a day.
+const AHEAD=6
 static func prepare(s):
 	var serial=int(s.sold+s.lost)
-	# Four, or the long way to the door would limit every café to forty guests.
-	var ahead=4
 	if !s.has("coming"): s.coming={}
 	for key in s.coming.keys():
-		if posmod(key-serial,12)>4: s.coming.erase(key)
-	for k in range(1,ahead+1):
+		if posmod(key-serial,12)>AHEAD: s.coming.erase(key)
+	for k in range(1,AHEAD+1):
 		var key=(serial+k)%12
-		if s.coming.has(key) or rides(s,serial+k) or at_stop(s,key): continue
+		if s.coming.has(key) or expected(s,key) or at_stop(s,key): continue
+		# First the way home with the car or the bus, decided late if it drags on.
+		if rode(s,key) and gone(s,key)>s.time and (k>2 or s.time<gone(s,key)-20.): continue
+		# Near their turn they should stand at the door already.
+		var due=s.arrive+5.*maxi(0,k-3)
+		if rides(s,serial+k):
+			var trip=seat(s,key,k,due)
+			if trip==null: continue
+			if !trip.is_empty():
+				s.travel[key]=trip
+				continue
 		# Two guests from the same direction keep some distance.
 		var line=lane(s,key,key%4)
-		s.coming[key]=[away(s,key)+1.7*int(key%4 in [2,3])+browse(line),line]
+		var start=away(s,key)+1.7*int(key%4 in [2,3])+browse(line)
+		# The waiting spots beside the door are for the next four.
+		if k>3: start=maxf(start,due-length(LINES[line])/WALK-4.)
+		walk_in(s,key,start,line)
 		s.travel.erase(key)
 
 # Reserve the physical bay while the visitor is inside. Indices are the same
@@ -296,8 +360,8 @@ static func route(s):
 	if !s.has("coming"): s.coming={}
 	var period=60. if owns(s,6) else 90.
 	var phase=fposmod(t,period)
-	var trip=[]
-	if !s.coming.has(key):
+	var trip=s.travel[key] if expected(s,key) else []
+	if trip.is_empty() and !s.coming.has(key):
 		if owns(s,4) and phase<11. and phase>=3.:
 			trip=[Vector2(8.4,10.22),t+11.35-phase,-1]
 		elif owns(s,0) and serial%3==1:
@@ -311,7 +375,7 @@ static func route(s):
 			# No bus and no free bay. Walk in from the nearer side street.
 			var taken=s.coming.values().any(func(c): return c[1]==0)
 			var line=lane(s,key,3 if taken else 0)
-			s.coming[key]=[away(s,key)+browse(line),line]
+			walk_in(s,key,away(s,key)+browse(line),line)
 		var line=LINES[s.coming[key][1]]
 		trip=[line.back(),s.coming[key][0]+length(line)/WALK,-1,s.coming[key][1]]
 	s.travel[key]=trip
