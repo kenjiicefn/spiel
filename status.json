@@ -33,12 +33,42 @@
    "head_sha": "dfb2526a4626bd167631e85ccf74218a463907f4",
    "display_title": "Filialleitung ansprechen öffnet das Gespräch",
    "created_at": "2027-01-01T23:03:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.667",
+   "combined": true,
+   "file": {
+    "id": 18431570411,
+    "size_in_bytes": 243160158,
+    "expires_at": "2027-01-31T23:04:49Z",
+    "created_at": "2027-01-01T23:05:00Z"
+   }
+  },
+  {
+   "id": 53213430684,
+   "run_number": 2072,
+   "head_branch": "team/stadt",
+   "head_sha": "dfb2526a4626bd167631e85ccf74218a463907f4",
+   "display_title": "Filialleitung ansprechen öffnet das Gespräch",
+   "created_at": "2027-01-01T23:03:08Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.667",
+   "combined": false,
+   "file": {
+    "id": 18430474414,
+    "size_in_bytes": 243159718,
+    "expires_at": "2027-01-31T23:04:11Z",
+    "created_at": "2027-01-01T23:04:21Z"
+   }
   },
   {
    "id": 53213427253,
@@ -737,5 +767,5 @@
    }
   }
  ],
- "at": 1798844691619
+ "at": 1798844712863
 }
