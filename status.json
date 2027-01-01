@@ -33,12 +33,42 @@
    "head_sha": "ffd23c9faa7655e0ef6c463a998fb70dc67cd274",
    "display_title": "Gespräch in der Filiale und Titelseite zum Abschluss",
    "created_at": "2027-01-01T23:01:15Z",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.664",
+   "combined": true,
+   "file": {
+    "id": 18431365876,
+    "size_in_bytes": 243160085,
+    "expires_at": "2027-01-31T23:02:42Z",
+    "created_at": "2027-01-01T23:02:53Z"
+   }
+  },
+  {
+   "id": 53213213279,
+   "run_number": 2069,
+   "head_branch": "team/interface",
+   "head_sha": "ffd23c9faa7655e0ef6c463a998fb70dc67cd274",
+   "display_title": "Gespräch in der Filiale und Titelseite zum Abschluss",
+   "created_at": "2027-01-01T23:01:15Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.664",
+   "combined": false,
+   "file": {
+    "id": 18429719175,
+    "size_in_bytes": 243159636,
+    "expires_at": "2027-01-31T23:02:29Z",
+    "created_at": "2027-01-01T23:02:38Z"
+   }
   },
   {
    "id": 53213207995,
@@ -61,12 +91,42 @@
    "head_sha": "951ab8ae810a5b962d3d2b514ee7a87269fc90d2",
    "display_title": "Merge pull request #551 from kenjiicefn/team/spielsystem",
    "created_at": "2027-01-01T23:01:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.662",
+   "combined": true,
+   "file": {
+    "id": 18430364576,
+    "size_in_bytes": 243160083,
+    "expires_at": "2027-01-31T23:02:36Z",
+    "created_at": "2027-01-01T23:02:46Z"
+   }
+  },
+  {
+   "id": 53213202874,
+   "run_number": 2067,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "951ab8ae810a5b962d3d2b514ee7a87269fc90d2",
+   "display_title": "Merge pull request #551 from kenjiicefn/team/spielsystem",
+   "created_at": "2027-01-01T23:01:11Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.662",
+   "combined": false,
+   "file": {
+    "id": 18430133983,
+    "size_in_bytes": 243152064,
+    "expires_at": "2027-01-31T23:02:15Z",
+    "created_at": "2027-01-01T23:02:26Z"
+   }
   },
   {
    "id": 53212952377,
@@ -697,51 +757,7 @@
     "expires_at": "2027-01-31T22:32:32Z",
     "created_at": "2027-01-01T22:32:43Z"
    }
-  },
-  {
-   "id": 53209542414,
-   "run_number": 2048,
-   "head_branch": "team/npc",
-   "head_sha": "688df2c43ecce7ebe1d64bd07148b1b4b17d15a7",
-   "display_title": "Hunde, Tauben und eine Katze aus Blender",
-   "created_at": "2027-01-01T22:29:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.643",
-   "combined": true,
-   "file": {
-    "id": 18430025491,
-    "size_in_bytes": 242362522,
-    "expires_at": "2027-01-31T22:30:57Z",
-    "created_at": "2027-01-01T22:31:07Z"
-   }
-  },
-  {
-   "id": 53209542414,
-   "run_number": 2048,
-   "head_branch": "team/npc",
-   "head_sha": "688df2c43ecce7ebe1d64bd07148b1b4b17d15a7",
-   "display_title": "Hunde, Tauben und eine Katze aus Blender",
-   "created_at": "2027-01-01T22:29:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.643",
-   "combined": false,
-   "file": {
-    "id": 18429491523,
-    "size_in_bytes": 242362079,
-    "expires_at": "2027-01-31T22:30:29Z",
-    "created_at": "2027-01-01T22:30:40Z"
-   }
   }
  ],
- "at": 1798844480639
+ "at": 1798844578287
 }
