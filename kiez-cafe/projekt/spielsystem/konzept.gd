@@ -2,6 +2,7 @@ extends RefCounted
 # The direction of the café and the talents of the team. Without a choice the
 # café stays what it was, every direction has strengths and a price for them.
 const Progress=preload("res://ausbau/progress.gd")
+const Cat=preload("res://spielsystem/katze.gd")
 const Talk=preload("res://spielsystem/anliegen.gd")
 const ORDER=1600
 const LEVEL=10
@@ -49,7 +50,7 @@ static func demand(s):
 		TOGO: f=.8*(.89 if has(s,TOGO,1) else 1.)
 		COFFEE: f=1.18*(.91 if has(s,COFFEE,1) else 1.)
 		BAKERY: f=.77*(.87 if has(s,BAKERY,1) else 1.) if morning else 1.14
-	return f*Talk.demand(s)
+	return f*Talk.demand(s)*Cat.demand(s)
 
 static func patience(s): return (.82 if on(s)==TOGO else (1.2 if on(s)==COFFEE else 1.))*(1.2 if talent(s,2,1,0) and working(s,2) else 1.)
 static func working(s,role): return (s.care if role==3 else s.crew[role])==1 and s.duty[role]
