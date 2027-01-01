@@ -10,3 +10,5 @@
 `drehsinn.gd` prüft, dass alle Flächen der Modelle nach außen zeigen.
 
 Im Winter tragen Gäste und Passanten `Schal0`/`Schal1` und `Strickmuetze0`/`Strickmuetze1` (0 große, 1 kleine Figur). Die Modelle sind weiß, `person.gd` färbt sie je Person (`KNITS`). Test: `winterkleidung.gd`.
+
+`gepaeck.py` baut `Rucksack`, `Tasche` und `Kopfhoerer` (0 große, 1 kleine Figur). `rumpf.gd` schreibt dafür die Maße des Oberkörpers in den Zielordner, damit die Gurte anliegen. `person.gd` verteilt die Stücke (`pack`) und legt sie im Sitzen ab. Die Steppweste ist Stil 4 in `tailor.gdshader`. Test: `gepaeck.gd`.
