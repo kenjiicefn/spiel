@@ -143,12 +143,20 @@
    "head_sha": "4546566c6c9344ecb2131c6ab3ef44d52b39b645",
    "display_title": "Filialen lohnen sich, jeder Standort hat eigene Regeln, Partner haben…",
    "created_at": "2027-01-01T00:57:54Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.345",
+   "combined": true,
+   "file": {
+    "id": 18371930975,
+    "size_in_bytes": 207034624,
+    "expires_at": "2027-01-31T00:59:47Z",
+    "created_at": "2027-01-01T01:00:11Z"
+   }
   },
   {
    "id": 52976283505,
@@ -653,21 +661,7 @@
     "expires_at": "2027-01-30T13:21:07Z",
     "created_at": "2026-12-31T13:21:13Z"
    }
-  },
-  {
-   "id": 52971887801,
-   "run_number": 1733,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ae494c00a30eb85c3d2f01dc71f97a75b30a9b76",
-   "display_title": "Merge pull request #441 from kenjiicefn/team/interface",
-   "created_at": "2026-12-31T13:19:42Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798765193749
+ "at": 1798765228184
 }
