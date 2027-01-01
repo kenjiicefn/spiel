@@ -33,12 +33,42 @@
    "head_sha": "55d3f805588071cf4fcfcff86c7faa83cc43734b",
    "display_title": "Kino Nova, Volta Automat und Corona Belle Époque",
    "created_at": "2027-01-01T06:52:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.391",
+   "combined": true,
+   "file": {
+    "id": 18387237376,
+    "size_in_bytes": 213485577,
+    "expires_at": "2027-01-31T06:53:48Z",
+    "created_at": "2027-01-01T06:53:58Z"
+   }
+  },
+  {
+   "id": 53103192393,
+   "run_number": 1796,
+   "head_branch": "team/spielsystem",
+   "head_sha": "55d3f805588071cf4fcfcff86c7faa83cc43734b",
+   "display_title": "Kino Nova, Volta Automat und Corona Belle Époque",
+   "created_at": "2027-01-01T06:52:19Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.391",
+   "combined": false,
+   "file": {
+    "id": 18387511470,
+    "size_in_bytes": 213485134,
+    "expires_at": "2027-01-31T06:53:10Z",
+    "created_at": "2027-01-01T06:53:19Z"
+   }
   },
   {
    "id": 53103187494,
@@ -47,12 +77,20 @@
    "head_sha": "55d3f805588071cf4fcfcff86c7faa83cc43734b",
    "display_title": "Kino Nova, Volta Automat und Corona Belle Époque",
    "created_at": "2027-01-01T06:52:16Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.390",
+   "combined": true,
+   "file": {
+    "id": 18386803741,
+    "size_in_bytes": 213485591,
+    "expires_at": "2027-01-31T06:53:45Z",
+    "created_at": "2027-01-01T06:53:54Z"
+   }
   },
   {
    "id": 53103178986,
@@ -61,12 +99,42 @@
    "head_sha": "edb6dd2acb6f27aa868235dcaa3e8fc8d16f7d2d",
    "display_title": "Merge pull request #460 from kenjiicefn/team/stadt",
    "created_at": "2027-01-01T06:52:12Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.389",
+   "combined": true,
+   "file": {
+    "id": 18387027317,
+    "size_in_bytes": 213485570,
+    "expires_at": "2027-01-31T06:53:41Z",
+    "created_at": "2027-01-01T06:53:50Z"
+   }
+  },
+  {
+   "id": 53103178986,
+   "run_number": 1794,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "edb6dd2acb6f27aa868235dcaa3e8fc8d16f7d2d",
+   "display_title": "Merge pull request #460 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T06:52:12Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.389",
+   "combined": false,
+   "file": {
+    "id": 18386754197,
+    "size_in_bytes": 213484290,
+    "expires_at": "2027-01-31T06:53:00Z",
+    "created_at": "2027-01-01T06:53:07Z"
+   }
   },
   {
    "id": 53102988723,
@@ -735,5 +803,5 @@
    }
   }
  ],
- "at": 1798786359231
+ "at": 1798786444279
 }
