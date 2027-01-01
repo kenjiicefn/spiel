@@ -73,13 +73,13 @@ func _ready():
 		actor.build([8, 5, 10][i],12+i)
 		var h = 1.0 if i != 1 else 0.92
 		# Apron, straps and rivets are part of the imported uniform.
-		Modell.put(actor,"Namensschild",Vector3(0,1.24*h,.19))
+		Modell.put(actor,"Namensschild",Vector3(0,1.24*h,.194))
 		var tag=Label3D.new()
 		tag.text=["MIKA","NOA","SAM"][i]
 		tag.font=preload("res://fonts/nunito.ttf")
 		tag.font_size=64
 		tag.pixel_size=.00039
-		tag.position=Vector3(0,1.24*h,.196)
+		tag.position=Vector3(0,1.24*h,.2)
 		tag.outline_size=0
 		tag.modulate=Color("19322e")
 		actor.add_child(tag)
@@ -333,6 +333,15 @@ func goods_in_transit(s, cam, players, local, dt):
 var jule=Human.new()
 var mop=Node3D.new()
 var vacuum=Node3D.new()
+# Helpers without a name wear the uniform of the team, which follows every step,
+# with a jumper, hair and skin of their own.
+static func uniform(actor,i,role,jumper,hair,skin):
+	actor.build(i,role)
+	actor.fabric.set_shader_parameter("coat",Color(jumper))
+	actor.fabric.set_shader_parameter("hair",Color(hair))
+	actor.fabric.set_shader_parameter("skin",actor.natural(Color(skin)))
+	for part in ["Hair","Brow0","Brow1"]: actor.get_node(part).material_override=actor.paint_for(Color(hair),part=="Hair")
+
 var cloth
 var wiping=0.
 var flat_shadow=null
@@ -435,7 +444,9 @@ func express_line(s,offset,dt):
 		for i in 3:
 			var person=Human.new()
 			add_child(person)
-			person.build([6,9,16][i])
+			# The third one works at the express till.
+			if i==2: uniform(person,16,12,"5b6f8f","b98a55","d9a47c")
+			else: person.build([6,9][i])
 			person.hide()
 			express_people.append(person)
 	var clerk=express_people[2]
@@ -480,7 +491,7 @@ func update_lift(s,dt):
 	if !runner:
 		runner=Human.new()
 		add_child(runner)
-		runner.build(12)
+		uniform(runner,12,14,"a0603c","1d1512","8a5a3c")
 		delivery=Node3D.new()
 		runner.add_child(delivery)
 		delivery.position=Vector3(.09,1.02,.37)

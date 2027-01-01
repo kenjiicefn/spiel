@@ -11,4 +11,6 @@
 
 Im Winter tragen Gäste und Passanten `Schal0`/`Schal1` und `Strickmuetze0`/`Strickmuetze1` (0 große, 1 kleine Figur). Die Modelle sind weiß, `person.gd` färbt sie je Person (`KNITS`). Test: `winterkleidung.gd`.
 
+Die `Uniformschuerze` liegt weich an: `npc/schuerze.gdshader` legt sie beim Gehen über den vorderen Oberschenkel, die Formel für das Bein steht so auch in `tailor.gdshader`. `uniform_import.gd` hat die frühere starre Schürze aus den Figuren 12 bis 16 genommen. Test: `uniform.gd`.
+
 `gepaeck.py` baut `Rucksack`, `Tasche` und `Kopfhoerer` (0 große, 1 kleine Figur). `rumpf.gd` schreibt dafür die Maße des Oberkörpers in den Zielordner, damit die Gurte anliegen. `person.gd` verteilt die Stücke (`pack`) und legt sie im Sitzen ab. Die Steppweste ist Stil 4 in `tailor.gdshader`. Test: `gepaeck.gd`.
