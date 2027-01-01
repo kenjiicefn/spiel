@@ -77,12 +77,20 @@
    "head_sha": "cac976cadf90ee4e10b0183d9f713c0a0c887d47",
    "display_title": "Besucher auf dem Markt gehen echte Wege",
    "created_at": "2027-01-01T08:10:00Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.444",
+   "combined": true,
+   "file": {
+    "id": 18390731465,
+    "size_in_bytes": 215029033,
+    "expires_at": "2027-01-31T08:11:28Z",
+    "created_at": "2027-01-01T08:11:38Z"
+   }
   },
   {
    "id": 53109626443,
@@ -855,5 +863,5 @@
    }
   }
  ],
- "at": 1798791099339
+ "at": 1798791110674
 }
