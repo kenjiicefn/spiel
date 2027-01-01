@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53171952480,
+   "run_number": 1988,
+   "head_branch": "team/kern",
+   "head_sha": "196c4a8893c99ddb8173ea593fef4ce5a72b72e8",
+   "display_title": "Grafikprofil stellt sich selbst auf den Rechner ein",
+   "created_at": "2027-01-01T17:17:22Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53171947126,
+   "run_number": 1987,
+   "head_branch": "team/kern",
+   "head_sha": "196c4a8893c99ddb8173ea593fef4ce5a72b72e8",
+   "display_title": "Grafikprofil stellt sich selbst auf den Rechner ein",
+   "created_at": "2027-01-01T17:17:20Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53170404239,
    "run_number": 1986,
    "head_branch": "cafe-weiterentwicklung",
@@ -795,51 +823,7 @@
     "expires_at": "2027-01-31T16:37:17Z",
     "created_at": "2027-01-01T16:37:27Z"
    }
-  },
-  {
-   "id": 53166862981,
-   "run_number": 1965,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ce7bfa9f5fe719ef7ffe8e76ca1ade495286814c",
-   "display_title": "Merge pull request #517 from kenjiicefn/team/spielsystem",
-   "created_at": "2027-01-01T16:35:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.560",
-   "combined": true,
-   "file": {
-    "id": 18412668137,
-    "size_in_bytes": 238147796,
-    "expires_at": "2027-01-31T16:37:25Z",
-    "created_at": "2027-01-01T16:37:35Z"
-   }
-  },
-  {
-   "id": 53166862981,
-   "run_number": 1965,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ce7bfa9f5fe719ef7ffe8e76ca1ade495286814c",
-   "display_title": "Merge pull request #517 from kenjiicefn/team/spielsystem",
-   "created_at": "2027-01-01T16:35:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.560",
-   "combined": false,
-   "file": {
-    "id": 18412543342,
-    "size_in_bytes": 238147512,
-    "expires_at": "2027-01-31T16:36:24Z",
-    "created_at": "2027-01-01T16:36:35Z"
-   }
   }
  ],
- "at": 1798823208156
+ "at": 1798823849140
 }
