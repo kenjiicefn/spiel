@@ -99,12 +99,42 @@
    "head_sha": "07570bb1316303655ccd436b7812ccc4c43e7060",
    "display_title": "Merge pull request #555 from kenjiicefn/team/kern",
    "created_at": "2027-01-01T23:17:09Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.674",
+   "combined": true,
+   "file": {
+    "id": 18431401965,
+    "size_in_bytes": 243162458,
+    "expires_at": "2027-01-31T23:18:25Z",
+    "created_at": "2027-01-01T23:18:34Z"
+   }
+  },
+  {
+   "id": 53215062784,
+   "run_number": 2079,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "07570bb1316303655ccd436b7812ccc4c43e7060",
+   "display_title": "Merge pull request #555 from kenjiicefn/team/kern",
+   "created_at": "2027-01-01T23:17:09Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.674",
+   "combined": false,
+   "file": {
+    "id": 18431307269,
+    "size_in_bytes": 243161811,
+    "expires_at": "2027-01-31T23:18:10Z",
+    "created_at": "2027-01-01T23:18:21Z"
+   }
   },
   {
    "id": 53214820784,
@@ -809,29 +839,7 @@
     "expires_at": "2027-01-31T22:56:09Z",
     "created_at": "2027-01-01T22:56:18Z"
    }
-  },
-  {
-   "id": 53212504809,
-   "run_number": 2059,
-   "head_branch": "team/npc",
-   "head_sha": "06560084650d3ce4957e7563b4a6bfcf68913e33",
-   "display_title": "Alle Gäste kleiden sich nach der Jahreszeit",
-   "created_at": "2027-01-01T22:55:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.654",
-   "combined": true,
-   "file": {
-    "id": 18429709715,
-    "size_in_bytes": 243140061,
-    "expires_at": "2027-01-31T22:56:24Z",
-    "created_at": "2027-01-01T22:56:33Z"
-   }
   }
  ],
- "at": 1798845517753
+ "at": 1798845528664
 }
