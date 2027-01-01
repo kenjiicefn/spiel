@@ -910,6 +910,8 @@ func _process(dt):
 	sound.ambience(self,dt)
 	update_rest(dt)
 	tick += dt
+	beat.every_step=!is_processing() and !beat.live
+	beat.look(cam)
 	walk_market(dt)
 	preload("res://kern/sicht.gd").watch(self)
 	Graphics.watch(self,dt)
@@ -926,9 +928,9 @@ func _process(dt):
 	hint.hide()
 	if host and playing: Hygiene.update(self)
 	city.doors.animate(state.wc_open,dt)
-	city.wing.refresh(state)
+	if beat.due("kueche",dt,beat.DISPLAY): city.wing.refresh(state)
 	update_grill_view()
-	city.arrange(state,guests)
+	if beat.due("raum",dt,beat.DISPLAY): city.arrange(state,guests)
 	refresh_stations()
 	if city.has_method("refit_line"): city.refit_line(state)
 	build.sync_extra(self)
@@ -938,7 +940,7 @@ func _process(dt):
 	Lounge.update(self)
 	city.divider.visible = !state.level
 	city.terrace.visible = state.terrace
-	city.business(state, biz, wanted(), FOOD, order_name(), offer())
+	if beat.due("anzeigen",dt,beat.DISPLAY): city.business(state, biz, wanted(), FOOD, order_name(), offer())
 	var holding = state.carrier == multiplayer.get_unique_id()
 	if holding != carrying:
 		carrying = holding
@@ -1246,27 +1248,31 @@ func _process(dt):
 	guests.update_dishes(state)
 	for i in people.size():
 		var a = people[i]
+		var since=beat.step(i,a.position,dt)
+		if since==0. and dt>0.: continue
 		var pose = guests.pose(state, i, tick)
 		# No guest waits at an empty shop.
 		var shown=(pose.size()<5 or !pose[4]) and home.story()>2
 		if shown and a.visible and a.has_meta("place") and (pose[3]==0. or a.seated==0.) and guests.has_method("follow"):
-			pose=guests.follow(i,a.get_meta("place"),pose,dt)
+			pose=guests.follow(i,a.get_meta("place"),pose,since)
 		a.visible=shown
 		if !shown: continue
 		a.set_meta("place",pose[0])
 		a.position = Ausbau.world(pose[0])
 		a.rotation.y = pose[1]
 		a.sit(pose[3])
-		a.walk(dt, pose[2])
+		a.walk(since, pose[2])
 		if a.has_method("interact"): a.interact(state,i,guests)
 	for i in passers.size():
+		var since=beat.step(-1-i,passers[i].position,dt)
+		if since==0. and dt>0.: continue
 		var pose=guests.passer(i,tick)
 		passers[i].position=Vector3(pose[0].x,0,pose[0].y)
 		passers[i].rotation.y=pose[1]
-		passers[i].walk(dt,pose[2])
+		passers[i].walk(since,pose[2])
 		if passers[i].has_method("shelter"):
 			passers[i].pose_hand(Vector4.ZERO)
-			passers[i].shelter(state,true,dt)
+			passers[i].shelter(state,true,since)
 
 
 const RUNS = [
@@ -1360,9 +1366,11 @@ func fill_market():
 		actor.walk(0.,0.)
 
 var errands=preload("res://npc/marktgang.gd").new()
+var beat=preload("res://kern/takt.gd").new()
 func walk_market(dt):
 	if errands.walkers.is_empty(): errands.enter(neighbours.slice(6,13))
-	errands.step(self,dt)
+	var since=beat.step("markt",Vector3(errands.CENTRE.x,1.,errands.CENTRE.y),dt) if pos.y<22. else dt
+	if since>0.: errands.step(self,since)
 
 func deliver(station):
 	if job()[0] == station: send(12)

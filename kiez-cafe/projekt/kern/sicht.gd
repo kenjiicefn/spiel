@@ -60,7 +60,7 @@ static func reach(node,profile,cap=INF):
 # Figures walk and furniture gets moved, so a few parts are checked each frame.
 # The tree is walked branch by branch. Collecting all of it at once took longer
 # than a whole frame may last. Hidden branches wait until they are shown.
-const STEP=70
+const STEP=32
 static var queue=[]
 static func watch(g):
 	var profile=index_of(g)

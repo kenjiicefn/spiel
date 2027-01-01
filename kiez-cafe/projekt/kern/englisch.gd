@@ -4383,4 +4383,5 @@ const TEXTE={
 	"Stetig":"Steadily",
 	"Anliegen":"Concerns",
 	"Laden":"shop",
+	"%d von 16 Andenken an der Wand":"%d of 16 keepsakes on the wall",
 }
