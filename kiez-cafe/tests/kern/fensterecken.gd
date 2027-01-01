@@ -88,6 +88,28 @@ func run():
 				assert(!crossed(last[k],at),str([fps,k,last[k],at]))
 				last[k]=at
 		for k in 2: assert(last[k].distance_to(ways[k][3])<.4,str([fps,k,last[k]]))
+	# Every packet on the way is lost: the avatar still walks through the door.
+	var caught=0
+	for fps in [30,60,120]:
+		for side in [-1,1]:
+			for x in [-2.,-1.3,1.3,2.]:
+				# Nobody can stand where the furniture is.
+				if !g.city.allowed(Vector2(x,6.+side*.85)): continue
+				caught+=1
+				if g.remote.has(2): g.remote[2].free()
+				g.remote.erase(2)
+				g.poses={2:[Vector2(-.45 if x<0. else .45,6.-side*.72),0.,0.]}
+				g._process(1./fps)
+				var old=Vector2(g.remote[2].position.x,g.remote[2].position.z)
+				g.poses[2]=[Vector2(x,6.+side*.85),0.,0.]
+				for f in fps:
+					g._process(1./fps)
+					var at=Vector2(g.remote[2].position.x,g.remote[2].position.z)
+					assert(!crossed(old,at),str([fps,side,x,old,at]))
+					assert(old.distance_to(at)<1.,str(["jump",fps,side,x,old,at]))
+					old=at
+				assert(old.distance_to(g.poses[2][0])<.1,str([fps,side,x,old]))
+	assert(caught>=12,str(caught))
 	g.poses.erase(2)
 	g.poses.erase(3)
 	g.online=false
