@@ -33,12 +33,42 @@
    "head_sha": "91d5bbaaf7b633f2cd9f3198f6426d594e4cb726",
    "display_title": "Marktseite öffnet sich auch ohne angezielten Stand",
    "created_at": "2027-01-01T18:01:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.589",
+   "combined": true,
+   "file": {
+    "id": 18417180351,
+    "size_in_bytes": 238320331,
+    "expires_at": "2027-01-31T18:03:03Z",
+    "created_at": "2027-01-01T18:03:13Z"
+   }
+  },
+  {
+   "id": 53177320808,
+   "run_number": 1994,
+   "head_branch": "team/interface",
+   "head_sha": "91d5bbaaf7b633f2cd9f3198f6426d594e4cb726",
+   "display_title": "Marktseite öffnet sich auch ohne angezielten Stand",
+   "created_at": "2027-01-01T18:01:38Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.589",
+   "combined": false,
+   "file": {
+    "id": 18416152766,
+    "size_in_bytes": 238319945,
+    "expires_at": "2027-01-31T18:02:38Z",
+    "created_at": "2027-01-01T18:02:48Z"
+   }
   },
   {
    "id": 53177315105,
@@ -47,12 +77,20 @@
    "head_sha": "91d5bbaaf7b633f2cd9f3198f6426d594e4cb726",
    "display_title": "Marktseite öffnet sich auch ohne angezielten Stand",
    "created_at": "2027-01-01T18:01:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.588",
+   "combined": true,
+   "file": {
+    "id": 18416778071,
+    "size_in_bytes": 238320335,
+    "expires_at": "2027-01-31T18:03:04Z",
+    "created_at": "2027-01-01T18:03:15Z"
+   }
   },
   {
    "id": 53172420208,
@@ -801,29 +839,7 @@
     "expires_at": "2027-01-31T16:41:13Z",
     "created_at": "2027-01-01T16:41:23Z"
    }
-  },
-  {
-   "id": 53167430115,
-   "run_number": 1972,
-   "head_branch": "team/stadt",
-   "head_sha": "c01f563589bbbbcebefd3373306f9a7f5e74f18e",
-   "display_title": "Baustelle vor künftigen Filialen, leichtere Dächer",
-   "created_at": "2027-01-01T16:40:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.567",
-   "combined": true,
-   "file": {
-    "id": 18412886948,
-    "size_in_bytes": 238149615,
-    "expires_at": "2027-01-31T16:41:36Z",
-    "created_at": "2027-01-01T16:41:47Z"
-   }
   }
  ],
- "at": 1798826513088
+ "at": 1798826605028
 }
