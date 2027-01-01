@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 53208222056,
+   "run_number": 2040,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4c1e55b2dbb925e7936240bcdf3c2d1783ceebd8",
+   "display_title": "Merge pull request #542 from kenjiicefn/team/interface",
+   "created_at": "2027-01-01T22:18:14Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53208004735,
    "run_number": 2039,
    "head_branch": "team/interface",
    "head_sha": "98da772b2165e90e1ab5aae11dcc722b45f8c2dd",
    "display_title": "Andenken zählen, HUD zeichnet nur bei Bedarf",
    "created_at": "2027-01-01T22:16:25Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.634",
+   "combined": true,
+   "file": {
+    "id": 18429062777,
+    "size_in_bytes": 241773464,
+    "expires_at": "2027-01-31T22:17:52Z",
+    "created_at": "2027-01-01T22:18:04Z"
+   }
+  },
+  {
+   "id": 53208004735,
+   "run_number": 2039,
+   "head_branch": "team/interface",
+   "head_sha": "98da772b2165e90e1ab5aae11dcc722b45f8c2dd",
+   "display_title": "Andenken zählen, HUD zeichnet nur bei Bedarf",
+   "created_at": "2027-01-01T22:16:25Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.634",
+   "combined": false,
+   "file": {
+    "id": 18429405606,
+    "size_in_bytes": 241773017,
+    "expires_at": "2027-01-31T22:17:27Z",
+    "created_at": "2027-01-01T22:17:37Z"
+   }
   },
   {
    "id": 53208001255,
@@ -831,51 +875,7 @@
     "expires_at": "2027-01-31T21:18:22Z",
     "created_at": "2027-01-01T21:18:29Z"
    }
-  },
-  {
-   "id": 53200982966,
-   "run_number": 2016,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d76cc5f5851e8ab31daac1806ca1b70818e16559",
-   "display_title": "Merge pull request #534 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T21:17:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.611",
-   "combined": true,
-   "file": {
-    "id": 18425941691,
-    "size_in_bytes": 241036430,
-    "expires_at": "2027-01-31T21:18:28Z",
-    "created_at": "2027-01-01T21:18:37Z"
-   }
-  },
-  {
-   "id": 53200982966,
-   "run_number": 2016,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d76cc5f5851e8ab31daac1806ca1b70818e16559",
-   "display_title": "Merge pull request #534 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T21:17:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.611",
-   "combined": false,
-   "file": {
-    "id": 18425812507,
-    "size_in_bytes": 241032133,
-    "expires_at": "2027-01-31T21:17:55Z",
-    "created_at": "2027-01-01T21:18:02Z"
-   }
   }
  ],
- "at": 1798841877840
+ "at": 1798841898009
 }
