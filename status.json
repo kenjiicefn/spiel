@@ -33,12 +33,42 @@
    "head_sha": "b67a664432e628da56cddc5ad4f042575ac9f752",
    "display_title": "Händler tragen Schürzen",
    "created_at": "2027-01-01T07:49:10Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.436",
+   "combined": true,
+   "file": {
+    "id": 18389511248,
+    "size_in_bytes": 214161656,
+    "expires_at": "2027-01-31T07:50:31Z",
+    "created_at": "2027-01-01T07:50:40Z"
+   }
+  },
+  {
+   "id": 53109091902,
+   "run_number": 1841,
+   "head_branch": "team/kern",
+   "head_sha": "b67a664432e628da56cddc5ad4f042575ac9f752",
+   "display_title": "Händler tragen Schürzen",
+   "created_at": "2027-01-01T07:49:10Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.436",
+   "combined": false,
+   "file": {
+    "id": 18388758622,
+    "size_in_bytes": 214161211,
+    "expires_at": "2027-01-31T07:50:05Z",
+    "created_at": "2027-01-01T07:50:15Z"
+   }
   },
   {
    "id": 53109088660,
@@ -47,12 +77,20 @@
    "head_sha": "b67a664432e628da56cddc5ad4f042575ac9f752",
    "display_title": "Händler tragen Schürzen",
    "created_at": "2027-01-01T07:49:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.435",
+   "combined": true,
+   "file": {
+    "id": 18389507502,
+    "size_in_bytes": 214161653,
+    "expires_at": "2027-01-31T07:50:29Z",
+    "created_at": "2027-01-01T07:50:39Z"
+   }
   },
   {
    "id": 53108640601,
@@ -671,28 +709,6 @@
    }
   },
   {
-   "id": 53106204707,
-   "run_number": 1823,
-   "head_branch": "team/interface",
-   "head_sha": "3835201dbe163dfc550bbba84ead1074dd188469",
-   "display_title": "Bewerbungen zeigen Eigenart und Vorgeschichte",
-   "created_at": "2027-01-01T07:21:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.418",
-   "combined": false,
-   "file": {
-    "id": 18386994790,
-    "size_in_bytes": 214169912,
-    "expires_at": "2027-01-31T07:21:51Z",
-    "created_at": "2027-01-01T07:22:01Z"
-   }
-  },
-  {
    "id": 53106200226,
    "run_number": 1822,
    "head_branch": "team/interface",
@@ -757,51 +773,7 @@
     "expires_at": "2027-01-31T07:21:51Z",
     "created_at": "2027-01-01T07:22:00Z"
    }
-  },
-  {
-   "id": 53105910449,
-   "run_number": 1820,
-   "head_branch": "team/spielsystem",
-   "head_sha": "d6b6a3cf04f36e634bddfb70e606f4ada2312f6b",
-   "display_title": "Bewerber mit Eigenart und Vorgeschichte",
-   "created_at": "2027-01-01T07:18:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.415",
-   "combined": true,
-   "file": {
-    "id": 18387898793,
-    "size_in_bytes": 214170553,
-    "expires_at": "2027-01-31T07:20:27Z",
-    "created_at": "2027-01-01T07:20:36Z"
-   }
-  },
-  {
-   "id": 53105910449,
-   "run_number": 1820,
-   "head_branch": "team/spielsystem",
-   "head_sha": "d6b6a3cf04f36e634bddfb70e606f4ada2312f6b",
-   "display_title": "Bewerber mit Eigenart und Vorgeschichte",
-   "created_at": "2027-01-01T07:18:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.415",
-   "combined": false,
-   "file": {
-    "id": 18388690339,
-    "size_in_bytes": 214170109,
-    "expires_at": "2027-01-31T07:19:02Z",
-    "created_at": "2027-01-01T07:19:10Z"
-   }
   }
  ],
- "at": 1798789785566
+ "at": 1798789850451
 }
