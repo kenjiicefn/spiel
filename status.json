@@ -33,12 +33,42 @@
    "head_sha": "2fded361f239e8d709e0e46fe67d78d82b24585b",
    "display_title": "Beträge mit Tausenderpunkt in beiden Sprachen",
    "created_at": "2027-01-01T13:03:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.538",
+   "combined": true,
+   "file": {
+    "id": 18402344001,
+    "size_in_bytes": 237955910,
+    "expires_at": "2027-01-31T13:05:00Z",
+    "created_at": "2027-01-01T13:05:07Z"
+   }
+  },
+  {
+   "id": 53142368216,
+   "run_number": 1943,
+   "head_branch": "team/kern",
+   "head_sha": "2fded361f239e8d709e0e46fe67d78d82b24585b",
+   "display_title": "Beträge mit Tausenderpunkt in beiden Sprachen",
+   "created_at": "2027-01-01T13:03:56Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.538",
+   "combined": false,
+   "file": {
+    "id": 18403365376,
+    "size_in_bytes": 237955486,
+    "expires_at": "2027-01-31T13:04:49Z",
+    "created_at": "2027-01-01T13:04:58Z"
+   }
   },
   {
    "id": 53142363399,
@@ -757,51 +787,7 @@
     "expires_at": "2027-01-31T12:36:10Z",
     "created_at": "2027-01-01T12:36:19Z"
    }
-  },
-  {
-   "id": 53139044959,
-   "run_number": 1922,
-   "head_branch": "team/spielsystem",
-   "head_sha": "be4e9457b8eb5b4df0f291fb1f40846bf2554fa6",
-   "display_title": "Zuhause: Wohnungen, Möbelstufen und Arbeitsqualität",
-   "created_at": "2027-01-01T12:33:41Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.517",
-   "combined": true,
-   "file": {
-    "id": 18402045648,
-    "size_in_bytes": 229155972,
-    "expires_at": "2027-01-31T12:34:54Z",
-    "created_at": "2027-01-01T12:35:03Z"
-   }
-  },
-  {
-   "id": 53139044959,
-   "run_number": 1922,
-   "head_branch": "team/spielsystem",
-   "head_sha": "be4e9457b8eb5b4df0f291fb1f40846bf2554fa6",
-   "display_title": "Zuhause: Wohnungen, Möbelstufen und Arbeitsqualität",
-   "created_at": "2027-01-01T12:33:41Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.517",
-   "combined": false,
-   "file": {
-    "id": 18401885428,
-    "size_in_bytes": 229155470,
-    "expires_at": "2027-01-31T12:34:34Z",
-    "created_at": "2027-01-01T12:34:41Z"
-   }
   }
  ],
- "at": 1798808641783
+ "at": 1798808719318
 }
