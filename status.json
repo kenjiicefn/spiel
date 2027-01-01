@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53123025890,
+   "run_number": 1898,
+   "head_branch": "team/stadt",
+   "head_sha": "61babaf835022c9ef3993c9f0b13e9abd06a2870",
+   "display_title": "Blumenladen mit echten Ranken, Kerzen im Gewölbe, Eistafel im Park",
+   "created_at": "2027-01-01T10:03:22Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53123021860,
+   "run_number": 1897,
+   "head_branch": "team/stadt",
+   "head_sha": "61babaf835022c9ef3993c9f0b13e9abd06a2870",
+   "display_title": "Blumenladen mit echten Ranken, Kerzen im Gewölbe, Eistafel im Park",
+   "created_at": "2027-01-01T10:03:20Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53122174489,
    "run_number": 1896,
    "head_branch": "cafe-weiterentwicklung",
@@ -773,73 +801,7 @@
     "expires_at": "2027-01-31T09:05:08Z",
     "created_at": "2027-01-01T09:05:15Z"
    }
-  },
-  {
-   "id": 53116831702,
-   "run_number": 1876,
-   "head_branch": "team/stadt",
-   "head_sha": "eae62a9becf61d7ba6ac1e260320f706f37a8865",
-   "display_title": "Girlande mit Jahreszeiten, hellere Tannen, Obsthof",
-   "created_at": "2027-01-01T09:04:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.471",
-   "combined": true,
-   "file": {
-    "id": 18392178896,
-    "size_in_bytes": 217794182,
-    "expires_at": "2027-01-31T09:06:23Z",
-    "created_at": "2027-01-01T09:06:32Z"
-   }
-  },
-  {
-   "id": 53116825525,
-   "run_number": 1875,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "15cd634f44c75f5372c5216307340e2054fe75cd",
-   "display_title": "Merge pull request #487 from kenjiicefn/team/spielsystem",
-   "created_at": "2027-01-01T09:04:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.470",
-   "combined": true,
-   "file": {
-    "id": 18392945923,
-    "size_in_bytes": 217794177,
-    "expires_at": "2027-01-31T09:06:24Z",
-    "created_at": "2027-01-01T09:06:32Z"
-   }
-  },
-  {
-   "id": 53116825525,
-   "run_number": 1875,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "15cd634f44c75f5372c5216307340e2054fe75cd",
-   "display_title": "Merge pull request #487 from kenjiicefn/team/spielsystem",
-   "created_at": "2027-01-01T09:04:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.470",
-   "combined": false,
-   "file": {
-    "id": 18392875936,
-    "size_in_bytes": 217303429,
-    "expires_at": "2027-01-31T09:05:17Z",
-    "created_at": "2027-01-01T09:05:27Z"
-   }
   }
  ],
- "at": 1798797427062
+ "at": 1798797826939
 }
