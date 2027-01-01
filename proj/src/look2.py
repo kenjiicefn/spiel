@@ -473,23 +473,44 @@ def caps_of(ep):
 def caption(im, t, ep):
     for a, b, sid, who, ch, st in caps_of(ep):
         if not a <= t < b: continue
-        y = CAPY[sid] if not (sid == 'm' and t > next(s['t0'] + cue(s, 'l0#6') for s in ep['shots'] if s['id'] == 'm') - .1) else 1130; size = 104; col = {"mama": (255, 150, 190), "beamter": (130, 215, 255)}.get(who, WHITE)
+        X = _extra(sid); y = cap15(X, ep, sid, t) if X else CAPY[sid] if not (sid == 'm' and t > next(s['t0'] + cue(s, 'l0#6') for s in ep['shots'] if s['id'] == 'm') - .1) else 1130; size = 104; cx, mw = (475, 830) if ep['tag'] >= 15 and y > 880 and sid != 'om' else (540, 960); cx, mw = (480, 850) if sid == 'om' else (cx, mw); col = {"mama": (255, 150, 190), "beamter": (130, 215, 255)}.get(who, WHITE)
         while True:
             F = font("l", size); ws = [F.getlength(w) * 1.05 for w, _ in ch]; gap = size * .46
-            if sum(ws) + gap * (len(ch) - 1) <= 960 or size < 50: break
+            if sum(ws) + gap * (len(ch) - 1) <= mw or size < 50: break
             size -= 4
-        act = sum(t >= x - .04 for x in st) - 1; x = 540 - (sum(ws) + gap * (len(ch) - 1)) / 2; pop = 1 + .12 * max(0, 1 - (t - a) / .1)
+        act = sum(t >= x - .04 for x in st) - 1; x = cx - (sum(ws) + gap * (len(ch) - 1)) / 2; pop = 1 + .12 * max(0, 1 - (t - a) / .1)
         for i, ((w, hl), wd) in enumerate(zip(ch, ws)):
             on = i == act; c = GOLD if hl else col; g = word(w, size, c if (on or hl) else col, f="l", ow=max(9, size // 8), stroke=OUT); e = t - st[i]
             put(im, g, x + wd / 2, y - (10 if on else 0), (pop + (.05 + .12 * max(0, 1 - e / .12) if on else 0)), -2 if on else 0, shadow=.35 if on else 0); x += wd + gap
         return
 
 
+def _extra(sid):
+    """Szenen ab Tag 15 liegen in eigenen Modulen (look15.py: IDs 'o..')."""
+    if len(sid) < 2: return None
+    import look15
+    return look15
+
+
+def cap15(X, ep, sid, t):
+    if sid in X.CAPY2:
+        s = next(s for s in ep["shots"] if s["id"] == sid); c, y = X.CAPY2[sid]
+        if t >= s["t0"] + cue(s, c) - .1: return y
+    return X.CAPY[sid]
+
+
+def konto_at(sh, lt):
+    k = sh["hud"]["konto"]
+    if sh.get("konto_to"):
+        z, c = sh["konto_to"]; k += (z - k) * eo((lt - cue(sh, c)) / .9)
+    return k
+
+
 def frame(ep, t):
-    shots = ep["shots"]; i = next((k for k, s in enumerate(shots) if t < s["t0"] + s["dur"]), len(shots) - 1); sh = shots[i]; lt = t - sh["t0"]; im = SC[sh["id"]](sh, lt)
+    shots = ep["shots"]; i = next((k for k, s in enumerate(shots) if t < s["t0"] + s["dur"]), len(shots) - 1); sh = shots[i]; lt = t - sh["t0"]; X = _extra(sh["id"]); im = (X.SC if X else SC)[sh["id"]](sh, lt)
     # Uebergang: Reiss-Wisch in den ersten 0,13 s (nicht bei harten Schlaegen)
-    if i and lt < .13 and sh["id"] in "cdefgjln":
+    if i and lt < .13 and (sh["id"] in X.WIPE if X else sh["id"] in "cdefgjln"):
         p = lt / .13; b = im.resize((W // 14, H)).resize((W, H), Image.BILINEAR); im = Image.blend(b, im, p)
         k = 1 / (1.18 - .18 * eo(p)); im = im.transform((W, H), Image.AFFINE, (k, 0, 540 * (1 - k), 0, k, 960 * (1 - k)), Image.BILINEAR)
-    if not (sh["id"] == "a"): hud(im, ep["tag"], sh["hud"]["konto"])
+    if not (sh["id"] == "a"): hud(im, ep["tag"], konto_at(sh, lt))
     caption(im, t, ep); return im

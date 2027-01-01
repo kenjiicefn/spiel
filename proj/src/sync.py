@@ -19,6 +19,15 @@ def load_audio(path):
     return np.frombuffer(p.stdout, dtype=np.int16).astype(np.float32) / 32768
 
 
+def level(seg, target=-17.0, up=14.0):
+    """Leise Zeilen (Fluestern) auf Sprechlautstaerke heben, Spitzen weich begrenzen."""
+    h = 441; r = np.array([np.sqrt((seg[i:i + h] ** 2).mean() + 1e-12) for i in range(0, len(seg), h)])
+    act = r[r > r.max() * 0.15]; db = 20 * np.log10(np.sqrt((act ** 2).mean()))
+    x = seg * 10 ** (np.clip(target - db, -6, up) / 20)
+    a = np.abs(x); k = 0.6
+    return np.where(a > k, np.sign(x) * (k + (1 - k) * np.tanh((a - k) / (1 - k))), x).astype(np.float32)
+
+
 def room_fx(seg, wet=0.22, cutoff=3200.0, gain=0.82):
     """Nebenraum-Klang: dumpfer (Tiefpass), leiser, kurzer Raumhall."""
     n = 401
@@ -297,7 +306,9 @@ def main(tag, variant, do_render=True):
             if ln.get("src"):
                 a, b, spk = ln["src"]
                 seg = srcs[spk][int(a * SR):int(b * SR)].copy()
-                if spk == "mama":
+                if tag >= 15:
+                    seg = level(seg)                    # Mama steht hier mit im Bild: kein Nebenraum-Klang
+                elif spk == "mama":
                     seg = room_fx(seg)
                 elif spk == "leitstelle" or ln.get("fx") == "radio":
                     seg = radio_fx(seg)
@@ -321,7 +332,8 @@ def main(tag, variant, do_render=True):
             on = np.minimum(1, np.convolve(on, np.ones(16), "same")); on = np.convolve(on, np.hanning(19) / np.hanning(19).sum(), "same")
             sfxb = sfxb * (1 - 0.5 * np.interp(np.arange(len(track)), np.arange(len(on)) * h, on))
         track = track + sfxb * 0.5 + mus
-        track = np.tanh(track * 1.1) / np.tanh(1.1)
+        g = 1.1 if tag < 15 else 1.6
+        track = np.tanh(track * g) / np.tanh(g)
         track *= 0.93 / max(np.abs(track).max(), 1e-6)
     wavp = os.path.join(ROOT, "work", f"voice_t{tag}{variant}.wav")
     w = wave.open(wavp, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)

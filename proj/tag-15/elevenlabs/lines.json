@@ -1,0 +1,31 @@
+{
+ "beamter": [
+  "[suspicious] Max. Warum liegt da Schutt im Flur?",
+  "Um drei Uhr nachts?",
+  "[low voice] Gute Nacht, Max. Ich habe ein Auge auf Sie."
+ ],
+ "max": [
+  "[nervous] Ich, äh... hänge ein Bild auf.",
+  "[nervous] Ein sehr schweres Bild.",
+  "[excited] Tag fünfzehn! Ihr habt entschieden: B! Wir knacken den Tresor!",
+  "[fast] Vierundneunzig Likes, vier neue Follower, einundzwanzig Shares, neunhundertachtundachtzig Aufrufe.",
+  "[excited] Macht zweitausendeinhundertzweiunddreißig Euro! Damit habe ich über hundertzweiundachtzigtausend!",
+  "[fast] Neu hier? Ich habe hundert Tage für eine Million, und ihr bestimmt, was ich mache.",
+  "[whispers] Mama, woher kannst du sowas?",
+  "[excited] Er ist offen!",
+  "[confused] Kein Geld? Nur ein Umschlag?",
+  "[curious] Ein altes Foto. Mama, das bist ja du!",
+  "[whispers] Und der Mann neben dir... ist Brandt.",
+  "[nervous] Und wer ist das Baby?",
+  "[whispers] Hinten steht was. Für meinen Sohn. B.",
+  "[shouting] Brandt ist mein Vater?!",
+  "[excited] Folge sechzehn! A: Mama muss alles erzählen. B: Sofort rüber zu Brandt.",
+  "Schreib A oder B. Und folgt mir, sonst verpasst ihr die Wahrheit!"
+ ],
+ "mama": [
+  "[whispers] Psst! Gib mir den Kochtopf.",
+  "[firm] Ich bin Mutter. Ich höre alles.",
+  "[whispers] Links. Weiter. Weiter... Stopp!",
+  "[sad] Das bist du, Max."
+ ]
+}
