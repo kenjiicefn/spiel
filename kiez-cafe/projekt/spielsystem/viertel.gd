@@ -2,6 +2,7 @@ extends RefCounted
 const Workshop=preload("res://spielsystem/werkstatt.gd")
 const Progress=preload("res://ausbau/progress.gd")
 const Shop=preload("res://spielsystem/sortiment.gd")
+const Local=preload("res://spielsystem/nachbarn.gd")
 const Net=preload("res://spielsystem/netz.gd")
 # Title, unlock, investment, daily upkeep, appeal, prerequisite, preview.
 const PROJECTS=[
@@ -54,7 +55,8 @@ static func factors(s):
 		["Sauberkeit",-dirty-mini(12,4*s.get("wc_dirty",{}).size()),"Krümel, volle Tische und benutzte WCs"],
 		["Sitzkomfort",mini(10,comfort),"Sessel, Sofas und Hocker, höchstens 10"],
 		["Marke",Net.brand_points(s),"Ruf deiner Filialen und Partner"],
-		["Konkurrenz",Net.rival_points(s),"Preise und Kaffee im Vergleich"]]
+		["Konkurrenz",Net.rival_points(s),"Preise und Kaffee im Vergleich"],
+		["Nachbarn",Local.points(s),"Sträuße, Bücher und Platten der Läden nebenan"]]
 
 # Upholstered pieces of the furniture range and their points.
 const COMFORT={7:2,15:3,16:4,17:1,18:1}

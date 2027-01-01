@@ -292,7 +292,7 @@ static func partner_day(s,p):
 	var wish=place.get("wish",-1)
 	if wish>=0 and s.day-place.asked>=PATIENCE: answer(s,p,false)
 	elif wish<0 and s.day-place.get("asked",0)>=6 and hash([p,s.day,place.partner])%4==0:
-		place.wish=hash([s.day,p])%WISHES.size()
+		place.wish=posmod(hash([s.day,p]),WISHES.size())
 		place.asked=s.day
 		tell(s,"%s %s"%[PARTNERS[place.partner][0],WISHES[place.wish][0]])
 	if place.mood>0: return
@@ -491,6 +491,7 @@ static func franchise(g,s,p,k):
 		var fresh=empty()
 		fresh.merge({"kind":2,"size":2,"partner":k,"price":PLACES[p][5],"check":s.day},true)
 		s.net.places[p]=fresh
+		if claimed(s,p): s.net.claims.erase(p)
 		if p==0: s.branch=2
 		s.money+=entry(p)
 		s.sales+=entry(p)
