@@ -39,11 +39,53 @@ static func roofed(node):
 static func wares(node,store):
 	return store!=null and store.is_ancestor_of(node) and (node.global_transform*node.get_aabb()).size.y<=WALL
 
-static func shade(node,profile,sheltered):
+# The same shadow covers fewer and fewer pixels, from here on parts have to be
+# larger to cast one. Checked while walking around, so nothing stays behind.
+const CLOSE=9.
+static func speck(profile,away): return SPECK[profile]*maxf(1.,away/CLOSE)
+
+static func shade(node,profile,sheltered,away=0.):
 	if !node.has_meta("eigener_schatten"): node.set_meta("eigener_schatten",node.cast_shadow)
 	var own=node.get_meta("eigener_schatten")
-	var none=sheltered or (node is MeshInstance3D and size(node)<SPECK[profile])
+	var none=sheltered or (node is MeshInstance3D and size(node)<speck(profile,away))
 	node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if none and own==GeometryInstance3D.SHADOW_CASTING_SETTING_ON else own
+
+# One plain copy of all solid parts throws the shadow of a whole car. The parts
+# themselves no longer do, that is a dozen surfaces less in every sun pass.
+static var silhouettes={}
+static func silhouette(car):
+	var key=car.scene_file_path
+	var parts=car.find_children("*","MeshInstance3D",true,false).filter(func(n): return n.mesh and n.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
+	if !silhouettes.has(key):
+		var tool=SurfaceTool.new()
+		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for part in parts:
+			var place=Transform3D.IDENTITY
+			var node=part
+			while node!=car:
+				place=node.transform*place
+				node=node.get_parent()
+			for k in part.mesh.get_surface_count():
+				var paint=part.get_active_material(k)
+				if paint is BaseMaterial3D and paint.transparency!=BaseMaterial3D.TRANSPARENCY_DISABLED: continue
+				var faces=part.mesh.surface_get_arrays(k)
+				var plain=[]
+				plain.resize(Mesh.ARRAY_MAX)
+				plain[Mesh.ARRAY_VERTEX]=faces[Mesh.ARRAY_VERTEX]
+				plain[Mesh.ARRAY_INDEX]=faces[Mesh.ARRAY_INDEX]
+				var bare=ArrayMesh.new()
+				bare.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,plain)
+				tool.append_from(bare,0,place)
+		tool.index()
+		silhouettes[key]=tool.commit()
+	for part in parts:
+		part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		part.set_meta("eigener_schatten",part.cast_shadow)
+	var caster=MeshInstance3D.new()
+	caster.name="Schattenriss"
+	caster.mesh=silhouettes[key]
+	caster.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	car.add_child(caster)
 
 static func size(node):
 	var box=node.get_aabb().size
@@ -73,7 +115,7 @@ static func watch(g):
 		if node is Node3D and !node.visible: continue
 		if !(node is CanvasItem or node is Viewport): queue.append_array(node.get_children())
 		if !(node is MeshInstance3D) or node.mesh==null or !node.is_visible_in_tree(): continue
-		if node.has_meta("eigener_schatten") or node.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_ON: shade(node,profile,roofed(node))
+		if node.has_meta("eigener_schatten") or node.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_ON: shade(node,profile,roofed(node),node.global_position.distance_to(g.cam.global_position))
 
 static func index_of(g): return preload("res://kern/grafik.gd").index(g.options)
 
