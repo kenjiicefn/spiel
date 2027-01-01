@@ -33,12 +33,42 @@
    "head_sha": "90e36f7fa5183d1b2b7318abed889ba49a98a2d4",
    "display_title": "Kellerabgang mit Holzsockel und Bilderreihe",
    "created_at": "2027-01-01T07:51:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.439",
+   "combined": true,
+   "file": {
+    "id": 18388389206,
+    "size_in_bytes": 214384041,
+    "expires_at": "2027-01-31T07:52:20Z",
+    "created_at": "2027-01-01T07:52:29Z"
+   }
+  },
+  {
+   "id": 53109288182,
+   "run_number": 1844,
+   "head_branch": "team/ausbau",
+   "head_sha": "90e36f7fa5183d1b2b7318abed889ba49a98a2d4",
+   "display_title": "Kellerabgang mit Holzsockel und Bilderreihe",
+   "created_at": "2027-01-01T07:51:04Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.439",
+   "combined": false,
+   "file": {
+    "id": 18390125468,
+    "size_in_bytes": 214383602,
+    "expires_at": "2027-01-31T07:52:01Z",
+    "created_at": "2027-01-01T07:52:09Z"
+   }
   },
   {
    "id": 53109284575,
@@ -735,29 +765,7 @@
     "expires_at": "2027-01-31T07:23:24Z",
     "created_at": "2027-01-01T07:23:32Z"
    }
-  },
-  {
-   "id": 53106204707,
-   "run_number": 1823,
-   "head_branch": "team/interface",
-   "head_sha": "3835201dbe163dfc550bbba84ead1074dd188469",
-   "display_title": "Bewerbungen zeigen Eigenart und Vorgeschichte",
-   "created_at": "2027-01-01T07:21:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.418",
-   "combined": true,
-   "file": {
-    "id": 18388277751,
-    "size_in_bytes": 214170353,
-    "expires_at": "2027-01-31T07:22:17Z",
-    "created_at": "2027-01-01T07:22:24Z"
-   }
   }
  ],
- "at": 1798789943400
+ "at": 1798789959657
 }
