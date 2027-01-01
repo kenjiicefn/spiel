@@ -346,6 +346,10 @@ def stadtpark():
     with at(0,0,-5):
         for j in(0,1): shelf(-.2,1.45+j*.45,.13,4.,"d9b98a/wood"); jars(-1.95+j*.2,1.47+j*.45,.13,13,.28,["f3b9a8/enamel","f3f0e4/enamel","4f8a5c/enamel","f0c75a/enamel"])
         picture(-3.6,1.85,1.2,.9,"fff8ea/plain",lambda w,h:(ball(0,-.1,0,.3,.2,.004,"86b25a/plain",20,8),ball(.2,.2,0,.1,.1,.004,"f0c75a/plain",16,8),box(-.15,.03,.002,.05,.3,.004,"6b4a30/plain",.001),ball(-.15,.2,.003,.16,.14,.004,"5f9440/plain",16,8)),"4f8a5c/wood")
+        # Ice cream board over the chest.
+        box(3.4,1.98,.03,2.1,1.12,.05,"4f8a5c/wood",.014); box(3.4,1.98,.058,1.94,.96,.01,"27443a/plain",.003)
+        for q,(what,price) in enumerate((("EIS","2"),("WAFFEL","4"),("LIMO","3"))): say(what,2.95+.16*(q==1)+.03*(q==2),2.27-q*.3,.066,.17,0,"fff5de/plain",.003); say(price,4.15,2.27-q*.3,.066,.17,0,"f0c75a/plain",.003); [ball(3.45+.1*w+.05*(q==1),2.235-q*.3,.066,.009,.009,.003,"7fa890/plain",8,5) for w in range(5)]
+        for q in(-1,1): tube([(3.4+q*.9,2.54,.05),(3.4+q*.9,2.66,.03)],.008,BRASS,6)
     # Picnic tables with benches.
     for x,z in((-3.,-.2),(3.,-.2),(-3.,3.),(3.,3.)):
         for i in range(5): box(x,.74,z-.34+i*.17,1.9,.045,.155,tint("c99a63",i,3,.12)+"/wood",.01)
@@ -364,6 +368,14 @@ def stadtpark():
     for x in(-4,-1.3,1.3,4): rod((x,2.1,1.8),(x,2.66,1.8),.01,"d9b98a/cloth",5); turn(x,1.95,1.8,[(0,0),(80,10),(120,90),(125,150),(110,150),(0,120)],"a65332/stone",20); [blade((x+.06*m.sin(q*1.1),2.1,1.8+.06*m.cos(q*1.1)),q*1.1,-.2+.2*(q%3),.34,.05,["4f8a3c","6ba24a"][q%2]) for q in range(12)]
     staff(-.4,-3.9); staff(1.,-3.9); way((0,4.6),(0,-1.5),(-.6,-2.05)); plan["lead"]=[-4.5,-3.7,.5]; spot(0,1.4); spot(3.4,-3.7); spot(-4.9,-2.1)
 
+def wandkerze(x,y,z,turn_):
+    """Wrought iron candle bracket, the wall lies behind its local z=0."""
+    with at(x,y,z,turn_):
+        prism([(-.045,-.16),(0,-.2),(.045,-.16),(.045,.14),(0,.19),(-.045,.14)],0,.014,IRON); [knob(0,q,.016,.012,GOLD,8) for q in(-.13,.11)]
+        tube([(0,-.1,.012),(0,-.15,.07),(0,-.12,.14),(0,-.05,.15)],.011,IRON,8); tube([(0,.03,.012),(0,.01,.05),(0,-.04,.055),(0,-.06,.03),(0,-.035,.02)],.007,IRON,7)
+        turn(0,-.05,.15,[(0,0),(40,2),(64,16),(66,26),(58,20),(0,10)],IRON,20); rod((0,-.04,.15),(0,.1,.15),.042,"fff5de/plain"); ball(0,.1,.15,.022,.007,.022,"fff5de/plain",12,5)
+        for q in range(3): a=q*2.1+.5; tube([(.02*m.cos(a),.1,.15+.02*m.sin(a)),(.023*m.cos(a),.05-.02*q,.15+.023*m.sin(a))],.006,"fff5de/plain",6,.004)
+        rod((0,.1,.15),(0,.12,.15),.004,INK,5); ball(0,.145,.15,.012,.03,.012,"ffc86a/lamp",12,8); ball(0,.136,.15,.014,.016,.014,"ff9a3c/lamp",12,7)
 def altstadt():
     """Vaulted cellar with a chocolate counter."""
     begin(12,9,3.5); tiles("9a8a74","8a7a66",.75,"stone",lambda i,j:(i*3+j)%4==0)
@@ -389,7 +401,7 @@ def altstadt():
         for z in(-2.0,1.9):
             for i in range(n): a,e=PI*i/n,PI*(i+1)/n; prism([(x0-2*m.cos(a),2.15+1.3*m.sin(a)),(x0-1.82*m.cos(a),2.15+1.12*m.sin(a)),(x0-1.82*m.cos(e),2.15+1.12*m.sin(e)),(x0-2*m.cos(e),2.15+1.3*m.sin(e))][::-1],z-.2,z+.2,tint("c9b08a",i,3,.14)+"/stone")
     for x in(-2,2):
-        for z in(-2.0,1.9): box(x,1.0,z,.46,2.0,.46,"c9b08a/stone",.03); box(x,.12,z,.6,.24,.6,"b59c78/stone",.03); box(x,2.07,z,.6,.16,.6,"b59c78/stone",.03); block(x,z,.62,.62); [box(x+s*.24,1.55,z,.04,.3,.1,IRON,.006) or ball(x+s*.3,1.75,z,.06,.09,.06,"ffc878/lamp",12,8) or turn(x+s*.3,1.66,z,[(0,0),(50,0),(60,10),(0,12)],IRON,14) for s in(-1,1)]
+        for z in(-2.0,1.9): box(x,1.0,z,.46,2.0,.46,"c9b08a/stone",.03); box(x,.12,z,.6,.24,.6,"b59c78/stone",.03); box(x,2.07,z,.6,.16,.6,"b59c78/stone",.03); block(x,z,.62,.62); [wandkerze(x+s*.23,1.62,z,s*PI/2) for s in(-1,1)]
     # Niches with wine barrels on the left, candles on the right.
     with at(*frame("left")[0]):
         for x in(1.5,-2): box(x,1.1,.02,2.5,2.2,.02,"4a3226/stone",0); [box(x+s*1.28,1.1,.05,.16,2.3,.12,"c9b08a/stone",.02) for s in(-1,1)]; box(x,2.3,.05,2.8,.18,.14,"c9b08a/stone",.02); [ (barrel(x+q*.6,.42 if r==0 else 1.24,.42),) for r in(0,1) for q in((-1,1) if r==0 else (0,))]
@@ -443,8 +455,25 @@ def blumen():
     rod((0,4.62,-4),(0,4.62,4),.09,"f4f3ea/enamel")
     for s in(-1,1):
         rod((s*4.47,3.2,-4),(s*4.47,3.2,4),.12,"f4f3ea/enamel")
-        for i in range(26): a=i*.3; z=-3.8+i*.3; ball(s*4.38,3.1-.1*(i%3),z,.07,.09,.1,LEAF[i%3],8,5); i%4==0 and bloom(s*4.3,3.0,z,.06,[PNK,VIO,CRE][i//4%3],i)
+        # Creeper: a stem wound round the beam, side shoots that hang down, a leaf every few centimetres.
+        stem=[(s*(4.47+.075*m.cos(i*.9)),3.2+.075*m.sin(i*.9),-3.95+i*.1) for i in range(80)]; tube(stem,.012,"6a7a42/plain",5)
+        for i in range(160):
+            x,y,z=stem[i//2]; blade((x-s*.02,y,z+.05*(i%2)),-s*(.9+1.3*((i*7)%10)/10),-.9+.13*((i*3)%11),.15+.02*(i%4),.1,LEAF[(i*5)%3])
+        for i in range(15):
+            z=-3.75+i*.535; l=.22+.5*((i*7)%6)/6; X=s*4.36; shoot=[(s*4.42,3.22,z),(X,3.12,z+.03),(X-s*.03*m.sin(i),3.1-l*.5,z+.05*m.cos(i)),(X,3.1-l,z+.03*m.sin(i*2))]; tube(shoot,.007,"6a7a42/plain",5,.003)
+            for q in range(int(l/.045)):
+                t=(q+1)*.045/l; w=2.4*q+i; blade((X-s*.02*m.sin(i)*t,3.12-l*t,z+.04*m.cos(i)*t),w,-.75-.2*(q%2),.13*(1.15-.5*t),.085*(1.15-.5*t),LEAF[(q+i)%3])
+            i%2==0 and [bloom(X-s*.05,3.02-l*.6*q,z+.05*(q-.5),.05,[PNK,VIO,CRE][(i//2+q)%3],i+q) for q in(0,1)]
     for z in(-4.,4.): prism([(-4.5,3.2),(4.5,3.2),(0,4.62)],z-.02,z+.02,"dfe6d3/plain")
+    # Botanical prints over the stands.
+    def print_(k):
+        def draw(w,h):
+            tube([(0,-h*.38,.002),(.02*(k%2*2-1),-h*.1,.002),(0,h*.16,.002)],.006,"5f7f45/plain",5)
+            for q in range(4): blade((0,-h*.3+q*h*.11,.004),PI/2 if q%2 else -PI/2,.7,.13,.07,LEAF[q%3])
+            n=[6,9,5,7][k]; [ball(.075*m.cos(q*m.tau/n),h*.2+.075*m.sin(q*m.tau/n),.002,.045,.045,.003,[RED,YEL,VIO,PNK][k],12,7) for q in range(n)]; ball(0,h*.2,.004,.036,.036,.004,[YEL,"7a4a2c/plain",YEL,CRE][k],12,7)
+        return draw
+    for k,q in enumerate(("left","left","right","right")):
+        with at(*frame(q)[0]): picture([-1.1,1.4][k%2],2.1,.66,.9,"f7efdc/plain",print_(k),"b08a5c/wood")
     # Stepped stands with buckets on both sides.
     sets=[[RED,PNK],[YEL,ORA],[CRE,YEL],[VIO,PNK],[ORA,RED],[CRE,PNK]]
     for s in(-1,1):

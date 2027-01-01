@@ -17,11 +17,14 @@ def sky(r=26,low=-9,high=26):
     for i in range(n):
         p=[(r*m.sin(m.tau*k/n),r*m.cos(m.tau*k/n)) for k in(i,i+1)]; quad((p[0][0],low,p[0][1]),(p[1][0],low,p[1][1]),(p[1][0],high,p[1][1]),(p[0][0],high,p[0][1]),SKY)
     fan=[(r*m.sin(m.tau*k/n),high,r*m.cos(m.tau*k/n)) for k in range(n)]; add(fan,[tuple(range(n))],SKY)
-def clouds(count=7):
-    """Fair weather clouds for the rooms with a glass roof."""
+def clouds(count=6):
+    """Fair weather clouds for the rooms with a glass roof: a flat base with towers of different height."""
+    Q=random.Random(8)
     for i in range(count):
-        a=i*2.4; d=3+2.9*i; x,z,y=d*.9*m.sin(a),d*.9*m.cos(a),17+1.3*(i%3)
-        for j in range(6): u=(j-2.5)*1.15; ball(x+u*m.cos(.3),y+R.uniform(0,.35),z+u*m.sin(.3)+R.uniform(-.5,.5),1.5-.17*abs(j-2.5)**1.5,.55,1.1,"ffffff/enamel",14,8)
+        a=i*2.4+.6; d=4+3.2*i; x,z,y=d*.9*m.sin(a),d*.9*m.cos(a),18+1.2*(i%3); w=3.2+1.3*(i%2)
+        for j in range(15):
+            u,v=Q.gauss(0,.42),Q.gauss(0,.34); k=max(.25,1-(u*u+v*v)); r=(.5+.75*Q.random())*k
+            ball(x+u*w,y+.35*r,z+v*w*.6,1.5*r,.62*r,1.15*r,"ffffff/enamel",16,9)
 def side(name): return at(*frame(name)[0])
 
 def tree(x,z,s=1.,y=0,tones=("4f7d37","6d9244","3f6a2c"),leaves=620):
