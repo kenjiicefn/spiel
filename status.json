@@ -33,12 +33,42 @@
    "head_sha": "1d7a1d10dba8e2d820e677d62308a61ebf4b457c",
    "display_title": "Filialseite mit Hinfahren, Tagesplan, Wünschen und Rangliste",
    "created_at": "2027-01-01T01:43:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.361",
+   "combined": true,
+   "file": {
+    "id": 18374460191,
+    "size_in_bytes": 207039419,
+    "expires_at": "2027-01-31T01:45:01Z",
+    "created_at": "2027-01-01T01:45:11Z"
+   }
+  },
+  {
+   "id": 53070993567,
+   "run_number": 1766,
+   "head_branch": "team/interface",
+   "head_sha": "1d7a1d10dba8e2d820e677d62308a61ebf4b457c",
+   "display_title": "Filialseite mit Hinfahren, Tagesplan, Wünschen und Rangliste",
+   "created_at": "2027-01-01T01:43:40Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.361",
+   "combined": false,
+   "file": {
+    "id": 18372624655,
+    "size_in_bytes": 207038786,
+    "expires_at": "2027-01-31T01:44:38Z",
+    "created_at": "2027-01-01T01:44:48Z"
+   }
   },
   {
    "id": 53070989534,
@@ -47,12 +77,20 @@
    "head_sha": "1d7a1d10dba8e2d820e677d62308a61ebf4b457c",
    "display_title": "Filialseite mit Hinfahren, Tagesplan, Wünschen und Rangliste",
    "created_at": "2027-01-01T01:43:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.360",
+   "combined": true,
+   "file": {
+    "id": 18372809239,
+    "size_in_bytes": 207039420,
+    "expires_at": "2027-01-31T01:44:53Z",
+    "created_at": "2027-01-01T01:45:02Z"
+   }
   },
   {
    "id": 53070985918,
@@ -61,7 +99,7 @@
    "head_sha": "c97548407a2b2fdf338d9293ab920ac48f939a00",
    "display_title": "Höhe in den Filialräumen",
    "created_at": "2027-01-01T01:43:36Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,12 +113,20 @@
    "head_sha": "c97548407a2b2fdf338d9293ab920ac48f939a00",
    "display_title": "Höhe in den Filialräumen",
    "created_at": "2027-01-01T01:43:34Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.358",
+   "combined": true,
+   "file": {
+    "id": 18373409359,
+    "size_in_bytes": 207039415,
+    "expires_at": "2027-01-31T01:45:01Z",
+    "created_at": "2027-01-01T01:45:10Z"
+   }
   },
   {
    "id": 53070979481,
@@ -89,12 +135,42 @@
    "head_sha": "42f9ad1a8b72ab8b780f724b79bf0c0fe7305421",
    "display_title": "Laufwege der Filialräume",
    "created_at": "2027-01-01T01:43:32Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.357",
+   "combined": true,
+   "file": {
+    "id": 18372399282,
+    "size_in_bytes": 207039417,
+    "expires_at": "2027-01-31T01:44:44Z",
+    "created_at": "2027-01-01T01:44:53Z"
+   }
+  },
+  {
+   "id": 53070979481,
+   "run_number": 1762,
+   "head_branch": "team/laden",
+   "head_sha": "42f9ad1a8b72ab8b780f724b79bf0c0fe7305421",
+   "display_title": "Laufwege der Filialräume",
+   "created_at": "2027-01-01T01:43:32Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.357",
+   "combined": false,
+   "file": {
+    "id": 18374285683,
+    "size_in_bytes": 207037118,
+    "expires_at": "2027-01-31T01:44:26Z",
+    "created_at": "2027-01-01T01:44:34Z"
+   }
   },
   {
    "id": 53070975007,
@@ -117,12 +193,42 @@
    "head_sha": "0998b14d41e2722d61a0c8ce4735bc108a9823cf",
    "display_title": "Merge pull request #450 from kenjiicefn/team/kern",
    "created_at": "2027-01-01T01:43:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.355",
+   "combined": true,
+   "file": {
+    "id": 18372959889,
+    "size_in_bytes": 207037565,
+    "expires_at": "2027-01-31T01:44:45Z",
+    "created_at": "2027-01-01T01:44:54Z"
+   }
+  },
+  {
+   "id": 53070965192,
+   "run_number": 1760,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "0998b14d41e2722d61a0c8ce4735bc108a9823cf",
+   "display_title": "Merge pull request #450 from kenjiicefn/team/kern",
+   "created_at": "2027-01-01T01:43:23Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.355",
+   "combined": false,
+   "file": {
+    "id": 18374280914,
+    "size_in_bytes": 207037073,
+    "expires_at": "2027-01-31T01:44:23Z",
+    "created_at": "2027-01-01T01:44:34Z"
+   }
   },
   {
    "id": 53066902138,
@@ -635,51 +741,7 @@
     "expires_at": "2027-01-30T13:49:19Z",
     "created_at": "2026-12-31T13:49:25Z"
    }
-  },
-  {
-   "id": 52974985452,
-   "run_number": 1743,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c26dd1238cf684cf5b9c7c89ccb7d5b2c553e9c9",
-   "display_title": "Merge pull request #445 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-31T13:41:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.338",
-   "combined": true,
-   "file": {
-    "id": 18334172336,
-    "size_in_bytes": 198365295,
-    "expires_at": "2027-01-30T13:43:21Z",
-    "created_at": "2026-12-31T13:43:31Z"
-   }
-  },
-  {
-   "id": 52974985452,
-   "run_number": 1743,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c26dd1238cf684cf5b9c7c89ccb7d5b2c553e9c9",
-   "display_title": "Merge pull request #445 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-31T13:41:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.338",
-   "combined": false,
-   "file": {
-    "id": 18334780037,
-    "size_in_bytes": 198364852,
-    "expires_at": "2027-01-30T13:42:10Z",
-    "created_at": "2026-12-31T13:42:18Z"
-   }
   }
  ],
- "at": 1798767834158
+ "at": 1798767926437
 }
