@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53115095997,
+   "run_number": 1868,
+   "head_branch": "team/stadt",
+   "head_sha": "f425a7a92f1eded7e975156e32552a4dff315747",
+   "display_title": "Jede Jahreszeit am Marktbrunnen",
+   "created_at": "2027-01-01T08:47:06Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53115092008,
+   "run_number": 1867,
+   "head_branch": "team/stadt",
+   "head_sha": "f425a7a92f1eded7e975156e32552a4dff315747",
+   "display_title": "Jede Jahreszeit am Marktbrunnen",
+   "created_at": "2027-01-01T08:47:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53114617495,
    "run_number": 1866,
    "head_branch": "cafe-weiterentwicklung",
@@ -795,51 +823,7 @@
     "expires_at": "2027-01-31T07:53:44Z",
     "created_at": "2027-01-01T07:53:50Z"
    }
-  },
-  {
-   "id": 53109445165,
-   "run_number": 1845,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "f33459261cd264585e9af087ab990a771ad70c31",
-   "display_title": "Merge pull request #477 from kenjiicefn/team/ausbau",
-   "created_at": "2027-01-01T07:52:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.440",
-   "combined": true,
-   "file": {
-    "id": 18389334233,
-    "size_in_bytes": 215018972,
-    "expires_at": "2027-01-31T07:53:41Z",
-    "created_at": "2027-01-01T07:53:47Z"
-   }
-  },
-  {
-   "id": 53109445165,
-   "run_number": 1845,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "f33459261cd264585e9af087ab990a771ad70c31",
-   "display_title": "Merge pull request #477 from kenjiicefn/team/ausbau",
-   "created_at": "2027-01-01T07:52:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.440",
-   "combined": false,
-   "file": {
-    "id": 18389552061,
-    "size_in_bytes": 214383599,
-    "expires_at": "2027-01-31T07:53:31Z",
-    "created_at": "2027-01-01T07:53:41Z"
-   }
   }
  ],
- "at": 1798793038280
+ "at": 1798793234629
 }
