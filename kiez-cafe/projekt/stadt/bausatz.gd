@@ -106,15 +106,19 @@ func finish(sight=0.,shadow=true):
 				nodes[1].visibility_range_end=WEIT
 				nodes[2].visibility_range_begin=WEIT
 				nodes[2].visibility_range_end=sight
+				# The sun shadow ends before these trees even begin.
+				nodes[2].cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			if shadow and !(kind in FLAT):
 				# The far model is enough for the shadow of a near one.
 				var caster=batch(kind+"_fern","Schatten_"+key.replace("|","_"),batches[key])
 				caster.visibility_range_end=FERN
 				caster.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 				nodes[0].cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		if !shadow or kind in FLAT:
+		if !shadow or kind in FLAT or kind in WALLED:
 			for node in nodes: node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	batches.clear()
 
+# Flat on a house wall that throws the same shadow already.
+const WALLED=["Fallrohr","Eingang0","Eingang1","Kinoplakat","Wandlaterne","Balkonpflanze"]
 # Lies on the ground, casts nothing visible.
 const FLAT=["Fahrbahn","Gehweg0","Gehweg1","Gehwegband","Pflaster0","Pflaster1","Vorplatz","Mosaik","Strich","Strichquer","Zebra","Randlinie","Gully","Baumscheibe","Bluetenblatt0","Bluetenblatt1","Herbstlaub0","Herbstlaub1","Schneehaufen0","Schneehaufen1"]

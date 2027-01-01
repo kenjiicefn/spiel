@@ -80,6 +80,7 @@ func build(city):
 		# Someone else drives, the guest rides on the kerb side and gets out there.
 		var car=load("res://stadt/fahrzeuge/park%d.scn"%[3,1,5,2][i]).instantiate()
 		add_child(car)
+		preload("res://kern/sicht.gd").silhouette(car)
 		preload("res://kern/crafts.gd").new(car).shade(0,0,6.6,3.8,-.055)
 		car.scale=Vector3.ONE*.92
 		vehicles.append(car)
