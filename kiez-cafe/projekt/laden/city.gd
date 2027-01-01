@@ -535,7 +535,15 @@ var open_sky=-1.
 var fixed_nodes={}
 var pots=[]
 # Table group from Blender, two cloth colours for the left and right half.
+# Small vases, only there while the flowers from next door last.
 func seating(parent,x,z):
+	var vase=MeshInstance3D.new()
+	vase.mesh=preload("res://stadt/filialen/Tischstrauss.res")
+	vase.material_override=preload("res://kern/farbe.gd").coat(true)
+	vase.position=Vector3(x+.1,.785,z+.24)
+	vase.visible=false
+	parent.add_child(vase)
+	vase.add_to_group("posies")
 	Fit.put(parent,"Tisch0" if x<0 else "Tisch1",Vector3(x,0,z))
 	preload("res://kern/crafts.gd").new(parent).shade(x,z,2.7,3.8)
 
