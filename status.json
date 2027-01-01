@@ -33,12 +33,42 @@
    "head_sha": "7cc2b4e9a63030568c39606089124e74747d8ed5",
    "display_title": "Weiche Schürzen für das ganze Team",
    "created_at": "2027-01-01T07:35:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.424",
+   "combined": true,
+   "file": {
+    "id": 18388363338,
+    "size_in_bytes": 214088917,
+    "expires_at": "2027-01-31T07:36:59Z",
+    "created_at": "2027-01-01T07:37:07Z"
+   }
+  },
+  {
+   "id": 53107745674,
+   "run_number": 1829,
+   "head_branch": "team/npc",
+   "head_sha": "7cc2b4e9a63030568c39606089124e74747d8ed5",
+   "display_title": "Weiche Schürzen für das ganze Team",
+   "created_at": "2027-01-01T07:35:47Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.424",
+   "combined": false,
+   "file": {
+    "id": 18388781850,
+    "size_in_bytes": 214088468,
+    "expires_at": "2027-01-31T07:36:35Z",
+    "created_at": "2027-01-01T07:36:43Z"
+   }
   },
   {
    "id": 53107741910,
@@ -767,5 +797,5 @@
    }
   }
  ],
- "at": 1798789026206
+ "at": 1798789038724
 }
