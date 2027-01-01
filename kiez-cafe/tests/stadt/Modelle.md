@@ -88,3 +88,14 @@ Links vorher, rechts nachher, unterste Reihe Filiale und Kiezkurier neu: `vorsch
 `laeden.py` baut die drei Marktläden `Marktladen0` (Obsthof, Scheune), `Marktladen1` (Rösterei mit Trommelröster) und `Marktladen2` (Backstube mit Steinofen) sowie `Palette` für den Bauhof. `Marmeladenglas0` bis `2` und `Backglas` stehen dort auf den Wandregalen.
 
 `laeden.py` baut mit `Markthalle` die Ausstattung des Feinkostgeschosses: Balken, Blattfries, hängende Schinken und Kräuter, Fliesenfeld unter der Probierinsel und das Käsefass. Der Standplatz des Fasses ist in `stadt/feinkost.gd` als Hindernis eingetragen.
+
+## Zuhause
+
+`wohnungen.py` baut die fünf Wohnungen (`stadt/wohnungen/Wohnung0.res` Kellerbude, `Wohnung1` Altbauzimmer, `Wohnung2` Loft, `Wohnung3` Stadthaus, `Wohnung4` Penthouse), den Blick aus ihren Fenstern (`Aussicht0` bis `Aussicht4`) und die Front des leerstehenden Ladens aus der Vorgeschichte (`Leerstand.res`). `wohnmoebel.py` baut die acht Möbelplätze in je vier Stufen (`Bett0` bis `Teppich3`), die 15 Extras, die drei Unordnungen (`Kleiderhaufen`, `Pizzastapel`, `Abwasch`), die Zeitung und die Keksdose. Ein Möbelstück steht mit dem Rücken auf z=0 und schaut nach +z. Der `plan` im Modell der Wohnung nennt die Plätze der acht Möbel (`slots`: x, z, Drehung), der Extras (`extras`: x, y, z, Drehung, mit Grundfläche in `foot`), der Unordnung (`mess`), der Tür (`out`) und die Stelle neben dem Bett (`start`). Eingerichtet wird in `stadt/wohnung.gd`, die Regeln stehen in `spielsystem/zuhause.gd`. Im Verzeichnis `kiez-cafe/projekt`:
+
+    KIEZ_OUT=/tmp/barista python ../tests/stadt/wohnungen.py
+    KIEZ_OUT=/tmp/barista python ../tests/stadt/wohnmoebel.py
+    KIEZ_OUT=/tmp/barista KIEZ_DEST=res://stadt/wohnungen/ godot --headless -s ../tests/laden/einbau_import.gd -- Wohnung0 Bett0 ...
+    KIEZ_OUT=/tmp/barista godot --headless -s ../tests/stadt/wohnungen_import.gd
+    godot --headless -s ../tests/kern/schattennetz.gd -- res://stadt/wohnungen/Wohnung0.res ...
+    godot --headless -s ../tests/kern/rueckseiten.gd -- res://stadt/wohnungen/Wohnung0.res ...

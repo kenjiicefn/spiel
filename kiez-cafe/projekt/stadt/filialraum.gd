@@ -48,7 +48,7 @@ var work=0.
 func may_help(order,pos): return order>=Net.HELP and order<Net.HELP+4*Net.PLACES.size() and which(pos)==int((order-Net.HELP)/4)
 
 static func middle(p): return Vector2(FIRST+p*STEP,0)
-static func which(pos): return clampi(roundi((pos.x-FIRST)/STEP),0,Net.PLACES.size()+Local.SHOPS.size()-1) if pos.x>500 else -1
+static func which(pos): return clampi(roundi((pos.x-FIRST)/STEP),0,Net.PLACES.size()+Local.SHOPS.size()-1) if pos.x>500 and pos.x<1250 else -1
 
 # Rooms from number six on are the shops next door.
 static func shop(p): return p-Net.PLACES.size()
