@@ -334,7 +334,7 @@ def main(tag, variant, do_render=True):
         track = track + sfxb * 0.5 + mus
         g = 1.1 if tag < 15 else 1.6
         track = np.tanh(track * g) / np.tanh(g)
-        track *= 0.93 / max(np.abs(track).max(), 1e-6)
+        track *= (0.93 if tag < 15 else 0.76) / max(np.abs(track).max(), 1e-6)
     wavp = os.path.join(ROOT, "work", f"voice_t{tag}{variant}.wav")
     w = wave.open(wavp, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((track * 32767).astype(np.int16).tobytes()); w.close()
