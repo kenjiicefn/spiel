@@ -51,5 +51,5 @@ func sync(s,guests):
 		plate.visible=age>=9. and age<21.
 		if plate.visible:
 			var p=record[2].back().lerp(guests.TABLES[j],.62)
-			plate.position=Vector3(p.x,.785,p.y)
+			plate.position=Vector3(p.x,guests.top(guests.TABLES[j]),p.y)
 			plate.rotation.y=guests.angles[j]+PI

@@ -38,7 +38,7 @@ func setup(city):
 		var n = Node3D.new()
 		city.add_child(n)
 		# Fixed expansion and patio tables never pass through the furniture editor.
-		if p.is_finite(): n.position=Vector3(p.x,.785,p.y-.29)
+		if p.is_finite(): n.position=Vector3(p.x,top(p),p.y-.29)
 		cards.append(Leisure.make(city,cards.size()))
 		dishes.append(n)
 		meals.append(null)
@@ -49,6 +49,9 @@ func setup(city):
 			variants.append(used)
 		remains.append(variants)
 		n.visible = false
+# The bistro tables on the terrace are a hand lower than the ones inside.
+static func top(p): return .738 if p.y>7. and p.x<90. else .785
+
 func reachable_table(j):
 	if !is_instance_valid(paths.city): return true
 	var seat=chair(j)
