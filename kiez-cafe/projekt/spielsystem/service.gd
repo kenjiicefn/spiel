@@ -16,6 +16,7 @@ static func init(s):
 	preload("res://spielsystem/touren.gd").init(s)
 	preload("res://spielsystem/winter.gd").init(s)
 	preload("res://spielsystem/sauber.gd").init(s)
+	preload("res://spielsystem/zuhause.gd").init(s)
 	preload("res://ausbau/ausbau.gd").prepare(s)
 	if !s.has("wc_open"):
 		s.wc_open=[true,true,true,true]
