@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 53139455740,
+   "run_number": 1928,
+   "head_branch": "team/stadt",
+   "head_sha": "1bfeda2cafc4470ec8aa4115a25f1997ab96485f",
+   "display_title": "Fünf Wohnungen, 32 Möbel und 15 Extras als Blender-Modelle",
+   "created_at": "2027-01-01T12:37:18Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53139451699,
+   "run_number": 1927,
+   "head_branch": "team/stadt",
+   "head_sha": "1bfeda2cafc4470ec8aa4115a25f1997ab96485f",
+   "display_title": "Fünf Wohnungen, 32 Möbel und 15 Extras als Blender-Modelle",
+   "created_at": "2027-01-01T12:37:16Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53139442759,
    "run_number": 1926,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "47b2cb817a21b192ad008e363f5128e8d419b742",
    "display_title": "Merge pull request #504 from kenjiicefn/team/laden",
    "created_at": "2027-01-01T12:37:11Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -765,51 +793,7 @@
     "expires_at": "2027-01-31T10:44:09Z",
     "created_at": "2027-01-01T10:44:18Z"
    }
-  },
-  {
-   "id": 53126250298,
-   "run_number": 1905,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "5de4d7776ddbe24d851cbea9ab3c7dbdb64d126e",
-   "display_title": "Merge pull request #497 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T10:33:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.500",
-   "combined": true,
-   "file": {
-    "id": 18396805407,
-    "size_in_bytes": 229138753,
-    "expires_at": "2027-01-31T10:35:50Z",
-    "created_at": "2027-01-01T10:36:00Z"
-   }
-  },
-  {
-   "id": 53126250298,
-   "run_number": 1905,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "5de4d7776ddbe24d851cbea9ab3c7dbdb64d126e",
-   "display_title": "Merge pull request #497 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T10:33:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.500",
-   "combined": false,
-   "file": {
-    "id": 18395434768,
-    "size_in_bytes": 229138313,
-    "expires_at": "2027-01-31T10:34:43Z",
-    "created_at": "2027-01-01T10:34:53Z"
-   }
   }
  ],
- "at": 1798807035448
+ "at": 1798807044638
 }
