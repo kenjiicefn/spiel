@@ -47,12 +47,20 @@
    "head_sha": "f7fe4db606dc06db150b8bd85da558a1e82b25f7",
    "display_title": "Übersetzungen für die Eigenarten der Bewerber",
    "created_at": "2027-01-01T07:14:37Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.408",
+   "combined": true,
+   "file": {
+    "id": 18388400434,
+    "size_in_bytes": 214169855,
+    "expires_at": "2027-01-31T07:15:54Z",
+    "created_at": "2027-01-01T07:16:02Z"
+   }
   },
   {
    "id": 53105017169,
@@ -801,29 +809,7 @@
     "expires_at": "2027-01-31T06:51:08Z",
     "created_at": "2027-01-01T06:51:15Z"
    }
-  },
-  {
-   "id": 53102984118,
-   "run_number": 1792,
-   "head_branch": "team/stadt",
-   "head_sha": "a8cb530ba6122ad43d08546e2c9ac61d26373ecc",
-   "display_title": "Kino Nova zum Betreten",
-   "created_at": "2027-01-01T06:50:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.387",
-   "combined": true,
-   "file": {
-    "id": 18387162426,
-    "size_in_bytes": 213484731,
-    "expires_at": "2027-01-31T06:51:41Z",
-    "created_at": "2027-01-01T06:51:50Z"
-   }
   }
  ],
- "at": 1798787695114
+ "at": 1798787776602
 }
