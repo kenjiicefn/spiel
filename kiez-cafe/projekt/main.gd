@@ -59,8 +59,12 @@ func refresh_stations():
 
 # The branches from inside, each in its own stretch of the map beyond x=500.
 var branches=preload("res://stadt/filialraum.gd").new()
+# Where the player lives, beyond x=1250.
+var home=preload("res://stadt/wohnung.gd").new()
 var vault_remaining=0.
 func stride(d):
+	if home.fenced(pos+d): return pos
+	if pos.x>1250: return home.walk(pos,d)
 	if pos.x>500: return branches.walk(pos,d)
 	if shops and (pos.x>300 or pos.y>21.3 or (pos.x>16 and pos.x<18.3 and pos.y< -19.)):
 		return shops.walk(pos,d)
@@ -191,6 +195,7 @@ func _ready():
 		passers.append(n)
 	shops=city.get("retail")
 	branches.g=self
+	home.g=self
 	fill_market()
 	for l in [hud, hint, note, tracker, performance_label]:
 		ui.add_child(l)
@@ -245,6 +250,9 @@ func menu(name):
 	if lesson.active and name not in ["","pause","intro","graduation","options","figur","desktop","buy","coffee","pay"]:
 		message("Weitere Bereiche öffnen sich nach der Probeschicht.")
 		return
+	if playing and home.story()<3 and (screens.work.group(name)>=0 or name in ["phone","finden"]):
+		message("Erst den Laden kaufen, dann das Büro.")
+		return
 	if build.active and name!="": build.finish(self)
 	previous = page
 	page = name
@@ -297,8 +305,11 @@ func choose_slot(net):
 func open_slot(index):
 	if index<0 or index>=Profiles.SLOT_COUNT: return
 	slot = index
-	if !lesson.seen and !launch_online and Profiles.load_slot(slot).is_empty(): lesson.begin(self,true)
-	else: start(launch_online)
+	var fresh=!launch_online and Profiles.load_slot(slot).is_empty()
+	start(launch_online)
+	if fresh: home.prologue()
+	# Somebody left during the trial shift.
+	elif !lesson.seen and !online and home.story()>2 and state.day==1 and !state.sold and state.money==60 and state.extra.is_empty(): lesson.begin(self,true)
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST: save()
 	if what == NOTIFICATION_EXIT_TREE: Sprache.release()
@@ -398,7 +409,7 @@ func update_rest(dt):
 				var bonus=state.snack_until if peer==1 else terminal_orders.get(peer,0.)
 				if bonus>state.time: energy=100.
 				elif state.sitting.has(peer): energy=minf(100.,energy+dt*1.5)
-				elif state.open: energy=maxf(0.,energy-dt*.24)
+				elif state.open: energy=maxf(0.,energy-dt*.24*biz.Home.drain(state))
 				state.stamina[peer]=energy
 	var key=state.get("sitting",{}).get(multiplayer.get_unique_id(),"")
 	seat_camera=seats.get(key)
@@ -478,6 +489,7 @@ func start(net):
 	last_rank = Progress.rank(state)
 	playing = true
 	reset_position()
+	if home.story()<3: home.wake_up()
 func join_game():
 	var peer = ENetMultiplayerPeer.new()
 	if ip.text.is_empty() or peer.create_client(ip.text, 27844) != OK: message("IP prüfen");return
@@ -583,6 +595,9 @@ func ask(i:int,receipt:int=-1):
 		message.rpc_id(id,order(i,1))
 		return
 	if branches.may_help(i,poses[id][0]):
+		message.rpc_id(id,order(i,id))
+		return
+	if i>=1740 and i<1750:
 		message.rpc_id(id,order(i,id))
 		return
 	if i in [1270,1271]:
@@ -722,6 +737,11 @@ func _input(e):
 	if !playing:
 		if e is InputEventKey and e.pressed and !e.echo and e.keycode == KEY_ESCAPE and page != "home": leave()
 		return
+	if home.story()<3:
+		if e is InputEventKey and e.pressed and !e.echo and e.keycode==KEY_F1:
+			home.skip()
+			return
+		if e is InputEventKey and e.keycode in [KEY_V,KEY_B,KEY_G,KEY_L]: return
 	if lesson.active:
 		if e is InputEventKey and e.pressed and !e.echo and e.keycode==KEY_F1:
 			lesson.finish(self)
@@ -792,6 +812,7 @@ func _input(e):
 			return
 		match target:
 			-14: branches.use()
+			-15: home.use()
 			-13: send(212+sanitary_target)
 			-12: menu("table_menu")
 			-11: shops.take()
@@ -940,7 +961,7 @@ func _process(dt):
 		controls.stick_moving=!d.is_zero_approx()
 		if (state.snack_until if host else guest_bonus_until)>state.time: d*=1.2
 		if energy_level()<20: d*=.8
-		if seat_camera!=null: d=Vector2.ZERO
+		if seat_camera!=null or home.still(): d=Vector2.ZERO
 		move_frame(d,dt)
 		cam.position = Ausbau.world(pos)+Vector3.UP*1.64
 		if seat_camera!=null: cam.position=Ausbau.world(seat_camera[0])+Vector3.UP*(1.19+(seat_camera[2] if seat_camera.size()>2 else 0.))
@@ -1135,6 +1156,7 @@ func _process(dt):
 			elif jump_height==0 and Seating.trial(self)!="":
 				hint.text+="   /   F · Probesitzen"
 	branches.update(dt)
+	home.update(dt)
 	if controls.pad and hint.visible: hint.text=controls.named(tr(hint.text))
 	if playing and host and (!build.active or online) and (page not in ["pause", "options","figur","intro","graduation"] or online):
 		state.time += dt
@@ -1149,6 +1171,7 @@ func _process(dt):
 						state.precision[i] = false
 					if !state.get("silent_jobs",{}).erase(i): sound.play("sale", 0.35)
 		if lesson.active: lesson.step(self)
+		elif home.paused(): state.arrive+=dt
 		else: biz.advance(state, dt)
 		lastsave += dt
 		if lastsave > 15: save();lastsave = 0
@@ -1218,7 +1241,8 @@ func _process(dt):
 	for i in people.size():
 		var a = people[i]
 		var pose = guests.pose(state, i, tick)
-		var shown=pose.size()<5 or !pose[4]
+		# No guest waits at an empty shop.
+		var shown=(pose.size()<5 or !pose[4]) and home.story()>2
 		if shown and a.visible and a.has_meta("place") and (pose[3]==0. or a.seated==0.) and guests.has_method("follow"):
 			pose=guests.follow(i,a.get_meta("place"),pose,dt)
 		a.visible=shown
@@ -1611,6 +1635,8 @@ func role_for_order(i):
 	if i>=1640 and i<1664: return 1
 	# Flowers, books, records and films from next door.
 	if i>=1664 and i<1676: return 1
+	# Home: going to bed ends the day for all, buying needs the purse, tasks are for everybody.
+	if i>=1700 and i<1764: return 0 if i>=1740 and i<1750 else 1
 	# New machines and the roaster are investments, settings belong to the menu.
 	if i>=1200 and i<1270: return 1 if i>=1262 else 4
 	if i>=110 and i<158: return 8
