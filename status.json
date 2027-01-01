@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53207751473,
+   "run_number": 2036,
+   "head_branch": "team/spielsystem",
+   "head_sha": "b5c1b7dce50ff0490b16fd6e866e40911013e00f",
+   "display_title": "Gute Antworten bringen ein Andenken",
+   "created_at": "2027-01-01T22:14:18Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53207744537,
+   "run_number": 2035,
+   "head_branch": "team/spielsystem",
+   "head_sha": "b5c1b7dce50ff0490b16fd6e866e40911013e00f",
+   "display_title": "Gute Antworten bringen ein Andenken",
+   "created_at": "2027-01-01T22:14:14Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53207738846,
+   "run_number": 2034,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "98323d9d4f11f1ae04339d7247e21e755f31affd",
+   "display_title": "Merge pull request #540 from kenjiicefn/team/laden",
+   "created_at": "2027-01-01T22:14:11Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53207521916,
    "run_number": 2033,
    "head_branch": "team/laden",
@@ -795,73 +837,7 @@
     "expires_at": "2027-01-31T21:16:11Z",
     "created_at": "2027-01-01T21:16:22Z"
    }
-  },
-  {
-   "id": 53200531848,
-   "run_number": 2012,
-   "head_branch": "team/spielsystem",
-   "head_sha": "341bfcf74921db7dc4cccbfeff42b084936b201e",
-   "display_title": "Regeln für Dart, Flipper und Billard zu Hause",
-   "created_at": "2027-01-01T21:13:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.607",
-   "combined": true,
-   "file": {
-    "id": 18425449475,
-    "size_in_bytes": 240475030,
-    "expires_at": "2027-01-31T21:14:40Z",
-    "created_at": "2027-01-01T21:14:49Z"
-   }
-  },
-  {
-   "id": 53200531848,
-   "run_number": 2012,
-   "head_branch": "team/spielsystem",
-   "head_sha": "341bfcf74921db7dc4cccbfeff42b084936b201e",
-   "display_title": "Regeln für Dart, Flipper und Billard zu Hause",
-   "created_at": "2027-01-01T21:13:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.607",
-   "combined": false,
-   "file": {
-    "id": 18425373748,
-    "size_in_bytes": 240474516,
-    "expires_at": "2027-01-31T21:14:15Z",
-    "created_at": "2027-01-01T21:14:24Z"
-   }
-  },
-  {
-   "id": 53200525123,
-   "run_number": 2011,
-   "head_branch": "team/spielsystem",
-   "head_sha": "341bfcf74921db7dc4cccbfeff42b084936b201e",
-   "display_title": "Regeln für Dart, Flipper und Billard zu Hause",
-   "created_at": "2027-01-01T21:13:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.606",
-   "combined": true,
-   "file": {
-    "id": 18426525370,
-    "size_in_bytes": 240474950,
-    "expires_at": "2027-01-31T21:14:46Z",
-    "created_at": "2027-01-01T21:14:56Z"
-   }
   }
  ],
- "at": 1798841650947
+ "at": 1798841661319
 }
