@@ -33,12 +33,42 @@
    "head_sha": "892b5ab8983256d8c4da8b956da919f35f8dd2dd",
    "display_title": "Keine Steppweste unter der Schürze",
    "created_at": "2027-01-01T07:16:33Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.412",
+   "combined": true,
+   "file": {
+    "id": 18388107496,
+    "size_in_bytes": 214169814,
+    "expires_at": "2027-01-31T07:17:51Z",
+    "created_at": "2027-01-01T07:17:59Z"
+   }
+  },
+  {
+   "id": 53105729733,
+   "run_number": 1817,
+   "head_branch": "team/npc",
+   "head_sha": "892b5ab8983256d8c4da8b956da919f35f8dd2dd",
+   "display_title": "Keine Steppweste unter der Schürze",
+   "created_at": "2027-01-01T07:16:33Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.412",
+   "combined": false,
+   "file": {
+    "id": 18387094094,
+    "size_in_bytes": 214169375,
+    "expires_at": "2027-01-31T07:17:25Z",
+    "created_at": "2027-01-01T07:17:33Z"
+   }
   },
   {
    "id": 53105725973,
@@ -47,12 +77,20 @@
    "head_sha": "892b5ab8983256d8c4da8b956da919f35f8dd2dd",
    "display_title": "Keine Steppweste unter der Schürze",
    "created_at": "2027-01-01T07:16:31Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.411",
+   "combined": true,
+   "file": {
+    "id": 18388461418,
+    "size_in_bytes": 214169818,
+    "expires_at": "2027-01-31T07:17:41Z",
+    "created_at": "2027-01-01T07:17:50Z"
+   }
   },
   {
    "id": 53105720495,
@@ -757,73 +795,7 @@
     "expires_at": "2027-01-31T06:54:53Z",
     "created_at": "2027-01-01T06:55:02Z"
    }
-  },
-  {
-   "id": 53103192393,
-   "run_number": 1796,
-   "head_branch": "team/spielsystem",
-   "head_sha": "55d3f805588071cf4fcfcff86c7faa83cc43734b",
-   "display_title": "Kino Nova, Volta Automat und Corona Belle Époque",
-   "created_at": "2027-01-01T06:52:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.391",
-   "combined": true,
-   "file": {
-    "id": 18387237376,
-    "size_in_bytes": 213485577,
-    "expires_at": "2027-01-31T06:53:48Z",
-    "created_at": "2027-01-01T06:53:58Z"
-   }
-  },
-  {
-   "id": 53103192393,
-   "run_number": 1796,
-   "head_branch": "team/spielsystem",
-   "head_sha": "55d3f805588071cf4fcfcff86c7faa83cc43734b",
-   "display_title": "Kino Nova, Volta Automat und Corona Belle Époque",
-   "created_at": "2027-01-01T06:52:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.391",
-   "combined": false,
-   "file": {
-    "id": 18387511470,
-    "size_in_bytes": 213485134,
-    "expires_at": "2027-01-31T06:53:10Z",
-    "created_at": "2027-01-01T06:53:19Z"
-   }
-  },
-  {
-   "id": 53103187494,
-   "run_number": 1795,
-   "head_branch": "team/spielsystem",
-   "head_sha": "55d3f805588071cf4fcfcff86c7faa83cc43734b",
-   "display_title": "Kino Nova, Volta Automat und Corona Belle Époque",
-   "created_at": "2027-01-01T06:52:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.390",
-   "combined": true,
-   "file": {
-    "id": 18386803741,
-    "size_in_bytes": 213485591,
-    "expires_at": "2027-01-31T06:53:45Z",
-    "created_at": "2027-01-01T06:53:54Z"
-   }
   }
  ],
- "at": 1798787873467
+ "at": 1798787886898
 }
