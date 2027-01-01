@@ -33,8 +33,8 @@
    "head_sha": "eebfe7bea771e7e91cca4918db3ed27c0863ffd7",
    "display_title": "Blumen Mira, Buchhaus und Plattenladen zum Betreten",
    "created_at": "2027-01-01T01:52:27Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -795,5 +795,5 @@
    }
   }
  ],
- "at": 1798768448955
+ "at": 1798768691030
 }
