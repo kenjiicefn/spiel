@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 53178571797,
+   "run_number": 2003,
+   "head_branch": "team/stadt",
+   "head_sha": "9228511d475ed50247a7a70998c66731253b3d9b",
+   "display_title": "Zockerecke, das Spiel Kiezkurier und zehn große Anschaffungen",
+   "created_at": "2027-01-01T18:11:49Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53178565790,
+   "run_number": 2002,
+   "head_branch": "team/stadt",
+   "head_sha": "9228511d475ed50247a7a70998c66731253b3d9b",
+   "display_title": "Zockerecke, das Spiel Kiezkurier und zehn große Anschaffungen",
+   "created_at": "2027-01-01T18:11:46Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53178556514,
    "run_number": 2001,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "55883fc2f22d8be6c6b78861d65c5ee9b7eb971b",
    "display_title": "Merge pull request #529 from kenjiicefn/team/spielsystem",
    "created_at": "2027-01-01T18:11:41Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -765,51 +793,7 @@
     "expires_at": "2027-01-31T17:02:26Z",
     "created_at": "2027-01-01T17:02:38Z"
    }
-  },
-  {
-   "id": 53169900018,
-   "run_number": 1980,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c570749d72fc017571a484a56aaca3589dbcf1eb",
-   "display_title": "Merge pull request #522 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T17:00:49Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.575",
-   "combined": true,
-   "file": {
-    "id": 18414172045,
-    "size_in_bytes": 238210817,
-    "expires_at": "2027-01-31T17:02:02Z",
-    "created_at": "2027-01-01T17:02:10Z"
-   }
-  },
-  {
-   "id": 53169900018,
-   "run_number": 1980,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c570749d72fc017571a484a56aaca3589dbcf1eb",
-   "display_title": "Merge pull request #522 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T17:00:49Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.575",
-   "combined": false,
-   "file": {
-    "id": 18413539057,
-    "size_in_bytes": 238150469,
-    "expires_at": "2027-01-31T17:01:42Z",
-    "created_at": "2027-01-01T17:01:51Z"
-   }
   }
  ],
- "at": 1798827105830
+ "at": 1798827116521
 }
