@@ -33,12 +33,42 @@
    "head_sha": "6ed5db6a8a048333432d5fb8556c1e3fb773056e",
    "display_title": "Parkplätze und Bus bringen wieder Gäste, Bekanntheit lässt das Café wachsen, Briefe führen die Geschichte weiter",
    "created_at": "2027-01-01T16:07:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.550",
+   "combined": true,
+   "file": {
+    "id": 18410937682,
+    "size_in_bytes": 237968791,
+    "expires_at": "2027-01-31T16:08:50Z",
+    "created_at": "2027-01-01T16:09:01Z"
+   }
+  },
+  {
+   "id": 53163448387,
+   "run_number": 1955,
+   "head_branch": "team/spielsystem",
+   "head_sha": "6ed5db6a8a048333432d5fb8556c1e3fb773056e",
+   "display_title": "Parkplätze und Bus bringen wieder Gäste, Bekanntheit lässt das Café wachsen, Briefe führen die Geschichte weiter",
+   "created_at": "2027-01-01T16:07:22Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.550",
+   "combined": false,
+   "file": {
+    "id": 18411292870,
+    "size_in_bytes": 237968346,
+    "expires_at": "2027-01-31T16:08:22Z",
+    "created_at": "2027-01-01T16:08:33Z"
+   }
   },
   {
    "id": 53163444063,
@@ -795,5 +825,5 @@
    }
   }
  ],
- "at": 1798819684941
+ "at": 1798819754438
 }
