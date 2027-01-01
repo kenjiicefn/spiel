@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53116835898,
+   "run_number": 1877,
+   "head_branch": "team/stadt",
+   "head_sha": "eae62a9becf61d7ba6ac1e260320f706f37a8865",
+   "display_title": "Girlande mit Jahreszeiten, hellere Tannen, Obsthof",
+   "created_at": "2027-01-01T09:04:23Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53116831702,
+   "run_number": 1876,
+   "head_branch": "team/stadt",
+   "head_sha": "eae62a9becf61d7ba6ac1e260320f706f37a8865",
+   "display_title": "Girlande mit Jahreszeiten, hellere Tannen, Obsthof",
+   "created_at": "2027-01-01T09:04:21Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53116825525,
+   "run_number": 1875,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "15cd634f44c75f5372c5216307340e2054fe75cd",
+   "display_title": "Merge pull request #487 from kenjiicefn/team/spielsystem",
+   "created_at": "2027-01-01T09:04:18Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53116639358,
    "run_number": 1874,
    "head_branch": "team/spielsystem",
@@ -729,73 +771,7 @@
     "expires_at": "2027-01-31T08:15:49Z",
     "created_at": "2027-01-01T08:15:58Z"
    }
-  },
-  {
-   "id": 53111729885,
-   "run_number": 1855,
-   "head_branch": "team/kern",
-   "head_sha": "2dc25eca090183cb7b3c74c6522978505fe7094f",
-   "display_title": "Marktbesucher mit eigenen Wegen, Tütendruck ohne Naht",
-   "created_at": "2027-01-01T08:14:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.450",
-   "combined": true,
-   "file": {
-    "id": 18390202546,
-    "size_in_bytes": 215028990,
-    "expires_at": "2027-01-31T08:16:24Z",
-    "created_at": "2027-01-01T08:16:34Z"
-   }
-  },
-  {
-   "id": 53111725265,
-   "run_number": 1854,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "efb7dd191d84d5c5fcd04212496a2862d8353523",
-   "display_title": "Merge pull request #480 from kenjiicefn/team/produkte",
-   "created_at": "2027-01-01T08:14:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.449",
-   "combined": true,
-   "file": {
-    "id": 18390187481,
-    "size_in_bytes": 215028990,
-    "expires_at": "2027-01-31T08:16:16Z",
-    "created_at": "2027-01-01T08:16:24Z"
-   }
-  },
-  {
-   "id": 53111725265,
-   "run_number": 1854,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "efb7dd191d84d5c5fcd04212496a2862d8353523",
-   "display_title": "Merge pull request #480 from kenjiicefn/team/produkte",
-   "created_at": "2027-01-01T08:14:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.449",
-   "combined": false,
-   "file": {
-    "id": 18390771564,
-    "size_in_bytes": 215028706,
-    "expires_at": "2027-01-31T08:15:45Z",
-    "created_at": "2027-01-01T08:15:54Z"
-   }
   }
  ],
- "at": 1798794248396
+ "at": 1798794268237
 }
