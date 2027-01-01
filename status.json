@@ -89,12 +89,20 @@
    "head_sha": "5dbc19214e4dea53d10b1138471aab799adb9e3a",
    "display_title": "Filialen betreten, Licht und Übersetzung",
    "created_at": "2027-01-01T01:06:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.350",
+   "combined": true,
+   "file": {
+    "id": 18371912977,
+    "size_in_bytes": 207037530,
+    "expires_at": "2027-01-31T01:08:13Z",
+    "created_at": "2027-01-01T01:08:23Z"
+   }
   },
   {
    "id": 53066683616,
@@ -601,5 +609,5 @@
    }
   }
  ],
- "at": 1798765701686
+ "at": 1798765715095
 }
