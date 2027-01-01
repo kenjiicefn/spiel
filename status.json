@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53163448387,
+   "run_number": 1955,
+   "head_branch": "team/spielsystem",
+   "head_sha": "6ed5db6a8a048333432d5fb8556c1e3fb773056e",
+   "display_title": "Parkplätze und Bus bringen wieder Gäste, Bekanntheit lässt das Café wachsen, Briefe führen die Geschichte weiter",
+   "created_at": "2027-01-01T16:07:22Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53163444063,
+   "run_number": 1954,
+   "head_branch": "team/spielsystem",
+   "head_sha": "6ed5db6a8a048333432d5fb8556c1e3fb773056e",
+   "display_title": "Parkplätze und Bus bringen wieder Gäste, Bekanntheit lässt das Café w…",
+   "created_at": "2027-01-01T16:07:19Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53163435284,
+   "run_number": 1953,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d6f4baecbac818c78a1b7ce88b8d6ef706885260",
+   "display_title": "Merge pull request #513 from kenjiicefn/team/kern",
+   "created_at": "2027-01-01T16:07:15Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53163215975,
    "run_number": 1952,
    "head_branch": "team/kern",
@@ -765,51 +807,7 @@
     "expires_at": "2027-01-31T12:42:15Z",
     "created_at": "2027-01-01T12:42:26Z"
    }
-  },
-  {
-   "id": 53139692804,
-   "run_number": 1931,
-   "head_branch": "team/interface",
-   "head_sha": "cdd21eeef5bf21531755f395267a269df583abbd",
-   "display_title": "Startregal-Test kennt die Vorgeschichte",
-   "created_at": "2027-01-01T12:39:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.526",
-   "combined": true,
-   "file": {
-    "id": 18400854742,
-    "size_in_bytes": 237836459,
-    "expires_at": "2027-01-31T12:40:55Z",
-    "created_at": "2027-01-01T12:41:05Z"
-   }
-  },
-  {
-   "id": 53139692804,
-   "run_number": 1931,
-   "head_branch": "team/interface",
-   "head_sha": "cdd21eeef5bf21531755f395267a269df583abbd",
-   "display_title": "Startregal-Test kennt die Vorgeschichte",
-   "created_at": "2027-01-01T12:39:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.526",
-   "combined": false,
-   "file": {
-    "id": 18401033668,
-    "size_in_bytes": 237836015,
-    "expires_at": "2027-01-31T12:40:47Z",
-    "created_at": "2027-01-01T12:40:56Z"
-   }
   }
  ],
- "at": 1798819635997
+ "at": 1798819644959
 }
