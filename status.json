@@ -33,12 +33,42 @@
    "head_sha": "6b4ae21e92eb60adb0d84a7056c40e577b3e7129",
    "display_title": "Regeln für Zockerecke und große Anschaffungen",
    "created_at": "2027-01-01T18:09:51Z",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.595",
+   "combined": true,
+   "file": {
+    "id": 18416779615,
+    "size_in_bytes": 238324600,
+    "expires_at": "2027-01-31T18:11:08Z",
+    "created_at": "2027-01-01T18:11:16Z"
+   }
+  },
+  {
+   "id": 53178326098,
+   "run_number": 2000,
+   "head_branch": "team/spielsystem",
+   "head_sha": "6b4ae21e92eb60adb0d84a7056c40e577b3e7129",
+   "display_title": "Regeln für Zockerecke und große Anschaffungen",
+   "created_at": "2027-01-01T18:09:51Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.595",
+   "combined": false,
+   "file": {
+    "id": 18417740970,
+    "size_in_bytes": 238324154,
+    "expires_at": "2027-01-31T18:11:02Z",
+    "created_at": "2027-01-01T18:11:11Z"
+   }
   },
   {
    "id": 53178320302,
@@ -61,12 +91,42 @@
    "head_sha": "1dca25cdcd4b95b6e5513afbc803b9d7496c6115",
    "display_title": "Merge pull request #528 from kenjiicefn/team/kern",
    "created_at": "2027-01-01T18:09:46Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.593",
+   "combined": true,
+   "file": {
+    "id": 18416644901,
+    "size_in_bytes": 238324589,
+    "expires_at": "2027-01-31T18:11:05Z",
+    "created_at": "2027-01-01T18:11:14Z"
+   }
+  },
+  {
+   "id": 53178315544,
+   "run_number": 1998,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "1dca25cdcd4b95b6e5513afbc803b9d7496c6115",
+   "display_title": "Merge pull request #528 from kenjiicefn/team/kern",
+   "created_at": "2027-01-01T18:09:46Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.593",
+   "combined": false,
+   "file": {
+    "id": 18417420691,
+    "size_in_bytes": 238323334,
+    "expires_at": "2027-01-31T18:10:45Z",
+    "created_at": "2027-01-01T18:10:56Z"
+   }
   },
   {
    "id": 53178064632,
@@ -795,5 +855,5 @@
    }
   }
  ],
- "at": 1798827006662
+ "at": 1798827085751
 }
