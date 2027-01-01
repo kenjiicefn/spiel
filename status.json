@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53178326098,
+   "run_number": 2000,
+   "head_branch": "team/spielsystem",
+   "head_sha": "6b4ae21e92eb60adb0d84a7056c40e577b3e7129",
+   "display_title": "Regeln für Zockerecke und große Anschaffungen",
+   "created_at": "2027-01-01T18:09:51Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53178320302,
+   "run_number": 1999,
+   "head_branch": "team/spielsystem",
+   "head_sha": "6b4ae21e92eb60adb0d84a7056c40e577b3e7129",
+   "display_title": "Regeln für Zockerecke und große Anschaffungen",
+   "created_at": "2027-01-01T18:09:49Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53178315544,
+   "run_number": 1998,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "1dca25cdcd4b95b6e5513afbc803b9d7496c6115",
+   "display_title": "Merge pull request #528 from kenjiicefn/team/kern",
+   "created_at": "2027-01-01T18:09:46Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53178064632,
    "run_number": 1997,
    "head_branch": "team/kern",
@@ -77,12 +119,20 @@
    "head_sha": "97f7e50ff9053deb37bbb4baacb3e73fa5f7f78f",
    "display_title": "Tasten und Texte für die Zockerecke",
    "created_at": "2027-01-01T18:07:39Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.591",
+   "combined": true,
+   "file": {
+    "id": 18417670738,
+    "size_in_bytes": 238323813,
+    "expires_at": "2027-01-31T18:09:21Z",
+    "created_at": "2027-01-01T18:09:30Z"
+   }
   },
   {
    "id": 53177533503,
@@ -743,51 +793,7 @@
     "expires_at": "2027-01-31T17:00:20Z",
     "created_at": "2027-01-01T17:00:27Z"
    }
-  },
-  {
-   "id": 53167885155,
-   "run_number": 1977,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "01422f96db2173e806084e2ddef3e830c50f3c44",
-   "display_title": "Merge pull request #521 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T16:43:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.572",
-   "combined": true,
-   "file": {
-    "id": 18412288803,
-    "size_in_bytes": 238150710,
-    "expires_at": "2027-01-31T16:45:20Z",
-    "created_at": "2027-01-01T16:45:28Z"
-   }
-  },
-  {
-   "id": 53167885155,
-   "run_number": 1977,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "01422f96db2173e806084e2ddef3e830c50f3c44",
-   "display_title": "Merge pull request #521 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T16:43:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.572",
-   "combined": false,
-   "file": {
-    "id": 18412283068,
-    "size_in_bytes": 238150295,
-    "expires_at": "2027-01-31T16:45:04Z",
-    "created_at": "2027-01-01T16:45:13Z"
-   }
   }
  ],
- "at": 1798826965166
+ "at": 1798826996334
 }
