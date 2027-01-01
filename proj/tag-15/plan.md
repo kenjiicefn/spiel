@@ -10,4 +10,4 @@
 - Szenen in `src/look15.py` (IDs oa bis om), Grundlage bleibt `src/look2.py`. `konto_to` lässt das Konto im HUD hochzählen.
 - Untertitel ab Tag 15 schmaler und weiter links: rechts liegen die TikTok-Knöpfe.
 - `src/sync.py`: ab Tag 15 werden leise Zeilen angehoben (`level`), Mama ohne Nebenraum-Klang.
-- Tonspur des fertigen Videos per ffmpeg `alimiter=limit=0.76` begrenzt (Spitzen sonst +1,8 dB).
+- Tonspur beim Einsetzen per ffmpeg begrenzt: `volume=1.8dB, alimiter=limit=0.66, lowpass=16000`, AAC 256k (-15,4 LUFS, Spitze -2,9 dB).
