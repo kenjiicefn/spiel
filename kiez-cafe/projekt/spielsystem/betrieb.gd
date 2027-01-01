@@ -3,6 +3,7 @@ const Workshop=preload("res://spielsystem/werkstatt.gd")
 const District=preload("res://spielsystem/viertel.gd")
 const Tours=preload("res://spielsystem/touren.gd")
 const Local=preload("res://spielsystem/nachbarn.gd")
+const Home=preload("res://spielsystem/zuhause.gd")
 const Coffee=preload("res://spielsystem/kaffee.gd")
 const Ausbau=preload("res://ausbau/ausbau.gd")
 const Goal=preload("res://spielsystem/schichtziel.gd")
@@ -175,7 +176,9 @@ func brew(s, i, automatic=false):
 	if automatic:
 		s.jobs[i]*=(1.-.07*(s.stars[1]-1))*(1.-s.training*.03)*(1.+(100-s.team_energy)*.004+(100-s.morale[1])*.002)
 		s.silent_jobs[i]=true
-	else: s.silent_jobs.erase(i)
+	else:
+		s.silent_jobs.erase(i)
+		s.jobs[i]*=Home.pace(s)
 	s.jobs[i]*=Workshop.prep(s,i)*M.Concept.prep(s,i,automatic)
 	s.lengths[i] = s.jobs[i]
 	s.precision[i] = false
@@ -190,7 +193,7 @@ func income(s, w):
 	return game.get_ref().PRICE[w]+M.Recipe.surcharge(s,w)+int(M.has_site(s,0) and w in [2,3,4,5,6,7,8,9,14,15])+int(w>=8 and s.projects[4])+(mini(1,floori(s.special_sales[w-4]/10.)) if w>=4 else 0)+int(w<2 and s.permits[5])+int(s.tips)+s.pricing+M.Concept.price(s,w)
 # Once per guest, on top of the bill.
 static func tip(s):
-	return M.Concept.tip(s,1+Local.tip(s)+2*int(s.level)+3*int(s.terrace)+2*int(s.projects[1])+2*int(M.has_site(s,5))+floori(s.mastery/5.))
+	return M.Concept.tip(s,1+Local.tip(s)+Home.tip(s)+2*int(s.level)+3*int(s.terrace)+2*int(s.projects[1])+2*int(M.has_site(s,5))+floori(s.mastery/5.))
 func interval(s):
 	return [2.4, 4.0, 7.0][s.pricing]
 func guest_card(s,index):
@@ -439,6 +442,7 @@ func needs_help(s):
 
 func action(s, i, actor = 1):
 	if i in [Coffee.ORDER+70,Coffee.ORDER+71]: return Service.batch(self,s,i-Coffee.ORDER-70,4)
+	if i>=Home.ORDER and i<Home.LAST: return Home.action(game.get_ref(),s,i,actor)
 	if i>=Local.ORDER and i<Local.ORDER+3*Local.SHOPS.size(): return Local.action(game.get_ref(),s,i)
 	if i>=M.Stories.ORDER and i<M.Stories.ORDER+24: return M.Stories.action(game.get_ref(),s,i)
 	if i>=M.Concept.ORDER and i<M.Concept.ORDER+40: return M.Concept.action(game.get_ref(),s,i)
@@ -567,6 +571,7 @@ func action(s, i, actor = 1):
 			M.rest(s)
 			news=M.Events.morning(s)
 			s.team_energy=100
+			Home.night(game.get_ref(),s)
 			for k in 4:
 				if s.roster[k]==3: s.roster[k]=0
 			if M.has_site(s,4):
