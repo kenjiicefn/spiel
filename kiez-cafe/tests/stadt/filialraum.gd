@@ -148,6 +148,28 @@ func run():
 	r.use()
 	for k in 60: g._process(.05)
 	assert(N.helped(s,5)==1)
+	# The product of the house stands in front of the counter, in nobody's way.
+	for p in 6:
+		if !s.net.places[p].kind: s.net.places[p]=N.open_place(s,1)
+		s.net.places[p].ready=0
+		s.net.places[p].special=false
+		r.travel(p)
+		g._process(.05)
+		assert(r.product==null)
+		var q=Vector2(r.SHOW[p][0],r.SHOW[p][1])
+		assert(r.clear(r.middle(p)+q),"free floor %d"%p)
+		for e in r.plan.way+r.plan.spots+r.plan.stand: assert(q.distance_to(Vector2(e[0],e[1]))>.6,str([p,e]))
+		s.net.places[p].special=true
+		g._process(.05)
+		assert(r.product!=null and !r.clear(r.middle(p)+q))
+		assert(r.clear(r.middle(p)+Vector2(0,r.doorstep(p))))
+	s.event={"id":16,"day":s.day,"choice":2,"stage":2}
+	r.travel(1)
+	g._process(.05)
+	assert(r.board[1].text=="FÄLLT AUS" and !r.train.visible)
+	s.event={}
+	r.travel(5)
+	g._process(.05)
 	# A sold shop sends everybody home.
 	s.net.places[5]=N.empty()
 	g._process(.05)

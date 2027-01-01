@@ -4,6 +4,9 @@ const Kit=preload("res://stadt/bausatz.gd")
 # All Blender parts of the street, bundled per kind and tile.
 var kit=Kit.new()
 var festive=Node3D.new()
+# What an announced event brings into the street.
+var stage=preload("res://stadt/schauplatz.gd").new()
+var posters=preload("res://stadt/werbung.gd").new()
 var sky_effects=preload("res://stadt/witterung.gd").new()
 var retail
 var transit=preload("res://stadt/anfahrt.gd").new()
@@ -101,6 +104,8 @@ func city():
 	seasonal[3].put("Girlande1186",Vector3(24,2.93,-19.49))
 	lane_life()
 	add_child(festive)
+	add_child(stage)
+	add_child(posters)
 	# The bought garland follows the season: blossoms, leaves, baubles.
 	for look in ["Bluetengirlande","Laubgirlande","Girlande"]:
 		var lights=Kit.new()
@@ -461,6 +466,9 @@ func _process(_dt):
 		courier.step(self,get_parent().state,_dt)
 		branch.step(get_parent().state.get("branch",0)>0)
 		rival.step(get_parent().state.get("rival",{}).get("on",0)!=0)
+	if get_parent().get("state")!=null:
+		stage.step(get_parent(),_dt)
+		posters.step(get_parent().state)
 	if get_parent().get("state")!=null: sky_effects.refresh(get_parent().state,seasonal,festive.get_children())
 	if get_parent().get("state")!=null: festive.visible=(get_parent().state.get("winter",{}).get("fit",0)&256)!=0
 	roaming+=_dt

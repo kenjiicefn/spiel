@@ -18,8 +18,11 @@ const BODY=.24
 const WORK=2.2
 # Team colours per shop.
 const COATS=["3f7566","2f6a78","d9702e","26343a","4f8a5c","4a2c1c"]
+# Where the product only this shop sells stands, in front of the counter.
+const SHOW=[[1.9,-2.1],[2.4,-1.1],[-1.7,-2.],[3.1,-1.85],[1.7,-2.3],[-.6,-2.2]]
 var g
 var room
+var product
 var at=-1
 var plan={}
 var spots=[]
@@ -138,6 +141,7 @@ func close():
 	departure=-1
 	view=null
 	film=[]
+	product=null
 	aim=-1
 	busy=-1
 
@@ -176,7 +180,7 @@ func open(p):
 	at=p
 	var s=g.state
 	var mesh=sheet(p)
-	plan=mesh.get_meta("plan")
+	plan=mesh.get_meta("plan").duplicate(true)
 	room=Node3D.new()
 	room.name="Filialraum"
 	g.add_child(room)
@@ -270,12 +274,31 @@ func open(p):
 		var mark=Tag.label(room,"",Vector3(plan.spots[k][0],1.98,plan.spots[k][1]),.06 if local<0 else .05,"fff3d2")
 		mount(mark)
 		spots.append(mark)
+	show_product()
 	refresh()
 	# The sun stays outside: everything in here sits on a layer of its own.
 	for part in room.find_children("*","VisualInstance3D",true,false):
 		if part is Light3D: part.light_cull_mask=LAYER|1
 		elif !(part is Label3D): part.layers=LAYER
 	for sun in g.city.find_children("*","DirectionalLight3D",true,false): sun.light_cull_mask&=~LAYER
+
+# Bought for thousands, so it stands where everybody sees it. Bought during a
+# visit it appears at once.
+func show_product():
+	if product or shop(at)>=0 or !g.state.net.places[at].get("special",false): return
+	product=MeshInstance3D.new()
+	product.mesh=load("res://stadt/filialen/Hausprodukt%d.res"%at)
+	product.material_override=preload("res://kern/farbe.gd").coat(true)
+	product.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	product.position=Vector3(SHOW[at][0],0,SHOW[at][1])
+	product.layers=LAYER
+	room.add_child(product)
+	plan.block.append([SHOW[at][0]-.22,SHOW[at][1]-.22,.44,.44])
+
+# The day the trains fail, announced in spielsystem/ereignisse.gd.
+func stranded():
+	var event=g.state.get("event",{})
+	return event.get("id",-1)==16 and event.day==g.state.day
 
 # The clock shows the time of the game and the board the next four trains.
 func station():
@@ -288,7 +311,7 @@ func station():
 		var n=next+row
 		var minute=n*9%1440
 		board[row*3].text="%02d:%02d"%[minute/60,minute%60]
-		board[row*3+1].text=CITIES[n%CITIES.size()]
+		board[row*3+1].text=g.tr("FÄLLT AUS") if stranded() else CITIES[n%CITIES.size()]
 		board[row*3+2].text=str(n*5%9+1)
 
 # Time of day, weather and season as the sky over the city has them.
@@ -447,6 +470,7 @@ func update(dt):
 		leave()
 		return
 	if p!=at: open(p)
+	show_product()
 	var here=g.pos-middle(p)
 	for mark in spots:
 		mark.rotation.y=atan2(here.x-mark.position.x,here.y-mark.position.z)
@@ -472,7 +496,7 @@ func update(dt):
 		if t<7.: x=-34.*pow(1.-t/7.,2.)
 		elif t>19.: x=34.*pow(minf(1.,(t-19.)/7.),2.)
 		train.position=Vector3(x,.15,plan.size[1]/2.+4.05)
-		train.visible=t<27.
+		train.visible=t<27. and !stranded()
 	aim=-1
 	if g.page!="" or g.build.active: return
 	refresh()
