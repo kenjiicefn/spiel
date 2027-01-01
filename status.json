@@ -61,8 +61,8 @@
    "head_sha": "feccedb3c94021ebd348a7b2f63ef3ddc6032588",
    "display_title": "Merge pull request #547 from kenjiicefn/team/kern",
    "created_at": "2027-01-01T22:43:06Z",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -771,29 +771,7 @@
     "expires_at": "2027-01-31T22:15:12Z",
     "created_at": "2027-01-01T22:15:20Z"
    }
-  },
-  {
-   "id": 53207744537,
-   "run_number": 2035,
-   "head_branch": "team/spielsystem",
-   "head_sha": "b5c1b7dce50ff0490b16fd6e866e40911013e00f",
-   "display_title": "Gute Antworten bringen ein Andenken",
-   "created_at": "2027-01-01T22:14:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.630",
-   "combined": true,
-   "file": {
-    "id": 18428606695,
-    "size_in_bytes": 241772819,
-    "expires_at": "2027-01-31T22:15:45Z",
-    "created_at": "2027-01-01T22:15:54Z"
-   }
   }
  ],
- "at": 1798843406044
+ "at": 1798843483438
 }
