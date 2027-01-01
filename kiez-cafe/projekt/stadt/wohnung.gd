@@ -1,0 +1,395 @@
+extends "res://stadt/filialraum.gd"
+# The player's home from inside, built like a branch room further out on the map.
+# The mesh keeps the places, the furniture follows the grades in s.home.
+const Home=preload("res://spielsystem/zuhause.gd")
+const FAR=1300.
+const WIDE=80.
+const BED=6
+const DESK=7
+const DOOR=8
+const MESS=9
+const NEWS=10
+const TIN=11
+const EXTRA=12
+# Lines over the first minute in bed.
+const LINES=["Fünf Jahre Tassen gespült. In Cafés, die anderen gehören.","Die Heizung klopft, und über dir läuft der ganze Kiez vorbei.","Heute stehst du für dich selbst auf."]
+var shown=""
+var goals=[]
+var wake=-1.
+var line=""
+var dark
+var sleeping=false
+var agent
+var vacancy
+var bulb=[]
+
+static func spot(h): return Vector2(FAR+h*WIDE,0)
+static func number(p): return clampi(roundi((p.x-FAR)/WIDE),0,4) if p.x>FAR-WIDE*.5 else -1
+static func shell(h): return load("res://stadt/wohnungen/Wohnung%d.res"%h)
+func inside(): return g.playing and number(g.pos)>=0
+func story(): return Home.data(g.state).story if g.playing else 3
+# The day stands still until the shop is bought, and in the morning until you leave.
+func paused():
+	return story()<3 or sleeping or (inside() and g.state.minute<=481. and !g.online)
+func still(): return wake>=0. or sleeping
+
+func visit():
+	if g.lesson.active or g.build.active: g.message("Erst fertig werden")
+	else:
+		if g.seat_camera!=null: g.toggle_seat("")
+		g.destination=-1
+		enter_home()
+		g.menu("")
+		g.message("Zuhause   ·   "+Home.HOMES[Home.data(g.state).at][0])
+
+func enter_home():
+	var h=Home.data(g.state).at
+	arrive(spot(h)+Vector2(shell(h).get_meta("plan").out[0],shell(h).get_meta("plan").out[1]-.8),0.)
+
+# First steps of a new game: in bed, looking at the ceiling.
+func wake_up(intro=false):
+	var h=Home.data(g.state).at
+	var at_bed=shell(h).get_meta("plan").start
+	arrive(spot(h)+Vector2(at_bed[0],at_bed[1]),PI+at_bed[2])
+	if intro: wake=0.
+
+func go_out():
+	if story()==0:
+		g.message("Ohne dein Erspartes brauchst du gar nicht erst loszugehen")
+		return
+	if story()<3:
+		arrive(Vector2(-9.5,8.6),-PI/2.)
+		g.message("Der leere Laden ist gleich hier an der Ecke")
+		return
+	arrive(Vector2(0,7.2),0.)
+	if g.state.minute<=481.: g.message("Tag %d   ·   %s"%[g.state.day,Home.mood(g.state)])
+
+# A new café begins with the story, online or with a saved game it is long over.
+func prologue():
+	Home.begin(g.state)
+	g.set_meta("anzeige",false)
+	g.menu("")
+	wake_up(true)
+
+# Before the shop is bought only the pavement in front of it is open.
+func fenced(p): return g.playing and story()<3 and p.x<500. and !Rect2(-14.,6.6,22.,3.2).has_point(p)
+
+func clear(p):
+	var h=number(p)
+	if h<0: return false
+	var data=plan if at==h and plan.has("solid") else shell(h).get_meta("plan")
+	var q=p-spot(h)
+	if absf(q.x)>data.size[0]/2.-BODY-.06 or absf(q.y)>data.size[1]/2.-BODY-.06: return false
+	for b in data.block+data.get("solid",[]):
+		if Rect2(b[0],b[1],b[2],b[3]).grow(BODY-.06).has_point(q): return false
+	return true
+
+func close():
+	super.close()
+	shown=""
+	goals=[]
+	bulb=[]
+
+func piece(name,x,y,z,turn):
+	var part=MeshInstance3D.new()
+	part.name=name
+	part.mesh=load("res://stadt/wohnungen/%s.res"%name)
+	part.material_override=preload("res://kern/farbe.gd").coat(true)
+	part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	part.position=Vector3(x,y,z)
+	part.rotation.y=turn
+	part.layers=LAYER
+	room.add_child(part)
+	return part
+
+# Everything that changes the furniture of the room.
+func key():
+	var h=Home.data(g.state)
+	return str([h.at,h.items,h.extra,h.done&~16,h.story])
+
+func goal(id,x,z,height,text,order=-1): goals.append([id,x,z,height,text,order])
+
+func open(h):
+	close()
+	at=h
+	var mesh=shell(h)
+	plan=mesh.get_meta("plan").duplicate(true)
+	var s=g.state
+	room=Node3D.new()
+	room.name="Zuhause"
+	g.add_child(room)
+	room.position=Vector3(spot(h).x,0,0)
+	var walls=MeshInstance3D.new()
+	walls.mesh=mesh
+	walls.material_override=preload("res://kern/farbe.gd").coat(true)
+	walls.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	room.add_child(walls)
+	var outside=MeshInstance3D.new()
+	outside.name="Ausblick"
+	outside.mesh=load("res://stadt/wohnungen/Aussicht%d.res"%h)
+	view=ShaderMaterial.new()
+	view.shader=preload("res://stadt/ausblick.gdshader")
+	outside.material_override=view
+	outside.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	room.add_child(outside)
+	look_out()
+	for e in plan.glass:
+		var pane=Kit.pane(room,Vector3(e[0],e[1],e[2]),Vector3(e[3],e[4],.012))
+		pane.rotation.y=e[5]
+	for e in plan.lamps:
+		var lamp=OmniLight3D.new()
+		room.add_child(lamp)
+		lamp.position=Vector3(e[0],e[1],e[2])
+		lamp.omni_range=7.5 if h>1 else 6.
+		lamp.omni_attenuation=.9
+		lamp.light_energy=e[3]*.95
+		lamp.light_color=Color(e[4])
+		lamp.set_meta("power",lamp.light_energy)
+		bulb.append(lamp)
+	furnish()
+	for part in room.find_children("*","VisualInstance3D",true,false):
+		if part is Light3D: part.light_cull_mask=LAYER|1
+		elif !(part is Label3D): part.layers=LAYER
+	for sun in g.city.find_children("*","DirectionalLight3D",true,false): sun.light_cull_mask&=~LAYER
+
+func furnish():
+	for part in room.get_children():
+		if part.has_meta("moebel"): part.free()
+	shown=key()
+	goals=[]
+	spots=[]
+	aim=-1
+	busy=-1
+	var s=g.state
+	var home=Home.data(s)
+	plan.solid=[]
+	var parts=[]
+	for k in 8:
+		var e=plan.slots[k]
+		parts.append(piece(Home.MODELS[k]+str(Home.grade(s,k)),e[0],.0,e[1],e[2]))
+	for k in 3:
+		if !Home.has_extra(s,at*3+k): continue
+		var e=plan.extras[k]
+		parts.append(piece(Home.ART[at*3+k],e[0],e[1],e[2],e[3]))
+		plan.solid.append_array(plan.foot[k])
+		var ahead=Vector2(sin(e[3]),cos(e[3]))*.5
+		if home.story>2: goal(EXTRA+k,e[0]+ahead.x,e[2]+ahead.y,1.5,Home.EXTRAS[at*3+k][0],44)
+	if !Home.did(s,2):
+		for k in 3: parts.append(piece(["Kleiderhaufen","Pizzastapel","Abwasch"][k],plan.mess[k][0],plan.mess[k][1],plan.mess[k][2],plan.mess[k][3]))
+	if home.story<3:
+		parts.append(piece("Zeitung",-1.8,.795,3.18,PI))
+		if home.story==0: parts.append(piece("Keksdose",2.98,.885,-1.0,-PI/2.))
+		goal(NEWS,-1.8,3.0,1.15,"Zeitung lesen")
+		if home.story==0: goal(TIN,2.9,-1.0,1.35,"Keksdose öffnen",60)
+	else:
+		for t in Home.TASKS.size():
+			if Home.did(s,t): continue
+			var k=Home.TASKS[t][1]
+			if k<0: goal(MESS,plan.mess[0][0],plan.mess[0][2],.75,Home.TASKS[t][0],42)
+			else:
+				var e=plan.slots[k]
+				var ahead=Vector2(sin(e[2]),cos(e[2]))*[0,.45,.6,.6,.45,.45][k]
+				goal(t,e[0]+ahead.x,e[1]+ahead.y,[0,1.35,1.5,1.15,1.15,1.5][k],Home.TASKS[t][0],40+t)
+		var bed=plan.slots[0]
+		goal(BED,bed[0]+sin(bed[2])*1.1,bed[1]+cos(bed[2])*1.1,1.2,"Schlafen gehen",50)
+		var desk=plan.slots[4]
+		if Home.did(s,5): goal(DESK,desk[0]+sin(desk[2])*.45,desk[1]+cos(desk[2])*.45,1.15,"Einrichten")
+	goal(DOOR,plan.out[0],plan.out[1],1.6,"Hinausgehen")
+	for e in goals:
+		var mark=Tag.label(room,"",Vector3(e[1],e[3],e[2]),.05,"fff3d2")
+		mount(mark)
+		mark.set_meta("moebel",true)
+		spots.append(mark)
+	for part in parts: part.set_meta("moebel",true)
+
+# Small plates show what is left to do, in the story only the next step.
+func plates():
+	var s=g.state
+	for i in goals.size():
+		var id=goals[i][0]
+		var on=id<6 or id==MESS or id==TIN or id==NEWS
+		if id==NEWS: on=!g.get_meta("anzeige",false)
+		if id==TIN: on=g.get_meta("anzeige",false)
+		if id==BED: on=Home.evening(s)
+		if id==DOOR: on=story() in [1,2]
+		if id<BED and !Home.evening(s): on=false
+		if id==MESS and !Home.evening(s): on=false
+		spots[i].visible=on and g.page=="" and !still()
+		if on: write(spots[i],g.tr(goals[i][4])+("   +%d"%Home.worth(s,goals[i][5]-40) if goals[i][5]>=40 and goals[i][5]<46 else ""))
+
+func use():
+	if still() or aim<0:
+		if agent_near(): g.menu("kaufvertrag")
+		return
+	var e=goals[aim]
+	match e[0]:
+		DOOR: go_out()
+		DESK: g.menu("zuhause")
+		NEWS: g.menu("anzeige")
+		BED: sleep()
+		_:
+			if busy<0:
+				busy=aim
+				work=0.
+
+func sleep():
+	if !Home.evening(g.state):
+		g.message("Schlafen geht erst nach Feierabend")
+		return
+	if sleeping: return
+	if !g.can_manage(1):
+		g.message("Die Caféleitung beendet den Tag")
+		return
+	sleeping=true
+	var layer=CanvasLayer.new()
+	layer.layer=6
+	g.add_child(layer)
+	dark=ColorRect.new()
+	dark.color=Color("0b1514")
+	dark.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(dark)
+	dark.modulate.a=0.
+	var fade=g.create_tween()
+	fade.tween_property(dark,"modulate:a",1.,.9)
+	fade.tween_callback(next_morning)
+	fade.tween_interval(.7)
+	fade.tween_property(dark,"modulate:a",0.,1.1)
+	fade.tween_callback(layer.queue_free)
+
+func next_morning():
+	g.send(Home.ORDER+50)
+	sleeping=false
+	wake_up()
+	g.save()
+
+# ------------------------------------------------------------ the empty shop
+
+func street(dt):
+	var due=story()<3
+	if !due:
+		if is_instance_valid(vacancy):
+			vacancy.queue_free()
+			vacancy=null
+			agent=null
+		return
+	if is_instance_valid(vacancy):
+		if agent:
+			agent.walk(dt,0.)
+			agent.express(agent.calm,0.,dt)
+			var d=g.pos-Vector2(agent.position.x,agent.position.z)
+			if d.length()<5.: agent.rotation.y=lerp_angle(agent.rotation.y,atan2(d.x,d.y),1.-exp(-4.*dt))
+		return
+	vacancy=Node3D.new()
+	g.city.add_child(vacancy)
+	var paper=MeshInstance3D.new()
+	paper.name="Leerstand"
+	paper.mesh=load("res://stadt/wohnungen/Leerstand.res")
+	paper.material_override=preload("res://kern/farbe.gd").coat()
+	vacancy.add_child(paper)
+	agent=Person.new()
+	vacancy.add_child(agent)
+	agent.build(31,5)
+	agent.position=Vector3(1.55,0,7.35)
+	agent.fabric.set_shader_parameter("coat",Color("7a2733"))
+
+func agent_near():
+	if story()!=1 or inside() or !is_instance_valid(agent): return false
+	var d=Vector2(agent.position.x,agent.position.z)-g.pos
+	return d.length()<2.6 and d.normalized().dot(Vector2(-sin(g.yaw),-cos(g.yaw)))>.5
+
+# What the quiet note on the left asks for.
+func task():
+	match story():
+		0: return ["Die Kellerbude","Sieh dir die Zeitung auf dem Tisch an." if !g.get_meta("anzeige",false) else "Hol dein Erspartes aus der Keksdose."]
+		1: return ["Der leere Laden","Geh zur Tür hinaus." if inside() else "Sprich mit Frau Brandt vor dem Eingang."]
+	return []
+
+func signed():
+	g.send(Home.ORDER+61)
+	g.sound.play("finish",.7)
+	g.menu("")
+	veil()
+	g.pos=Vector2(0,7.2)
+	g.yaw=0.
+	start_work()
+
+func start_work():
+	g.save()
+	if !g.lesson.seen: g.lesson.begin(g,true)
+	else: g.lesson.starter(g)
+
+func skip():
+	wake=-1.
+	line=""
+	g.send(Home.ORDER+62)
+	arrive(Vector2(0,7.2),0.)
+	g.menu("")
+	start_work()
+
+func update(dt):
+	var h=number(g.pos) if g.playing else -1
+	if !g.playing:
+		wake=-1.
+		sleeping=false
+	if h<0:
+		if at>=0: close()
+		street(dt)
+		if agent_near() and g.page=="":
+			g.target=-15
+			g.hint.show()
+			g.hint.text="E   ·   "+g.tr("Mit %s sprechen")%"Frau Brandt"
+		return
+	# Somebody moved out while we were in the old home.
+	if h!=Home.data(g.state).at:
+		enter_home()
+		h=number(g.pos)
+	if h!=at: open(h)
+	elif shown!=key(): furnish()
+	look_out()
+	var here=g.pos-spot(h)
+	for mark in spots: mark.rotation.y=atan2(here.x-mark.position.x,here.y-mark.position.z)
+	if bulb and at==0: bulb[0].light_energy=bulb[0].get_meta("power")*(.72 if fmod(g.tick,7.3)<.09 or fmod(g.tick+.25,7.3)<.05 else 1.)
+	if wake>=0.: dream(dt)
+	aim=-1
+	plates()
+	if g.page!="" or g.build.active or still(): return
+	var face=Vector2(-sin(g.yaw),-cos(g.yaw))
+	var best=.35
+	for k in goals.size():
+		var d=Vector2(goals[k][1],goals[k][2])-here
+		if d.length()>(2.3 if goals[k][0]!=DOOR else 1.6): continue
+		var score=d.normalized().dot(face)-.1*d.length() if d.length()>.35 else .8
+		if score>best:
+			best=score
+			aim=k
+	if busy>=0:
+		if aim!=busy: busy=-1
+		else:
+			work+=dt
+			if work>=WORK:
+				var order=goals[busy][5]
+				busy=-1
+				g.send(Home.ORDER+order)
+				if order==60: g.sound.play("sale",.5)
+				return
+	if aim<0: return
+	g.target=-15
+	g.hint.show()
+	if busy>=0: g.hint.text="%s   ·   %d %%"%[g.tr(goals[busy][4]),roundi(work/WORK*100)]
+	else:
+		g.hint.text="E   ·   "+g.tr(goals[aim][4])
+		if goals[aim][0]==BED and Home.evening(g.state): g.hint.text+="   ·   "+g.tr("Arbeitsqualität morgen %d %%")%Home.rested(g.state)
+
+# Lying in bed: the eyes open on the ceiling, three lines, then up.
+func dream(dt):
+	wake+=dt
+	var t=wake
+	line=LINES[mini(2,int(t/3.2))] if t<9.6 else ""
+	var up=smoothstep(9.,11.2,t)
+	var bed=plan.slots[0]
+	var head=Vector3(spot(at).x+bed[0],.42,bed[1]+.45)
+	g.cam.position=head.lerp(Vector3(g.pos.x,1.64,g.pos.y),up)
+	g.cam.rotation=Vector3(lerpf(1.12-.12*sin(t*.4),0.,up),g.yaw+.1*sin(t*.5)*(1.-up),0.)
+	if t>11.2:
+		wake=-1.
+		line=""
