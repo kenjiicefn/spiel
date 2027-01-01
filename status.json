@@ -33,7 +33,7 @@
    "head_sha": "987a5f24a12afe3266b92d3067760cad83273571",
    "display_title": "Übersetzungen für Handbuch, Ereignisse und Kaffeestation",
    "created_at": "2027-01-01T16:59:13Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -801,29 +801,7 @@
     "expires_at": "2027-01-31T16:12:07Z",
     "created_at": "2027-01-01T16:12:16Z"
    }
-  },
-  {
-   "id": 53163867905,
-   "run_number": 1957,
-   "head_branch": "team/interface",
-   "head_sha": "40ba50e9fa4785dadfc357ebef565692b266e6b8",
-   "display_title": "Briefe lesen und beantworten, Anzeige für die Handgriffe zu Hause",
-   "created_at": "2027-01-01T16:10:49Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.552",
-   "combined": true,
-   "file": {
-    "id": 18411187067,
-    "size_in_bytes": 237973725,
-    "expires_at": "2027-01-31T16:12:08Z",
-    "created_at": "2027-01-01T16:12:17Z"
-   }
   }
  ],
- "at": 1798822760497
+ "at": 1798822771461
 }
