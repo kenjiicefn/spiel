@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53166503944,
+   "run_number": 1964,
+   "head_branch": "team/spielsystem",
+   "head_sha": "ac39e66539cb6526e5fb3f6aa10c46661bb6400d",
+   "display_title": "Drei Etappen bis zur ersten eigenen Filiale",
+   "created_at": "2027-01-01T16:32:23Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53166499483,
+   "run_number": 1963,
+   "head_branch": "team/spielsystem",
+   "head_sha": "ac39e66539cb6526e5fb3f6aa10c46661bb6400d",
+   "display_title": "Drei Etappen bis zur ersten eigenen Filiale",
+   "created_at": "2027-01-01T16:32:21Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53164361434,
    "run_number": 1962,
    "head_branch": "cafe-weiterentwicklung",
@@ -795,51 +823,7 @@
     "expires_at": "2027-01-31T13:05:11Z",
     "created_at": "2027-01-01T13:05:20Z"
    }
-  },
-  {
-   "id": 53141817766,
-   "run_number": 1941,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "02d90dfabba89db3800b8a38ace35caedf720087",
-   "display_title": "Merge pull request #509 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T12:59:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.536",
-   "combined": true,
-   "file": {
-    "id": 18402937107,
-    "size_in_bytes": 237954961,
-    "expires_at": "2027-01-31T13:00:45Z",
-    "created_at": "2027-01-01T13:00:54Z"
-   }
-  },
-  {
-   "id": 53141817766,
-   "run_number": 1941,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "02d90dfabba89db3800b8a38ace35caedf720087",
-   "display_title": "Merge pull request #509 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T12:59:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.536",
-   "combined": false,
-   "file": {
-    "id": 18402870960,
-    "size_in_bytes": 237954524,
-    "expires_at": "2027-01-31T13:00:00Z",
-    "created_at": "2027-01-01T13:00:08Z"
-   }
   }
  ],
- "at": 1798820227472
+ "at": 1798821173127
 }
