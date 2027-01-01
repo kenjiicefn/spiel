@@ -33,12 +33,42 @@
    "head_sha": "3f60f7ff74a6c3bfba423de5a33a6c1243eac6db",
    "display_title": "Schaufensterbord mit den Ausbauten der Café-Richtung",
    "created_at": "2027-01-01T23:18:55Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.679",
+   "combined": true,
+   "file": {
+    "id": 18432090653,
+    "size_in_bytes": 243836548,
+    "expires_at": "2027-01-31T23:20:06Z",
+    "created_at": "2027-01-01T23:20:13Z"
+   }
+  },
+  {
+   "id": 53215267281,
+   "run_number": 2084,
+   "head_branch": "team/laden",
+   "head_sha": "3f60f7ff74a6c3bfba423de5a33a6c1243eac6db",
+   "display_title": "Schaufensterbord mit den Ausbauten der Café-Richtung",
+   "created_at": "2027-01-01T23:18:55Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.679",
+   "combined": false,
+   "file": {
+    "id": 18431418836,
+    "size_in_bytes": 243836108,
+    "expires_at": "2027-01-31T23:19:56Z",
+    "created_at": "2027-01-01T23:20:07Z"
+   }
   },
   {
    "id": 53215262163,
@@ -47,12 +77,20 @@
    "head_sha": "3f60f7ff74a6c3bfba423de5a33a6c1243eac6db",
    "display_title": "Schaufensterbord mit den Ausbauten der Café-Richtung",
    "created_at": "2027-01-01T23:18:52Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.678",
+   "combined": true,
+   "file": {
+    "id": 18431192578,
+    "size_in_bytes": 243836548,
+    "expires_at": "2027-01-31T23:20:11Z",
+    "created_at": "2027-01-01T23:20:19Z"
+   }
   },
   {
    "id": 53215255872,
@@ -793,51 +831,7 @@
     "expires_at": "2027-01-31T22:58:33Z",
     "created_at": "2027-01-01T22:58:41Z"
    }
-  },
-  {
-   "id": 53212713850,
-   "run_number": 2061,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "1b81b64242834240369352fed125d26c8f0d83a2",
-   "display_title": "Merge pull request #549 from kenjiicefn/team/npc",
-   "created_at": "2027-01-01T22:56:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.656",
-   "combined": true,
-   "file": {
-    "id": 18431265261,
-    "size_in_bytes": 243146523,
-    "expires_at": "2027-01-31T22:58:18Z",
-    "created_at": "2027-01-01T22:58:28Z"
-   }
-  },
-  {
-   "id": 53212713850,
-   "run_number": 2061,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "1b81b64242834240369352fed125d26c8f0d83a2",
-   "display_title": "Merge pull request #549 from kenjiicefn/team/npc",
-   "created_at": "2027-01-01T22:56:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.656",
-   "combined": false,
-   "file": {
-    "id": 18430213224,
-    "size_in_bytes": 243139596,
-    "expires_at": "2027-01-31T22:57:47Z",
-    "created_at": "2027-01-01T22:57:54Z"
-   }
   }
  ],
- "at": 1798845554363
+ "at": 1798845626026
 }
