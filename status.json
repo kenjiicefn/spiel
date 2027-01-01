@@ -33,12 +33,42 @@
    "head_sha": "4a50d744d1fcb22658ba1f387b9df2f911af3d4f",
    "display_title": "Merge pull request #500 from kenjiicefn/team/interface",
    "created_at": "2027-01-01T10:55:55Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.509",
+   "combined": true,
+   "file": {
+    "id": 18395869886,
+    "size_in_bytes": 229142075,
+    "expires_at": "2027-01-31T10:56:58Z",
+    "created_at": "2027-01-01T10:57:05Z"
+   }
+  },
+  {
+   "id": 53128544332,
+   "run_number": 1914,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4a50d744d1fcb22658ba1f387b9df2f911af3d4f",
+   "display_title": "Merge pull request #500 from kenjiicefn/team/interface",
+   "created_at": "2027-01-01T10:55:55Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.509",
+   "combined": false,
+   "file": {
+    "id": 18396268625,
+    "size_in_bytes": 229141636,
+    "expires_at": "2027-01-31T10:56:50Z",
+    "created_at": "2027-01-01T10:56:59Z"
+   }
   },
   {
    "id": 53128316297,
@@ -743,29 +773,7 @@
     "expires_at": "2027-01-31T09:54:27Z",
     "created_at": "2027-01-01T09:54:36Z"
    }
-  },
-  {
-   "id": 53121981104,
-   "run_number": 1894,
-   "head_branch": "team/stadt",
-   "head_sha": "684f860b1e0e6118fabbe758691900779fbde546",
-   "display_title": "Stadtuhren gehen richtig, Hofladen mit echter Marmelade",
-   "created_at": "2027-01-01T09:53:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.489",
-   "combined": true,
-   "file": {
-    "id": 18394198147,
-    "size_in_bytes": 227304147,
-    "expires_at": "2027-01-31T09:54:32Z",
-    "created_at": "2027-01-01T09:54:40Z"
-   }
   }
  ],
- "at": 1798800969643
+ "at": 1798801037943
 }
