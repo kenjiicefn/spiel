@@ -265,6 +265,9 @@ func stall(x, z, title):
 	# Glazed neighbourhood stores, street-facing entrance and central aisle.
 	kit.put("Marktladen%d"%kind,Vector3(x,0,z),0.,tone)
 	kit.put("Markttitel%d"%kind,Vector3(x,0,z-.07))
+	# The two outer shops show their side to an alley.
+	if x<20.: kit.put("Hofseite",Vector3(x-4.89,0,z),-PI/2.)
+	if x>28.: kit.put("Hofseite",Vector3(x+4.89,0,z),PI/2.)
 	var facade=preload("res://stadt/markt/Schaufenster.scn").instantiate()
 	add_child(facade)
 	facade.position=Vector3(x,0,z-4.65)

@@ -222,7 +222,77 @@ def lathe_x(x,y,z,l,r,c):
     """Loaf lying along x."""
     with at(x,y,z,0,0,-m.pi/2): lathe(0,-l/2,0,[(0,0),(r*.55,.015),(r*.95,l*.2),(r,l*.5),(r*.95,l*.8),(r*.55,l-.015),(0,l)],c,14)
 
-jobs={"Kurierdach":kurierdach,"Wandlaterne":wandlaterne,"Westschild":westschild,"Ampelkorb":ampelkorb,"Wimpelkette":wimpel,"Gassenlicht":gassenlicht,"Lastenrad":lastenrad,"Kistenstapel0":lambda:kistenstapel(0),"Kistenstapel1":lambda:kistenstapel(1),"Klappschild0":lambda:klappschild(0),"Klappschild1":lambda:klappschild(1),"Mosaik":mosaik}
+def knob(x,y,z,r,c,n=12): ball(x,y,z,r,r,r,c,n,max(4,n//2))
+def hofseite():
+    """Alley side of the market halls, 9.4 m, wall face at z=0 looking to +z."""
+    Q=random.Random(12); stone="b7aa95/stone"; brick="9c5843"
+    # Plinth of split stone and a moulded course under the eaves.
+    x=-4.72
+    while x<4.68:
+        w=min(Q.uniform(.44,.78),4.72-x); w=4.72-x if 4.72-x-w<.2 else w
+        box(x+w/2,.15,.03,w-.012,.3,.07,shade("b7aa95",Q.choice((.94,1.,1.06)))+"/stone",.012); x+=w
+    box(0,.325,.035,9.46,.05,.1,stone,.012); box(0,3.62,.035,9.46,.07,.09,stone,.014); box(0,3.68,.05,9.46,.05,.13,stone,.014)
+    # Brick piers between five bays.
+    for k in range(6):
+        X=-4.62+k*1.848
+        for r in range(36):
+            y=.395+r*.0885
+            for q in((-.08,.08) if r%2 else (0,)): box(X+q,y,.028,(.148 if r%2 else .308),.078,.062,shade(brick,Q.choice((.9,.97,1.03,1.1)))+"/brick",.005)
+        box(X,3.56,.04,.4,.07,.1,stone,.012)
+    bay=[-3.696+k*1.848 for k in range(5)]
+    def arch(X,c,top=2.55,w=1.1):
+        # Blind arch: recessed face framed by standing bricks.
+        prism([(X-w/2,.36),(X+w/2,.36)]+[(X+w/2*m.cos(a),top-w/2+w/2*m.sin(a)) for a in[PI*j/18 for j in range(19)]],0,.012,c)
+        for j in range(19):
+            a=PI*j/18; box(X+(w/2+.07)*m.cos(a),top-w/2+(w/2+.07)*m.sin(a),.022,.15,.082,.05,shade(brick,Q.choice((.92,1.,1.08)))+"/brick",.005,roll=a)
+        for e in(-1,1):
+            for r in range(int((top-w/2-.4)/.0885)): box(X+e*(w/2+.07),.44+r*.0885,.022,.15,.078,.05,shade(brick,Q.choice((.92,1.,1.08)))+"/brick",.005)
+    # Bay 1 and 5: arches, one with a faded painting of the roastery, one with a trellis.
+    arch(bay[0],"35594f/plaster"); X=bay[0]
+    lathe_z(X,1.72,.0125,.4,.003,"d9a24f/plaster")
+    prism([(X-.27,1.79),(X-.19,1.42),(X+.19,1.42),(X+.27,1.79)],.016,.02,"efe4cc/plaster")
+    tube([(X+.25,1.73,.018),(X+.37,1.71,.018),(X+.36,1.57,.018),(X+.215,1.53,.018)],.018,"efe4cc/plaster",6); box(X,1.37,.018,.62,.035,.004,"efe4cc/plaster",0)
+    for q in(-1,0,1): tube([(X+q*.11,1.85,.018),(X+q*.11+.035,1.92,.018),(X+q*.11-.03,2.0,.018),(X+q*.11+.01,2.08,.018)],.011,"efe4cc/plaster",5)
+    for e in(-1,1):
+        for j in range(4): a=.35+j*.32; ball(X+e*.45*m.sin(a),1.06-.1*m.cos(a*2)+.02*j,.014,.055,.024,.003,"c2b98c/plaster",8,4)
+    arch(bay[4],"cdbf9f/plaster"); X=bay[4]
+    for j in range(5): rod((X-.44+j*.22,.42,.05),(X-.44+j*.22,2.15+.22*(j in(1,2,3))+.07*(j==2),.05),.011,"6f4d31/wood",6)
+    for j in range(6): rod((X-.5,.62+j*.3,.062),(X+.5,.62+j*.3,.062),.009,"6f4d31/wood",6)
+    box(X,.15,.2,1.12,.3,.3,"8a5f3c/wood",.014); box(X,.305,.2,1.04,.02,.23,SOIL,0)
+    for j in range(5):
+        x=X-.42+j*.21; pts=[(x,.3,.17)]
+        for n in range(1,8): pts.append((X+max(-.48,min(.48,x-X+.12*m.sin(n*1.3+j*2)+(.02*n if j>2 else -.02*n))),.3+n*.27+Q.uniform(-.04,.04),.075))
+        tube(pts,.009,"6b5a34/wood",5,end=.004)
+        for a,b in zip(pts,pts[1:]):
+            for q in range(5):
+                f=(q+Q.random())/5; p=[a[i]+(b[i]-a[i])*f for i in range(3)]; w=Q.uniform(.045,.075)
+                with at(p[0]+Q.uniform(-.09,.09),p[1],p[2]+Q.uniform(.01,.05),Q.uniform(-.7,.7),0,Q.uniform(-1.2,1.2)): add([(0,-w,0),(w*.72,-.15*w,.012),(0,w,.004),(-w*.72,-.15*w,.012),(0,-w,-.003),(w*.72,-.15*w,.009),(0,w,.001),(-w*.72,-.15*w,.009)],[(0,1,2),(0,2,3),(6,5,4),(7,6,4)],Q.choice(["4f7c3c","6a9443","3f6a3a","b0603a","c98a3a"])+"/leaf")
+    # Bay 2 and 4: barred windows with a warm light behind ribbed panes.
+    for X in(bay[1],bay[3]):
+        box(X,2.2,.008,1.06,.96,.016,"ffdca0/lamp",0)
+        for j in range(5): box(X-.424+j*.212,2.2,.022,.2,.94,.012,"e6c98f/plaster" if j%2 else "efd6a2/plaster",.003)
+        for q in(-1,1): box(X+q*.57,2.2,.04,.1,1.12,.09,stone,.012); box(X,2.2+q*.53,.045,1.28,.1,.1+.05*(q<0),stone,.012)
+        for j in range(6): rod((X-.42+j*.168,1.7,.085),(X-.42+j*.168,2.7,.085),.011,IRON,7)
+        for y in(1.95,2.45): box(X,y,.085,1.04,.03,.012,IRON,.002)
+    # Below them: post boxes of the traders and a bench of crates.
+    X=bay[1]
+    for j in range(3):
+        c=["2f6f66","b9573f","d2a14a"][j]; box(X-.36+j*.36,1.18,.07,.31,.4,.13,c+"/enamel",.014); box(X-.36+j*.36,1.31,.138,.21,.02,.008,IRON,0); box(X-.36+j*.36,1.17,.137,.16,.055,.006,"efe4cc/enamel",.002); knob(X-.25+j*.36,1.06,.138,.011,BRASS,8)
+    X=bay[3]
+    for j,(w,h) in enumerate(((.5,.3),(.46,.28))): kiste(X-.25+j*.53,.0,.3,.06-.14*j,w,.36,h)
+    # Bay 3: meter cupboard, gas pipe with tap, lamp on a bracket.
+    X=bay[2]; box(X-.16,1.24,.08,.66,.92,.15,"7d8a84/enamel",.016)
+    for q in(-1,1): box(X-.16+q*.162,1.24,.158,.305,.85,.01,"88958f/enamel",.006); [box(X-.16+q*.162,1.5+e*.035,.165,.2,.012,.004,IRON,0) for e in range(4)]
+    knob(X-.13,1.2,.168,.014,BRASS,8); prism([(X-.39,1.02),(X-.25,1.02),(X-.32,1.14)],.163,.166,"e7b73a/enamel")
+    tube([(X+.42,.02,.07),(X+.42,1.5,.07),(X+.42,1.62,.07),(X+.3,1.72,.07),(X-.16,1.74,.07),(X-.16,1.7,.07)],.024,"c9a13c/metal",10)
+    for y in(.55,1.25): box(X+.42,y,.05,.1,.04,.06,IRON,.006)
+    lathe_z(X+.42,.95,.09,.035,.03,BRASS); box(X+.42,.95,.125,.13,.022,.014,"b23a2c/enamel",.004)
+    tube([(X,2.72,.02),(X,2.84,.06),(X,2.9,.2),(X,2.86,.34),(X,2.78,.36)],.014,IRON,8); lathe_z(X,2.72,.0,.06,.02,IRON)
+    lathe(X,2.58,.36,[(.15,0),(.145,.01),(.06,.11),(.025,.14),(.025,.2),(0,.2),(0,.13),(.05,.1),(.135,.006)],"2f6f66/enamel",24); ball(X,2.6,.36,.055,.06,.055,"ffe3ae/lamp",14,8)
+    # Rain pipe at the far pier.
+    tube([(4.62,3.6,.11),(4.62,.25,.11),(4.62,.13,.15),(4.62,.07,.23)],.042,"8f6a4c/metal",12)
+    for y in(.9,2.,3.1): lathe(4.62,y-.02,.11,[(0,0),(.055,0),(.055,.04),(0,.04)],"6f5038/metal",14)
+jobs={"Hofseite":hofseite,"Kurierdach":kurierdach,"Wandlaterne":wandlaterne,"Westschild":westschild,"Ampelkorb":ampelkorb,"Wimpelkette":wimpel,"Gassenlicht":gassenlicht,"Lastenrad":lastenrad,"Kistenstapel0":lambda:kistenstapel(0),"Kistenstapel1":lambda:kistenstapel(1),"Klappschild0":lambda:klappschild(0),"Klappschild1":lambda:klappschild(1),"Mosaik":mosaik}
 if __name__=="__main__":
     names=sys.argv[1:] or list(jobs)
     if names==["list"]: print(" ".join(jobs)); sys.exit()

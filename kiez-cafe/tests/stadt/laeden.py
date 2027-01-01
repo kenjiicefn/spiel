@@ -307,6 +307,10 @@ def depot():
                     for z in(-26.64,-24.8,-22.96): box(a+.451*f,y,z,.016,.082,.39,"faf0d7/enamel",.004)
             lightbar(a,3.74,-24.76,.198,6.53)
         say("FRISCHE" if s<0 else "BACKZUTATEN",24+s*3.47,3.04,-29.79,.21)
+        # Cap rail on the slats and three reliefs of the trade above the crates.
+        box(24+s*3.69,2.19,-29.75,4.02,.045,.11,"8a5a37/wood",.008); box(24+s*3.69,2.222,-29.75,4.02,.014,.1,BRASS,.003)
+        for j in range(3):
+            with at(24+s*(2.33+j*1.21),3.46,-29.79,size=.5): marktbild(0 if s<0 else 2,j)
         for j in range(3):
             a=24+s*(2.33+j*1.21); box(a,.53,-29.25,1.14,1.03,.78,"8a5a37/wood",.012)
             for y in(.13,.35,.57,.79,1.0):
