@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53126052171,
+   "run_number": 1904,
+   "head_branch": "team/stadt",
+   "head_sha": "c39ade8cf2b67d577c10db3c293c608fcd2c402e",
+   "display_title": "Gasse am Großmarkt mit alter Kaffeereklame und Hoftor",
+   "created_at": "2027-01-01T10:31:58Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53126047347,
+   "run_number": 1903,
+   "head_branch": "team/stadt",
+   "head_sha": "c39ade8cf2b67d577c10db3c293c608fcd2c402e",
+   "display_title": "Gasse am Großmarkt mit alter Kaffeereklame und Hoftor",
+   "created_at": "2027-01-01T10:31:55Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53125146732,
    "run_number": 1902,
    "head_branch": "cafe-weiterentwicklung",
@@ -795,51 +823,7 @@
     "expires_at": "2027-01-31T09:20:51Z",
     "created_at": "2027-01-01T09:21:00Z"
    }
-  },
-  {
-   "id": 53117882586,
-   "run_number": 1881,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0f9e7d99018dbf5a99df14d0f243d3d64a808ddf",
-   "display_title": "Merge pull request #489 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T09:14:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.476",
-   "combined": true,
-   "file": {
-    "id": 18392392929,
-    "size_in_bytes": 226960811,
-    "expires_at": "2027-01-31T09:15:40Z",
-    "created_at": "2027-01-01T09:15:50Z"
-   }
-  },
-  {
-   "id": 53117882586,
-   "run_number": 1881,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0f9e7d99018dbf5a99df14d0f243d3d64a808ddf",
-   "display_title": "Merge pull request #489 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T09:14:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.476",
-   "combined": false,
-   "file": {
-    "id": 18393028255,
-    "size_in_bytes": 226960367,
-    "expires_at": "2027-01-31T09:15:18Z",
-    "created_at": "2027-01-01T09:15:28Z"
-   }
   }
  ],
- "at": 1798799078023
+ "at": 1798799542050
 }
