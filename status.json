@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 53117081472,
+   "run_number": 1878,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "469ba865a0195ff78b0976e0b6d65f20f0ee2e2e",
+   "display_title": "Merge pull request #488 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T09:06:41Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53116835898,
    "run_number": 1877,
    "head_branch": "team/stadt",
@@ -77,12 +91,20 @@
    "head_sha": "eae62a9becf61d7ba6ac1e260320f706f37a8865",
    "display_title": "Girlande mit Jahreszeiten, hellere Tannen, Obsthof",
    "created_at": "2027-01-01T09:04:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.471",
+   "combined": true,
+   "file": {
+    "id": 18392178896,
+    "size_in_bytes": 217794182,
+    "expires_at": "2027-01-31T09:06:23Z",
+    "created_at": "2027-01-01T09:06:32Z"
+   }
   },
   {
    "id": 53116825525,
@@ -91,12 +113,42 @@
    "head_sha": "15cd634f44c75f5372c5216307340e2054fe75cd",
    "display_title": "Merge pull request #487 from kenjiicefn/team/spielsystem",
    "created_at": "2027-01-01T09:04:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.470",
+   "combined": true,
+   "file": {
+    "id": 18392945923,
+    "size_in_bytes": 217794177,
+    "expires_at": "2027-01-31T09:06:24Z",
+    "created_at": "2027-01-01T09:06:32Z"
+   }
+  },
+  {
+   "id": 53116825525,
+   "run_number": 1875,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "15cd634f44c75f5372c5216307340e2054fe75cd",
+   "display_title": "Merge pull request #487 from kenjiicefn/team/spielsystem",
+   "created_at": "2027-01-01T09:04:18Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.470",
+   "combined": false,
+   "file": {
+    "id": 18392875936,
+    "size_in_bytes": 217303429,
+    "expires_at": "2027-01-31T09:05:17Z",
+    "created_at": "2027-01-01T09:05:27Z"
+   }
   },
   {
    "id": 53116639358,
@@ -759,5 +811,5 @@
    }
   }
  ],
- "at": 1798794347241
+ "at": 1798794405633
 }
