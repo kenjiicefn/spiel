@@ -20,9 +20,15 @@ const MASTER = [
 	["Zugabe", "+1 je bestellter Zutat pro Rang", 7], 
 	["Gastlichkeit", "+1 € je Tisch und Rang", 8]]
 static func threshold(rank):
-	# Every step costs ten experience more than the last. Until version 0.9.7
-	# it was twenty eight, so older saves gain levels and never lose one.
-	return (rank - 1) * (30 + 5 * (rank - 2))
+	# Every step costs twenty experience more than the last, so the first levels
+	# come quickly and the last ones take as long as the money for them.
+	return (rank - 1) * (30 + 10 * (rank - 2))
+# Saves from the time when a step cost only ten more keep the level they had.
+static func keep_level(s):
+	var n = 1
+	var total = earned(s) + s.xp_credit
+	while n < 100 and total >= n * (30 + 5 * (n - 1)): n += 1
+	s.xp_credit += maxi(0, threshold(n) - total)
 static func earned(s):
 	return 10 * s.sold + 20 * (s.shift - 1) + 5 * s.cleared + 25 * s.runs
 static func xp(s):
