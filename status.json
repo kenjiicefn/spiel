@@ -47,12 +47,20 @@
    "head_sha": "c249e2a6f68b2c51b7268581220eda6d2edb231b",
    "display_title": "Winterkleid für Fensterkästen und Ampelkörbe",
    "created_at": "2027-01-01T10:21:24Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.495",
+   "combined": true,
+   "file": {
+    "id": 18396315074,
+    "size_in_bytes": 228923444,
+    "expires_at": "2027-01-31T10:22:45Z",
+    "created_at": "2027-01-01T10:22:53Z"
+   }
   },
   {
    "id": 53123217688,
@@ -801,29 +809,7 @@
     "expires_at": "2027-01-31T09:13:12Z",
     "created_at": "2027-01-01T09:13:22Z"
    }
-  },
-  {
-   "id": 53117664563,
-   "run_number": 1879,
-   "head_branch": "team/stadt",
-   "head_sha": "dcc3d0a2648f35df652e3150e8164edcda8468d4",
-   "display_title": "Echte Ausblicke aus Filialen und Nachbarläden",
-   "created_at": "2027-01-01T09:12:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.474",
-   "combined": true,
-   "file": {
-    "id": 18393460367,
-    "size_in_bytes": 226960808,
-    "expires_at": "2027-01-31T09:13:16Z",
-    "created_at": "2027-01-01T09:13:23Z"
-   }
   }
  ],
- "at": 1798798918754
+ "at": 1798798987268
 }
