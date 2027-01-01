@@ -66,15 +66,13 @@ def gate():
         box(0,9330,s*(d+90),8900,240,240,stone,30)
         for i in range(11): box(-4000+i*800,9110,s*(d+60),230,240,170,stone,14)
         for x in (-2500,2500): lancet(x,8000,560,860,s*d,s)
-        # Clock between the windows.
+        # Clock between the windows, the game adds the hands.
         for rr,c,t in ((620,stone,60),(520,cream,95)):
             rod((0,8480,s*d),(0,8480,s*(d+t)),rr,c,48)
         for i in range(12):
             a=m.tau*i/12
             o=(430*m.sin(a),8480+430*m.cos(a))
             rod((o[0],o[1],s*(d+90)),(o[0],o[1],s*(d+112)),26 if i%3 else 42,dark,10)
-        for a,l,w in ((-1.05,270,44),(.62,390,30)):
-            prism([(-w/2*m.cos(a),8480+w/2*m.sin(a)),(w/2*m.cos(a),8480-w/2*m.sin(a)),(l*m.sin(a),8480+l*m.cos(a))],s*(d+95) if s>0 else -(d+125),s*(d+125) if s>0 else -(d+95),dark)
     # Battlements over the arch.
     for i in range(9):
         for s in (-1,1): box(-3600+i*900,9800,s*(d-120),520,720,330,brick,10); box(-3600+i*900,10190,s*(d-120),600,90,410,stone,16)

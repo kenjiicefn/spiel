@@ -25,6 +25,16 @@ static func fountain(root):
 	root.fountain_drops(p)
 	root.fountain_jets(p)
 
+# Two hands that follow the time of the game, see business() in laden/city.gd.
+static func clock(city,face,at,size=1.):
+	for j in 2:
+		var hand=Node3D.new()
+		face.add_child(hand)
+		hand.position=at+Vector3(0,0,j*.01)
+		hand.scale=Vector3.ONE*size
+		Kit.single(hand,"Zeiger%d"%j)
+		city.hands.append(hand)
+
 static func furniture(city,id):
 	var node=Node3D.new()
 	city.add_child(node)
@@ -37,11 +47,6 @@ static func furniture(city,id):
 		bulb.light_color=Color("ffbb69")
 		node.add_child(bulb)
 	if id==4:
-		for j in 2:
-			var hand=Node3D.new()
-			node.add_child(hand)
-			hand.position=Vector3(0,1.49,.082+j*.01)
-			Kit.single(hand,"Zeiger%d"%j)
-			city.hands.append(hand)
+		clock(city,node,Vector3(0,1.49,.082))
 	node.hide()
 	return node

@@ -62,8 +62,6 @@ def westschild():
         box(0,-.42,0,.16,.3,.1,D,.01); lathe_z(0,0,-.02,.46,.2,D); lathe_z(0,0,.18,.4,.012,C)
         for i in range(12):
             with at(0,0,.196,0,0,m.tau*i/12): box(0,.33,0,.05 if i%3==0 else .024,.075,.01,"1d2527/enamel",.002)
-        for a,l,w in((1.05,.21,.036),(-.62,.3,.024)):
-            with at(0,0,.206,0,0,a): box(0,l/2-.03,0,w,l,.01,"1d2527/enamel",.003)
         lathe_z(0,0,.2,.03,.02,BRASS)
 
 def ampelkorb():

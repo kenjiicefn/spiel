@@ -37,6 +37,13 @@ func run():
 			var x=bus.bus.position.x
 			if before!=null and absf(x-before)>2.: assert(absf(x)>75. and absf(before)>75.,"Bus springt %s nach %s"%[before,x])
 			before=x
+	# Gate and bridge clocks show the time of the game: a quarter past three.
+	assert(g.city.hands.size()>=6 and g.city.hands.size()%2==0)
+	g.state.minute=915.
+	g.city.business(g.state,g.biz,g.wanted(),g.FOOD,g.order_name(),g.offer())
+	for j in g.city.hands.size():
+		var turned=-TAU*g.state.minute/[720.,60.][j%2]
+		assert(absf(angle_difference(g.city.hands[j].rotation.z,turned))<.05,"hand %d"%j)
 	# Evening switches lights, flats and headlights.
 	for dark in [true,false]:
 		g.state.evening=dark

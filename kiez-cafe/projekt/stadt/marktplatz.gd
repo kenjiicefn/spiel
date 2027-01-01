@@ -54,7 +54,7 @@ func setup(city):
 		add("Hauseingang",Transform3D(Basis.IDENTITY,Vector3(x,0,REAR)))
 		var lamp=preload("res://stadt/markt/Wandlaterne.scn").instantiate()
 		add_child(lamp)
-		lamp.position=Vector3(x+1.6,2.7,REAR)
+		lamp.position=Vector3(x+1.6,2.7,REAR-.012)
 
 func _process(dt):
 	var game=get_parent().get_parent()

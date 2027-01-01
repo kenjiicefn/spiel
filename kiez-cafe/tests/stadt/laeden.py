@@ -252,6 +252,36 @@ def saftkarton():
 def vorratsglas():
     lathe(0,0,0,[(0,0),(.075,0),(.084,.012),(.084,.2),(.07,.232),(.07,.24),(0,.24)],"T/enamel",16); lathe(0,.06,0,[(.0855,0),(.0855,.1)],"f5ead6/enamel",16); lathe(0,.24,0,[(.076,0),(.08,.006),(.08,.034),(.07,.042),(0,.042)],BRASS,16)
     ball(0,.11,-.085,.022,.032,.005,"5a3320/enamel",9,5); box(0,.075,-.0865,.06,.008,.003,"5a3320/enamel",0)
+def etikett(c="f5ead6"):
+    """Oval paper label on the -z side of a jar."""
+    with at(0,.115,-.0835,0,-PI/2): lathe(0,0,0,[(.052,0),(.052,.004),(.049,.005),(0,.005)],c+"/enamel",22); lathe(0,.005,0,[(.046,0),(.044,.0008),(.042,0)],"9a6a35/enamel",22)
+def marmeladenglas(j):
+    """Jam of the orchard: 0 strawberry, 1 orange, 2 plum. Checked cloth over the lid, tied with string."""
+    jam,cloth_=[("a3222a","c23b3b"),("d9781f","4f7d54"),("4a2240","4a6590")][j]; n=20
+    lathe(0,0,0,[(0,0),(.074,0),(.083,.014),(.085,.05),(.085,.15),(.079,.19),(.064,.212)],jam+"/enamel",n); lathe(0,.212,0,[(.064,0),(.062,.014),(.062,.03)],"dfe9e6/enamel",n); etikett()
+    rings=[(0,.262),(.03,.261),(.056,.256),(.07,.246),(.071,.226),(.082,.212),(.096,.196)]
+    for i in range(n):
+        for k in range(6):
+            q=[]
+            for e,(r,y) in((i,rings[k]),(i+1,rings[k]),(i+1,rings[k+1]),(i,rings[k+1])): w=r*(1+.07*(e%2)) if y<.2 else r; q.append((w*m.sin(e*m.tau/n),y+(.006*(e%2) if y<.2 else 0),w*m.cos(e*m.tau/n)))
+            b=(i%2)+(k%2); add(q if k else [q[0],q[2],q[3]],[(3,2,1,0) if k else (2,1,0)],["f5ead6",shade(cloth_,1.25),cloth_][b]+"/cloth")
+    lathe(0,.224,0,[(.071,-.004),(.076,0),(.071,.004)],"c9a86a/cloth",n)
+    with at(.0,.112,-.09):
+        if j==0:
+            prism([(0,-.03),(.02,-.006),(.022,.01),(.012,.018),(-.012,.018),(-.022,.01),(-.02,-.006)],-.004,0,"b3202f/enamel"); [blade((0,.016,-.003),0,a,.018,.009,"4f7d37/enamel") for a in(-1.2,-.5,.5,1.2)]; [box(x,y,-.0045,.003,.005,.001,"f5d98a/enamel",0) for x,y in((-.009,.006),(.009,.006),(0,-.004),(-.006,-.014),(.006,-.013))]
+        elif j==1:
+            with at(0,0,0,0,-PI/2): lathe(0,0,0,[(.027,0),(.027,.004),(0,.004)],"e07f1c/enamel",18); lathe(0,.004,0,[(.023,0),(0,.0008)],"f9d9a0/enamel",18)
+            for q in range(6): a=q*PI/3; prism([(.005*m.cos(a),.005*m.sin(a)),(.02*m.cos(a-.4),.02*m.sin(a-.4)),(.02*m.cos(a+.4),.02*m.sin(a+.4))],-.0058,-.0045,"ec9227/enamel")
+        else:
+            for x,y in((-.011,-.004),(.012,-.008)): ball(x,y,0,.014,.019,.005,"5a2c56/enamel",12,7); box(x+.004,y+.004,-.0045,.003,.014,.001,"8c5a86/enamel",0,roll=-.2)
+            tube([(-.011,.014,-.002),(0,.03,-.002),(.012,.01,-.002)],.0015,"6b4128/wood",4); blade((0,.029,-.003),0,.9,.02,.01,"4f7d37/enamel")
+def backglas():
+    """Storage jar of the bakery with an ear of wheat, contents tinted."""
+    lathe(0,0,0,[(0,0),(.075,0),(.084,.012),(.084,.19)],"T/enamel",20); lathe(0,.19,0,[(.084,0),(.082,.016),(.07,.034),(.07,.042)],"dfe9e6/enamel",20); lathe(0,.232,0,[(.0,0),(.079,0),(.082,.006),(.082,.03),(.076,.036),(0,.036)],"935c39/wood",20); lathe(0,.268,0,[(.014,0),(.012,.008),(.018,.018),(.012,.028),(0,.03)],"935c39/wood",12); etikett()
+    rod((0,.08,-.089),(0,.13,-.089),.0016,"b98a3a/enamel",5); ball(0,.148,-.089,.006,.011,.003,"d9a441/enamel",8,5)
+    for q in range(4):
+        for e in(-1,1):
+            with at(0,.106+.011*q,-.0895,0,0,e*.6): ball(0,.011,0,.0045,.01,.0025,"d9a441/enamel",7,5)
 def dose():
     lathe(0,0,0,[(0,0),(.09,0),(.093,.008),(.09,.016),(.09,.24),(.093,.248),(.09,.258),(.078,.258),(.078,.25),(0,.25)],"81372b/enamel",20); lathe(0,.08,0,[(.0915,0),(.0915,.095)],"f0d7ab/enamel",20)
     for s in(0,PI):
@@ -1107,7 +1137,7 @@ def schneeflocke():
                 for q in(-1,1): box(s*.0125,q*.003,0,.008,.0025,.002,"ffffff/enamel",0,roll=s*q*.9)
 
 TITLES=["OBSTHOF","RÖSTEREI","BACKSTUBE"]
-jobs={**{"Marktladen%d"%k:(lambda k=k:marktladen(k)) for k in range(3)},**{"Markttitel%d"%i:(lambda t=t:markttitel(t)) for i,t in enumerate(TITLES)},"Saftkarton":saftkarton,"Vorratsglas":vorratsglas,"Dose":dose,"Milchflasche":milchflasche,"Teigrollen":teigrollen,
+jobs={**{"Marktladen%d"%k:(lambda k=k:marktladen(k)) for k in range(3)},**{"Markttitel%d"%i:(lambda t=t:markttitel(t)) for i,t in enumerate(TITLES)},"Saftkarton":saftkarton,**{"Marmeladenglas%d"%j:(lambda j=j:marmeladenglas(j)) for j in range(3)},"Backglas":backglas,"Vorratsglas":vorratsglas,"Dose":dose,"Milchflasche":milchflasche,"Teigrollen":teigrollen,
  **{"Endregal%d"%i:(lambda t=t:endregal(t)) for i,t in enumerate(["Obst","Roest","Brot"])},
  "Palette":palette,"Poller":poller,"Depot":depot,"Feinkost":feinkost,"Markthalle":markthalle,"Feinkostregal":feinkostregal,"Probierinsel":probierinsel,"Rueckwand0":lambda:rueckwand(0),"Rueckwand1":lambda:rueckwand(1),"Kaufhaus0":lambda:kaufhaus(0),"Kaufhaus1":lambda:kaufhaus(1),"Etage0":lambda:etage(0),"Etage1":lambda:etage(1),
  "Vanladung":van_ladung,"Vantuer0":lambda:van_tuer(-1),"Vantuer1":lambda:van_tuer(1),"Vanblinker0":lambda:van_blinker(-1),"Vanblinker1":lambda:van_blinker(1),

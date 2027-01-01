@@ -153,7 +153,7 @@ func lane_life():
 	for z in LANTERNS:
 		for side in [-1,1]:
 			if side>0 and z>-6.: continue
-			kit.put("Wandlaterne",Vector3(24+side*7.97,3.05,z),-side*PI*.5)
+			kit.put("Wandlaterne",Vector3(24+side*8.,3.05,z),-side*PI*.5)
 			wall_spots.append(Transform3D(Basis(Vector3.UP,-side*PI*.5),Vector3(24+side*7.6,3.1,z)))
 			lamp_spots.append(Vector3(24+side*6.6,.06,z))
 	for spot in [["Lastenrad",19.3,-10.6,PI*.5,1.9,.62],["Kistenstapel0",19.45,-13.4,PI*1.5,1.8,.5],["Klappschild0",19.4,-3.2,.25,.7,.6],["Kistenstapel1",28.6,-9.2,PI*.5,1.8,.5],["Klappschild1",28.7,-13.2,-.3,.7,.6]]:
@@ -322,7 +322,11 @@ func stall(x, z, title):
 	# The roaster and the oven stand where the others keep a second shelf.
 	for s in [[-1,1],[-1],[1]][kind]:
 		for j in 3:
-			for k in 8: kit.put("Vorratsglas",Vector3(x+2.55*s+(k-3.5)*.25,1.355+j*.46,z+4.39),.1*sin(k*5+j),["d3b17a","e9dcbb","7a4632"][(k/3+j)%3])
+			for k in 8:
+				var at=Vector3(x+2.55*s+(k-3.5)*.25,1.233+j*.46,z+4.39)
+				var sort=(k/3+j)%3
+				# Jam at the orchard, coffee at the roastery, flour and sugar at the bakery.
+				kit.put(["Marmeladenglas%d"%sort,"Vorratsglas","Backglas"][kind],at,.1*sin(k*5+j),"ffffff" if kind==0 else ["d3b17a","e9dcbb","7a4632"][sort])
 	block(x,z+4.68,9.65,.12)
 # Trade in the title and its display model, placed by stadtrand.gd.
 const TRADES={"BUCH":"Buch","ANTIQUARIAT":"Buch","LICHTHAUS":"Lampen","VINYL":"Platten","BLUMEN":"Blumen","FLORISTIK":"Blumen","PAPIER":"Papier","STUDIO":"Lampen","WERKSTATT":"Werkzeug","ATELIER":"Bilder","GALERIE":"Bilder","HOTEL":"Lobby","MODE":"Mode","POST":"Pakete","KINO":"Kino","RADWERK":"Rad","MARKTHALLE":"Markt","RATHAUS":"Rathaus"}
