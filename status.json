@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 53179015466,
+   "run_number": 2007,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a9464035ad8590cd24545317881cb45a4b56393e",
+   "display_title": "Merge pull request #531 from kenjiicefn/team/interface",
+   "created_at": "2027-01-01T18:15:22Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53178778975,
    "run_number": 2006,
    "head_branch": "team/interface",
@@ -77,12 +91,20 @@
    "head_sha": "27f4e6c83a9cee0b2b4edf67e3c1896ea123c505",
    "display_title": "Zockerecke und große Anschaffungen kaufen",
    "created_at": "2027-01-01T18:13:29Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.600",
+   "combined": true,
+   "file": {
+    "id": 18416937825,
+    "size_in_bytes": 240420103,
+    "expires_at": "2027-01-31T18:14:59Z",
+    "created_at": "2027-01-01T18:15:09Z"
+   }
   },
   {
    "id": 53178767489,
@@ -789,5 +811,5 @@
    }
   }
  ],
- "at": 1798827314526
+ "at": 1798827324917
 }
