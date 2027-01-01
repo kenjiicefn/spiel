@@ -77,12 +77,20 @@
    "head_sha": "f425a7a92f1eded7e975156e32552a4dff315747",
    "display_title": "Jede Jahreszeit am Marktbrunnen",
    "created_at": "2027-01-01T08:47:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.462",
+   "combined": true,
+   "file": {
+    "id": 18392265593,
+    "size_in_bytes": 217303646,
+    "expires_at": "2027-01-31T08:48:16Z",
+    "created_at": "2027-01-01T08:48:25Z"
+   }
   },
   {
    "id": 53114617495,
@@ -767,5 +775,5 @@
    }
   }
  ],
- "at": 1798793308873
+ "at": 1798793322858
 }
