@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53167435130,
+   "run_number": 1973,
+   "head_branch": "team/stadt",
+   "head_sha": "c01f563589bbbbcebefd3373306f9a7f5e74f18e",
+   "display_title": "Baustelle vor künftigen Filialen, leichtere Dächer",
+   "created_at": "2027-01-01T16:40:11Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53167430115,
+   "run_number": 1972,
+   "head_branch": "team/stadt",
+   "head_sha": "c01f563589bbbbcebefd3373306f9a7f5e74f18e",
+   "display_title": "Baustelle vor künftigen Filialen, leichtere Dächer",
+   "created_at": "2027-01-01T16:40:09Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53167422898,
+   "run_number": 1971,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d6d08eaa4fa679af3955859ad97440859e73f5e2",
+   "display_title": "Merge pull request #519 from kenjiicefn/team/kern",
+   "created_at": "2027-01-01T16:40:05Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53167155991,
    "run_number": 1970,
    "head_branch": "team/kern",
@@ -751,51 +793,7 @@
     "expires_at": "2027-01-31T16:06:51Z",
     "created_at": "2027-01-01T16:07:00Z"
    }
-  },
-  {
-   "id": 53163199666,
-   "run_number": 1950,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "03b97cf15c458c6c07ea0daebd85c44272999814",
-   "display_title": "Merge pull request #512 from kenjiicefn/team/npc",
-   "created_at": "2027-01-01T16:05:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.545",
-   "combined": true,
-   "file": {
-    "id": 18410932584,
-    "size_in_bytes": 237960318,
-    "expires_at": "2027-01-31T16:07:43Z",
-    "created_at": "2027-01-01T16:07:53Z"
-   }
-  },
-  {
-   "id": 53163199666,
-   "run_number": 1950,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "03b97cf15c458c6c07ea0daebd85c44272999814",
-   "display_title": "Merge pull request #512 from kenjiicefn/team/npc",
-   "created_at": "2027-01-01T16:05:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.545",
-   "combined": false,
-   "file": {
-    "id": 18411401166,
-    "size_in_bytes": 237956147,
-    "expires_at": "2027-01-31T16:06:35Z",
-    "created_at": "2027-01-01T16:06:43Z"
-   }
   }
  ],
- "at": 1798821597279
+ "at": 1798821614653
 }
