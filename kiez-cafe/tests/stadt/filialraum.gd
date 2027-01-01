@@ -71,6 +71,13 @@ func run():
 		assert(r.plan.lamps.size()<=8 and r.guests.size()<=r.plan.seats.size()+r.plan.stand.size())
 		# Teammates help where they stand, and only there.
 		assert(r.may_help(N.HELP+p*4+1,g.pos) and !r.may_help(N.HELP+((p+1)%6)*4,g.pos) and !r.may_help(N.HELP+p*4,cafe))
+		# A talk opens the page of this shop, with the face that stands there.
+		r.aim=4
+		r.use()
+		assert(g.page=="besuch" and g.panel.visible)
+		var title=(N.PARTNERS[2] if p==3 else N.LEADS[p])[0]
+		assert(g.panel.find_children("*","Label",true,false).any(func(l): return l.text==title),str(title))
+		g.menu("")
 		# All three jobs.
 		var rep=s.net.places[p].rep
 		var wish=N.demand(s,p)
