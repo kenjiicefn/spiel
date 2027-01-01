@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 53215746346,
+   "run_number": 2088,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "611564f3177d3a8924c85110c068d67e419909d2",
+   "display_title": "Merge pull request #558 from kenjiicefn/team/spielsystem",
+   "created_at": "2027-01-01T23:23:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53215464568,
    "run_number": 2087,
    "head_branch": "team/spielsystem",
@@ -795,51 +809,7 @@
     "expires_at": "2027-01-31T23:02:15Z",
     "created_at": "2027-01-01T23:02:26Z"
    }
-  },
-  {
-   "id": 53212952377,
-   "run_number": 2066,
-   "head_branch": "team/spielsystem",
-   "head_sha": "aa31c5a0db6d00d38b0d73abb1a55dcccf8be40d",
-   "display_title": "Jede Filiale hat täglich ein eigenes Anliegen",
-   "created_at": "2027-01-01T22:59:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.661",
-   "combined": true,
-   "file": {
-    "id": 18430803604,
-    "size_in_bytes": 243152518,
-    "expires_at": "2027-01-31T23:00:43Z",
-    "created_at": "2027-01-01T23:00:52Z"
-   }
-  },
-  {
-   "id": 53212952377,
-   "run_number": 2066,
-   "head_branch": "team/spielsystem",
-   "head_sha": "aa31c5a0db6d00d38b0d73abb1a55dcccf8be40d",
-   "display_title": "Jede Filiale hat täglich ein eigenes Anliegen",
-   "created_at": "2027-01-01T22:59:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.661",
-   "combined": false,
-   "file": {
-    "id": 18430614207,
-    "size_in_bytes": 243152076,
-    "expires_at": "2027-01-31T23:00:08Z",
-    "created_at": "2027-01-01T23:00:18Z"
-   }
   }
  ],
- "at": 1798845779197
+ "at": 1798845793613
 }
