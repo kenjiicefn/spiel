@@ -14,6 +14,7 @@ const PAPER = "ffffff"
 const GOLD = "f6bc75"
 const GREEN = "206750"
 const MINT = "b6dfc9"
+const Living=preload("res://interface/zuhause.gd")
 const TABS = ["desk", "buy", "team", "expand", "decor", "finance", "journal"]
 const LABELS = ["Übersicht", "Einkauf", "Personal", "Ausbau", "Ambiente", "Bilanz", "Stadtplan"]
 var g
@@ -338,6 +339,14 @@ func refresh():
 	var all=whole()
 	# The café behind the title pages stays bright.
 	if g.playing: box(all.position.x,all.position.y,all.size.x,all.size.y,"0a1d1b73",0)
+	if name in ["anzeige","kaufvertrag"]:
+		if name=="anzeige": Living.paper(self)
+		else: Living.contract(self)
+		return
+	if name=="zuhause":
+		shell("journal")
+		Living.page(self)
+		return
 	if name in ["intro","graduation"]:
 		g.lesson.dialog(self,name=="graduation")
 		return
@@ -824,7 +833,7 @@ func step(dt):
 	if g.page=="phone": phone.tick(g)
 	if g.page == "":
 		queue_redraw()
-	elif g.page in ["phone","hausrezept","kaffee","netz","richtung","eigenschaften","ereignis","erfolge","abgaben","marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
+	elif g.page in ["phone","hausrezept","kaffee","netz","zuhause","richtung","eigenschaften","ereignis","erfolge","abgaben","marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()
@@ -835,6 +844,9 @@ func _draw():
 	if !g.playing or g.page != "": return
 	if g.build.active:
 		build_hud()
+		return
+	if g.home.inside() or g.home.story()<3:
+		Living.hud(self)
 		return
 	var s = g.state
 	var w = g.wanted()
@@ -1560,7 +1572,7 @@ func counter_page(name):
 	var s=g.state
 	box(336,114,768,582,BG,22)
 	txt({"coffee":"Kaffeestation","pay":"Kasse","oven":"Backstube","admin":"Testcafé","abschluss":"Tagesabschluss"}[name],380,142,670,60,35)
-	btn("Schließen",380,613,680,52,g.resume if g.playing else g.leave,"e2ebe3")
+	if name!="abschluss": btn("Schließen",380,613,680,52,g.resume if g.playing else g.leave,"e2ebe3")
 	match name:
 		"admin":
 			txt("Alle Geräte und Rezepte testen · Ohne Speichern",380,234,670,54,22)
@@ -1622,6 +1634,8 @@ func counter_page(name):
 				txt(recipe,x+101,y+54,220,32,16,SOFT)
 				k+=1
 		"abschluss":
+			btn("Nach Hause",380,613,420,52,g.home.visit,GOLD,20)
+			btn("Schließen",812,613,248,52,g.resume,"e2ebe3")
 			var r=s.receipt
 			if r.is_empty(): return
 			var result=r[1]+r[4]-r[2]-r[3]

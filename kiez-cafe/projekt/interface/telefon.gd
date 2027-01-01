@@ -12,6 +12,7 @@ const APPS=[
 	["zahlen","Zahlen","M3 3v18h18 M8 17v-6 M13 17V7 M18 17V4","4b5d86"]]
 # Shortcuts into the large office pages.
 const LINKS=[
+	["zuhause","Zuhause","M3 11l9-8 9 8 M5 9v12h14V9 M8 17v-4h8v4 M8 15h8","7a4a36"],
 	["viertel","Werbung","M4 10v5h3l8 4V6L7 10z M18 9q3 3 0 7","8a4f6d"],
 	["estate","Immobilien","M2 11l10-8 10 8 M5 9v12h14V9 M10 21v-6h4v6","5d6a3c"],
 	["erfolge","Erfolge","M7 4h10v5a5 5 0 0 1-10 0z M7 5H3q0 5 4 5 M17 5h4q0 5-4 5 M12 14v4 M8 21h8","9a6a2a"],
@@ -189,14 +190,14 @@ func home(u):
 	var all=APPS+LINKS
 	for i in all.size():
 		var x=X+23+(i%4)*90
-		var y=Y+250+int(i/4)*126
+		var y=Y+250+int(i/4)*106
 		var tile=u.btn("",x,y,80,80,show.bind(u,all[i][0]) if i<APPS.size() else g.menu.bind(all[i][0]),all[i][3])
 		tile.tooltip_text=all[i][1]
 		for k in ["normal","hover","pressed"]:
 			var skin=tile.get_theme_stylebox(k)
 			skin.set_corner_radius_all(20)
 		symbol(u,all[i][2],x+20,y+20,40)
-		u.txt(all[i][1],x-8,y+83,96,24,13,u.PAPER,1)
+		u.txt(all[i][1],x-8,y+81,96,24,13,u.PAPER,1)
 		if i==0 and fresh:
 			u.box(x+58,y-7,29,29,"d8503f",14)
 			u.txt(str(fresh),x+58,y-7,29,29,15,"ffffff",1)

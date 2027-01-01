@@ -11,7 +11,7 @@ const PAGES=[
 	[["richtung","Ausrichtung","konzept coffee to go spezialitätencafé bäckerei gäste gästegruppen pendler studierende familien genießer"],["expand","Café","upgrade kontaktgrill terrasse fernseher tv"],["w2","Geräte & Räume","kühlschrank kassen lagerhalle lesesalon"],["machines","Maschinen","putzen besen geräte"],["estate","Gebäude","immobilien"],["projects","Projekte","regallager galerie"],["bath","Bad","wc toilette spiegel"],["wartung","Wartung","reparatur verschleiß"]],
 	[["decor","Ambiente","farben name licht"],["atelier","Wohnstudio","deko möbel kaufen"],["layout","Möbel stellen","tisch theke regal verschieben inventar"]],
 	[["finance","Kassenbuch","preise bilanz umsatz ausgaben"],["leitung","Betriebsleitung","kredit lieferant schulden"],["abgaben","Steuer & Versicherung","wochensteuer schutz wasserschaden"]],
-	[["journal","Stadtplan","wege markt aufträge routen"],["netz","Filialen","standort filiale franchise partner leitung konkurrenz marke bahnhof universität park altstadt"],["viertel","Anfahrt & Werbung","bus parkplätze reichweite social media"]]
+	[["journal","Stadtplan","wege markt aufträge routen"],["netz","Filialen","standort filiale franchise partner leitung konkurrenz marke bahnhof universität park altstadt"],["viertel","Anfahrt & Werbung","bus parkplätze reichweite social media"],["zuhause","Zuhause","wohnung haus penthouse möbel schlafen bett arbeitsqualität umziehen loft"]]
 ]
 const NIGHT="132f33"
 const TINT="e1efea"
