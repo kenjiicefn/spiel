@@ -77,12 +77,20 @@
    "head_sha": "245c8912d21132cbe201c79ffd411aa2d598f840",
    "display_title": "Level steigen langsamer, damit sie zum Geld passen",
    "created_at": "2027-01-01T16:35:27Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.561",
+   "combined": true,
+   "file": {
+    "id": 18413095476,
+    "size_in_bytes": 238147796,
+    "expires_at": "2027-01-31T16:37:17Z",
+    "created_at": "2027-01-01T16:37:27Z"
+   }
   },
   {
    "id": 53166862981,
@@ -757,51 +765,7 @@
     "expires_at": "2027-01-31T13:08:28Z",
     "created_at": "2027-01-01T13:08:37Z"
    }
-  },
-  {
-   "id": 53142561538,
-   "run_number": 1946,
-   "head_branch": "team/interface",
-   "head_sha": "26f009e6a32a68cf36bb231da438c3102b15ec52",
-   "display_title": "Alle Menüs zeigen Beträge mit Tausenderpunkt",
-   "created_at": "2027-01-01T13:05:36Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.541",
-   "combined": true,
-   "file": {
-    "id": 18402148254,
-    "size_in_bytes": 237955975,
-    "expires_at": "2027-01-31T13:07:02Z",
-    "created_at": "2027-01-01T13:07:13Z"
-   }
-  },
-  {
-   "id": 53142561538,
-   "run_number": 1946,
-   "head_branch": "team/interface",
-   "head_sha": "26f009e6a32a68cf36bb231da438c3102b15ec52",
-   "display_title": "Alle Menüs zeigen Beträge mit Tausenderpunkt",
-   "created_at": "2027-01-01T13:05:36Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.541",
-   "combined": false,
-   "file": {
-    "id": 18403380337,
-    "size_in_bytes": 237955465,
-    "expires_at": "2027-01-31T13:06:48Z",
-    "created_at": "2027-01-01T13:06:58Z"
-   }
   }
  ],
- "at": 1798821444647
+ "at": 1798821459220
 }
