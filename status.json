@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 53172420208,
+   "run_number": 1992,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "892fb89da7efe803c362bf48c1c6ac34e4738898",
+   "display_title": "Merge pull request #526 from kenjiicefn/team/interface",
+   "created_at": "2027-01-01T17:21:03Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53172180842,
    "run_number": 1991,
    "head_branch": "team/interface",
@@ -795,51 +809,7 @@
     "expires_at": "2027-01-31T16:41:12Z",
     "created_at": "2027-01-01T16:41:21Z"
    }
-  },
-  {
-   "id": 53167155991,
-   "run_number": 1970,
-   "head_branch": "team/kern",
-   "head_sha": "2e2d33474f7ddb108fc42446442345ea6d579804",
-   "display_title": "Ältere Spielstände behalten ihr Level",
-   "created_at": "2027-01-01T16:37:49Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.565",
-   "combined": true,
-   "file": {
-    "id": 18413220357,
-    "size_in_bytes": 238148500,
-    "expires_at": "2027-01-31T16:39:36Z",
-    "created_at": "2027-01-01T16:39:45Z"
-   }
-  },
-  {
-   "id": 53167155991,
-   "run_number": 1970,
-   "head_branch": "team/kern",
-   "head_sha": "2e2d33474f7ddb108fc42446442345ea6d579804",
-   "display_title": "Ältere Spielstände behalten ihr Level",
-   "created_at": "2027-01-01T16:37:49Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.565",
-   "combined": false,
-   "file": {
-    "id": 18412353031,
-    "size_in_bytes": 238148051,
-    "expires_at": "2027-01-31T16:39:00Z",
-    "created_at": "2027-01-01T16:39:09Z"
-   }
   }
  ],
- "at": 1798824061094
+ "at": 1798824071303
 }
