@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53124953031,
+   "run_number": 1901,
+   "head_branch": "team/stadt",
+   "head_sha": "c249e2a6f68b2c51b7268581220eda6d2edb231b",
+   "display_title": "Winterkleid für Fensterkästen und Ampelkörbe",
+   "created_at": "2027-01-01T10:21:27Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53124949036,
+   "run_number": 1900,
+   "head_branch": "team/stadt",
+   "head_sha": "c249e2a6f68b2c51b7268581220eda6d2edb231b",
+   "display_title": "Winterkleid für Fensterkästen und Ampelkörbe",
+   "created_at": "2027-01-01T10:21:24Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53123217688,
    "run_number": 1899,
    "head_branch": "cafe-weiterentwicklung",
@@ -795,51 +823,7 @@
     "expires_at": "2027-01-31T09:13:16Z",
     "created_at": "2027-01-01T09:13:23Z"
    }
-  },
-  {
-   "id": 53117081472,
-   "run_number": 1878,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "469ba865a0195ff78b0976e0b6d65f20f0ee2e2e",
-   "display_title": "Merge pull request #488 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T09:06:41Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.473",
-   "combined": true,
-   "file": {
-    "id": 18393036838,
-    "size_in_bytes": 217794175,
-    "expires_at": "2027-01-31T09:08:13Z",
-    "created_at": "2027-01-01T09:08:23Z"
-   }
-  },
-  {
-   "id": 53117081472,
-   "run_number": 1878,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "469ba865a0195ff78b0976e0b6d65f20f0ee2e2e",
-   "display_title": "Merge pull request #488 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T09:06:41Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.473",
-   "combined": false,
-   "file": {
-    "id": 18391758400,
-    "size_in_bytes": 217793756,
-    "expires_at": "2027-01-31T09:07:33Z",
-    "created_at": "2027-01-01T09:07:43Z"
-   }
   }
  ],
- "at": 1798798024798
+ "at": 1798798894358
 }
