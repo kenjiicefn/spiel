@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53107916626,
+   "run_number": 1832,
+   "head_branch": "team/interface",
+   "head_sha": "1699a8a52616af61230267ccaaec78a500d05579",
+   "display_title": "Vorschau nutzt die neue Schürze",
+   "created_at": "2027-01-01T07:37:28Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53107913212,
+   "run_number": 1831,
+   "head_branch": "team/interface",
+   "head_sha": "1699a8a52616af61230267ccaaec78a500d05579",
+   "display_title": "Vorschau nutzt die neue Schürze",
+   "created_at": "2027-01-01T07:37:26Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53107909245,
+   "run_number": 1830,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a1a9fb8f0e81165f8d4e639c6b99512b15b3f03c",
+   "display_title": "Merge pull request #472 from kenjiicefn/team/npc",
+   "created_at": "2027-01-01T07:37:24Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53107745674,
    "run_number": 1829,
    "head_branch": "team/npc",
@@ -729,73 +771,7 @@
     "expires_at": "2027-01-31T07:08:43Z",
     "created_at": "2027-01-01T07:08:51Z"
    }
-  },
-  {
-   "id": 53104803074,
-   "run_number": 1810,
-   "head_branch": "team/stadt",
-   "head_sha": "971dc97cb099b7f86beecb0ccfe776998c2c8915",
-   "display_title": "Markthalle im Feinkostgeschoss und Dachgepäck für den Kiezkurier",
-   "created_at": "2027-01-01T07:07:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.405",
-   "combined": true,
-   "file": {
-    "id": 18388065634,
-    "size_in_bytes": 214169480,
-    "expires_at": "2027-01-31T07:09:31Z",
-    "created_at": "2027-01-01T07:09:39Z"
-   }
-  },
-  {
-   "id": 53104797441,
-   "run_number": 1809,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c17431fd36d71816ab6a754b642d7ce2fa599baf",
-   "display_title": "Merge pull request #465 from kenjiicefn/team/npc",
-   "created_at": "2027-01-01T07:07:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.404",
-   "combined": true,
-   "file": {
-    "id": 18386704747,
-    "size_in_bytes": 214169479,
-    "expires_at": "2027-01-31T07:09:53Z",
-    "created_at": "2027-01-01T07:10:03Z"
-   }
-  },
-  {
-   "id": 53104797441,
-   "run_number": 1809,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c17431fd36d71816ab6a754b642d7ce2fa599baf",
-   "display_title": "Merge pull request #465 from kenjiicefn/team/npc",
-   "created_at": "2027-01-01T07:07:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.404",
-   "combined": false,
-   "file": {
-    "id": 18387926113,
-    "size_in_bytes": 213678144,
-    "expires_at": "2027-01-31T07:08:44Z",
-    "created_at": "2027-01-01T07:08:54Z"
-   }
   }
  ],
- "at": 1798789038724
+ "at": 1798789073114
 }
