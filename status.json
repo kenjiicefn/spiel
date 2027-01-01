@@ -33,7 +33,7 @@
    "head_sha": "f883b7519d13301737d2196a2ec7b7cf8fb40ddb",
    "display_title": "Freigabe und Übersetzung für Kino und neue Maschinen",
    "created_at": "2027-01-01T06:54:13Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,12 +47,20 @@
    "head_sha": "f883b7519d13301737d2196a2ec7b7cf8fb40ddb",
    "display_title": "Freigabe und Übersetzung für Kino und neue Maschinen",
    "created_at": "2027-01-01T06:54:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.393",
+   "combined": true,
+   "file": {
+    "id": 18387655420,
+    "size_in_bytes": 213485893,
+    "expires_at": "2027-01-31T06:55:18Z",
+    "created_at": "2027-01-01T06:55:25Z"
+   }
   },
   {
    "id": 53103379796,
@@ -61,7 +69,7 @@
    "head_sha": "b918f68f895d2f240435365f2d6a6a228573def7",
    "display_title": "Merge pull request #461 from kenjiicefn/team/spielsystem",
    "created_at": "2027-01-01T06:54:07Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -777,29 +785,7 @@
     "expires_at": "2027-01-31T02:01:29Z",
     "created_at": "2027-01-01T02:01:36Z"
    }
-  },
-  {
-   "id": 53072859249,
-   "run_number": 1775,
-   "head_branch": "team/kern",
-   "head_sha": "ee1a1a06553ee3082e4ec28030fdea902ed9adde",
-   "display_title": "Freigabe und Übersetzung für die Läden nebenan",
-   "created_at": "2027-01-01T02:00:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.370",
-   "combined": true,
-   "file": {
-    "id": 18373649421,
-    "size_in_bytes": 210477815,
-    "expires_at": "2027-01-31T02:03:02Z",
-    "created_at": "2027-01-01T02:03:12Z"
-   }
   }
  ],
- "at": 1798786466148
+ "at": 1798786537414
 }
