@@ -34,7 +34,7 @@ static func page(u):
 		var on=at==p
 		u.btn("",94,y,318,62,pick.bind(u,p),u.INK if on else u.PAPER,17).tooltip_text=N.PLACES[p][0]
 		u.txt(N.PLACES[p][0],112,y+5,200,30,19,u.PAPER if on else u.INK)
-		var state=N.PARTNERS[place.partner][0] if place.kind==2 else (("Umbau bis Tag %d"%place.ready if N.building(s,p) else N.SIZES[place.size-1]) if place.kind else ("Frei" if u.P.rank(s)>=N.PLACES[p][1] or s.network&32 else "Ab Stufe %d"%N.PLACES[p][1]))
+		var state=N.PARTNERS[place.partner][0] if place.kind==2 else (("Umbau bis Tag %d"%place.ready if N.building(s,p) else N.SIZES[place.size-1]) if place.kind else ("%d von 3 Schritten"%N.step(s,p) if N.step(s,p) else "Frei" if u.P.rank(s)>=N.PLACES[p][1]-N.STEP_LEAD or s.network&32 else "Ab Stufe %d"%N.PLACES[p][1]))
 		if !place.kind and N.claimed(s,p): state=N.CHAIN
 		u.txt(state,112,y+32,200,24,15,"b5d5c9" if on else u.SOFT)
 		if place.kind: u.txt("%+d €"%days[p][6],300,y+8,94,46,18,(u.GOLD if on else (u.GREEN if days[p][6]>=0 else "9e372b")),2)
@@ -77,23 +77,47 @@ static func visit(u,s,p,x,y,w):
 	u.btn("Du bist hier" if inside else ("Hinfahren   ·   noch %d Aufgaben"%left if left and !slim else "Hinfahren"),x,y,w,40,u.g.branches.travel.bind(p),u.GOLD,16,inside or room.refusal(s,p)!="")
 
 static func picture(u,p,x,y,w,h):
-	u.Preview.draw(u,load("res://stadt/filialen/%s.scn"%MODELS[p]).instantiate(),x,y,w,h,VIEW[p][0],VIEW[p][1],-.42,.24)
+	var scene=Node3D.new()
+	scene.add_child(load("res://stadt/filialen/%s.scn"%MODELS[p]).instantiate())
+	# A building site grows in front with every payment.
+	for k in N.step(u.g.state,p):
+		if !ResourceLoader.exists("res://stadt/filialen/Bau%d.res"%(k+1)): continue
+		var site=MeshInstance3D.new()
+		site.mesh=load("res://stadt/filialen/Bau%d.res"%(k+1))
+		site.material_override=preload("res://kern/farbe.gd").coat()
+		site.position=[Vector3(0,.1,3.7),Vector3(-1.5,.1,2.5),Vector3(1.5,.1,2.5)][k]
+		scene.add_child(site)
+	u.Preview.draw(u,scene,x,y,w,h,VIEW[p][0],VIEW[p][1]+.5*int(N.step(u.g.state,p)>0),-.42,.24)
 
 static func vacant(u,s,p):
 	var g=u.g
 	var data=N.PLACES[p]
 	title(u,p,data[9])
-	picture(u,p,456,344,420,300)
+	picture(u,p,456,336,420,206)
+	# Three payments on the way to the own shop.
+	for k in N.STEPS.size():
+		var y=552+k*52
+		var now=N.step(s,p)
+		var open=k==now
+		u.box(456,y,420,46,"e3f0e9" if k<now else "f0f4f4",10)
+		u.txt(N.STEPS[k][0],470,y+3,200,24,17,u.GREEN if k<now else u.INK)
+		u.txt(N.STEPS[k][2],470,y+24,262,20,13,u.SOFT)
+		var cost="%s €"%u.look.grouped(N.step_cost(p,k))
+		if k<now: u.txt("Bezahlt",740,y+8,124,30,16,u.GREEN,2)
+		elif !open: u.txt(cost,740,y+8,124,30,16,u.SOFT,2)
+		else:
+			var stop=N.refusal_step(s,p)
+			u.btn(stop if stop else cost,736,y+5,134,36,g.send.bind(N.ORDER+p*20+19),u.GREEN if stop=="" else "e2ebe3",14,stop!="" or !g.can_manage(4)).clip_text=true
 	var rows=[["Gäste am Tag","%d"%data[4]],["Miete am Tag","%d €"%data[3]],["Preise, die ankommen",N.PRICES[data[5]]],["Erwartete Qualität","%d"%data[6]],["Am Wochenende","%d %%"%roundi(data[7]*100)],["Bei Regen","%d %%"%roundi(data[8]*100)]]
 	for i in rows.size():
 		u.txt(rows[i][0],906,262+i*42,260,36,18,u.SOFT)
 		u.txt(rows[i][1],1160,262+i*42,158,36,19,u.INK,2)
 	u.txt("Eröffnung %s €   ·   davon Kaution %s €"%[u.look.grouped(N.price_of(s,p)),u.look.grouped(N.deposit(p))],906,512,412,26,16,u.INK)
 	var why=N.refusal(s,p)
-	u.btn(why if why else ("%s ablösen   ·   %s €"%[N.CHAIN,u.look.grouped(N.price_of(s,p))] if N.claimed(s,p) else "Filiale eröffnen   ·   %s €"%u.look.grouped(data[2])),906,542,412,50,g.send.bind(N.ORDER+p*20),u.GREEN,18,why!="" or !g.can_manage(4))
+	u.btn(why if why else ("%s ablösen   ·   %s €"%[N.CHAIN,u.look.grouped(N.price_of(s,p))] if N.claimed(s,p) else "Filiale eröffnen   ·   %s €"%u.look.grouped(N.price_of(s,p))),906,542,412,50,g.send.bind(N.ORDER+p*20),u.GREEN,18,why!="" or !g.can_manage(4))
 	var no=N.refusal(s,p,true)
 	u.btn(no if no else "Partner suchen   ·   +%s €"%u.look.grouped(N.entry(p)),906,600,412,50,show.bind(u,"net_mode","partner"),"e2ebe3",18,no!="" or !g.can_manage(4))
-	u.txt("Eine Filiale ist teuer: Dein Café braucht %d Sterne, das Filialbüro und genug Rücklagen für Miete und Löhne."%int(N.STARS),456,660,862,44,17,u.SOFT,0,true)
+	u.txt("Eine Filiale ist teuer: Dein Café braucht %d Sterne, das Filialbüro und genug Rücklagen für Miete und Löhne."%int(N.STARS),906,656,412,62,14,u.SOFT,0,true)
 
 static func numbers(u,rows,x,y,w,step=30):
 	for i in rows.size():
