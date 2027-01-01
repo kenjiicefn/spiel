@@ -77,12 +77,20 @@
    "head_sha": "de0e87695a87582964633a9ff2dcc2b6a8a4bd4c",
    "display_title": "Begehbare Filialen und eigene Ladenräume aus Blender",
    "created_at": "2027-01-01T00:58:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.347",
+   "combined": true,
+   "file": {
+    "id": 18370484539,
+    "size_in_bytes": 207034672,
+    "expires_at": "2027-01-31T00:59:29Z",
+    "created_at": "2027-01-01T00:59:39Z"
+   }
   },
   {
    "id": 53065751569,
@@ -661,5 +669,5 @@
    "common": true
   }
  ],
- "at": 1798765171380
+ "at": 1798765193749
 }
