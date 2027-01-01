@@ -33,12 +33,42 @@
    "head_sha": "c34b3248ee39f29a20cb3684c6bffe4432ba2f7c",
    "display_title": "Erfolge auf drei Seiten, mehr Platz für Touren",
    "created_at": "2027-01-01T02:00:53Z",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.375",
+   "combined": true,
+   "file": {
+    "id": 18373912830,
+    "size_in_bytes": 210477819,
+    "expires_at": "2027-01-31T02:02:18Z",
+    "created_at": "2027-01-01T02:02:26Z"
+   }
+  },
+  {
+   "id": 53072877260,
+   "run_number": 1780,
+   "head_branch": "team/interface",
+   "head_sha": "c34b3248ee39f29a20cb3684c6bffe4432ba2f7c",
+   "display_title": "Erfolge auf drei Seiten, mehr Platz für Touren",
+   "created_at": "2027-01-01T02:00:53Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.375",
+   "combined": false,
+   "file": {
+    "id": 18373618440,
+    "size_in_bytes": 207049831,
+    "expires_at": "2027-01-31T02:01:59Z",
+    "created_at": "2027-01-01T02:02:08Z"
+   }
   },
   {
    "id": 53072872940,
@@ -61,7 +91,7 @@
    "head_sha": "0319111af1b3a0fb4fbe3c60b2e56420153a099e",
    "display_title": "Blumen auf den Tischen",
    "created_at": "2027-01-01T02:00:50Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,12 +105,20 @@
    "head_sha": "0319111af1b3a0fb4fbe3c60b2e56420153a099e",
    "display_title": "Blumen auf den Tischen",
    "created_at": "2027-01-01T02:00:48Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.372",
+   "combined": true,
+   "file": {
+    "id": 18374900667,
+    "size_in_bytes": 210477818,
+    "expires_at": "2027-01-31T02:02:17Z",
+    "created_at": "2027-01-01T02:02:29Z"
+   }
   },
   {
    "id": 53072863428,
@@ -89,12 +127,42 @@
    "head_sha": "ee1a1a06553ee3082e4ec28030fdea902ed9adde",
    "display_title": "Freigabe und Übersetzung für die Läden nebenan",
    "created_at": "2027-01-01T02:00:46Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.371",
+   "combined": true,
+   "file": {
+    "id": 18372919869,
+    "size_in_bytes": 210477820,
+    "expires_at": "2027-01-31T02:02:19Z",
+    "created_at": "2027-01-01T02:02:28Z"
+   }
+  },
+  {
+   "id": 53072863428,
+   "run_number": 1776,
+   "head_branch": "team/kern",
+   "head_sha": "ee1a1a06553ee3082e4ec28030fdea902ed9adde",
+   "display_title": "Freigabe und Übersetzung für die Läden nebenan",
+   "created_at": "2027-01-01T02:00:46Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.371",
+   "combined": false,
+   "file": {
+    "id": 18374252603,
+    "size_in_bytes": 207053803,
+    "expires_at": "2027-01-31T02:01:29Z",
+    "created_at": "2027-01-01T02:01:36Z"
+   }
   },
   {
    "id": 53072859249,
@@ -117,12 +185,42 @@
    "head_sha": "f71f2264d5ae563fbf3382aae2c50c6a72e922b5",
    "display_title": "Merge pull request #454 from kenjiicefn/team/spielsystem",
    "created_at": "2027-01-01T02:00:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.369",
+   "combined": true,
+   "file": {
+    "id": 18373723257,
+    "size_in_bytes": 210476599,
+    "expires_at": "2027-01-31T02:02:17Z",
+    "created_at": "2027-01-01T02:02:26Z"
+   }
+  },
+  {
+   "id": 53072849435,
+   "run_number": 1774,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "f71f2264d5ae563fbf3382aae2c50c6a72e922b5",
+   "display_title": "Merge pull request #454 from kenjiicefn/team/spielsystem",
+   "created_at": "2027-01-01T02:00:40Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.369",
+   "combined": false,
+   "file": {
+    "id": 18373274942,
+    "size_in_bytes": 207048991,
+    "expires_at": "2027-01-31T02:01:35Z",
+    "created_at": "2027-01-01T02:01:44Z"
+   }
   },
   {
    "id": 53071962349,
@@ -693,73 +791,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 53066690025,
-   "run_number": 1755,
-   "head_branch": "team/kern",
-   "head_sha": "5dbc19214e4dea53d10b1138471aab799adb9e3a",
-   "display_title": "Filialen betreten, Licht und Übersetzung",
-   "created_at": "2027-01-01T01:06:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.350",
-   "combined": true,
-   "file": {
-    "id": 18371912977,
-    "size_in_bytes": 207037530,
-    "expires_at": "2027-01-31T01:08:13Z",
-    "created_at": "2027-01-01T01:08:23Z"
-   }
-  },
-  {
-   "id": 53066683616,
-   "run_number": 1754,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "adf4b022b40cb49e7deb60a54c9978f78b6d17b4",
-   "display_title": "Merge pull request #449 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T01:05:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.349",
-   "combined": true,
-   "file": {
-    "id": 18371891584,
-    "size_in_bytes": 207037573,
-    "expires_at": "2027-01-31T01:07:19Z",
-    "created_at": "2027-01-01T01:07:28Z"
-   }
-  },
-  {
-   "id": 53066683616,
-   "run_number": 1754,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "adf4b022b40cb49e7deb60a54c9978f78b6d17b4",
-   "display_title": "Merge pull request #449 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T01:05:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.349",
-   "combined": false,
-   "file": {
-    "id": 18370904508,
-    "size_in_bytes": 207025155,
-    "expires_at": "2027-01-31T01:06:45Z",
-    "created_at": "2027-01-01T01:06:52Z"
-   }
   }
  ],
- "at": 1798768867392
+ "at": 1798768959071
 }
