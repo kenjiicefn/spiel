@@ -47,12 +47,20 @@
    "head_sha": "b073ae317d03bc4df4152942a7308d6d29e0c0c9",
    "display_title": "Gassen neben den Marktläden ausgebaut",
    "created_at": "2027-01-01T07:52:42Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.441",
+   "combined": true,
+   "file": {
+    "id": 18389178093,
+    "size_in_bytes": 215018970,
+    "expires_at": "2027-01-31T07:53:44Z",
+    "created_at": "2027-01-01T07:53:50Z"
+   }
   },
   {
    "id": 53109445165,
@@ -61,12 +69,42 @@
    "head_sha": "f33459261cd264585e9af087ab990a771ad70c31",
    "display_title": "Merge pull request #477 from kenjiicefn/team/ausbau",
    "created_at": "2027-01-01T07:52:39Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.440",
+   "combined": true,
+   "file": {
+    "id": 18389334233,
+    "size_in_bytes": 215018972,
+    "expires_at": "2027-01-31T07:53:41Z",
+    "created_at": "2027-01-01T07:53:47Z"
+   }
+  },
+  {
+   "id": 53109445165,
+   "run_number": 1845,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "f33459261cd264585e9af087ab990a771ad70c31",
+   "display_title": "Merge pull request #477 from kenjiicefn/team/ausbau",
+   "created_at": "2027-01-01T07:52:39Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.440",
+   "combined": false,
+   "file": {
+    "id": 18389552061,
+    "size_in_bytes": 214383599,
+    "expires_at": "2027-01-31T07:53:31Z",
+    "created_at": "2027-01-01T07:53:41Z"
+   }
   },
   {
    "id": 53109288182,
@@ -771,29 +809,7 @@
     "expires_at": "2027-01-31T07:23:39Z",
     "created_at": "2027-01-01T07:23:49Z"
    }
-  },
-  {
-   "id": 53106378113,
-   "run_number": 1825,
-   "head_branch": "team/stadt",
-   "head_sha": "1c51ab8b8ec0f4695941c4bd8ed12c2f13a5d522",
-   "display_title": "Im Kino Nova läuft ein Film",
-   "created_at": "2027-01-01T07:22:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.420",
-   "combined": true,
-   "file": {
-    "id": 18387833214,
-    "size_in_bytes": 214159685,
-    "expires_at": "2027-01-31T07:24:16Z",
-    "created_at": "2027-01-01T07:24:25Z"
-   }
   }
  ],
- "at": 1798789972725
+ "at": 1798790043549
 }
