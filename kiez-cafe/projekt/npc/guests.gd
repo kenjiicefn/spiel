@@ -344,8 +344,7 @@ func bus_board(s,wait):
 	if arrived+.3>opening+1.6: opening+=period
 	return s.time-maxf(opening,arrived+.3)
 
-func board(s,i,wait):
-	var trip=s.travel[i]
+func board(s,trip,wait):
 	var spot=curb(trip)
 	if trip[2]<0:
 		var u=bus_board(s,wait)/.8
@@ -393,8 +392,19 @@ func outside(s,i):
 	var view=Vector2(0,5.5)-line.back()
 	return [line.back(),atan2(view.x,view.y),0.,0.]
 
+# When the guest stands at the kerb or at the waiting spot.
+func reached(s,i):
+	var trip=s.get("travel",{}).get(i,[])
+	if rides(trip) and transit()!=null: return trip[1]+alighting(trip)
+	var coming=s.get("coming",{}).get(i,[])
+	if coming.is_empty() or lines.is_empty(): return -INF
+	return coming[0]+length(lines[coming[1]])/walk_speed+STEP*.5
+
 # Finish the walk exactly at the order time, starting from the waiting spot.
 func enter(s,i,arrival,target,heading):
+	# Whoever is still on the street when the turn comes walks up first.
+	var ready=reached(s,i)
+	if s.time<ready or arrival-ready<1.5: return outside(s,i)
 	if s.time>=arrival: return [target,heading,0.,0.]
 	var place=outside(s,i)
 	var spot=place[0]
@@ -406,12 +416,8 @@ func enter(s,i,arrival,target,heading):
 	var inside=paths.path([Vector2(0,6.65),target])
 	if inside.size()<2: return place
 	route.append_array(inside.slice(1))
-	var duration=length(route)/PACE
-	if ride:
-		# Get out first. Walk a little faster if the order is due soon.
-		var out=trip[1]+alighting(trip)
-		if s.time<out: return place
-		duration=minf(duration,arrival-out)
+	# Walk a little faster if the order is due soon.
+	var duration=minf(length(route)/PACE,arrival-ready)
 	if arrival-s.time>duration: return place
 	var step=on_path(route,glide(duration-(arrival-s.time),duration,true,true))
 	return [step[0],step[1],1.,0.]
@@ -432,6 +438,9 @@ func stance(s, i, clock):
 	var queued=slot<4 and preload("res://spielsystem/lounge.gd").item(s,slot)>=0
 	var arrival=s.arrive+slot
 	var trip=s.get("travel",{}).get(i,[])
+	# Coming on foot this time, but still on the way home in the car or bus.
+	var next=s.get("coming",{}).get(i,[])
+	if next.size()>2 and s.time<next[0]: trip=next[2]
 	if queued and s.open:
 		var lounge=preload("res://spielsystem/lounge.gd")
 		var station=lounge.active(s,slot)
@@ -511,7 +520,7 @@ func stance(s, i, clock):
 				var step=on_path(back,glide(since,duration,false,true))
 				return [step[0],step[1],1.,0.]
 			var wait=since-duration
-			if ride: return board(s,i,wait)
+			if ride: return board(s,trip,wait)
 			var period=60. if s.get("district",0)&64 else 90.
 			var phase=fposmod(s.time-wait,period)
 			var boarding=trip[2]>=0 or phase<11. or phase+wait>=period
@@ -527,7 +536,7 @@ func stance(s, i, clock):
 		var back=outside(s,i) if s.get("coming",{}).has(i) and s.minute<1200. else []
 		var met=back.size()==4 and back[0].x<17. and back[0].x>=home
 		if far<68. and !met: return [Vector2(home,7.71),-PI*.5,1.,0.]
-	if s.get("coming",{}).has(i) and s.minute<1200.: return outside(s,i)
+	if (s.get("coming",{}).has(i) or (visit.is_empty() and trip.size()==3 and slot<=6)) and s.minute<1200.: return outside(s,i)
 	if slot==0 and s.minute<1200.: return outside(s,i)
 	return [Vector2(-48,7.71),0.,0.,0.,true]
 
