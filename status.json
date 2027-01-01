@@ -33,7 +33,7 @@
    "head_sha": "1e041259dc0ebb490ac769cc742aef569c1f21f9",
    "display_title": "Katze Espresso und eine Miete, die mitwächst",
    "created_at": "2027-01-01T22:27:23Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +61,7 @@
    "head_sha": "5376a343aaf901484ff3ec4e4aa9473dce6c6d78",
    "display_title": "Merge pull request #543 from kenjiicefn/team/kern",
    "created_at": "2027-01-01T22:27:19Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -839,5 +839,5 @@
    }
   }
  ],
- "at": 1798842448096
+ "at": 1798842460152
 }
