@@ -13,6 +13,7 @@ static func page(u):
 	var s=g.state
 	T.init(s)
 	u.header("Anliegen","Wer bei dir arbeitet, hat auch ein Leben. Gute Antworten bringen Vertrauen, und Vertrauen zahlt sich für immer aus.")
+	if !s.bond.keep.is_empty(): u.txt("%d von 16 Andenken an der Wand"%s.bond.keep.size(),944,160,400,30,17,u.GREEN,2)
 	var who=T.open(s)
 	u.box(94,240,1250,262,u.INK,16)
 	if who<0: quiet(u,s)

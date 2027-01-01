@@ -831,6 +831,7 @@ func placement_preview():
 	tint.albedo_color=Color("4ce89599" if b.reason=="" else "ff624b99")
 
 var hints=preload("res://interface/lernweg.gd").new()
+var drawn=[]
 func step(dt):
 	if g.playing:
 		tech.sync(g)
@@ -849,7 +850,10 @@ func step(dt):
 	refresh_timer -= dt
 	if g.page=="phone": phone.tick(g)
 	if g.page == "":
-		queue_redraw()
+		# Thirty times per second is plenty for texts, a new target shows at once.
+		if g.beat.due("hud",dt,g.beat.DISPLAY) or drawn!=[g.target,g.playing]:
+			drawn=[g.target,g.playing]
+			queue_redraw()
 	elif g.page in ["phone","hausrezept","kaffee","anliegen","staedte","netz","zuhause","brief","richtung","eigenschaften","ereignis","erfolge","abgaben","marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
