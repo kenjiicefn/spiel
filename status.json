@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 53118646482,
+   "run_number": 1884,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "f9370972823438cfabd172e9cefdbd71893bdf9f",
+   "display_title": "Merge pull request #490 from kenjiicefn/team/kern",
+   "created_at": "2027-01-01T09:21:25Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53118428854,
    "run_number": 1883,
    "head_branch": "team/kern",
    "head_sha": "60f31ab4776e738fbd7a658b3530cffde0bdd7df",
    "display_title": "Packungsbilder ohne Naht",
    "created_at": "2027-01-01T09:19:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.478",
+   "combined": true,
+   "file": {
+    "id": 18393251250,
+    "size_in_bytes": 226959878,
+    "expires_at": "2027-01-31T09:20:59Z",
+    "created_at": "2027-01-01T09:21:10Z"
+   }
+  },
+  {
+   "id": 53118428854,
+   "run_number": 1883,
+   "head_branch": "team/kern",
+   "head_sha": "60f31ab4776e738fbd7a658b3530cffde0bdd7df",
+   "display_title": "Packungsbilder ohne Naht",
+   "created_at": "2027-01-01T09:19:23Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.478",
+   "combined": false,
+   "file": {
+    "id": 18393695561,
+    "size_in_bytes": 226959433,
+    "expires_at": "2027-01-31T09:20:19Z",
+    "created_at": "2027-01-01T09:20:30Z"
+   }
   },
   {
    "id": 53118424290,
@@ -767,5 +811,5 @@
    }
   }
  ],
- "at": 1798795273733
+ "at": 1798795302946
 }
