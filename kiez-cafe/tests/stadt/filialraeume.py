@@ -144,10 +144,10 @@ def picture(x,y,w,h,ground,draw,c=W):
     """Framed print on the local wall plane."""
     box(x,y,.015,w,h,.03,c,.008); box(x,y,.032,w-.07,h-.07,.006,ground,.001)
     with at(x,y,.037): draw(w-.09,h-.09)
-def book_row(x,y,z,w,seed):
+def book_row(x,y,z,w,seed,edge=.004):
     Q=random.Random(seed); a=0
     while a<w-.03:
-        t=Q.uniform(.022,.05); hh=Q.uniform(.19,.28); box(x+a+t/2,y+hh/2,z,t-.002,hh,.17,Q.choice(["2f5a63","a5482f","d9a441","ece0c8","40573b","6b3f54","243845"])+"/cloth",.004); a+=t
+        t=Q.uniform(.022,.05); hh=Q.uniform(.19,.28); box(x+a+t/2,y+hh/2,z,t-.002,hh,.17,Q.choice(["2f5a63","a5482f","d9a441","ece0c8","40573b","6b3f54","243845"])+"/cloth",edge); a+=t
 def crown(x,y,z,r,c,n=16):
     for i in range(n):
         a=i*2.39996; t=1-2*(i+.5)/n; q=(1-t*t)**.5; s=r*R.uniform(.4,.52); ball(x+q*r*.72*m.cos(a),y+t*r*.62,z+q*r*.5*m.sin(a),s,s*.85,s,tint(c,i,4,.3)+"/plain",9,6)
@@ -438,14 +438,182 @@ def barrel(x,y,z,l=.72):
         lathe(0,l/2-.03,-.12,[(.03,0),(.022,.06),(0,.06)],GOLD,12)
 def bottle(x,y,z,c): turn(x,y,z,[(0,0),(38,0),(40,6),(40,190),(14,235),(14,300),(0,300)],c+"/enamel",14); turn(x,y+.06,z,[(40.6,0),(41,2),(41,85),(40.6,87)],"efe0c4/plain",14)
 
+# ------------------------------------------------------------ the three neighbours
+LEAF=["4f7f45/plain","6b9a4a/plain","3f6a48/plain"]
+def bloom(x,y,z,r,c,k=0):
+    """Open flower: petals around a centre."""
+    for i in range(6): a=i*PI/3+k; ball(x+r*.62*m.cos(a),y,z+r*.62*m.sin(a),r*.52,r*.26,r*.52,c,6,3)
+    knob(x,y+r*.15,z,r*.34,"e9b64a/plain",6)
+def bunch(x,y,z,h,r,cs,n=9,seed=0):
+    """Stems with blossoms out of a pot or vase whose rim is at y."""
+    for i in range(n):
+        a=i*2.39996+seed; q=r*m.sqrt((i+.4)/n); H=h*(1.05-.35*q/r+.06*((i*5)%3)); p=(x+q*m.cos(a),y+H,z+q*m.sin(a))
+        rod((x+q*.25*m.cos(a),y-.02,z+q*.25*m.sin(a)),p,.007,LEAF[i%3],3)
+        if i%3==2: lathe(p[0],p[1]-.03,p[2],[(0,0),(.022,.01),(.028,.04),(.015,.05),(0,.035)],cs[i%len(cs)],7)
+        else: bloom(p[0],p[1],p[2],.045+.012*(i%2),cs[i%len(cs)],i)
+        if i%2: tube([(x,y,z),(x+q*1.1*m.cos(a+.6),y+H*.55,z+q*1.1*m.sin(a+.6)),(x+(q+.07)*m.cos(a+.6),y+H*.6,z+(q+.07)*m.sin(a+.6))],.012,LEAF[(i+1)%3],4,.003)
+def bucket(x,y,z,cs,c="8fa3a0/metal",s=1.,seed=0):
+    turn(x,y,z,[(0,0),(95*s,0),(135*s,270*s),(142*s,275*s),(128*s,275*s),(120*s,240*s),(0,240*s)],c,22); bunch(x,y+.26*s,z,.36*s,.17*s,cs,11,seed)
+def street(x,y,w,h):
+    for i in range(4): X=x-w*.9+i*w*.6; box(X,y+1.,-3.6,w*.58,4.2,.3,["d99a6a","e8d2a4","b8664a","9db0a0"][i]+"/plain",0); [box(X+q*w*.14,y+.2+r*.9,-3.43,w*.14,.5,.03,"fff3d8/lamp",0) for q in(-1,1) for r in range(2)]
+RED,YEL,CRE,PNK,ORA,VIO=[c+"/plain" for c in("c9405a","f0c24b","f6ebd6","e58fa6","e8833a","9a6bb5")]
+
+def blumen():
+    """Blumen Mira: greenhouse roof, zinc buckets on steps, a binding table."""
+    begin(9,8,3.2); tiles("c98f6c","b87f5e",.4,"stone"); w,d=9,8
+    wall("back","dfe6d3/plain",(),"5d7a58/wood","cfdcc2/wood"); wall("left","dfe6d3/plain",(),"5d7a58/wood","cfdcc2/wood"); wall("right","dfe6d3/plain",(),"5d7a58/wood","cfdcc2/wood")
+    win=[(-2.8,.5,2.6,2.3),(2.8,.5,2.6,2.3)]; wall("front","dfe6d3/plain",win+[(0,0,1.9,2.4)],"5d7a58/wood"); [pane("front",*g,"5d7a58/wood",3,1,view=street) for g in win]; entrance("5d7a58/wood")
+    # Glass ridge on white rafters, vines climb along them.
+    for s in(-1,1): box(s*2.35,3.95,0,4.95,.03,8.2,"bfdcea/lamp",0,0,0,-s*.32)
+    for k in range(9):
+        z=-4+k; [rod((s*4.5,3.2,z),(0,4.62,z),.06,"f4f3ea/enamel") for s in(-1,1)]; k%2 or rod((-4.5,3.2,z),(4.5,3.2,z),.045,"f4f3ea/enamel")
+    rod((0,4.62,-4),(0,4.62,4),.09,"f4f3ea/enamel")
+    for s in(-1,1):
+        rod((s*4.47,3.2,-4),(s*4.47,3.2,4),.12,"f4f3ea/enamel")
+        for i in range(26): a=i*.3; z=-3.8+i*.3; ball(s*4.38,3.1-.1*(i%3),z,.07,.09,.1,LEAF[i%3],8,5); i%4==0 and bloom(s*4.3,3.0,z,.06,[PNK,VIO,CRE][i//4%3],i)
+    for z in(-4.,4.): prism([(-4.5,3.2),(4.5,3.2),(0,4.62)],z-.02,z+.02,"dfe6d3/plain")
+    # Stepped stands with buckets on both sides.
+    sets=[[RED,PNK],[YEL,ORA],[CRE,YEL],[VIO,PNK],[ORA,RED],[CRE,PNK]]
+    for s in(-1,1):
+        for j in range(3):
+            X=s*(3.35+j*.4); H=.12+j*.3; box(X,H/2,-.3,.4,H,4.4,"b08a5c/wood",.01)
+            for i in range(9): bucket(X,H,-2.25+i*.49,sets[(i+j*2+(s>0))%6],["8fa3a0/metal","5d7a58/enamel","e9e2cf/enamel"][(i+j)%3],.78,i+j)
+        block(s*3.85,-.3,1.35,4.6)
+    # Binding table with ribbons and paper.
+    counter(0,-2.5,3.2,"5d7a58/wood","b08a5c/wood",BRASS,.8); till(1.25,1.03,-2.4)
+    for i,c in enumerate(["c9405a","f0c24b","5d8f86","f6ebd6"]):
+        with at(-1.35+i*.16,1.1,-2.72,PI/2): lathe_f(0,0,0,.07,.07,c+"/cloth",20); lathe_f(0,0,.01,.02,.1,"b08a5c/wood",12)
+    with at(-.2,1.04,-2.45,.5): box(0,.004,0,.5,.008,.36,"d9b98a/plain",.002); tube([(-.3,.05,.1),(.1,.07,0)],.022,LEAF[0],8); [bloom(-.3-.06*i,.07+.03*(i%2),.1+.05*(i-1),.05,[RED,CRE,PNK][i],i) for i in range(3)]
+    turn(.65,1.03,-2.62,[(0,0),(60,0),(85,90),(50,190),(66,240),(58,240),(42,190),(0,170)],"5d8f86/enamel",26); bunch(.65,1.26,-2.62,.34,.2,[RED,PNK,CRE,YEL],15,2)
+    with at(0,0,-4):
+        for j in(0,1):
+            shelf(0,1.5+j*.62,.15,5.2,"b08a5c/wood")
+            for i in range(9): x=-2.35+i*.59; c=["b85d3f","e9e2cf","5d8f86"][(i+j)%3]; turn(x,1.52+j*.62,.15,[(0,0),(62,0),(86,120),(78,120),(0,100)],c+"/stone",18); [tube([(x,1.62+j*.62,.15),(x+.07*m.cos(q*1.05),1.72+j*.62,.15+.05*m.sin(q*1.05)),(x+.13*m.cos(q*1.05),1.68+j*.62+.03*(q%3),.15+.07*m.sin(q*1.05))],.013,LEAF[(q+i)%3],5,.002) for q in range(6)]; i%2 and bloom(x,1.76+j*.62,.15,.05,[PNK,YEL,VIO][i%3],i)
+        box(0,2.95,.03,2.4,.36,.05,"5d7a58/wood",.02); say("BLUMEN MIRA",0,2.95,.062,.22,0,"fff5de/plain",.004)
+    # Trees by the door and a big display in the middle.
+    plant(-4.,3.3,1.05); plant(4.,3.3,1.05)
+    with at(0,0,.7):
+        turn(0,0,0,[(0,0),(430,0),(430,30),(60,60),(50,560),(520,600),(530,640),(0,640)],"b08a5c/wood",40)
+        for i in range(6): a=i*PI/3; bucket(.34*m.cos(a),.64,.34*m.sin(a),sets[i],"e9e2cf/enamel",.62,i)
+        turn(0,.64,0,[(0,0),(90,0),(120,300),(108,300),(0,280)],"5d8f86/enamel",24); bunch(0,.93,0,.46,.24,[PNK,CRE,VIO,RED],18,1)
+    block(0,.7,1.15,1.15)
+    for x,z in((-1.6,-2.2),(1.6,-2.2),(-2.,1.7),(2.,1.7)): pend(x,2.35,z,"5d7a58/enamel",3.2,.2); lampe(x,2.3,z,1.05,"fff0d2")
+    plan["lead"]=[.1,-3.3,0]; way((0,3.6),(1.5,1.7),(1.5,-.6),(.6,-1.6)); spot(-.2,-2.1); spot(0,.7); spot(3.1,-.3)
+
+def buecher():
+    """Buchhaus: two storeys of shelves, gallery rail, reading chairs, a lectern."""
+    begin(11,9,4.4); boards("8a5a38",.14); ceiling("efe3cb/plain",5,"5b3826/wood")
+    O="6b432b/wood"
+    win=[(-3.3,.5,2.8,2.5),(3.3,.5,2.8,2.5)]; wall("front","2f4a46/plain",win+[(0,0,1.9,2.4)],O); [pane("front",*g,O,4,2,view=street) for g in win]; entrance(O)
+    for side in("back","left","right"): wall(side,"2f4a46/plain",(),O)
+    def cases(l,seed,cut=None):
+        n=int(l/1.1); q=l/n
+        for k in range(n+1): box(-l/2+k*q,2.05,.17,.05,4.1,.34,O,.008)
+        for j in range(11):
+            y=.1+j*.37; box(0,y,.17,l,.03,.33,O,.005)
+            if j<10:
+                for k in range(n):
+                    if cut and cut(k,j): continue
+                    g=.3 if (k*3+j*5+seed)%7==0 else 0; book_row(-l/2+k*q+.04,y+.016,.18,q-.08-g,seed*50+j*9+k,0)
+                    if g: turn(-l/2+(k+1)*q-.17,y+.016,.18,[(0,0),(50,0),(70,80),(40,160),(48,180),(0,180)],["b85d3f","5d8f86","e9e2cf"][(j+k)%3]+"/enamel",16)
+        box(0,4.12,.19,l+.1,.1,.42,O,.02)
+    for side,l in(("back",10.9),("left",8.1),("right",8.1)):
+        with at(*frame(side)[0]): cases(l,["back","left","right"].index(side)+1)
+    block(0,-4.3,11,.5); block(-5.3,0,.5,9); block(5.3,0,.5,9)
+    # Narrow gallery along the back with a spiral of steps drawn up by a ladder.
+    for z,w0,x in((-3.75,9.9,0),): 
+        box(x,2.28,z,w0,.07,.8,O,.01); tube([(-4.9,3.2,z+.38),(4.9,3.2,z+.38)],.025,BRASS,10)
+        for i in range(34): rod((-4.9+i*.297,2.3,z+.38),(-4.9+i*.297,3.2,z+.38),.014,IRON,6)
+        for i in range(6): X=-4.6+i*1.84; tube([(X,1.75,z-.3),(X,2.05,z+.1),(X,2.24,z+.3)],.022,IRON,8)
+    for s in(-1,1): rod((-3.6+s*.22,.02,-2.55),(-3.6+s*.22,2.9,-3.33),.045,BRASS)
+    for i in range(9): rod((-3.82,.28+i*.29,-2.62-i*.078),(-3.38,.28+i*.29,-2.62-i*.078),.03,O)
+    block(-3.6,-2.8,.6,.7)
+    counter(2.2,-2.55,2.8,"2f4a46/wood","6b432b/wood",BRASS,.7); till(3.1,1.03,-2.45); [box(1.3+.01*(i%3),1.05+i*.035,-2.55,.26,.033,.19,["a5482f","d9a441","2f5a63","ece0c8","6b3f54"][i]+"/cloth",.004,.1*i) for i in range(5)]
+    turn(2.1,1.03,-2.65,[(0,0),(90,0),(95,14),(16,26),(12,300),(0,300)],BRASS,20); lathe(2.1,1.3,-2.65,[(.15,0),(.12,.1),(.06,.15),(0,.15)],"2c6a50/enamel",26); ball(2.1,1.32,-2.65,.04,.04,.04,WARM,10,6)
+    # Tables with new books, two arm chairs, lectern with rows of chairs.
+    for x,z in((-1.3,-.9),(1.5,-.3)):
+        box(x,.72,z,1.5,.06,.85,O,.014); [box(x+a*.66,.35,z+c*.34,.07,.7,.07,O,.01) for a in(-1,1) for c in(-1,1)]; block(x,z,1.6,.95)
+        for i in range(5):
+            for j in(0,1):
+                n=1+(i*3+j*5)%4
+                for q in range(n): box(x-.56+i*.28,.765+q*.03,z-.19+j*.38,.2,.028,.28,["a5482f","d9a441","2f5a63","ece0c8","6b3f54","40573b"][(i*2+j+q//2)%6]+"/cloth",.004,.05*((q*3)%3-1))
+    for x,z,a in((-3.9,1.5,.9),(-3.7,3.1,2.2)):
+        with at(x,0,z,a):
+            box(0,.25,0,.8,.2,.75,"a5482f/cloth",.07); box(0,.4,.05,.6,.14,.6,"b8573b/cloth",.06); box(0,.68,-.33,.78,.75,.18,"a5482f/cloth",.08,0,-.14); [box(s0*.38,.47,0,.16,.38,.7,"a5482f/cloth",.07) for s0 in(-1,1)]; [rod((a0*.32,0,c0*.28),(a0*.32,.16,c0*.28),.045,O) for a0 in(-1,1) for c0 in(-1,1)]
+        seat(x,z,a,.0); block(x,z,.85,.85)
+    turn(-4.3,0,2.3,[(0,0),(200,0),(210,14),(30,40),(22,480),(240,500),(240,530),(0,530)],O,30); cup(-4.3,.53,2.3)
+    with at(3.9,0,1.1,-PI/2):
+        box(0,.55,0,.12,1.1,.12,O,.01); box(0,.03,0,.6,.06,.5,O,.014); box(0,1.16,.03,.62,.04,.46,O,.01,0,.35); [box(q*.13,1.2,.04,.25,.02,.3,"fff8ea/plain",.004,0,.35,q*.08) for q in(-1,1)]; tube([(.27,1.2,-.1),(.3,1.5,-.05),(.2,1.55,.1)],.01,BRASS,8)
+    block(3.9,1.1,.6,.7)
+    for i in range(2):
+        for j in range(3): stuhl_at(1.15+i*.85,1.0+j*.8+.35,1,["2f4a46","a5482f"][(i+j)%2]) if 0 else None
+    for i in(0,1):
+        for j in(0,1): 
+            with at(2.3-i*.95,0,2.0+j*.8,PI/2): stuhl(0,1,["2f5a63","a5482f"][(i+j)%2])
+            seat(2.3-i*.95,2.0+j*.8,PI/2); block(2.3-i*.95,2.0+j*.8,.5,.5)
+    turn(-3.,0,2.2,[(0,0),(1250,0),(1250,8),(0,10)],"7a3b32/cloth",48); turn(-3.,.011,2.2,[(0,0),(1000,0),(0,3)],"d9b98a/cloth",44); turn(-3.,.014,2.2,[(0,0),(900,0),(0,3)],"7a3b32/cloth",44)
+    for x,z in((-1.3,-.9),(1.5,-.3),(-3.5,2.3),(3.,2.)): pend(x,2.5,z,"2c6a50/enamel",4.3,.24); lampe(x,2.4,z,1.1,"ffdca6")
+    lampe(2.,2.,-2.9,.7,"ffdca6"); plan["lead"]=[2.1,-3.3,0]; way((0,4.1),(-.2,1.),(.1,-1.6),(1.2,-1.8)); spot(3.9,1.1); spot(-1.3,-.9); spot(1.3,-2.1)
+
+def platten():
+    """Record shop: crates of vinyl, sleeves on the wall, a listening bench."""
+    begin(9,8,3.3); tiles("2b2f36","e2dccd",.5,"stone"); ceiling("23272e/plain")
+    win=[(-2.8,.6,2.6,2.1),(2.8,.6,2.6,2.1)]; wall("front","e0a13a/plain",win+[(0,0,1.9,2.4)],INK); [pane("front",*g,INK,2,0,view=street) for g in win]; entrance("c8452f/enamel",STEEL)
+    for side in("back","left","right"): wall(side,{"back":"2f5a63","left":"e0a13a","right":"c8603a"}[side]+"/plain",(),INK)
+    P6=["c8452f","e0a13a","2f5a63","efe6d2","6b3f54","3f7566"]
+    def sleeve(x,y,z,k,s=.32):
+        a,c,e=P6[k%6],P6[(k*5+2)%6],P6[(k*3+4)%6]; c=P6[(k+3)%6] if c==a else c
+        box(x,y,z,s,s,.012,a+"/plain",.002); q=k%4
+        with at(x,y,z+.007):
+            if q==0: lathe_f(0,0,0,s*.32,.004,c+"/plain",26); lathe_f(0,0,.003,s*.16,.004,e+"/plain",22)
+            elif q==1: [box(0,-s*.28+i*s*.14,0,s*.72,s*.06,.003,(c if i%2 else e)+"/plain",0) for i in range(5)]
+            elif q==2: prism([(-s*.36,-s*.3),(s*.36,-s*.3),(0,s*.34)],0,.003,c+"/plain"); lathe_f(s*.14,s*.2,.003,s*.09,.004,e+"/plain",18)
+            else: [box(-s*.27+i*s*.18,-s*.3+(.1+.12*((i*3+k)%5))*s/2,0,s*.1,(.1+.12*((i*3+k)%5))*s,.003,(c if i%2 else e)+"/plain",0) for i in range(4)]
+    for side in("left","right"):
+        with at(*frame(side)[0]):
+            for j in range(4):
+                box(0,1.16+j*.42,.05,7,.022,.09,INK,.004)
+                for i in range(17): sleeve(-3.28+i*.41,1.335+j*.42,.05,i*5+j*7+(side=="left")*3)
+    with at(0,0,-4):
+        # A neon record over the counter.
+        for r in(.52,.36,.2): tube([(r*m.cos(i*PI/20),2.45+r*m.sin(i*PI/20),.08) for i in range(41)],.014,"ff8a5a/lamp" if r>.5 else "ffe0a0/lamp",6)
+        say("VINYL",-1.75,2.45,.07,.5,0,"ffe0a0/lamp",.02); say("KIEZ",1.7,2.45,.07,.5,0,"ffe0a0/lamp",.02)
+        for s in(-1,1): box(s*3.4,1.25,.25,1.,2.3,.42,INK,.03); [(lathe_f(s*3.4,y,.47,r,.02,"5a5f66/plain",30),lathe_f(s*3.4,y,.485,r*.4,.02,"b8bdbf/metal",22)) for y,r in((.55,.34),(1.35,.34),(2.05,.16))]; block(s*3.4,-3.75,1.1,.6)
+    # Crates in two rows, browsed from both sides.
+    for x in(-2.5,.0,2.5):
+        box(x,.42,.4,1.05,.76,2.5,"8a5a38/wood",.02); box(x,.04,.4,.95,.08,2.4,INK,.01); block(x,.4,1.15,2.6)
+        for i in range(5):
+            z=-.6+i*.5; 
+            for s in(-1,1): box(x+s*.5,.9,z,.03,.2,.48,"8a5a38/wood",.006)
+            box(x,.9,z+.235,1.,.2,.02,"8a5a38/wood",.005)
+            for q in range(11):
+                for s in(-1,1): box(x+s*.245,.95+.012*((q*7)%3),z-.19+q*.036,.31,.31,.008,P6[(q*5+i*3+(s>0))%6]+"/plain",.001,0,-.14)
+            box(x,1.16,z-.215,.2,.07,.006,"fff8ea/plain",.002)
+    counter(0,-2.35,3.6,"c8452f/enamel","2b2f36/stone",STEEL,.8,.3); till(1.45,1.03,-2.25)
+    for x in(-1.1,-.3):
+        box(x,1.08,-2.4,.48,.09,.38,"b8bdbf/metal",.012); turn(x-.05,1.125,-2.4,[(0,0),(155,0),(158,8),(150,12),(0,12)],INK,40); lathe(x-.05,1.1375,-2.4,[(.05,0),(0,.001)],["c8452f","e0a13a"][x>-1]+"/plain",22); tube([(x+.19,1.13,-2.52),(x+.19,1.18,-2.52),(x+.16,1.17,-2.35),(x+.05,1.15,-2.3)],.008,STEEL,8)
+    box(-.7,1.09,-2.4,.2,.1,.34,INK,.01); [knob(-.7+q*.05,1.145,-2.5+r*.08,.012,STEEL,8) for q in(-1,0,1) for r in range(3)]
+    # Listening bench with headphones.
+    with at(-4.05,0,2.55,PI/2):
+        box(0,.24,0,1.9,.44,.6,"2f5a63/cloth",.07); box(0,.72,-.24,1.9,.62,.16,"2f5a63/cloth",.07)
+        for s in(-1,1): tube([(s*.45+.1*m.cos(PI*i/10),1.28+.13*m.sin(PI*i/10),-.28) for i in range(11)],.012,INK,7); [ball(s*.45+q*.1,1.26,-.28,.03,.05,.045,"c8452f/cloth",12,7) for q in(-1,1)]
+    seat(-3.95,2.1,PI/2); seat(-3.95,3.,PI/2); block(-4.05,2.55,.7,2.)
+    plant(4.,3.3,1.)
+    for x in(-2.5,0,2.5):
+        rod((x,3.0,-1.4),(x,3.0,2.4),.04,INK); [rod((x,3.,z),(x,3.3,z),.02,INK) for z in(-1.2,2.2)]; [(lathe(x,2.78,z,[(.07,0),(.07,.16),(.03,.2),(0,.2)],"c8452f/enamel",20),lathe(x,2.782,z,[(.06,0),(0,.003)],LED,18)) for z in(-1,.5,2)]; lampe(x,2.6,.4,1.15,"ffe6c0")
+    lampe(0,2.3,-2.9,.9,"ffc9a0"); plan["lead"]=[.3,-3.2,0]; way((0,3.6),(1.25,2.4),(1.25,-1.3),(.6,-1.5)); spot(-.7,-1.95); spot(2.5,.4); spot(-2.5,.4)
+def tischstrauss():
+    """Small vase for the café tables, rim of the table top is the origin."""
+    turn(0,0,0,[(0,0),(26,0),(38,30),(20,82),(27,100),(22,100),(15,80),(0,70)],"5d8f86/enamel",22); bunch(0,.095,0,.13,.065,[RED,CRE,YEL,PNK],9,1)
+
 def zug():
     """Two coaches seen from the platform, 20 m, moves behind the windows."""
     for c in(-1,1):
         box(c*5,1.45,0,9.9,2.5,.1,"b33a2e/enamel",.05); box(c*5,2.78,0,9.7,.2,.08,"9aa3a4/metal",.03); box(c*5,1.0,.055,9.9,.16,.01,"f3f0e4/enamel",.002)
         for i in range(7): box(c*5-3.9+i*1.3,1.95,.056,1.0,.75,.012,"ffe9b8/lamp" if i not in(1,5) else "f3f0e4/enamel",.01); i not in(1,5) and i%2==0 and (ball(c*5-3.9+i*1.3,1.85,.064,.13,.17,.004,"3a4a50/plain",12,7),box(c*5-3.9+i*1.3,1.65,.064,.42,.16,.004,"3a4a50/plain",.02))
         box(c*5,.12,0,9.6,.2,.08,INK,.01)
-rooms={"Zug":zug,"Raum0":westend,"Raum1":bahnhof,"Raum2":universitaet,"Raum3":buero,"Raum4":stadtpark,"Raum5":altstadt}
+rooms={"Zug":zug,"Raum0":westend,"Raum1":bahnhof,"Raum2":universitaet,"Raum3":buero,"Raum4":stadtpark,"Raum5":altstadt,"Raum6":blumen,"Raum7":buecher,"Raum8":platten,"Tischstrauss":tischstrauss}
 if __name__=="__main__":
     for n in sys.argv[1:] or list(rooms):
-        R.seed(sum(map(ord,n))); rooms[n](); save(n)
+        plan.clear(); R.seed(sum(map(ord,n))); rooms[n](); save(n)
         if plan: json.dump(plan,open(os.path.join(out,n+".json"),"w"))
