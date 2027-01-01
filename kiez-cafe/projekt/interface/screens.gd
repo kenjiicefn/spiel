@@ -126,6 +126,7 @@ static func fitting(font,t,w,h,sz,wrap):
 	return sz
 func txt(t, x, y, w, h, sz = 20, c = INK, align = 0, wrap = false):
 	var a = Label.new()
+	t=preload("res://kern/sprache.gd").euros(t)
 	a.text = t
 	var font=TITLE if sz>=28 else F
 	a.add_theme_font_override("font",font)
@@ -138,6 +139,7 @@ func txt(t, x, y, w, h, sz = 20, c = INK, align = 0, wrap = false):
 	return place(a, x, y, w, h)
 func btn(t, x, y, w, h, cb, color = GREEN, sz = 19, off = false):
 	var a = Button.new()
+	t=preload("res://kern/sprache.gd").euros(t)
 	a.text = t
 	var font=TITLE if sz>=28 else F
 	a.add_theme_font_override("font",font)
