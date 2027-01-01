@@ -599,7 +599,7 @@ func ask(i:int,receipt:int=-1):
 	if branches.may_help(i,poses[id][0]):
 		message.rpc_id(id,order(i,id))
 		return
-	if (i>=1740 and i<1750) or (i>=1770 and i<1776):
+	if (i>=1740 and i<1750) or (i>=1770 and i<1776) or (i>=2000 and i<3000):
 		message.rpc_id(id,order(i,id))
 		return
 	if i in [1270,1271]:
@@ -738,6 +738,9 @@ func _input(e):
 		return
 	if !playing:
 		if e is InputEventKey and e.pressed and !e.echo and e.keycode == KEY_ESCAPE and page != "home": leave()
+		return
+	if page=="" and home.has_method("pressed") and home.pressed(e):
+		get_viewport().set_input_as_handled()
 		return
 	if home.story()<3:
 		if e is InputEventKey and e.pressed and !e.echo and e.keycode==KEY_F1:
@@ -1639,7 +1642,7 @@ func role_for_order(i):
 	# Flowers, books, records and films from next door.
 	if i>=1664 and i<1676: return 1
 	# Home: going to bed ends the day for all, buying needs the purse, tasks are for everybody.
-	if i>=1700 and i<1804: return 0 if (i>=1740 and i<1750) or (i>=1770 and i<1776) else 1
+	if i>=1700 and i<3000: return 0 if (i>=1740 and i<1750) or (i>=1770 and i<1776) or i>=2000 else 1
 	# New machines and the roaster are investments, settings belong to the menu.
 	if i>=1200 and i<1270: return 1 if i>=1262 else 4
 	if i>=110 and i<158: return 8
