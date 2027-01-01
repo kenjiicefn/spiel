@@ -33,7 +33,7 @@
    "head_sha": "b36fa40ae346b4268d441c9a22b4febefceda7b2",
    "display_title": "Mehrere Uhren laufen mit der Spielzeit",
    "created_at": "2027-01-01T09:49:19Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,12 +47,20 @@
    "head_sha": "b36fa40ae346b4268d441c9a22b4febefceda7b2",
    "display_title": "Mehrere Uhren laufen mit der Spielzeit",
    "created_at": "2027-01-01T09:49:17Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.483",
+   "combined": true,
+   "file": {
+    "id": 18394871488,
+    "size_in_bytes": 226982322,
+    "expires_at": "2027-01-31T09:50:37Z",
+    "created_at": "2027-01-01T09:50:44Z"
+   }
   },
   {
    "id": 53119826392,
@@ -759,5 +767,5 @@
    }
   }
  ],
- "at": 1798796965269
+ "at": 1798797057997
 }
