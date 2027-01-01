@@ -10,14 +10,14 @@ static func table(s):
 	var own=places.filter(func(p): return p.kind==1)
 	var partners=places.filter(func(p): return p.kind==2)
 	var best=0
-	for p in places: best=maxi(best,p.rep if p.kind else 0)
+	for p in own: best=maxi(best,p.rep)
 	var lessons=0
 	for p in partners: lessons=maxi(lessons,p.get("skill",0))
 	var told=0
 	for guest in s.get("stories",{}): told+=int(s.stories[guest][0]>=3)
-	var local=s.get("local",{"own":0,"spent":[0,0,0]})
+	var local=s.get("local",{"own":0,"spent":[0,0,0,0]})
 	var gifts=0
-	for k in 9: gifts+=int(local.own&(1<<k)!=0)
+	for k in 12: gifts+=int(local.own&(1<<k)!=0)
 	var mastered=0
 	for side in s.get("talents",[]): for choice in side: mastered+=int(choice>=0)
 	var shots=0
@@ -58,7 +58,7 @@ static func table(s):
 		["Starke Marke","Bringe deine Marke auf 80",s.net.brand if s.has("net") else 0,80],
 		["Gute Schule","Schule einen Partner in allen drei Kursen",lessons,3],
 		["Revier verteidigt","Übernimm das Kaffeewerk Nord",int(s.get("rival",{}).get("on",0)<0),1],
-		["Gute Nachbarschaft","Kaufe in allen drei Läden nebenan ein",local.spent.size()-local.spent.count(0),3],
+		["Gute Nachbarschaft","Kaufe in allen vier Läden nebenan ein",local.spent.size()-local.spent.count(0),4],
 		["Sammlerstück","Kaufe fünf bleibende Dinge bei den Nachbarn",gifts,5],
 		["Sturmerprobt","Meistere 20 Ereignisse",s.get("event_done",0),20],
 		["Ehrgeizig","Schaffe 40 Schichtziele",s.get("goal_wins",0),40],

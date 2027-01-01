@@ -12,7 +12,11 @@ const MACHINES=[
 	["Kiezia Zwei",1,0,0,1.,0,100,180,3,"Solide Grundausstattung"],
 	["Bottega Handhebel",12,680,15,1.3,0,60,180,3,"Bester Geschmack, braucht Ruhe"],
 	["Tempo Linea",18,980,5,.7,3,80,180,4,"Vier Tassen in Rekordzeit"],
-	["Aurora Doppelkessel",32,2600,13,.8,4,40,300,4,"Stark in allem, frisst Strom"]]
+	["Aurora Doppelkessel",32,2600,13,.8,4,40,300,4,"Stark in allem, frisst Strom"],
+	["Volta Automat",25,1750,-2,.85,3,70,200,4,"Stellt Mahlgrad, Menge und Schaum selbst ein"],
+	["Corona Belle Époque",48,6400,20,.72,6,30,400,4,"Das Prunkstück, kaum Verschleiß"]]
+# This one corrects wrong settings by itself.
+const AUTOMAT=4
 # Name, level, price, quality, description.
 const MILLS=[
 	["Scheibenmühle",1,0,0,"Mahlt, was du einstellst"],
@@ -47,6 +51,7 @@ static func init(s):
 		"roaster":0,"roast":[0,0,1],"roasting":[]})
 
 static func machine(s,unit): return MACHINES[s.get("brewer",[0,0])[unit]]
+static func corrects(s,unit): return s.get("brewer",[0,0])[unit]==AUTOMAT
 static func mill(s,unit): return MILLS[s.get("mill",[0,0])[unit]]
 static func bean(s,unit): return BEANS[s.get("bean",[0,0])[unit]]
 
@@ -66,6 +71,7 @@ static func bean_quality(s,unit): return s.roast[1] if s.bean[unit]==HOUSE else 
 static func factors(s,unit):
 	var wear=s.device_wear[unit]
 	var off=[absi(grind(s,unit)-ideal_grind(s,unit)),absi(s.dose[unit]-bean(s,unit)[5]),absi(s.foam-ideal_foam(s)) if unit else 0]
+	if corrects(s,unit): off=[0,0,0]
 	var out=[["Maschine",machine(s,unit)[3]],["Mühle",mill(s,unit)[3]],["Bohne",bean_quality(s,unit)],["Mahlgrad",-8*off[0]],["Menge",-5*off[1]]]
 	if unit: out.append(["Milchschaum",-5*off[2]])
 	out.append(["Verschleiß",-ceili(maxi(0,wear-WORN)*.5)])
@@ -116,6 +122,9 @@ static func brewed(s,unit,count,automatic):
 # Quality of the finished cup and the notes for the barista.
 static func finished(s,unit,perfect):
 	var q=quality(s,unit,perfect,s.brew_auto[unit])
+	if corrects(s,unit):
+		s.shot[unit]=[q,27,0]
+		return q
 	var off=grind(s,unit)-ideal_grind(s,unit)
 	s.shot[unit]=[q,27+6*off+3*(s.dose[unit]-bean(s,unit)[5]),off]
 	return q
@@ -127,8 +136,8 @@ static func notes(s,unit):
 	var text="Letzter Bezug %d Sekunden · "%shot[1]
 	if shot[2]>0: return text+"Zu bitter. Mahle gröber."
 	if shot[2]<0: return text+"Zu sauer. Mahle feiner."
-	if s.dose[unit]!=bean(s,unit)[5]: return text+("Etwas dünn. Nimm mehr Kaffee." if s.dose[unit]<bean(s,unit)[5] else "Sehr schwer. Nimm weniger Kaffee.")
-	if unit and s.foam!=ideal_foam(s): return text+("Der Schaum fällt zusammen." if s.foam<ideal_foam(s) else "Der Schaum ist zu fest.")
+	if !corrects(s,unit) and s.dose[unit]!=bean(s,unit)[5]: return text+("Etwas dünn. Nimm mehr Kaffee." if s.dose[unit]<bean(s,unit)[5] else "Sehr schwer. Nimm weniger Kaffee.")
+	if unit and !corrects(s,unit) and s.foam!=ideal_foam(s): return text+("Der Schaum fällt zusammen." if s.foam<ideal_foam(s) else "Der Schaum ist zu fest.")
 	if s.device_wear[unit]>WORN: return text+"Die Maschine braucht Wartung."
 	return text+"Sauber eingestellt."
 
@@ -183,6 +192,8 @@ static func buy(g,s,unit,index,list,chosen,owned):
 static func action(g,s,i):
 	var code=i-ORDER
 	if code<8: return buy(g,s,int(code/4),code%4,MACHINES,"brewer","brewer_own")
+	# The fifth and sixth machine came later, one number per station.
+	if code in [8,9,18,19]: return buy(g,s,code%10-8,4+int(code/10),MACHINES,"brewer","brewer_own")
 	if code>=10 and code<18: return buy(g,s,int((code-10)/4),(code-10)%4,MILLS,"mill","mill_own")
 	if code>=20 and code<30:
 		var unit=int((code-20)/5)

@@ -224,6 +224,8 @@ static func start(g,s):
 		var result=BRANCH[s.event.id][1][k]
 		s.event.stage=2
 		if p<0:
+			# The shop was sold in the meantime, so the plan costs nothing.
+			g.biz.charge(s,-price(s,s.event.id,k))
 			note(g,s,"Nichts passiert")
 			return
 		s.net.places[p].rep=clampi(s.net.places[p].rep+result[0],0,100)

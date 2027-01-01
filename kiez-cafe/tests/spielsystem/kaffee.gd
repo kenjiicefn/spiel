@@ -101,8 +101,23 @@ func run():
 	s.time+=C.ROAST_TIME[0]
 	C.step(g,s)
 	assert(s.roaster==2 and s.roasting.is_empty() and s.roast[1]>=16)
+	# The automat forgives every wrong setting, the showpiece has its own number.
+	s.money=20000
+	s.level=60
+	s.brewer=[0,0]
+	s.grind=[0,0]
+	s.dose=[2,2]
+	s.bean=[0,0]
+	var poor=C.quality(s,1)
+	g.biz.action(s,O+9,1)
+	assert(s.brewer==[0,C.AUTOMAT] and s.money==20000-C.MACHINES[C.AUTOMAT][2] and C.quality(s,1)>poor+10)
+	C.finished(s,1,false)
+	assert("Sauber" in C.notes(s,1))
+	g.biz.action(s,O+18,1)
+	assert(s.brewer[0]==5 and g.role_for_order(O+18)==4)
+	assert(s.brewer_own[0]&32 and s.brewer_own[1]&16)
 	# Unknown numbers change nothing, co-op rights are set.
-	for i in [O+8,O+9,O+18,O+19,O+46,O+53,O+66,O+69]: assert(g.biz.action(s,i,1)=="Ungültige Auswahl",str(i))
+	for i in [O+46,O+53,O+66,O+69]: assert(g.biz.action(s,i,1)=="Ungültige Auswahl",str(i))
 	assert(g.role_for_order(O+3)==4 and g.role_for_order(O+63)==1 and g.role_for_order(O+70)==0)
 	# An old save without these fields is filled up.
 	for key in ["brewer","brewer_own","mill","mill_own","bean","grind","dose","foam","shot","brew_auto","roaster","roast","roasting"]: s.erase(key)
