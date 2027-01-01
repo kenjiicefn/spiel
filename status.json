@@ -33,7 +33,7 @@
    "head_sha": "1bfeda2cafc4470ec8aa4115a25f1997ab96485f",
    "display_title": "Fünf Wohnungen, 32 Möbel und 15 Extras als Blender-Modelle",
    "created_at": "2027-01-01T12:37:18Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -771,29 +771,7 @@
     "expires_at": "2027-01-31T10:43:26Z",
     "created_at": "2027-01-01T10:43:36Z"
    }
-  },
-  {
-   "id": 53127130995,
-   "run_number": 1906,
-   "head_branch": "team/stadt",
-   "head_sha": "ab7a69ce246180dbf7fefb7956cfbe2a51c98033",
-   "display_title": "Hoftore schließen die Ecken am Marktplatz",
-   "created_at": "2027-01-01T10:42:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.501",
-   "combined": true,
-   "file": {
-    "id": 18396348130,
-    "size_in_bytes": 229138888,
-    "expires_at": "2027-01-31T10:44:09Z",
-    "created_at": "2027-01-01T10:44:18Z"
-   }
   }
  ],
- "at": 1798807044638
+ "at": 1798807073859
 }
