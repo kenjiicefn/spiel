@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 53111938426,
+   "run_number": 1857,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "083808de3f28cc6107f5a42165b948d34a8f62d6",
+   "display_title": "Merge pull request #481 from kenjiicefn/team/kern",
+   "created_at": "2027-01-01T08:16:46Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53111733358,
    "run_number": 1856,
    "head_branch": "team/kern",
@@ -77,12 +91,20 @@
    "head_sha": "2dc25eca090183cb7b3c74c6522978505fe7094f",
    "display_title": "Marktbesucher mit eigenen Wegen, Tütendruck ohne Naht",
    "created_at": "2027-01-01T08:14:55Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.450",
+   "combined": true,
+   "file": {
+    "id": 18390202546,
+    "size_in_bytes": 215028990,
+    "expires_at": "2027-01-31T08:16:24Z",
+    "created_at": "2027-01-01T08:16:34Z"
+   }
   },
   {
    "id": 53111725265,
@@ -831,73 +853,7 @@
     "expires_at": "2027-01-31T07:41:16Z",
     "created_at": "2027-01-01T07:41:24Z"
    }
-  },
-  {
-   "id": 53108198431,
-   "run_number": 1834,
-   "head_branch": "team/ausbau",
-   "head_sha": "42b619b3441c85302e70fbdcce475d1a1af2a906",
-   "display_title": "Lesesalon trägt die gemeinsame Uniform",
-   "created_at": "2027-01-01T07:40:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.429",
-   "combined": true,
-   "file": {
-    "id": 18389571097,
-    "size_in_bytes": 214076629,
-    "expires_at": "2027-01-31T07:42:27Z",
-    "created_at": "2027-01-01T07:42:36Z"
-   }
-  },
-  {
-   "id": 53108185084,
-   "run_number": 1833,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "205b823a692b4c492ba202f0c6fcacbee3459034",
-   "display_title": "Merge pull request #473 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T07:40:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.428",
-   "combined": true,
-   "file": {
-    "id": 18387929811,
-    "size_in_bytes": 214076628,
-    "expires_at": "2027-01-31T07:41:37Z",
-    "created_at": "2027-01-01T07:41:47Z"
-   }
-  },
-  {
-   "id": 53108185084,
-   "run_number": 1833,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "205b823a692b4c492ba202f0c6fcacbee3459034",
-   "display_title": "Merge pull request #473 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T07:40:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.428",
-   "combined": false,
-   "file": {
-    "id": 18387969211,
-    "size_in_bytes": 214088515,
-    "expires_at": "2027-01-31T07:41:03Z",
-    "created_at": "2027-01-01T07:41:13Z"
-   }
   }
  ],
- "at": 1798791390525
+ "at": 1798791411673
 }
