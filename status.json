@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53108465460,
+   "run_number": 1838,
+   "head_branch": "team/stadt",
+   "head_sha": "498b4da4f45f3bd8dd90b015818af27093e6693a",
+   "display_title": "Schürzen in den Läden, Schilder besser lesbar",
+   "created_at": "2027-01-01T07:42:55Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53108461424,
+   "run_number": 1837,
+   "head_branch": "team/stadt",
+   "head_sha": "498b4da4f45f3bd8dd90b015818af27093e6693a",
+   "display_title": "Schürzen in den Läden, Schilder besser lesbar",
+   "created_at": "2027-01-01T07:42:52Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53108453696,
    "run_number": 1836,
    "head_branch": "cafe-weiterentwicklung",
@@ -765,51 +793,7 @@
     "expires_at": "2027-01-31T07:17:41Z",
     "created_at": "2027-01-01T07:17:50Z"
    }
-  },
-  {
-   "id": 53105720495,
-   "run_number": 1815,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ba0af18593bc7cbea5d58a139865f8efc7d75488",
-   "display_title": "Merge pull request #467 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T07:16:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.410",
-   "combined": true,
-   "file": {
-    "id": 18387972945,
-    "size_in_bytes": 214169817,
-    "expires_at": "2027-01-31T07:17:35Z",
-    "created_at": "2027-01-01T07:17:41Z"
-   }
-  },
-  {
-   "id": 53105720495,
-   "run_number": 1815,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ba0af18593bc7cbea5d58a139865f8efc7d75488",
-   "display_title": "Merge pull request #467 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T07:16:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.410",
-   "combined": false,
-   "file": {
-    "id": 18387877143,
-    "size_in_bytes": 214169379,
-    "expires_at": "2027-01-31T07:17:23Z",
-    "created_at": "2027-01-01T07:17:33Z"
-   }
   }
  ],
- "at": 1798789370734
+ "at": 1798789381035
 }
