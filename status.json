@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 53139044959,
+   "run_number": 1922,
+   "head_branch": "team/spielsystem",
+   "head_sha": "be4e9457b8eb5b4df0f291fb1f40846bf2554fa6",
+   "display_title": "Zuhause: Wohnungen, Möbelstufen und Arbeitsqualität",
+   "created_at": "2027-01-01T12:33:41Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53139039651,
    "run_number": 1921,
    "head_branch": "team/spielsystem",
    "head_sha": "be4e9457b8eb5b4df0f291fb1f40846bf2554fa6",
    "display_title": "Zuhause: Wohnungen, Möbelstufen und Arbeitsqualität",
    "created_at": "2027-01-01T12:33:39Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +61,7 @@
    "head_sha": "3ae84470d9ae74a2993433ed7894574e8ef4988f",
    "display_title": "Merge pull request #502 from kenjiicefn/team/kern",
    "created_at": "2027-01-01T12:33:32Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -713,73 +727,7 @@
     "expires_at": "2027-01-31T10:24:02Z",
     "created_at": "2027-01-01T10:24:10Z"
    }
-  },
-  {
-   "id": 53124953031,
-   "run_number": 1901,
-   "head_branch": "team/stadt",
-   "head_sha": "c249e2a6f68b2c51b7268581220eda6d2edb231b",
-   "display_title": "Winterkleid für Fensterkästen und Ampelkörbe",
-   "created_at": "2027-01-01T10:21:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.496",
-   "combined": true,
-   "file": {
-    "id": 18394664990,
-    "size_in_bytes": 228923440,
-    "expires_at": "2027-01-31T10:22:52Z",
-    "created_at": "2027-01-01T10:23:03Z"
-   }
-  },
-  {
-   "id": 53124953031,
-   "run_number": 1901,
-   "head_branch": "team/stadt",
-   "head_sha": "c249e2a6f68b2c51b7268581220eda6d2edb231b",
-   "display_title": "Winterkleid für Fensterkästen und Ampelkörbe",
-   "created_at": "2027-01-01T10:21:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.496",
-   "combined": false,
-   "file": {
-    "id": 18396300082,
-    "size_in_bytes": 228922999,
-    "expires_at": "2027-01-31T10:22:13Z",
-    "created_at": "2027-01-01T10:22:20Z"
-   }
-  },
-  {
-   "id": 53124949036,
-   "run_number": 1900,
-   "head_branch": "team/stadt",
-   "head_sha": "c249e2a6f68b2c51b7268581220eda6d2edb231b",
-   "display_title": "Winterkleid für Fensterkästen und Ampelkörbe",
-   "created_at": "2027-01-01T10:21:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.495",
-   "combined": true,
-   "file": {
-    "id": 18396315074,
-    "size_in_bytes": 228923444,
-    "expires_at": "2027-01-31T10:22:45Z",
-    "created_at": "2027-01-01T10:22:53Z"
-   }
   }
  ],
- "at": 1798806821793
+ "at": 1798806831697
 }
