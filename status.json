@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53074075203,
+   "run_number": 1786,
+   "head_branch": "team/laden",
+   "head_sha": "6b10d753abb99cf97b1e0b5c3773ba09a0ce652e",
+   "display_title": "Merge remote-tracking branch 'origin/cafe-weiterentwicklung' into tea…",
+   "created_at": "2027-01-01T02:11:29Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53074070811,
+   "run_number": 1785,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "0a5ae0062ecb0a5ec49c7f318dd1dc5cbb6bbd8c",
+   "display_title": "Merge pull request #455 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T02:11:27Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53073711774,
    "run_number": 1784,
    "head_branch": "team/stadt",
@@ -77,12 +105,20 @@
    "head_sha": "f3d5c1be3bd86f942afbbc491f6b2128059def0d",
    "display_title": "Import meldet Fehler beim Speichern",
    "created_at": "2027-01-01T02:08:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.378",
+   "combined": true,
+   "file": {
+    "id": 18374537809,
+    "size_in_bytes": 210477786,
+    "expires_at": "2027-01-31T02:11:08Z",
+    "created_at": "2027-01-01T02:11:17Z"
+   }
   },
   {
    "id": 53073521067,
@@ -689,117 +725,7 @@
     "expires_at": "2027-01-31T01:45:01Z",
     "created_at": "2027-01-01T01:45:10Z"
    }
-  },
-  {
-   "id": 53070979481,
-   "run_number": 1762,
-   "head_branch": "team/laden",
-   "head_sha": "42f9ad1a8b72ab8b780f724b79bf0c0fe7305421",
-   "display_title": "Laufwege der Filialräume",
-   "created_at": "2027-01-01T01:43:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.357",
-   "combined": true,
-   "file": {
-    "id": 18372399282,
-    "size_in_bytes": 207039417,
-    "expires_at": "2027-01-31T01:44:44Z",
-    "created_at": "2027-01-01T01:44:53Z"
-   }
-  },
-  {
-   "id": 53070979481,
-   "run_number": 1762,
-   "head_branch": "team/laden",
-   "head_sha": "42f9ad1a8b72ab8b780f724b79bf0c0fe7305421",
-   "display_title": "Laufwege der Filialräume",
-   "created_at": "2027-01-01T01:43:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.357",
-   "combined": false,
-   "file": {
-    "id": 18374285683,
-    "size_in_bytes": 207037118,
-    "expires_at": "2027-01-31T01:44:26Z",
-    "created_at": "2027-01-01T01:44:34Z"
-   }
-  },
-  {
-   "id": 53070975007,
-   "run_number": 1761,
-   "head_branch": "team/laden",
-   "head_sha": "42f9ad1a8b72ab8b780f724b79bf0c0fe7305421",
-   "display_title": "Laufwege der Filialräume",
-   "created_at": "2027-01-01T01:43:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.356",
-   "combined": true,
-   "file": {
-    "id": 18374081180,
-    "size_in_bytes": 207039414,
-    "expires_at": "2027-01-31T01:46:05Z",
-    "created_at": "2027-01-01T01:46:14Z"
-   }
-  },
-  {
-   "id": 53070965192,
-   "run_number": 1760,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0998b14d41e2722d61a0c8ce4735bc108a9823cf",
-   "display_title": "Merge pull request #450 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T01:43:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.355",
-   "combined": true,
-   "file": {
-    "id": 18372959889,
-    "size_in_bytes": 207037565,
-    "expires_at": "2027-01-31T01:44:45Z",
-    "created_at": "2027-01-01T01:44:54Z"
-   }
-  },
-  {
-   "id": 53070965192,
-   "run_number": 1760,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0998b14d41e2722d61a0c8ce4735bc108a9823cf",
-   "display_title": "Merge pull request #450 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T01:43:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.355",
-   "combined": false,
-   "file": {
-    "id": 18374280914,
-    "size_in_bytes": 207037073,
-    "expires_at": "2027-01-31T01:44:23Z",
-    "created_at": "2027-01-01T01:44:34Z"
-   }
   }
  ],
- "at": 1798769430277
+ "at": 1798769492930
 }
