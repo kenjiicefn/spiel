@@ -98,7 +98,7 @@ static func warm(s,unit): return float(machine(s,unit)[7])
 
 # Better machines do not wear with every brew.
 static func wears(s,unit):
-	var share=machine(s,unit)[6]*(.7 if Concept.talent(s,3,1,0) else 1.)
+	var share=machine(s,unit)[6]*(.7 if Concept.talent(s,3,1,0) else 1.)*Concept.Talk.wear(s)
 	return fposmod(s.uses*share,100.)<share
 
 static func power(s):

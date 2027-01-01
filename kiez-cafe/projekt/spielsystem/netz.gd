@@ -5,6 +5,7 @@ extends RefCounted
 const ORDER=1300
 const Progress=preload("res://ausbau/progress.gd")
 const Coffee=preload("res://spielsystem/kaffee.gd")
+const Cities=preload("res://spielsystem/staedte.gd")
 # Opening another café is a goal for the late game: it takes a well run first
 # café, the branch office and a lot of money. Name, level, price, rent per day, guests per day, price level people
 # accept, quality they expect, factor at the weekend, factor in the rain, people.
@@ -17,7 +18,7 @@ const PLACES=[
 	["Altstadt",76,90000,130,150,2,75,1.35,.8,"Reisende, die das Besondere suchen"]]
 # What one guest leaves on average.
 const PRICE=[10,14,18]
-const SPEND=[1.,1.,1.12,1.3,1.,1.6]
+const SPEND=[1.,1.15,1.25,1.3,1.,1.6]
 # Students count every euro, elsewhere one level more costs some guests.
 const PICKY=[1.,1.,.55,1.,1.,1.]
 static func price(p,k): return roundi(PRICE[k]*SPEND[p])
@@ -73,7 +74,7 @@ const PARTNERS=[
 	["Lars Kern",3,0,"Will schnell wachsen"],
 	["Duo Ferrara",4,1,"Zwei Brüder aus der Gastronomie"],
 	["Awa Diallo",2,1,"War früher Schichtleitung"]]
-const FEES=[5,9,13]
+const FEES=[8,13,18]
 const RULES=["Locker","Klar","Streng"]
 const CARE=["Nachlässig","Ordentlich","Sorgfältig"]
 const CHECK=35
@@ -284,6 +285,9 @@ static func close(s):
 		place.rep=clampi(place.rep+change,0,100)
 		place.last=result
 		if place.kind==2: partner_day(s,p)
+	var licence=Cities.close(s)
+	total[1]+=licence
+	total[2]+=licence
 	s.money+=total[2]
 	s.sales+=total[1]
 	s.card+=total[1]
@@ -339,6 +343,7 @@ static func league(s):
 	for p in PLACES.size():
 		var day=s.net.places[p].last
 		if !day.is_empty(): mine+=day[0]
+	mine+=Cities.shops(s)*80
 	var rows=[["Dein Name",mine,true]]
 	for e in LEAGUE: rows.append([e[0],roundi(e[1]+minf(s.day,250.)*e[2]),false])
 	if s.rival.on>0: rows.append([RIVAL,80+s.rival.quality,false])

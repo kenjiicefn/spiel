@@ -128,7 +128,7 @@ func run():
 	assert(s.net.places[3].kind==2 and s.money==money+N.entry(3))
 	assert(g.biz.action(s,O+120+100+1,1)=="Führt schon einen Laden")
 	var fee=N.day(s,3,0)
-	assert(fee[6]==roundi(fee[2]*.09) and fee[3]+fee[4]+fee[5]==0)
+	assert(fee[6]==roundi(fee[2]*N.FEES[1]*.01) and fee[3]+fee[4]+fee[5]==0)
 	# Without inspections the careless partner gets worse.
 	var fresh=N.quality(s,3)
 	s.day+=9

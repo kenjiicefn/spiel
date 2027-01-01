@@ -2,6 +2,7 @@ extends RefCounted
 # The direction of the café and the talents of the team. Without a choice the
 # café stays what it was, every direction has strengths and a price for them.
 const Progress=preload("res://ausbau/progress.gd")
+const Talk=preload("res://spielsystem/anliegen.gd")
 const ORDER=1600
 const LEVEL=10
 const SWITCH=450
@@ -48,7 +49,7 @@ static func demand(s):
 		TOGO: f=.8*(.89 if has(s,TOGO,1) else 1.)
 		COFFEE: f=1.18*(.91 if has(s,COFFEE,1) else 1.)
 		BAKERY: f=.77*(.87 if has(s,BAKERY,1) else 1.) if morning else 1.14
-	return f
+	return f*Talk.demand(s)
 
 static func patience(s): return (.82 if on(s)==TOGO else (1.2 if on(s)==COFFEE else 1.))*(1.2 if talent(s,2,1,0) and working(s,2) else 1.)
 static func working(s,role): return (s.care if role==3 else s.crew[role])==1 and s.duty[role]
@@ -69,7 +70,7 @@ static func prep(s,item,automatic):
 	if automatic and talent(s,1,0,0): f*=.85
 	return f
 
-static func quality(s,automatic): return (6 if has(s,COFFEE,2) else 0)+(8 if automatic and talent(s,1,0,1) else 0)
+static func quality(s,automatic): return (6 if has(s,COFFEE,2) else 0)+(8 if automatic and talent(s,1,0,1) else 0)+Talk.quality(s,automatic)
 
 # Good and bad coffee count more in a café for connoisseurs: [stars, euros].
 static func taste(s,q):
@@ -78,7 +79,7 @@ static func taste(s,q):
 
 # What the team adds to a sale by itself.
 static func service(s,items,serial):
-	var sum=0
+	var sum=Talk.service(s,serial)
 	if talent(s,2,0,0): sum+=1
 	if talent(s,2,1,1) and serial%5==0: sum+=3
 	if talent(s,1,1,1) and working(s,1) and 1 in items: sum+=1
@@ -135,3 +136,4 @@ static func rest(s):
 		var plan=s.roster[role]
 		if plan in [1,2]: s.morale[role]=clampi(s.morale[role]+(5 if plan==SHIFT[role] else -5),10,100)
 		if talent(s,3,1,1): s.morale[role]=mini(100,s.morale[role]+5)
+	Talk.rest(s,SHIFT)
