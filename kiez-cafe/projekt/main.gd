@@ -1233,7 +1233,7 @@ func _process(dt):
 		var pose=guests.passer(i,tick)
 		passers[i].position=Vector3(pose[0].x,0,pose[0].y)
 		passers[i].rotation.y=pose[1]
-		passers[i].walk(dt,1.)
+		passers[i].walk(dt,pose[2])
 		if passers[i].has_method("shelter"):
 			passers[i].pose_hand(Vector4.ZERO)
 			passers[i].shelter(state,true,dt)
@@ -1329,21 +1329,10 @@ func fill_market():
 		actor.rotation.y=PI if i<3 else 0.
 		actor.walk(0.,0.)
 
+var errands=preload("res://npc/marktgang.gd").new()
 func walk_market(dt):
-	for i in range(6,mini(13,neighbours.size())):
-		var actor=neighbours[i]
-		var angle=tick*.115+i*.894
-		var rx=5.55 if i%2 else 6.72
-		var rz=3.85 if i%2 else 4.42
-		var sn=sin(angle)
-		var cs=cos(angle)
-		actor.position=Vector3(24+rx*sn,0,31+rz*cs)
-		var velocity=Vector2(rx*cs,-rz*sn)*.115
-		actor.rotation.y=atan2(velocity.x,velocity.y)
-		actor.walk(dt,velocity.length())
-		if actor.has_method("shelter"):
-			actor.pose_hand(Vector4.ZERO)
-			actor.shelter(state,true,dt)
+	if errands.walkers.is_empty(): errands.enter(neighbours.slice(6,13))
+	errands.step(self,dt)
 
 func deliver(station):
 	if job()[0] == station: send(12)
