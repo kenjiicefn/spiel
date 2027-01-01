@@ -33,7 +33,7 @@
    "head_sha": "6ed5db6a8a048333432d5fb8556c1e3fb773056e",
    "display_title": "Parkplätze und Bus bringen wieder Gäste, Bekanntheit lässt das Café wachsen, Briefe führen die Geschichte weiter",
    "created_at": "2027-01-01T16:07:22Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -763,51 +763,7 @@
     "expires_at": "2027-01-31T12:54:20Z",
     "created_at": "2027-01-01T12:54:30Z"
    }
-  },
-  {
-   "id": 53139902490,
-   "run_number": 1932,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "df6381d9de0bb943c0c47eb61997af4e2a27e9c2",
-   "display_title": "Merge pull request #506 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T12:41:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.527",
-   "combined": true,
-   "file": {
-    "id": 18401118404,
-    "size_in_bytes": 237836458,
-    "expires_at": "2027-01-31T12:42:29Z",
-    "created_at": "2027-01-01T12:42:38Z"
-   }
-  },
-  {
-   "id": 53139902490,
-   "run_number": 1932,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "df6381d9de0bb943c0c47eb61997af4e2a27e9c2",
-   "display_title": "Merge pull request #506 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T12:41:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.527",
-   "combined": false,
-   "file": {
-    "id": 18401592324,
-    "size_in_bytes": 237836014,
-    "expires_at": "2027-01-31T12:42:15Z",
-    "created_at": "2027-01-01T12:42:26Z"
-   }
   }
  ],
- "at": 1798819644959
+ "at": 1798819653817
 }
