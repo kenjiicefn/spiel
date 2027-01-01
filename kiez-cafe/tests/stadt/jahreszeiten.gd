@@ -24,7 +24,11 @@ func run():
 		assert(is_equal_approx(paint.get_shader_parameter("snow"),row[3]))
 		var bloom=row[0] in [1,29]
 		assert(spring.visible==bloom and is_equal_approx(paint.get_shader_parameter("spring"),float(bloom)))
+		# The fountain freezes: no jet, no drop, no water, but ice and small firs.
+		for water in g.get_tree().get_nodes_in_group("springbrunnen"): assert(water.visible==(row[3]==0.))
 		assert(autumn.visible==(row[2]>0.) and winter.visible==(row[3]>0.))
+	assert(g.get_tree().get_nodes_in_group("springbrunnen").size()==4)
+	for kind in ["Eisbrunnen","Tannentopf"]: assert(winter.get_children().any(func(node): return node.name.begins_with(kind)),kind)
 	# Only the street limes carry the mark that lets a crown change.
 	var marked=0
 	for node in g.city.find_children("*","MultiMeshInstance3D",true,false):

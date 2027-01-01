@@ -87,6 +87,7 @@ func city():
 		for z in [35]:
 			kit.put("Mast",Vector3(x,0,z+.42))
 			kit.put("Topfpflanze",Vector3(x,0,z),x,"ffffff",1.4)
+			seasonal[3].put("Tannentopf",Vector3(x,0,z),x,"ffffff",1.45)
 			block(x, z, 0.68, 0.68)
 	kit.put("Lichterkette",Vector3(24,4.6,35.42))
 	District.fountain(self)
@@ -158,8 +159,11 @@ func lane_life():
 		block(spot[1],spot[2],spot[5] if along else spot[4],spot[4] if along else spot[5])
 	for spot in [Vector2(19.4,1.6),Vector2(19.4,-.8),Vector2(28.6,1.6),Vector2(28.6,-1.6),Vector2(28.6,-4.6)]:
 		kit.put("Topfpflanze",Vector3(spot.x,0,spot.y),spot.y,"ffffff",1.35)
+		seasonal[3].put("Tannentopf",Vector3(spot.x,0,spot.y),spot.y*2.,"ffffff",1.3)
 		block(spot.x,spot.y,.56,.56)
 	kit.put("Mosaik",Vector3(24,0,31))
+	# In winter the fountain freezes, see witterung.gd.
+	seasonal[3].put("Eisbrunnen",Vector3(24,0,31))
 
 # Clear shop pane: a bevelled Blender sheet with the shared glass paint.
 func window(x,y,z,w,h,d):
@@ -190,6 +194,7 @@ func fountain_drops(origin):
 	jets.custom_aabb=AABB(Vector3(-2,.4,-2),Vector3(4,1.4,4))
 	jets.visibility_range_end=30.
 	jets.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	jets.add_to_group("springbrunnen")
 	add_child(jets)
 
 # Fourteen low jets from the rim nozzles and seven from the column.
@@ -214,6 +219,7 @@ func fountain_jets(origin):
 	jets.position=origin
 	jets.custom_aabb=AABB(Vector3(-2,.4,-2),Vector3(4,2.6,4))
 	jets.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	jets.add_to_group("springbrunnen")
 	add_child(jets)
 
 # Half transparent marks a crown that follows the seasons, see bausatz.gdshader.

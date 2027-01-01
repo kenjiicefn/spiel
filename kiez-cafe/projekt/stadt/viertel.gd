@@ -20,6 +20,7 @@ static func fountain(root):
 		water.mesh=Kit.mesh(bowl)
 		water.material_override=liquid
 		water.position=p
+		water.add_to_group("springbrunnen")
 		root.add_child(water)
 	root.fountain_drops(p)
 	root.fountain_jets(p)

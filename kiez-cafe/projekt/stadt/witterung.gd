@@ -87,6 +87,7 @@ func refresh(s,seasonal={}):
 		look=[season,mode]
 		Kit.season(season,mode==2)
 		for id in seasonal: seasonal[id].visible=id==season
+		if is_inside_tree(): get_tree().set_group("springbrunnen","visible",season!=3)
 	if DisplayServer.get_name()=="headless": return
 	if mode==2 and season==3: mode=3
 	if mode==current: return
