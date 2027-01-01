@@ -9,6 +9,8 @@ const Person=preload("res://npc/person.gd")
 const Apron=preload("res://npc/schuerze.gd")
 const Management=preload("res://spielsystem/management.gd")
 const Tag=preload("res://laden/arbeitsplatz.gd")
+const Arrival=preload("res://stadt/anfahrt.gd")
+const CITIES=["HAMBURG","LEIPZIG","KOPENHAGEN","WARSCHAU","BREMEN","PRAG","DRESDEN","WIEN"]
 const FIRST=600.
 const STEP=60.
 const LAYER=1<<13
@@ -26,6 +28,10 @@ var guests=[]
 var visitor
 var chief
 var train
+# Hands of the station clock and the lines of the departure board.
+var hands=[]
+var board=[]
+var departure=-1
 # Paint of the world outside the windows.
 var view
 # The cup in the film of the cinema and its flame.
@@ -127,6 +133,9 @@ func close():
 	visitor=null
 	chief=null
 	train=null
+	hands=[]
+	board=[]
+	departure=-1
 	view=null
 	film=[]
 	aim=-1
@@ -225,6 +234,21 @@ func open(p):
 		coach.material_override=preload("res://kern/farbe.gd").coat(true)
 		coach.rotation.y=PI
 		train.add_child(coach)
+		for k in 2:
+			var hand=MeshInstance3D.new()
+			hand.mesh=load("res://stadt/filialen/Uhrzeiger%d.res"%k)
+			hand.material_override=preload("res://kern/farbe.gd").coat(true)
+			hand.position=Vector3(-6.872+k*.01,2.2,0)
+			hand.rotation.y=PI/2.
+			room.add_child(hand)
+			hands.append(hand)
+		for row in 4:
+			for column in 3:
+				var text=Arrival.label(room,"",Vector3([-2.4,-1.1,2.1][column],2.85-row*.25,-2.814),.17)
+				text.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
+				text.modulate=Color("fff3d8" if column==1 else "ffc64a")
+				board.append(text)
+		station()
 	if p==Net.PLACES.size()+3:
 		for kind in ["Filmtasse","Filmflamme"]:
 			var part=MeshInstance3D.new()
@@ -244,6 +268,20 @@ func open(p):
 		if part is Light3D: part.light_cull_mask=LAYER|1
 		elif !(part is Label3D): part.layers=LAYER
 	for sun in g.city.find_children("*","DirectionalLight3D",true,false): sun.light_cull_mask&=~LAYER
+
+# The clock shows the time of the game and the board the next four trains.
+func station():
+	var now=float(g.state.minute)
+	for k in 2: hands[k].rotation.z=-TAU*fposmod(now/[720.,60.][k],1.)
+	var next=ceili(now/9.)
+	if next==departure: return
+	departure=next
+	for row in 4:
+		var n=next+row
+		var minute=n*9%1440
+		board[row*3].text="%02d:%02d"%[minute/60,minute%60]
+		board[row*3+1].text=CITIES[n%CITIES.size()]
+		board[row*3+2].text=str(n*5%9+1)
 
 # Time of day, weather and season as the sky over the city has them.
 func look_out():
@@ -416,6 +454,7 @@ func update(dt):
 	if film: play_film()
 	if view: look_out()
 	if train:
+		station()
 		# Comes in, waits at the platform and leaves, once every 48 seconds.
 		var t=fposmod(g.state.time,48.)
 		var x=0.

@@ -16,6 +16,12 @@ def sky(r=26,low=-9,high=26):
     n=32
     for i in range(n):
         p=[(r*m.sin(m.tau*k/n),r*m.cos(m.tau*k/n)) for k in(i,i+1)]; quad((p[0][0],low,p[0][1]),(p[1][0],low,p[1][1]),(p[1][0],high,p[1][1]),(p[0][0],high,p[0][1]),SKY)
+    fan=[(r*m.sin(m.tau*k/n),high,r*m.cos(m.tau*k/n)) for k in range(n)]; add(fan,[tuple(range(n))],SKY)
+def clouds(count=7):
+    """Fair weather clouds for the rooms with a glass roof."""
+    for i in range(count):
+        a=i*2.4; d=3+2.9*i; x,z,y=d*.9*m.sin(a),d*.9*m.cos(a),17+1.3*(i%3)
+        for j in range(6): u=(j-2.5)*1.15; ball(x+u*m.cos(.3),y+R.uniform(0,.35),z+u*m.sin(.3)+R.uniform(-.5,.5),1.5-.17*abs(j-2.5)**1.5,.55,1.1,"ffffff/enamel",14,8)
 def side(name): return at(*frame(name)[0])
 
 def tree(x,z,s=1.,y=0,tones=("4f7d37","6d9244","3f6a2c"),leaves=620):
@@ -202,7 +208,7 @@ def park():
         if m.hypot(x+11.5,z-1.5)<4.1: continue
         h=Q.uniform(.1,.24); rod((x,-.3,z),(x,-.3+h,z),.014,"5f8636/plain",3); lathe(x,-.3+h,z,[(0,-.01),(.055,.012),(0,.02)],["f6ecd4","f0c75a","e87f6a","c89ad0"][i%4]+"/plain",7)
     for i in range(420):
-        a,r=Q.uniform(0,6.283),Q.uniform(6.6,16); x,z=r*m.sin(a),r*m.cos(a); b=Q.uniform(0,3); quad((x-.07*m.cos(b),-.3,z-.07*m.sin(b)),(x+.07*m.cos(b),-.3,z+.07*m.sin(b)),(x+.1*m.cos(b),-.1,z+.1*m.sin(b)),(x-.02,-.12,z),["6d9244","8fb25c"][i%2]+"/plain")
+        a,r=Q.uniform(0,6.283),Q.uniform(6.6,16); x,z=r*m.sin(a),r*m.cos(a); b=Q.uniform(0,3); m.hypot(x+11.5,z-1.5)>4.1 and quad((x-.07*m.cos(b),-.3,z-.07*m.sin(b)),(x+.07*m.cos(b),-.3,z+.07*m.sin(b)),(x+.1*m.cos(b),-.1,z+.1*m.sin(b)),(x-.02,-.12,z),["6d9244","8fb25c"][i%2]+"/plain")
     for i in range(30): a=m.tau*i/30; ball(23*m.sin(a),.5,23*m.cos(a),3.2,1.9+.9*(i%3),1.4,["5f8a48","6f9a55","547d40"][i%3]+"/plain",12,7)
 
 def front(k): 
@@ -220,4 +226,4 @@ def campus_():
 VIEWS={0:westend_,1:gleis_,2:campus_,3:skyline,4:park,6:lambda:front(0),7:lambda:front(2),8:lambda:front(4),9:lambda:front(5)}
 if __name__=="__main__":
     for n in sys.argv[1:] or ["Blick%d"%i for i in VIEWS]:
-        i=int(n[5:]); plan.clear(); R.seed(i); rooms["Raum%d"%i](); kit.verts.clear(); kit.faces.clear(); kit.tones.clear(); R.seed(40+i); sky(); VIEWS[i](); save(n)
+        i=int(n[5:]); plan.clear(); R.seed(i); rooms["Raum%d"%i](); kit.verts.clear(); kit.faces.clear(); kit.tones.clear(); R.seed(40+i); sky(); i in(1,4,6) and clouds(); VIEWS[i](); save(n)

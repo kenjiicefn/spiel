@@ -214,8 +214,7 @@ def bahnhof():
                 x=-2.94+i*.25+.125*(j%2)
                 if abs(x)<2.95: 
                     with at(*frame("left" if side<0 else "right")[0]): tile(x,.1+j*.16,.01,.238,.148,.02,tint("a5563d",i*7+j*3,5,.28)+"/stone",.005)
-    # Iron arches with rivets carry a glass roof.
-    box(0,3.9,0,w+.4,.1,6.4,"8fb0bd/lamp",0)
+    # Iron arches with rivets carry a glass roof, the sky above comes from aussichten.py.
     for k in range(8):
         x=-7+k*2; p=[(x,3.0+.8*m.sin(PI*i/14),-3+6*i/14) for i in range(15)]; tube(p,.06,"2f4750/enamel",8); tube([(x,3.0,-3),(x,3.0,3)],.025,"2f4750/enamel",8)
         for i in range(2,13,2): rod((x,3.0,p[i][2]),p[i],.03,"2f4750/enamel"); knob(x,p[i][1]-.07,p[i][2],.022,BRASS,8)
@@ -227,13 +226,11 @@ def bahnhof():
         for i in range(9): turn(-3.5+s*.12,1.03+i*.02,-1.6,[(0,0),(30,0),(42,95),(39,95),(28,4),(0,4)],"f1eee2/plain",16)
     # Departure board, clock and platform sign.
     box(0,2.45,-2.9,5.4,1.15,.14,INK,.02)
-    for j,row in enumerate([("08:14","HAMBURG","5"),("08:22","LEIPZIG","2"),("08:31","KOPENHAGEN","7"),("08:40","WARSCHAU","1")]):
-        y=2.85-j*.25; box(0,y,-2.825,5.2,.22,.012,"26323a/enamel",.003); say(row[0],-2.05,y,-2.815,.17,0,"ffc64a/lamp",.003); say(row[1],-.1,y,-2.815,.17,0,"fff3d8/lamp",.003); say(row[2],2.2,y,-2.815,.17,0,"ffc64a/lamp",.003)
+    for j in range(4): box(0,2.85-j*.25,-2.825,5.2,.22,.012,"26323a/enamel",.003)   # The game writes the trains
     for s in(-1,1): rod((s*2.2,3.0,-2.85),(s*2.2,3.3,-2.85),.03,K)
     with at(-6.98,2.2,0,PI/2):
         with at(0,0,.08,0,PI/2): turn(0,0,0,[(0,-60),(430,-60),(440,0),(440,30),(405,34),(400,10),(0,10)],"2f4750/enamel",44); turn(0,.011,0,[(0,0),(398,0),(398,2),(0,2)],"fff8ea/lamp",40)
         for i in range(12): a=i*PI/6; box(.34*m.sin(a),.34*m.cos(a),.105,.022,.07,.008,INK,.002,0,0,-a)
-        box(.07,.09,.11,.03,.24,.008,INK,.002,0,0,-.66); box(-.12,.05,.116,.02,.32,.008,INK,.002,0,0,1.2)
     for x,z in((-4.8,.6),(-2.6,1.1),(2.6,1.1),(4.9,.6),(-5.9,1.9),(5.9,1.9)): high(x,z,"2f6a78/enamel",IRON,.36); cup(x-.1,1.105,z+.08,"f1eee2/plain",1.,False); stand(x+.62,z,-PI/2); stand(x-.62,z,PI/2); pastry(x+.12,1.11,z-.1,int(abs(x*3)))
     # Luggage and a pick-up shelf.
     for x,z,c,h in((-6.45,-.2,"a5482f",.62),(-6.45,-.75,"3e6a58",.5),(6.45,-.4,"d9a441",.56)):
@@ -337,7 +334,8 @@ def stadtpark():
     for a,c in(((-5.6,-5.1),(5.6,-5.1)),((5.6,-5.1),(5.6,5.1)),((5.6,5.1),(-5.6,5.1)),((-5.6,5.1),(-5.6,-5.1))):
         vs=[(a[0],2.7,a[1]),(c[0],2.7,c[1]),(c[0]*.14,4.3,c[1]*.14),(a[0]*.14,4.3,a[1]*.14)]; up=[(x,y+.1,z) for x,y,z in vs]; add(vs+up,[(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)],"d9b98a/wood")
         for i in range(7): t=i/6; p=(a[0]+(c[0]-a[0])*t,a[1]+(c[1]-a[1])*t); tube([(p[0],2.64,p[1]),(p[0]*.14,4.22,p[1]*.14)],.05,"a87848/wood",8)
-    box(0,4.5,0,1.5,.36,1.4,"eaf6f4/lamp",.01); [box(s*.78,4.48,0,.07,.5,1.5,T,.01) for s in(-1,1)]; [box(0,4.48,s*.73,1.6,.5,.07,T,.01) for s in(-1,1)]; box(0,4.74,0,1.9,.08,1.8,G,.02)
+    for q in(-1,0,1): box(q*.38,4.68,0,.04,.05,1.42,T,.01); box(0,4.68,q*.36,1.5,.05,.04,T,.01)
+    [box(s*.78,4.48,0,.07,.5,1.5,T,.01) for s in(-1,1)]; [box(0,4.48,s*.73,1.6,.5,.07,T,.01) for s in(-1,1)]
     for x in(-5.3,5.3): rod((x,2.66,-5),(x,2.66,5),.16,"a87848/wood")
     for z in(-1.8,1.8): rod((-5.5,2.72,z),(5.5,2.72,z),.13,"a87848/wood")
     counter(0,-3.0,4.6,"4f8a5c/wood","e9d9b4/wood",BRASS,.7,.16); case(-3.2,-3.0,1.4,"4f8a5c/wood","e9d9b4/wood"); machine(1.,1.03,-3.05,"f3f0e4/enamel",BRASS); grinder(1.8,1.03,-3.05,"f3f0e4/enamel"); till(-.6,1.03,-2.85)
@@ -440,7 +438,6 @@ def blumen():
     wall("back","dfe6d3/plain",(),"5d7a58/wood","cfdcc2/wood"); wall("left","dfe6d3/plain",(),"5d7a58/wood","cfdcc2/wood"); wall("right","dfe6d3/plain",(),"5d7a58/wood","cfdcc2/wood")
     win=[(-2.8,.5,2.6,2.3),(2.8,.5,2.6,2.3)]; wall("front","dfe6d3/plain",win+[(0,0,1.9,2.4)],"5d7a58/wood"); [pane("front",*g,"5d7a58/wood",3,1) for g in win]; entrance("5d7a58/wood")
     # Glass ridge on white rafters, vines climb along them.
-    for s in(-1,1): box(s*2.35,3.95,0,4.95,.03,8.2,"bfdcea/lamp",0,0,0,-s*.32)
     for k in range(9):
         z=-4+k; [rod((s*4.5,3.2,z),(0,4.62,z),.06,"f4f3ea/enamel") for s in(-1,1)]; k%2 or rod((-4.5,3.2,z),(4.5,3.2,z),.045,"f4f3ea/enamel")
     rod((0,4.62,-4),(0,4.62,4),.09,"f4f3ea/enamel")
@@ -692,13 +689,17 @@ def tischstrauss():
     """Small vase for the café tables, rim of the table top is the origin."""
     turn(0,0,0,[(0,0),(26,0),(38,30),(20,82),(27,100),(22,100),(15,80),(0,70)],"5d8f86/enamel",22); bunch(0,.095,0,.13,.065,[RED,CRE,YEL,PNK],9,1)
 
+def uhrzeiger(j):
+    """Hand of the station clock, j 0 hours and 1 minutes."""
+    w,l=[(.019,.22),(.013,.33)][j]; prism([(-w,-.06),(w,-.06),(w*.7,l),(-w*.7,l)],0,.007,INK); j and lathe_f(0,0,.007,.03,.006,"c8452f/enamel",20)
+
 def zug():
     """Two coaches seen from the platform, 20 m, moves behind the windows."""
     for c in(-1,1):
         box(c*5,1.45,0,9.9,2.5,.1,"b33a2e/enamel",.05); box(c*5,2.78,0,9.7,.2,.08,"9aa3a4/metal",.03); box(c*5,1.0,.055,9.9,.16,.01,"f3f0e4/enamel",.002)
         for i in range(7): box(c*5-3.9+i*1.3,1.95,.056,1.0,.75,.012,"ffe9b8/lamp" if i not in(1,5) else "f3f0e4/enamel",.01); i not in(1,5) and i%2==0 and (ball(c*5-3.9+i*1.3,1.85,.064,.13,.17,.004,"3a4a50/plain",12,7),box(c*5-3.9+i*1.3,1.65,.064,.42,.16,.004,"3a4a50/plain",.02))
         box(c*5,.12,0,9.6,.2,.08,INK,.01)
-rooms={"Zug":zug,"Raum0":westend,"Raum1":bahnhof,"Raum2":universitaet,"Raum3":buero,"Raum4":stadtpark,"Raum5":altstadt,"Raum6":blumen,"Raum7":buecher,"Raum8":platten,"Raum9":kino,"Hinweis":hinweis,"Hinweisspitze":hinweisspitze,"Filmtasse":filmtasse,"Filmflamme":filmflamme,"Tischstrauss":tischstrauss}
+rooms={"Uhrzeiger0":lambda:uhrzeiger(0),"Uhrzeiger1":lambda:uhrzeiger(1),"Zug":zug,"Raum0":westend,"Raum1":bahnhof,"Raum2":universitaet,"Raum3":buero,"Raum4":stadtpark,"Raum5":altstadt,"Raum6":blumen,"Raum7":buecher,"Raum8":platten,"Raum9":kino,"Hinweis":hinweis,"Hinweisspitze":hinweisspitze,"Filmtasse":filmtasse,"Filmflamme":filmflamme,"Tischstrauss":tischstrauss}
 if __name__=="__main__":
     for n in sys.argv[1:] or list(rooms):
         plan.clear(); R.seed(sum(map(ord,n))); rooms[n](); save(n)

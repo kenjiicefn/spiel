@@ -37,6 +37,12 @@ func run():
 		assert(r.which(g.pos)==p and r.clear(g.pos),str(p))
 		g._process(.05)
 		assert(r.at==p and is_instance_valid(r.room))
+		if p==1:
+			# Clock and departure board follow the time of the game.
+			s.minute=615.
+			r.station()
+			assert(r.board[0].text=="10:21" and r.board[3].text=="10:30")
+			assert(is_equal_approx(r.hands[1].rotation.z,-TAU/4.))
 		# Every window looks out on a street, a park or the city. The cellar has none.
 		var outside=r.room.find_child("Ausblick",true,false)
 		assert((outside!=null)==(p!=5),"view %d"%p)
