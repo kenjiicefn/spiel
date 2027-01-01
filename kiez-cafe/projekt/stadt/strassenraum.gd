@@ -131,9 +131,9 @@ func city():
 	for i in 8: vehicle(i)
 	kit.finish()
 	for id in seasonal:
-		seasonal[id].name=["Fruehling","","Herbst","Winter"][id]
+		seasonal[id].name=["Fruehling","Sommer","Herbst","Winter"][id]
 		add_child(seasonal[id])
-		seasonal[id].finish(60. if id==3 else 38.,false)
+		seasonal[id].finish(60. if id==3 else 38.)
 		seasonal[id].hide()
 	transit.build(self)
 	courier.build(self)
@@ -162,6 +162,11 @@ func lane_life():
 		seasonal[3].put("Tannentopf",Vector3(spot.x,0,spot.y),spot.y*2.,"ffffff",1.3)
 		block(spot.x,spot.y,.56,.56)
 	kit.put("Mosaik",Vector3(24,0,31))
+	# The corners around the basin change with the season.
+	for corner in 4:
+		var turn=PI*.25+corner*PI*.5
+		var at=Vector3(24,0,31)+Vector3(sin(turn),0,cos(turn))*3.28
+		for id in 3: seasonal[id].put(["Tulpenkiste","Sonnenblumen","Kuerbisecke"][id],at,turn)
 	# In winter the fountain freezes, see witterung.gd.
 	seasonal[3].put("Eisbrunnen",Vector3(24,0,31))
 
@@ -225,7 +230,7 @@ func fountain_jets(origin):
 # Half transparent marks a crown that follows the seasons, see bausatz.gdshader.
 const TREE="ffffff80"
 # Petals on the ground in spring, leaves in autumn, snow along the kerb in winter.
-var seasonal={0:Kit.new(),2:Kit.new(),3:Kit.new()}
+var seasonal={0:Kit.new(),1:Kit.new(),2:Kit.new(),3:Kit.new()}
 func tree(x, z):
 	kit.put("Baum%d"%posmod(roundi(x*7+z*3),3),Vector3(x,0,z),x*2.3+z,TREE,.94+.03*posmod(roundi(x+z),5))
 	kit.put("Baumscheibe",Vector3(x,0,z))

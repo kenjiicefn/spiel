@@ -331,8 +331,9 @@ def eisbrunnen():
         t=m.pi*i/arcs; x,y,z=g(t); o=(m.sin(t),m.cos(t)); w=(o[1],-o[0]); x+=.1*o[0]; z+=.1*o[1]; c="b23a45/enamel"
         ball(x,y,z,.035,.035,.035,c,10,6)
         for e in(-1,1): ball(x+w[0]*e*.075,y+.02,z+w[1]*e*.075,.06,.045,.06,c,12,7); tube([(x,y,z),(x+w[0]*e*.05,y-.1,z+w[1]*e*.05),(x+w[0]*e*.08,y-.2,z+w[1]*e*.08)],.02,c,5,end=.012)
-def tannentopf():
-    """Small decorated fir that stands in the planters of the square during winter. Hides the summer plant."""
+def tannentopf(fern=False):
+    """Small decorated fir that stands in the planters of the square during winter. Hides the summer plant.
+    The version for the distance has a third of the twigs, each of them thicker."""
     tube([(0,.2,0),(0,1.2,0),(0,1.78,0)],.045,"5b4737/wood",8,end=.01); top=1.78
     tiers=13
     for j in range(tiers):
@@ -340,20 +341,88 @@ def tannentopf():
         for i in range(cnt):
             a=m.tau*(i+.5*(j%2))/cnt+R.uniform(-.08,.08); l=reach*R.uniform(.88,1.06); o=(m.sin(a),m.cos(a)); w=(o[1],-o[0])
             P=lambda t:(o[0]*l*t,y+.1*l*t-.34*l*t*t,o[1]*l*t)
-            tube([P(0),P(.5),P(1)],.014,"4f3a26/wood",4,end=.005)
-            k=max(4,int(l*19))
+            if not fern: tube([P(0),P(.5),P(1)],.014,"4f3a26/wood",4,end=.005)
+            k=max(2,int(l*7)) if fern else max(4,int(l*19))
             for q in range(k):
                 t=.22+.78*(q+.5)/k; p=P(t); g=.15*(1.05-t*.62)*(.55+.6*min(1,l*1.7))
-                for e in(-1,1): tube([p,(p[0]+o[0]*g*.62+w[0]*e*g*.8,p[1]-.02-R.uniform(0,.03),p[2]+o[1]*g*.62+w[1]*e*g*.8)],.023,FIR[(q+i+j)%3]+"/cloth",3,end=.003,caps=False)
+                for e in(-1,1): tube([p,(p[0]+o[0]*g*.62+w[0]*e*g*.8,p[1]-.02-R.uniform(0,.03),p[2]+o[1]*g*.62+w[1]*e*g*.8)],.05 if fern else .023,FIR[(q+i+j)%3]+"/cloth",3,end=.003,caps=False)
             p=P(1); tube([P(.85),(p[0]+o[0]*.06,p[1]-.02,p[2]+o[1]*.06)],.02,FIR[1]+"/cloth",4,end=.003)
-            if (i+j)%3==0: p=P(.72); ball(p[0],p[1]+.02,p[2],.085*(.5+l),.02,.085*(.5+l),SNOW,10,5)
-            if (i*2+j)%5==0: p=P(.97); ball(p[0]+o[0]*.02,p[1]-.07,p[2]+o[1]*.02,.042,.042,.042,["b23a45/enamel","dbab63/metal","f0e4c8/enamel"][(i+j)%3],14,9); lathe(p[0]+o[0]*.02,p[1]-.032,p[2]+o[1]*.02,[(.01,0),(.01,.022)],BRASS,7)
-    for i in range(78):
-        t=i/77; a=t*m.tau*6.5; y=.42+1.22*t; r=(.62*(1-t)**.9+.09); ball(r*m.sin(a),y-.06*(1-t),r*m.cos(a),.016,.021,.016,"ffdd93/lamp",6,4)
+            if (i+j)%3==0: p=P(.72); ball(p[0],p[1]+.02,p[2],.085*(.5+l),.02,.085*(.5+l),SNOW,6 if fern else 10,3 if fern else 5)
+            if (i*2+j)%5==0: p=P(.97); ball(p[0]+o[0]*.02,p[1]-.07,p[2]+o[1]*.02,.042,.042,.042,["b23a45/enamel","dbab63/metal","f0e4c8/enamel"][(i+j)%3],*((7,5) if fern else (14,9))); fern or lathe(p[0]+o[0]*.02,p[1]-.032,p[2]+o[1]*.02,[(.01,0),(.01,.022)],BRASS,7)
+    for i in range(0,78,2 if fern else 1):
+        t=i/77; a=t*m.tau*6.5; y=.42+1.22*t; r=(.62*(1-t)**.9+.09); ball(r*m.sin(a),y-.06*(1-t),r*m.cos(a),.016,.021,.016,"ffdd93/lamp",4 if fern else 6,3 if fern else 4)
     star=[((.1 if q%2==0 else .042)*m.sin(q*PI/5),top+.06+(.1 if q%2==0 else .042)*m.cos(q*PI/5)) for q in range(10)][::-1]
     prism(star,-.014,.014,"dbab63/metal")
 
-jobs={"Eisbrunnen":eisbrunnen,"Tannentopf":tannentopf,"Hofseite":hofseite,"Kurierdach":kurierdach,"Wandlaterne":wandlaterne,"Westschild":westschild,"Ampelkorb":ampelkorb,"Wimpelkette":wimpel,"Gassenlicht":gassenlicht,"Lastenrad":lastenrad,"Kistenstapel0":lambda:kistenstapel(0),"Kistenstapel1":lambda:kistenstapel(1),"Klappschild0":lambda:klappschild(0),"Klappschild1":lambda:klappschild(1),"Mosaik":mosaik}
+# ------------------------------------------------------------ one corner of the fountain for every season
+def holzkiste(x,z,w,h,d,turn=0,c="a9774a"):
+    with at(x,0,z,turn):
+        for q in(-1,1):
+            for i in range(3): box(0,h*(.19+.31*i),q*d/2,w,h*.26,.018,shade(c,R.uniform(.9,1.08))+"/wood",.004); box(q*w/2,h*(.19+.31*i),0,.018,h*.26,d-.02,shade(c,R.uniform(.9,1.08))+"/wood",.004)
+            for e in(-1,1): box(q*(w/2-.025),h/2,e*(d/2-.022),.035,h*.97,.035,shade(c,.8)+"/wood",.004)
+        box(0,h*.82,0,w-.03,.02,d-.03,"4a3324/leaf",0)
+def stem(x,y,z,l,a,lean,c="5b8a45",r=.007):
+    """Bent flower stem, returns its tip."""
+    p=[(x+lean*t*t*m.sin(a),y+l*t,z+lean*t*t*m.cos(a)) for t in(0,.35,.7,1)]; tube(p,r,c+"/cloth",5); return p[-1]
+def tulpenkiste():
+    """Spring: two crates of tulips and a zinc can."""
+    holzkiste(-.08,-.06,.62,.27,.4,.12); holzkiste(.2,.27,.36,.2,.27,-.5,"8a5a37")
+    for k,(cx,cz,w,d,y,n,t) in enumerate(((-.08,-.06,.5,.28,.22,34,.12),(.2,.27,.26,.17,.17,14,-.5))):
+        for i in range(n):
+            u=((i*.618)%1-.5)*w; v=((i*.382+.2*(i%3))%1-.5)*d; x=cx+u*m.cos(t)+v*m.sin(t); z=cz-u*m.sin(t)+v*m.cos(t); a=i*2.4
+            q=stem(x,y,z,R.uniform(.2,.34),a,R.uniform(.01,.06)); c=["d9412f","f0b62e","e07aa0","f6efe0","8d4aa0"][(i//4+k*2)%5]
+            with at(q[0],q[1],q[2],a): lathe(0,-.012,0,[(.006,0),(.026,.014),(.031,.04),(.026,.064),(.015,.078)],c+"/cloth",9); [ball(.016*m.sin(b),.05,.016*m.cos(b),.016,.034,.013,shade(c,1.08)+"/cloth",7,5) for b in(0,2.1,4.2)]
+            for e in(0,1): blade((x,y+.01,z),a+e*2.6+.6,-1.25,R.uniform(.15,.24),.034,["4f8a4a","6aa05a"][e]+"/cloth")
+    lathe(-.33,0,.32,[(0,0),(.088,0),(.094,.012),(.082,.2),(.087,.21),(.075,.208),(.075,.17),(0,.17)],"9fb0b3/metal",24); tube([(-.25,.07,.32),(-.16,.15,.34),(-.1,.24,.355)],.014,"9fb0b3/metal",9); lathe(-.094,.236,.357,[(.012,0),(.032,.03),(0,.032)],"9fb0b3/metal",14)
+    tube([(-.41,.18,.32),(-.47,.22,.32),(-.46,.1,.32),(-.415,.05,.32)],.009,"9fb0b3/metal",7); tube([(-.33,.2,.24),(-.33,.29,.28),(-.33,.29,.36),(-.33,.2,.4)],.007,"9fb0b3/metal",7)
+def sonnenblumen():
+    """Summer: tall sunflowers in a milk churn and a crate of lemons beside it."""
+    lathe(-.1,0,-.06,[(0,0),(.14,0),(.155,.015),(.155,.3),(.15,.34),(.105,.41),(.1,.46),(.118,.485),(.118,.5),(.1,.5),(.095,.44),(0,.44)],"7d9a9c/metal",30)
+    for y in(.05,.27): lathe(-.1,y,-.06,[(.156,0),(.162,.006),(.162,.016),(.156,.022)],"b9c8c9/metal",30)
+    for e in(-1,1): tube([(-.1+e*.13,.38,-.06),(-.1+e*.19,.42,-.06),(-.1+e*.185,.34,-.06),(-.1+e*.15,.31,-.06)],.009,"b9c8c9/metal",7)
+    for i in range(9):
+        a=i*2.4; r=.075*m.sqrt(i/9); x,z=-.1+r*m.sin(a),-.06+r*m.cos(a); q=stem(x,.42,z,R.uniform(.45,.85)*(1.1-.35*i/9),a,.05+.2*i/9,"5f8a3c",.011)
+        size=R.uniform(.085,.12); tilt=-.5-.5*i/9
+        with at(q[0],q[1],q[2],a,tilt+PI/2):
+            # Head facing up in its own frame, tilted outwards.
+            lathe(0,-.012,0,[(0,0),(size*.5,.004),(size*.56,.014),(size*.4,.026),(0,.03)],"4a2c18/cloth",20); lathe(0,-.03,0,[(0,0),(size*.45,.01),(size*.5,.02),(0,.021)],"5f8a3c/cloth",14)
+            for ring in range(2):
+                for k in range(17):
+                    b=m.tau*(k+.5*ring)/17; blade((size*.44*m.sin(b),.002-.006*ring,size*.44*m.cos(b)),PI/2-b,-.2+.2*ring,size*.72,size*.25,["f2b41f","e69a14"][ring]+"/cloth")
+        for e in range(3): t=.25+.24*e; b=a+e*2.3; blade((x+(q[0]-x)*t*t,.42+(q[1]-.42)*t,z+(q[2]-z)*t*t),b,-.1,.17,.1,["4f7d36","6b9645"][e%2]+"/cloth")
+    holzkiste(.2,.22,.4,.22,.3,-.35)
+    for i in range(19):
+        u=((i*.618)%1-.5)*.31; v=((i*.382+.27*(i%2))%1-.5)*.21; c,sn=m.cos(-.35),m.sin(-.35); x=.2+u*c+v*sn; z=.22-u*sn+v*c; y=.21+.035*(i>11)
+        with at(x,y,z,i*1.7,.3): ball(0,0,0,.034,.031,.044,["f2cf3a","e8bd28"][i%2]+"/enamel",14,9); ball(0,0,.045,.009,.009,.012,"d9ab22/enamel",7,5)
+        if i%6==0: blade((x,y+.03,z),i*2.1,-.3,.08,.035,"4f7d36/cloth")
+def kuerbis(x,y,z,r,c,turn=0,squash=.72):
+    with at(x,y,z,turn):
+        n,rows=40,12; vs=[];fs=[]
+        for j in range(rows+1):
+            u=m.pi*j/rows
+            for i in range(n):
+                a=m.tau*i/n; rib=1-.1*abs(m.cos(a*5))**7; e=r*m.sin(u)**.8*rib; vs.append((e*m.sin(a),r*squash*(1-m.cos(u)*(1-.22*m.exp(-(m.sin(u)*3)**2))),e*m.cos(a)))
+        for j in range(rows):
+            for i in range(n): k=(i+1)%n; fs.append((j*n+i,j*n+k,(j+1)*n+k,(j+1)*n+i))
+        add(vs,fs,c+"/enamel"); tube([(0,r*squash*1.7,0),(.01,r*squash*2.02,.01),(r*.2,r*squash*2.25,.02)],r*.13,"6b7a45/wood",7,end=r*.09)
+def kuerbisecke():
+    """Autumn: pumpkins on a bale of straw, maize and a lantern."""
+    with at(-.06,0,-.08,.2):
+        box(0,.15,0,.62,.3,.38,"d9b25a/cloth",.03)
+        for q in(-.17,.17): box(q,.15,0,.014,.306,.386,"8a5a37/cloth",.004)
+        for i in range(150):
+            f=i%3; u=R.uniform(-.3,.3); v=R.uniform(-.18,.18); h=R.uniform(.02,.29); l=R.uniform(.04,.1); e=R.choice((-1,1)); c=["e9c878","c99a42","f0d793"][i%3]+"/cloth"
+            p=(u,.302,v) if f==0 else ((u,h,e*.192) if f==1 else (e*.312,h,v)); a=R.uniform(-.5,.5)
+            o=(l*m.cos(a),.012,l*m.sin(a)) if f==0 else ((l*m.cos(a),l*m.sin(a),e*.012) if f==1 else (e*.012,l*m.sin(a),l*m.cos(a))); tube([p,(p[0]+o[0],p[1]+o[1],p[2]+o[2])],.0035,c,3)
+    kuerbis(-.2,.3,-.06,.15,"d9762a",.3); kuerbis(.07,.3,-.1,.115,"e39a35",1.1,.66); kuerbis(-.04,.3,.06,.07,"7f8f58",.4,.8); kuerbis(.31,0,.2,.16,"cf6522",.7,.78); kuerbis(.08,0,.31,.115,"e8dcc0",.2,.6); kuerbis(-.15,0,.3,.085,"d9762a",2.,.8)
+    for i in range(4):
+        with at(.2+.035*i,.33+.012*(i%2),.02-.05*i,1.1+.25*i,1.45):
+            lathe(0,0,0,[(.012,0),(.024,.02),(.025,.1),(.016,.16),(0,.18)],["e6b53a","c9862a"][i%2]+"/enamel",12)
+            for e in range(4): blade((0,.005,0),e*1.57,-1.2,.15,.045,"d8c48a/cloth")
+    x,z=-.4,.16; box(x,.012,z,.15,.024,.15,IRON,.004); [box(x+a*.06,.12,z+b*.06,.011,.2,.011,IRON,.003) for a in(-1,1) for b in(-1,1)]; lathe(x,.22,z,[(.1,0),(.1,.012),(.03,.06),(.016,.085),(0,.087)],IRON,18); tube([(x-.03,.29,z),(x-.025,.34,z),(x+.025,.34,z),(x+.03,.29,z)],.005,IRON,6)
+    lathe(x,.024,z,[(0,0),(.034,0),(.034,.085),(0,.088)],"f4e6c6/enamel",16); ball(x,.13,z,.011,.022,.011,"ffd07a/lamp",9,7)
+
+jobs={"Tulpenkiste":tulpenkiste,"Sonnenblumen":sonnenblumen,"Kuerbisecke":kuerbisecke,"Eisbrunnen":eisbrunnen,"Tannentopf":tannentopf,"Tannentopf_fern":lambda:tannentopf(True),"Hofseite":hofseite,"Kurierdach":kurierdach,"Wandlaterne":wandlaterne,"Westschild":westschild,"Ampelkorb":ampelkorb,"Wimpelkette":wimpel,"Gassenlicht":gassenlicht,"Lastenrad":lastenrad,"Kistenstapel0":lambda:kistenstapel(0),"Kistenstapel1":lambda:kistenstapel(1),"Klappschild0":lambda:klappschild(0),"Klappschild1":lambda:klappschild(1),"Mosaik":mosaik}
 if __name__=="__main__":
     names=sys.argv[1:] or list(jobs)
     if names==["list"]: print(" ".join(jobs)); sys.exit()
