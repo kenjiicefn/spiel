@@ -33,7 +33,7 @@
    "head_sha": "d4c99d9bf6fca23ff39051bc1c20b7dddb57aebb",
    "display_title": "Zugriffsrechte erklärt, Kassen mit Bild, Auswahl klar erkennbar",
    "created_at": "2027-01-01T10:53:40Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +61,7 @@
    "head_sha": "db150722eb7220689164fbccb2667039dcf19573",
    "display_title": "Merge pull request #499 from kenjiicefn/team/kern",
    "created_at": "2027-01-01T10:53:34Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -771,29 +771,7 @@
     "expires_at": "2027-01-31T09:52:23Z",
     "created_at": "2027-01-01T09:52:33Z"
    }
-  },
-  {
-   "id": 53121787793,
-   "run_number": 1891,
-   "head_branch": "team/npc",
-   "head_sha": "8e1646c89d8775867b13a617732e96d6c877e6f3",
-   "display_title": "Geschirr steht auf den Terrassentischen",
-   "created_at": "2027-01-01T09:51:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.486",
-   "combined": true,
-   "file": {
-    "id": 18393864015,
-    "size_in_bytes": 226982144,
-    "expires_at": "2027-01-31T09:52:49Z",
-    "created_at": "2027-01-01T09:52:59Z"
-   }
   }
  ],
- "at": 1798800824242
+ "at": 1798800835063
 }
