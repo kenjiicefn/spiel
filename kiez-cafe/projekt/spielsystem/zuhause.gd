@@ -7,10 +7,12 @@ const Post=preload("res://spielsystem/post.gd")
 # 0-4 buy or move, 10-17 furniture, 20-34 extras, 40-45 evening tasks,
 # 50 go to sleep, 60-62 the story, 70-75 a task done with care, 80-103 answers to letters,
 # 104-108 a better part for the gaming corner, 110-115 its colour, 120-129 big purchases,
-# from 300 a round of Kiezkurier with a tenth of its points.
+# from 300 a round of Kiezkurier with a tenth of its points, from 1300 dart, from 2300 pool, from 10000 pinball.
 const ORDER=1700
-const LAST=3000
+const LAST=70000
 const ROUND=300
+# First order of each game and how many results it has.
+const SPORT=[[1300,1000],[10000,58000],[2300,1000]]
 const SAVINGS=12060
 const SHOP=12000
 # Name, place, level, price, costs a day, best furniture grade, comfort.
@@ -41,9 +43,16 @@ const EXTRAS=[
 	["Weinwand",26000],["Modelleisenbahn",18500],
 	["Sportwagen",245000],["DJ-Pult & Tanzboden",98000]]
 const ART=["Heizluefter","Lichterkette","Poster","Buecherwand","Plattenspieler","Zimmerjungle","Kicker","Boxsack","Heimkino","Kamin","Fluegel","Sauna","Whirlpool","Aquarium","Goldbar","Dartscheibe","Kuehlschrank","Haengesessel","Flipper","Billardtisch","Motorrad","Weinwand","Modellbahn","Sportwagen","DjPult"]
+# Games at home: extra, points for one step of the order, who leads, their points and
+# what they pay once they are beaten.
+const GAMES=[
+	["Dartscheibe",1,[["Lina",110,20],["Paket-Paul",190,50],["Frau Brandt",300,120]]],
+	["Flipper",10,[["Lina",4000,60],["Sam",15000,180],["Noa",50000,500]]],
+	["Billardtisch",1,[["Paket-Paul",3,120],["Sam",6,400],["Noa",10,1200]]]]
+const MATCH={"best":[0,0,0],"today":0}
 # Evening tasks: name, piece of furniture (or -1 for the mess), points, points per grade.
 const TASKS=[["Abendessen kochen",1,6,2],["Duschen",2,5,2],["Aufräumen",-1,5,0],["Wäsche machen",5,4,1],["Entspannen",3,5,2],["Rechnungen sortieren",4,3,1]]
-const FRESH={"at":0,"owned":1,"items":[0,0,0,0,0,0,0,0],"extra":0,"done":0,"form":50,"bed":false,"story":3,"good":0,"post":{},"zock":{}}
+const FRESH={"at":0,"owned":1,"items":[0,0,0,0,0,0,0,0],"extra":0,"done":0,"form":50,"bed":false,"story":3,"good":0,"post":{},"zock":{},"sport":{}}
 # The gaming corner: five parts, 0 is not there yet, then four grades.
 const CORNER=["Rechner","Bildschirm","Stuhl","Tastatur & Ton","Licht"]
 const GEAR=[
@@ -65,6 +74,7 @@ static func init(s):
 	s.merge({"home":FRESH.duplicate(true)})
 	s.home.merge(FRESH.duplicate(true))
 	s.home.zock.merge(PLAY.duplicate(true))
+	s.home.sport.merge(MATCH.duplicate(true))
 static func data(s): return s.get("home",FRESH)
 
 # The same piece looks as good as the home allows.
@@ -115,13 +125,35 @@ static func played(s,points):
 	if z.rounds>ROUNDS: return "Zu lange gezockt   ·   −%d Arbeitsqualität morgen"%LATE
 	return ("Neuer Rekord   ·   +%d Follower" if record else "Runde gestreamt   ·   +%d Follower")%gain
 
+# Dart, pinball and pool. Who beats somebody from the quarter wins their stake once.
+static func sport(s): return data(s).get("sport",{}) if data(s).get("sport",{}) else MATCH
+static func extra_of(k): return EXTRAS.find_custom(func(e): return e[0]==GAMES[k][0])
+static func match_order(k,points): return ORDER+SPORT[k][0]+clampi(int(points/GAMES[k][1]),0,SPORT[k][1]-1)
+static func match_over(g,s,k,points):
+	if home_of(extra_of(k))!=data(s).at or !has_extra(s,extra_of(k)): return "Passt nur in: %s"%HOMES[home_of(extra_of(k))][0]
+	var z=s.home.sport
+	z.today+=1
+	if evening(s): s.home.done|=16
+	var before=z.best[k]
+	z.best[k]=maxi(before,points)
+	var won=0
+	var name=""
+	for e in GAMES[k][2]:
+		if before<e[1] and points>=e[1]:
+			won+=e[2]
+			name=e[0]
+	if won:
+		s.money+=won
+		return "%s geschlagen   ·   +%d €"%[name,won]
+	return "Neuer Rekord" if points>before else "Schöne Runde"
+
 static func worth(s,t): return TASKS[t][2]+TASKS[t][3]*(grade(s,TASKS[t][1]) if TASKS[t][1]>=0 else 0)
 # What a night at home would bring right now.
 static func rested(s):
 	var sum=32+4*grade(s,0)+HOMES[data(s).at][6]+extras(s)+int(grade(s,6)>1)+int(grade(s,7)>1)
 	for t in TASKS.size(): sum+=worth(s,t)*int(did(s,t))
 	for t in TASKS.size(): sum+=CARE*int(data(s).get("good",0)&(1<<t)!=0)
-	return clampi(sum+unwound(s),0,100)
+	return clampi(sum+unwound(s)+2*int(sport(s).today>0),0,100)
 
 # 50 is an ordinary day, as before there was a home.
 static func form(s): return int(data(s).form)
@@ -146,6 +178,7 @@ static func night(g,s):
 	# Who does not stream for a day is forgotten a little.
 	if z.rounds==0: z.fans=int(z.fans*.96)
 	z.rounds=0
+	home.sport.today=0
 
 static func refusal(s,h):
 	if owned(s,h): return "Du wohnst hier" if data(s).at==h else ""
@@ -214,7 +247,9 @@ static func action(g,s,order,actor):
 	if i>=110 and i<116:
 		home.zock.tone=i-110
 		return "Licht   ·   "+COLORS[i-110]
-	if i>=ROUND and i<LAST-ORDER:
+	for k in SPORT.size():
+		if i>=SPORT[k][0] and i<SPORT[k][0]+SPORT[k][1]: return match_over(g,s,k,(i-SPORT[k][0])*GAMES[k][1])
+	if i>=ROUND and i<SPORT[0][0]:
 		if !can_play(s): return "Hier fehlt noch etwas zum Zocken"
 		return played(s,(i-ROUND)*10)
 	return "Nicht verfügbar"
