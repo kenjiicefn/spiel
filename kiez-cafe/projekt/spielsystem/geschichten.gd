@@ -161,14 +161,19 @@ static func action(g,s,i):
 	var option=LIST[guest][chapter][2+(i-ORDER)%2]
 	var cost=price(g,s,option)
 	if s.money<cost: return "Noch %d € nötig"%(cost-s.money)
+	s.stories[guest]=[chapter+1,s.day,option[2]]
+	return Regulars.NAMES[guest]+"   ·   "+settle(g,s,option)
+
+# Pays for an answer and hands out what it brings.
+static func settle(g,s,option):
+	var cost=price(g,s,option)
 	if cost: g.biz.charge(s,cost)
 	var gain=option[3]
 	if gain[0]: g.biz.M.Events.earn(s,g.biz.M.Events.money(s,gain[0]))
 	s.xp_credit+=gain[1]
 	if gain[2]: s.buzz=[maxi(s.day+gain[2]-1,s.buzz[0]),minf(.88,s.buzz[1]) if s.buzz[0]>=s.day else .88]
 	if gain[3]: for k in s.morale.size(): s.morale[k]=mini(100,s.morale[k]+gain[3])
-	s.stories[guest]=[chapter+1,s.day,option[2]]
-	return Regulars.NAMES[guest]+"   ·   "+option[2]+result(g,s,gain)
+	return option[2]+result(g,s,gain)
 
 static func result(g,s,gain):
 	var parts=[]
