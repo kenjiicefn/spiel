@@ -47,12 +47,20 @@
    "head_sha": "6b10d753abb99cf97b1e0b5c3773ba09a0ce652e",
    "display_title": "Merge remote-tracking branch 'origin/cafe-weiterentwicklung' into tea…",
    "created_at": "2027-01-01T02:11:29Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.381",
+   "combined": true,
+   "file": {
+    "id": 18375350901,
+    "size_in_bytes": 210477787,
+    "expires_at": "2027-01-31T02:12:48Z",
+    "created_at": "2027-01-01T02:12:57Z"
+   }
   },
   {
    "id": 53074070811,
@@ -61,12 +69,42 @@
    "head_sha": "0a5ae0062ecb0a5ec49c7f318dd1dc5cbb6bbd8c",
    "display_title": "Merge pull request #455 from kenjiicefn/team/stadt",
    "created_at": "2027-01-01T02:11:27Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.380",
+   "combined": true,
+   "file": {
+    "id": 18374469506,
+    "size_in_bytes": 210477821,
+    "expires_at": "2027-01-31T02:12:50Z",
+    "created_at": "2027-01-01T02:13:00Z"
+   }
+  },
+  {
+   "id": 53074070811,
+   "run_number": 1785,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "0a5ae0062ecb0a5ec49c7f318dd1dc5cbb6bbd8c",
+   "display_title": "Merge pull request #455 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T02:11:27Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.380",
+   "combined": false,
+   "file": {
+    "id": 18374438232,
+    "size_in_bytes": 210476277,
+    "expires_at": "2027-01-31T02:12:15Z",
+    "created_at": "2027-01-01T02:12:22Z"
+   }
   },
   {
    "id": 53073711774,
@@ -651,29 +689,7 @@
     "expires_at": "2027-01-31T01:44:38Z",
     "created_at": "2027-01-01T01:44:48Z"
    }
-  },
-  {
-   "id": 53070989534,
-   "run_number": 1765,
-   "head_branch": "team/interface",
-   "head_sha": "1d7a1d10dba8e2d820e677d62308a61ebf4b457c",
-   "display_title": "Filialseite mit Hinfahren, Tagesplan, Wünschen und Rangliste",
-   "created_at": "2027-01-01T01:43:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.360",
-   "combined": true,
-   "file": {
-    "id": 18372809239,
-    "size_in_bytes": 207039420,
-    "expires_at": "2027-01-31T01:44:53Z",
-    "created_at": "2027-01-01T01:45:02Z"
-   }
   }
  ],
- "at": 1798769504857
+ "at": 1798769589536
 }
