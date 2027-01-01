@@ -33,12 +33,42 @@
    "head_sha": "97f7e50ff9053deb37bbb4baacb3e73fa5f7f78f",
    "display_title": "Tasten und Texte für die Zockerecke",
    "created_at": "2027-01-01T18:07:42Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.592",
+   "combined": true,
+   "file": {
+    "id": 18417416735,
+    "size_in_bytes": 238323781,
+    "expires_at": "2027-01-31T18:09:04Z",
+    "created_at": "2027-01-01T18:09:14Z"
+   }
+  },
+  {
+   "id": 53178064632,
+   "run_number": 1997,
+   "head_branch": "team/kern",
+   "head_sha": "97f7e50ff9053deb37bbb4baacb3e73fa5f7f78f",
+   "display_title": "Tasten und Texte für die Zockerecke",
+   "created_at": "2027-01-01T18:07:42Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.592",
+   "combined": false,
+   "file": {
+    "id": 18416412862,
+    "size_in_bytes": 238323337,
+    "expires_at": "2027-01-31T18:08:45Z",
+    "created_at": "2027-01-01T18:08:55Z"
+   }
   },
   {
    "id": 53178059136,
@@ -47,7 +77,7 @@
    "head_sha": "97f7e50ff9053deb37bbb4baacb3e73fa5f7f78f",
    "display_title": "Tasten und Texte für die Zockerecke",
    "created_at": "2027-01-01T18:07:39Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -757,51 +787,7 @@
     "expires_at": "2027-01-31T16:45:04Z",
     "created_at": "2027-01-01T16:45:13Z"
    }
-  },
-  {
-   "id": 53167669262,
-   "run_number": 1976,
-   "head_branch": "team/interface",
-   "head_sha": "a58a07b1ee9e9ed319d81a575c19765b1fb3008d",
-   "display_title": "Filialseite zeigt die Etappen und die wachsende Baustelle",
-   "created_at": "2027-01-01T16:42:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.571",
-   "combined": true,
-   "file": {
-    "id": 18413385360,
-    "size_in_bytes": 238150711,
-    "expires_at": "2027-01-31T16:43:30Z",
-    "created_at": "2027-01-01T16:43:42Z"
-   }
-  },
-  {
-   "id": 53167669262,
-   "run_number": 1976,
-   "head_branch": "team/interface",
-   "head_sha": "a58a07b1ee9e9ed319d81a575c19765b1fb3008d",
-   "display_title": "Filialseite zeigt die Etappen und die wachsende Baustelle",
-   "created_at": "2027-01-01T16:42:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.571",
-   "combined": false,
-   "file": {
-    "id": 18411714046,
-    "size_in_bytes": 238150264,
-    "expires_at": "2027-01-31T16:42:55Z",
-    "created_at": "2027-01-01T16:43:02Z"
-   }
   }
  ],
- "at": 1798826879762
+ "at": 1798826965166
 }
