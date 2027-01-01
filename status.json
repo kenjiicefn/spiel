@@ -33,12 +33,42 @@
    "head_sha": "f2370fd78313a642dcef82c9dd0d140a80880f21",
    "display_title": "Merge pull request #466 from kenjiicefn/team/stadt",
    "created_at": "2027-01-01T07:10:00Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.407",
+   "combined": true,
+   "file": {
+    "id": 18388291225,
+    "size_in_bytes": 214169481,
+    "expires_at": "2027-01-31T07:11:05Z",
+    "created_at": "2027-01-01T07:11:12Z"
+   }
+  },
+  {
+   "id": 53105017169,
+   "run_number": 1812,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "f2370fd78313a642dcef82c9dd0d140a80880f21",
+   "display_title": "Merge pull request #466 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T07:10:00Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.407",
+   "combined": false,
+   "file": {
+    "id": 18388136559,
+    "size_in_bytes": 214169042,
+    "expires_at": "2027-01-31T07:10:47Z",
+    "created_at": "2027-01-01T07:10:55Z"
+   }
   },
   {
    "id": 53104807688,
@@ -809,51 +839,7 @@
     "expires_at": "2027-01-31T06:51:06Z",
     "created_at": "2027-01-01T06:51:15Z"
    }
-  },
-  {
-   "id": 53102787508,
-   "run_number": 1790,
-   "head_branch": "team/produkte",
-   "head_sha": "0a10ddd0b6d4bcd003a78a8a1ec8aea14ab52bbf",
-   "display_title": "Zwei neue Kaffeemaschinen: Volta Automat und Corona Belle Époque",
-   "created_at": "2027-01-01T06:48:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.385",
-   "combined": true,
-   "file": {
-    "id": 18387011803,
-    "size_in_bytes": 212615917,
-    "expires_at": "2027-01-31T06:49:58Z",
-    "created_at": "2027-01-01T06:50:07Z"
-   }
-  },
-  {
-   "id": 53102787508,
-   "run_number": 1790,
-   "head_branch": "team/produkte",
-   "head_sha": "0a10ddd0b6d4bcd003a78a8a1ec8aea14ab52bbf",
-   "display_title": "Zwei neue Kaffeemaschinen: Volta Automat und Corona Belle Époque",
-   "created_at": "2027-01-01T06:48:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.385",
-   "combined": false,
-   "file": {
-    "id": 18387022679,
-    "size_in_bytes": 212615476,
-    "expires_at": "2027-01-31T06:49:18Z",
-    "created_at": "2027-01-01T06:49:27Z"
-   }
   }
  ],
- "at": 1798787431993
+ "at": 1798787486291
 }
