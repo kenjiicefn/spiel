@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53212510924,
+   "run_number": 2060,
+   "head_branch": "team/npc",
+   "head_sha": "06560084650d3ce4957e7563b4a6bfcf68913e33",
+   "display_title": "Alle Gäste kleiden sich nach der Jahreszeit",
+   "created_at": "2027-01-01T22:55:08Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53212504809,
+   "run_number": 2059,
+   "head_branch": "team/npc",
+   "head_sha": "06560084650d3ce4957e7563b4a6bfcf68913e33",
+   "display_title": "Alle Gäste kleiden sich nach der Jahreszeit",
+   "created_at": "2027-01-01T22:55:05Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53211636057,
    "run_number": 2058,
    "head_branch": "cafe-weiterentwicklung",
@@ -699,117 +727,7 @@
     "expires_at": "2027-01-31T22:19:09Z",
     "created_at": "2027-01-01T22:19:18Z"
    }
-  },
-  {
-   "id": 53208004735,
-   "run_number": 2039,
-   "head_branch": "team/interface",
-   "head_sha": "98da772b2165e90e1ab5aae11dcc722b45f8c2dd",
-   "display_title": "Andenken zählen, HUD zeichnet nur bei Bedarf",
-   "created_at": "2027-01-01T22:16:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.634",
-   "combined": true,
-   "file": {
-    "id": 18429062777,
-    "size_in_bytes": 241773464,
-    "expires_at": "2027-01-31T22:17:52Z",
-    "created_at": "2027-01-01T22:18:04Z"
-   }
-  },
-  {
-   "id": 53208004735,
-   "run_number": 2039,
-   "head_branch": "team/interface",
-   "head_sha": "98da772b2165e90e1ab5aae11dcc722b45f8c2dd",
-   "display_title": "Andenken zählen, HUD zeichnet nur bei Bedarf",
-   "created_at": "2027-01-01T22:16:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.634",
-   "combined": false,
-   "file": {
-    "id": 18429405606,
-    "size_in_bytes": 241773017,
-    "expires_at": "2027-01-31T22:17:27Z",
-    "created_at": "2027-01-01T22:17:37Z"
-   }
-  },
-  {
-   "id": 53208001255,
-   "run_number": 2038,
-   "head_branch": "team/interface",
-   "head_sha": "98da772b2165e90e1ab5aae11dcc722b45f8c2dd",
-   "display_title": "Andenken zählen, HUD zeichnet nur bei Bedarf",
-   "created_at": "2027-01-01T22:16:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.633",
-   "combined": true,
-   "file": {
-    "id": 18428239712,
-    "size_in_bytes": 241773464,
-    "expires_at": "2027-01-31T22:17:38Z",
-    "created_at": "2027-01-01T22:17:47Z"
-   }
-  },
-  {
-   "id": 53207995999,
-   "run_number": 2037,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ed89053cf9ae85511cd59d56034dc2b0ff7c765f",
-   "display_title": "Merge pull request #541 from kenjiicefn/team/spielsystem",
-   "created_at": "2027-01-01T22:16:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.632",
-   "combined": true,
-   "file": {
-    "id": 18429525968,
-    "size_in_bytes": 241773464,
-    "expires_at": "2027-01-31T22:17:42Z",
-    "created_at": "2027-01-01T22:17:53Z"
-   }
-  },
-  {
-   "id": 53207995999,
-   "run_number": 2037,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ed89053cf9ae85511cd59d56034dc2b0ff7c765f",
-   "display_title": "Merge pull request #541 from kenjiicefn/team/spielsystem",
-   "created_at": "2027-01-01T22:16:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.632",
-   "combined": false,
-   "file": {
-    "id": 18429251011,
-    "size_in_bytes": 241772371,
-    "expires_at": "2027-01-31T22:17:24Z",
-    "created_at": "2027-01-01T22:17:34Z"
-   }
   }
  ],
- "at": 1798843782149
+ "at": 1798844114452
 }
