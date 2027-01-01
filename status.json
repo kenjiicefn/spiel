@@ -47,7 +47,7 @@
    "head_sha": "2a63610413d0bd66777d38b0960b5970fd72c8b8",
    "display_title": "Merge remote-tracking branch 'origin/cafe-weiterentwicklung' into tea…",
    "created_at": "2027-01-01T01:07:51Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +61,7 @@
    "head_sha": "84c5f4466fa8693792f3e7ba1bcc97f1a4e9cade",
    "display_title": "Merge pull request #448 from kenjiicefn/team/spielsystem",
    "created_at": "2027-01-01T01:07:49Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -643,73 +643,7 @@
     "expires_at": "2027-01-30T13:39:27Z",
     "created_at": "2026-12-31T13:39:35Z"
    }
-  },
-  {
-   "id": 52974568926,
-   "run_number": 1737,
-   "head_branch": "team/kern",
-   "head_sha": "be7c84ef43b1df2f20b092b813beea769b2b16d8",
-   "display_title": "Schattensteuerung ohne regelmäßigen Aussetzer",
-   "created_at": "2026-12-31T13:38:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.332",
-   "combined": true,
-   "file": {
-    "id": 18332639489,
-    "size_in_bytes": 198365295,
-    "expires_at": "2027-01-30T13:40:06Z",
-    "created_at": "2026-12-31T13:40:14Z"
-   }
-  },
-  {
-   "id": 52974565685,
-   "run_number": 1736,
-   "head_branch": "team/npc",
-   "head_sha": "46fbe4931ab2cbaad166b7c91ccb06fb4ff22dfa",
-   "display_title": "Wegsuche ohne Ruckler durch ein Bodenraster",
-   "created_at": "2026-12-31T13:38:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.331",
-   "combined": true,
-   "file": {
-    "id": 18334241732,
-    "size_in_bytes": 198365298,
-    "expires_at": "2027-01-30T13:40:06Z",
-    "created_at": "2026-12-31T13:40:16Z"
-   }
-  },
-  {
-   "id": 52974565685,
-   "run_number": 1736,
-   "head_branch": "team/npc",
-   "head_sha": "46fbe4931ab2cbaad166b7c91ccb06fb4ff22dfa",
-   "display_title": "Wegsuche ohne Ruckler durch ein Bodenraster",
-   "created_at": "2026-12-31T13:38:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.331",
-   "combined": false,
-   "file": {
-    "id": 18332993271,
-    "size_in_bytes": 198364747,
-    "expires_at": "2027-01-30T13:39:14Z",
-    "created_at": "2026-12-31T13:39:24Z"
-   }
   }
  ],
- "at": 1798765677860
+ "at": 1798765687125
 }
