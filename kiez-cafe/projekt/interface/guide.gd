@@ -42,6 +42,7 @@ func node_at(p):
 				if grid.is_in_boundsv(v) and !grid.is_point_solid(v): return v
 	return origin
 func ground_position():
+	if game.pos.x>500: return Vector2(0,7.2)
 	if game.pos.x>300: return Vector2(game.pos.x-300,game.pos.y)
 	if game.pos.x>90: return Vector2(10.82,-2.84)
 	if game.pos.x< -90: return Vector2(-4.3,2.85)
