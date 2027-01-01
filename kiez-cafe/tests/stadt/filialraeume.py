@@ -625,15 +625,13 @@ def kino():
         for i in range(34):
             X,Y=rng.uniform(-3.4,3.4),rng.uniform(2.1,4.1)
             if (X-1.55)**2+(Y-2.95)**2>1.05: lathe_f(X,Y,.176,.014+.01*(i%3),.004,"f4f8ff/lamp",8)
-        for i in range(15):
-            X=-3.27+i*.467; H=.35+.16*((i*5)%4); box(X,.95+H/2,.184,.45,H,.006,["10202f","162a3b","0c1926"][i%3]+"/plain",0)
-            i%3==1 and prism([(X-.22,.95+H),(X+.22,.95+H),(X,1.15+H)],.182,.187,"10202f/plain")
-            [box(X-.1+q*.2,1.1+r*.16,.19,.07,.07,.004,"ffd27a/lamp",0) for q in(0,1) for r in(0,1,2) if (i+q*2+r)%3 and r*.16<H-.2]
-        rod((-1.35,1.3,.186),(-1.35,2.7,.186),.03,"10202f/plain",8); lathe_f(-1.35,2.38,.184,.13,.008,"10202f/plain",20)
-        # Rocket cup with a flame.
-        with at(-.15,2.75,.2,0):
-            prism([(-.28,.22),(.28,.22),(.19,-.25),(-.19,-.25)],0,.01,"fff8ea/lamp"); tube([(.27,.15,.006),(.43,.13,.006),(.4,-.06,.006),(.22,-.1,.006)],.026,"fff8ea/lamp",6)
-            prism([(-.13,-.27),(.13,-.27),(0,-.72)],0,.008,"ff9a3c/lamp"); prism([(-.07,-.27),(.07,-.27),(0,-.52)],.009,.013,"ffe38a/lamp"); [tube([(q*.1,.28,.006),(q*.1+.04,.36,.006),(q*.1-.02,.44,.006)],.012,"d8e6ef/lamp",5) for q in(-1,0,1)]
+        # The roofs stand a little in front, the cup of the film takes off behind them.
+        with at(0,0,.022):
+            for i in range(15):
+                X=-3.27+i*.467; H=.35+.16*((i*5)%4); box(X,.95+H/2,.184,.45,H,.006,["10202f","162a3b","0c1926"][i%3]+"/plain",0)
+                i%3==1 and prism([(X-.22,.95+H),(X+.22,.95+H),(X,1.15+H)],.182,.187,"10202f/plain")
+                [box(X-.1+q*.2,1.1+r*.16,.19,.07,.07,.004,"ffd27a/lamp",0) for q in(0,1) for r in(0,1,2) if (i+q*2+r)%3 and r*.16<H-.2]
+            rod((-1.35,1.3,.186),(-1.35,2.7,.186),.03,"10202f/plain",8); lathe_f(-1.35,2.38,.184,.13,.008,"10202f/plain",20)
         # Pleated curtains, valance and stage edge.
         for s in(-1,1): curtain(s*3.72 if s>0 else -5.2,.125,13,2.15,.28,.15,4.2,.16,RD,.05)
         for i in range(28): box(-5.06+i*.375,4.2-.06*(i%2),.34,.36,.62,.1,RD,.05)
@@ -694,6 +692,15 @@ def kino():
     for x,z in((-2.6,3.9),(2.6,3.9)): turn(x,3.3,z,[(0,0),(160,40),(330,160),(340,190),(320,190),(0,120)],GOLD,32); turn(x,3.33,z,[(0,0),(140,40),(300,150),(0,130)],"ffe6b8/lamp",28); rod((x,3.45,z),(x,4.6,z),.03,GOLD); lampe(x,3.1,z,1.25,"ffd9a0")
     lampe(-4.6,2.8,-2.4,.55,"ffc890"); lampe(4.6,2.8,-2.4,.55,"ffc890"); lampe(0,2.6,-5.,1.05,"a8c8ee"); lampe(-3.6,2.3,2.,.7,"ffd9a0")
     plan["lead"]=[-3.3,1.9,0]; way((0,6.1),(.2,4.4),(-1.9,4.2),(-2.6,3.6)); spot(-3.,3.2); spot(0,-5.3); spot(4.6,4.9)
+def filmtasse():
+    """The hero of the film in Kino Nova, flat, moved by filialraum.gd."""
+    F="d1432f/lamp"; prism([(-.28,.22),(.28,.22),(.19,-.25),(-.19,-.25)],0,.005,F); tube([(.27,.15,.003),(.43,.13,.003),(.4,-.06,.003),(.22,-.1,.003)],.006,F,5)
+    for a,c in(((.27,.15),(.43,.13)),((.43,.13),(.4,-.06)),((.4,-.06),(.22,-.1))):
+        X,Y=(a[0]+c[0])/2,(a[1]+c[1])/2; box(X,Y,.002,m.dist(a,c)+.05,.055,.004,F,0,roll=m.atan2(c[1]-a[1],c[0]-a[0]))
+    box(0,.06,.0055,.49,.07,.001,"fff3dc/lamp",0); [lathe_f(e*.08,-.05,.005,.022,.001,"2b2030/plain",12) for e in(-1,1)]; [box(q*.03,-.125+.012*abs(q),.0055,.032,.012,.001,"2b2030/plain",0) for q in(-1,0,1)]
+    for q in(-1,0,1): box(q*.1+.015,.3,.002,.016,.1,.003,"d8e6ef/lamp",0,roll=-.4); box(q*.1+.01,.385,.002,.016,.1,.003,"d8e6ef/lamp",0,roll=.4)
+def filmflamme():
+    prism([(-.13,-.27),(.13,-.27),(0,-.72)],0,.003,"ff9a3c/lamp"); prism([(-.07,-.27),(.07,-.27),(0,-.52)],.003,.005,"ffe38a/lamp")
 def prism_fan(x,z,r,c,y):
     """Half disc on the floor, one scale of the carpet."""
     with at(x,y,z,0): lathe(0,0,0,[(r,0),(0,.0008)],c,20)
@@ -708,7 +715,7 @@ def zug():
         box(c*5,1.45,0,9.9,2.5,.1,"b33a2e/enamel",.05); box(c*5,2.78,0,9.7,.2,.08,"9aa3a4/metal",.03); box(c*5,1.0,.055,9.9,.16,.01,"f3f0e4/enamel",.002)
         for i in range(7): box(c*5-3.9+i*1.3,1.95,.056,1.0,.75,.012,"ffe9b8/lamp" if i not in(1,5) else "f3f0e4/enamel",.01); i not in(1,5) and i%2==0 and (ball(c*5-3.9+i*1.3,1.85,.064,.13,.17,.004,"3a4a50/plain",12,7),box(c*5-3.9+i*1.3,1.65,.064,.42,.16,.004,"3a4a50/plain",.02))
         box(c*5,.12,0,9.6,.2,.08,INK,.01)
-rooms={"Zug":zug,"Raum0":westend,"Raum1":bahnhof,"Raum2":universitaet,"Raum3":buero,"Raum4":stadtpark,"Raum5":altstadt,"Raum6":blumen,"Raum7":buecher,"Raum8":platten,"Raum9":kino,"Tischstrauss":tischstrauss}
+rooms={"Zug":zug,"Raum0":westend,"Raum1":bahnhof,"Raum2":universitaet,"Raum3":buero,"Raum4":stadtpark,"Raum5":altstadt,"Raum6":blumen,"Raum7":buecher,"Raum8":platten,"Raum9":kino,"Filmtasse":filmtasse,"Filmflamme":filmflamme,"Tischstrauss":tischstrauss}
 if __name__=="__main__":
     for n in sys.argv[1:] or list(rooms):
         plan.clear(); R.seed(sum(map(ord,n))); rooms[n](); save(n)

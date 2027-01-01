@@ -101,6 +101,12 @@ func run():
 		r.leave()
 		g._process(.05)
 		assert(r.at<0 and g.city.allowed(g.pos) and get_nodes_in_group("posies").all(func(v): return v.visible==(L.left(s,0)>0)))
+	# The film never leaves the screen and starts where it ends, out of sight.
+	for k in 300:
+		var shot=r.scene(k*.1)
+		assert(absf(shot[0].x)<2.9 and shot[0].y>.5 and shot[2]>.4)
+		if k: assert(shot[0].distance_to(r.scene(k*.1-.1)[0])<.12,"film jumps %d"%k)
+	assert(r.scene(0.)[0].y<.9 and r.scene(29.9)[0].y>4.5)
 	await process_frame
 	assert(!g.get_children().any(func(n): return str(n.name).begins_with("Filialraum")),"rooms are gone again")
 	# Working takes a moment in front of the spot.

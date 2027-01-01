@@ -24,6 +24,8 @@ var guests=[]
 var visitor
 var chief
 var train
+# The cup in the film of the cinema and its flame.
+var film=[]
 var home=Vector2(0,7.2)
 var facing=0.
 # The shop whose door is in front of us, or -1.
@@ -121,6 +123,7 @@ func close():
 	visitor=null
 	chief=null
 	train=null
+	film=[]
 	aim=-1
 	busy=-1
 
@@ -190,6 +193,15 @@ func open(p):
 		coach.material_override=preload("res://kern/farbe.gd").coat(true)
 		coach.rotation.y=PI
 		train.add_child(coach)
+	if p==Net.PLACES.size()+3:
+		for kind in ["Filmtasse","Filmflamme"]:
+			var part=MeshInstance3D.new()
+			part.mesh=load("res://stadt/filialen/%s.res"%kind)
+			part.material_override=preload("res://kern/farbe.gd").coat(true)
+			part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			room.add_child(part)
+			film.append(part)
+		play_film()
 	for k in 3:
 		var mark=Tag.label(room,"",Vector3(plan.spots[k][0],1.98,plan.spots[k][1]),.06 if local<0 else .05,"fff3d2")
 		mark.billboard=BaseMaterial3D.BILLBOARD_ENABLED
@@ -203,6 +215,31 @@ func open(p):
 		if part is Light3D: part.light_cull_mask=LAYER|1
 		elif !(part is Label3D): part.layers=LAYER
 	for sun in g.city.find_children("*","DirectionalLight3D",true,false): sun.light_cull_mask&=~LAYER
+
+# The film: a cup takes off behind the roofs, rests on the moon and flies on.
+# Returns place on the screen, tilt, size and whether the engine burns.
+static func scene(time):
+	var t=fposmod(time,30.)
+	if t<2.: return [Vector2(-2.1,.6),0.,.9,false]
+	if t<12.:
+		var q=(t-2.)/10.
+		var a=Vector2(-2.1,.6).lerp(Vector2(-1.9,3.6),q)
+		var b=Vector2(-1.9,3.6).lerp(Vector2(1.5,3.75),q)
+		var c=Vector2(1.5,3.75).lerp(Vector2(1.5,2.95),q)
+		var spot=a.lerp(b,q).lerp(b.lerp(c,q),q)
+		return [spot,-.75*sin(PI*q)*(1.-.3*q),lerpf(.9,.5,q),q<.93]
+	if t<22.: return [Vector2(1.5,2.95),.05*sin(t*1.7),.5,false]
+	var up=(t-22.)/8.
+	return [Vector2(1.5,2.95+2.2*up*up),0.,.5,true]
+
+func play_film():
+	var shot=scene(g.state.time)
+	for k in 2:
+		film[k].position=Vector3(shot[0].x,shot[0].y,-plan.size[1]/2.+.194)
+		film[k].rotation.z=shot[1]
+		film[k].scale=Vector3(shot[2],shot[2]*(1.+.14*sin(g.state.time*23.)*k),1.)
+		# The valance hides the way out at the top.
+		film[k].visible=shot[0].y<4.15 and (k==0 or shot[3])
 
 func refresh():
 	if shop(at)>=0:
@@ -315,6 +352,7 @@ func update(dt):
 		visitor.position=Vector3(pose[0].x,0,pose[0].y)
 		visitor.rotation.y=lerp_angle(visitor.rotation.y,pose[1],1.-exp(-8.*dt))
 		visitor.walk(dt,float(pose[2]))
+	if film: play_film()
 	if train:
 		# Comes in, waits at the platform and leaves, once every 48 seconds.
 		var t=fposmod(g.state.time,48.)

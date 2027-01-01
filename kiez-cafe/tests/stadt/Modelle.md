@@ -77,10 +77,10 @@ Links vorher, rechts nachher, unterste Reihe Filiale und Kiezkurier neu: `vorsch
 
 ## Filialen von innen
 
-`filialraeume.py` baut die sechs begehbaren Filialräume (`stadt/filialen/Raum0.res` bis `Raum5.res`), die Läden nebenan (`Raum6` Blumen Mira, `Raum7` Buchhaus, `Raum8` Plattenladen, `Raum9` Kino Nova), die Vase `Tischstrauss.res` und den Zug hinter den Fenstern des Bahnhofs (`Zug.res`). Laufwege, Sitzplätze, Lampen und Arbeitsplätze schreibt das Skript als JSON neben das Modell; der Import legt sie als `plan` im Modell ab. Im Verzeichnis `kiez-cafe/projekt`:
+`filialraeume.py` baut die sechs begehbaren Filialräume (`stadt/filialen/Raum0.res` bis `Raum5.res`), die Läden nebenan (`Raum6` Blumen Mira, `Raum7` Buchhaus, `Raum8` Plattenladen, `Raum9` Kino Nova), die Vase `Tischstrauss.res` und den Zug hinter den Fenstern des Bahnhofs (`Zug.res`) und den Film im Kino (`Filmtasse.res`, `Filmflamme.res`, Ablauf in `filialraum.gd`). Laufwege, Sitzplätze, Lampen und Arbeitsplätze schreibt das Skript als JSON neben das Modell; der Import legt sie als `plan` im Modell ab. Im Verzeichnis `kiez-cafe/projekt`:
 
     KIEZ_OUT=/tmp/barista python ../tests/stadt/filialraeume.py
-    KIEZ_OUT=/tmp/barista KIEZ_DEST=res://stadt/filialen/ godot --headless -s ../tests/laden/einbau_import.gd -- Zug Raum0 Raum1 Raum2 Raum3 Raum4 Raum5 Raum6 Raum7 Raum8 Raum9 Tischstrauss
+    KIEZ_OUT=/tmp/barista KIEZ_DEST=res://stadt/filialen/ godot --headless -s ../tests/laden/einbau_import.gd -- Zug Raum0 Raum1 Raum2 Raum3 Raum4 Raum5 Raum6 Raum7 Raum8 Raum9 Filmtasse Filmflamme Tischstrauss
     KIEZ_OUT=/tmp/barista godot --headless -s ../tests/stadt/filialraeume_import.gd
 
 `filialraum.gd` im Testordner prüft Wege, Aufgaben und die Fahrt hin und zurück.
