@@ -47,12 +47,20 @@
    "head_sha": "7cc2b4e9a63030568c39606089124e74747d8ed5",
    "display_title": "Weiche Schürzen für das ganze Team",
    "created_at": "2027-01-01T07:35:45Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.423",
+   "combined": true,
+   "file": {
+    "id": 18387844074,
+    "size_in_bytes": 214088915,
+    "expires_at": "2027-01-31T07:36:48Z",
+    "created_at": "2027-01-01T07:36:55Z"
+   }
   },
   {
    "id": 53106590268,
@@ -759,5 +767,5 @@
    }
   }
  ],
- "at": 1798788962697
+ "at": 1798789026206
 }
