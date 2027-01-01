@@ -4,6 +4,16 @@ extends RefCounted
 const ROLES=["Einkauf","Küche","Service","Reinigung"]
 const NAMES=[["Toni","Kim","Omar","Lou","Alva"],["Finn","Ari","Emil","Ada","Nuri"],["Bo","Jasmin","Eli","Liv","Ben"],["Lina","Tom","Ava","Rami","Sina"]]
 const WORK=["Füllt fehlende Zutaten nach","Bereitet Bestellungen zu","Kassiert fertige Bestellungen","Reinigt die Stationen"]
+# Every applicant has one habit that shows at work, per area and level.
+enum {SWIFT,THRIFTY,WARM,CAREFUL,EAGER}
+const HABITS=["Flink: beginnt 0,6 s früher","Sparsam: 1 € weniger je Einsatz","Herzlich: 1 € Trinkgeld je Einsatz","Umsichtig: braucht nie einen zweiten Anlauf","Ehrgeizig: 1 XP je Einsatz"]
+const HABIT=[[CAREFUL,THRIFTY,EAGER,SWIFT,THRIFTY],[EAGER,SWIFT,WARM,CAREFUL,THRIFTY],[CAREFUL,WARM,EAGER,THRIFTY,SWIFT],[EAGER,THRIFTY,SWIFT,CAREFUL,THRIFTY]]
+const PAST=[
+	["Hat im Kiosk der Eltern jedes Regal selbst sortiert.","Fährt nebenbei Lastenrad und kennt jeden Großhändler.","Führt Listen für alles und will bald ein Lager leiten.","War Radkurier und ist immer schon unterwegs.","Hat zwanzig Jahre für ein Hotel eingekauft."],
+	["Erste Stelle nach der Schule, brennt für guten Kaffee.","Stand drei Sommer lang in einem Imbiss am See.","Kocht für die halbe Nachbarschaft und lacht dabei viel.","Kommt aus der Konditorei und wiegt alles zweimal ab.","Kommt aus der Sterneküche und wirft nichts weg."],
+	["Rechnet im Kopf schneller als die Kasse.","Kennt nach einer Woche jeden Stammgast beim Namen.","Studiert abends und nimmt jede Schicht mit.","Hat einen kleinen Laden geführt und jeden Cent gezählt.","Hat auf einem Ausflugsschiff bedient, auch bei Sturm."],
+	["Sucht einen festen Platz und packt überall mit an.","Repariert lieber den Besen, als einen neuen zu kaufen.","Läuft Marathon, das merkt man beim Wischen.","Hat im Krankenhaus gelernt, was sauber heißt.","Hat ein ganzes Theater in Schuss gehalten."]
+]
 const FIT=["Kühlschrank","Matcha-Station","Kuchenvitrine","Heißgetränke-Bar","Lagerhalle","Lesesalon","Kasse II","Kasse III","Winterbeleuchtung"]
 const COST=[280,380,460,520,900,1600,780,1100,95]
 const REQUIRE=[-1,0,0,0,-1,-1,5,6,-1]
@@ -66,6 +76,8 @@ static func price(tier):
 	return 45+15*tier*tier
 static func wage(tier):
 	return 1+int(tier/2)
+static func habit(role,k): return HABIT[role][k]
+static func shift_cost(role,k): return maxi(1,wage(k+1)-int(habit(role,k)==THRIFTY))
 static func count(s,k):
 	return s.pantry[k] if k<4 else s.winter.stock[k-4]
 static func add(s,k,n):
@@ -209,7 +221,7 @@ static func process_order(s,lane,tier):
 # need another moment, but never waste ingredients or lose an order.
 static func delay(w,lane,role,tier):
 	var cycle=(w.sold*3+lane*7+role*13)%20
-	return 2. if cycle<5-tier else 0.
+	return 2. if cycle<5-tier and habit(role,tier-1)!=CAREFUL else 0.
 
 static func lift_step(g,s,dt):
 	var w=s.get("winter",{})
@@ -272,8 +284,9 @@ static func advance(s,g=null):
 			var bit=1<<(t-1)
 			if !(w.staff[role]&bit) or (w.rest[role]|busy[role])&bit: continue
 			busy[role]|=bit
-			if s.time<w.due[lane]-.65*t+delay(w,lane,role,t): break
-			var cost=wage(t)
+			var manner=habit(role,t-1)
+			if s.time<w.due[lane]-.65*t-(.6 if manner==SWIFT else 0.)+delay(w,lane,role,t): break
+			var cost=shift_cost(role,t-1)
 			if role==0 and !quantity(s,k): break
 			if s.money<cost+(supply_price(s,k) if role==0 else 0): break
 			if role==0:
@@ -288,6 +301,11 @@ static func advance(s,g=null):
 					s.sales+=tip
 					s.card+=tip
 					w.receipt+="  ·  +%d € Trinkgeld"%tip
+			if manner==EAGER: s.xp_credit+=1
+			if manner==WARM:
+				s.money+=1
+				s.sales+=1
+				s.card+=1
 			# Payroll is separate from supplies in both shift and day reports.
 			s.money-=cost
 			s.payroll+=cost
