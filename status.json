@@ -33,12 +33,42 @@
    "head_sha": "a5db87d403407fb5753224cbd179b25b96e60705",
    "display_title": "Autos und ferne Bäume werfen Schatten sparsamer",
    "created_at": "2027-01-01T23:17:13Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.676",
+   "combined": true,
+   "file": {
+    "id": 18432315832,
+    "size_in_bytes": 243162460,
+    "expires_at": "2027-01-31T23:18:23Z",
+    "created_at": "2027-01-01T23:18:31Z"
+   }
+  },
+  {
+   "id": 53215070585,
+   "run_number": 2081,
+   "head_branch": "team/stadt",
+   "head_sha": "a5db87d403407fb5753224cbd179b25b96e60705",
+   "display_title": "Autos und ferne Bäume werfen Schatten sparsamer",
+   "created_at": "2027-01-01T23:17:13Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.676",
+   "combined": false,
+   "file": {
+    "id": 18431636344,
+    "size_in_bytes": 243162021,
+    "expires_at": "2027-01-31T23:18:10Z",
+    "created_at": "2027-01-01T23:18:18Z"
+   }
   },
   {
    "id": 53215066740,
@@ -47,12 +77,20 @@
    "head_sha": "a5db87d403407fb5753224cbd179b25b96e60705",
    "display_title": "Autos und ferne Bäume werfen Schatten sparsamer",
    "created_at": "2027-01-01T23:17:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.675",
+   "combined": true,
+   "file": {
+    "id": 18431601427,
+    "size_in_bytes": 243162456,
+    "expires_at": "2027-01-31T23:18:17Z",
+    "created_at": "2027-01-01T23:18:24Z"
+   }
   },
   {
    "id": 53215062784,
@@ -795,5 +833,5 @@
    }
   }
  ],
- "at": 1798845448938
+ "at": 1798845517753
 }
