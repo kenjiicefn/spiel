@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 53213430684,
+   "run_number": 2072,
+   "head_branch": "team/stadt",
+   "head_sha": "dfb2526a4626bd167631e85ccf74218a463907f4",
+   "display_title": "Filialleitung ansprechen öffnet das Gespräch",
+   "created_at": "2027-01-01T23:03:08Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53213427253,
+   "run_number": 2071,
+   "head_branch": "team/stadt",
+   "head_sha": "dfb2526a4626bd167631e85ccf74218a463907f4",
+   "display_title": "Filialleitung ansprechen öffnet das Gespräch",
+   "created_at": "2027-01-01T23:03:06Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53213423116,
    "run_number": 2070,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "0e2192a90925076522e4718aec13c1eaa1a7cf5f",
    "display_title": "Merge pull request #552 from kenjiicefn/team/interface",
    "created_at": "2027-01-01T23:03:04Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -735,51 +763,7 @@
     "expires_at": "2027-01-31T22:33:14Z",
     "created_at": "2027-01-01T22:33:25Z"
    }
-  },
-  {
-   "id": 53209772226,
-   "run_number": 2049,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "6442df3b54bd8afca351507fed31f58079472a17",
-   "display_title": "Merge pull request #545 from kenjiicefn/team/npc",
-   "created_at": "2027-01-01T22:31:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.644",
-   "combined": true,
-   "file": {
-    "id": 18428683360,
-    "size_in_bytes": 242363009,
-    "expires_at": "2027-01-31T22:32:49Z",
-    "created_at": "2027-01-01T22:33:00Z"
-   }
-  },
-  {
-   "id": 53209772226,
-   "run_number": 2049,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "6442df3b54bd8afca351507fed31f58079472a17",
-   "display_title": "Merge pull request #545 from kenjiicefn/team/npc",
-   "created_at": "2027-01-01T22:31:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.644",
-   "combined": false,
-   "file": {
-    "id": 18430215018,
-    "size_in_bytes": 242362078,
-    "expires_at": "2027-01-31T22:32:32Z",
-    "created_at": "2027-01-01T22:32:43Z"
-   }
   }
  ],
- "at": 1798844587827
+ "at": 1798844598258
 }
