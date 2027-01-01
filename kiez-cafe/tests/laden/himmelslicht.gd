@@ -9,6 +9,9 @@ func run():
 	g.start(false)
 	var city=g.city
 	assert(city.under_sky(Vector3(0,1.6,14)) and city.under_sky(Vector3(-60,1.6,12)) and city.under_sky(Vector3(24,1.6,-10)))
+	# The market square and its narrow lanes, but none of the rooms beside them.
+	assert(city.under_sky(Vector3(24,1.6,26)) and city.under_sky(Vector3(20,1.6,35)) and city.under_sky(Vector3(8,1.6,41)))
+	assert(!city.under_sky(Vector3(12,1.6,28)) and !city.under_sky(Vector3(36,1.6,30)))
 	assert(!city.under_sky(Vector3(0,1.6,0)) and !city.under_sky(Vector3(24,1.6,-27)) and !city.under_sky(Vector3(14,1.6,40)))
 	var eye=Camera3D.new()
 	root.add_child(eye)

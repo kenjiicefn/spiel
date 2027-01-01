@@ -644,9 +644,12 @@ func sync_fixed(s,guests):
 		guests.TABLES[id]=target if node.visible else Vector2.INF
 		guests.dishes[id].position=Vector3(target.x,.785,target.y)+Vector3(0,0,-.29).rotated(Vector3.UP,angle)
 
-# Streets lie below the open sky: the main road and the lane to the depot.
+# Streets lie below the open sky: the main road, the lane to the depot and the
+# market square with the narrow lanes beside its shops.
 static func under_sky(p):
 	if p.x>500: return false
+	if p.z>=20.8 and p.z<36.3: return p.x>16.4 and p.x<31.6 or p.z>34.3 and p.x>7. and p.x<41.
+	if p.z>=36.3 and p.z<46.: return p.x>7. and p.x<9.1 or p.x>38.9 and p.x<41.
 	return p.z>8.7 and p.z<20.8 or p.x>18.6 and p.x<29.4 and p.z>-19. and p.z<=8.7
 
 # Shade outdoors is brighter and cooler than a room. The eye adapts on the way
