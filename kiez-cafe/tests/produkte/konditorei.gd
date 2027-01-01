@@ -29,7 +29,11 @@ func run():
 	assert(uv.size()==arrays[Mesh.ARRAY_VERTEX].size())
 	for j in uv.size():
 		var vertex=arrays[Mesh.ARRAY_VERTEX][j]
-		assert(absf(uv[j].x-.5-vertex.x)<.003)
+		# The print is not mirrored on the back. Near the side seams both halves meet.
+		var side=uv[j].x-.5
+		var front=absf(side-vertex.x)<.003
+		var back=absf(side+vertex.x)<.003
+		assert(front if vertex.z>.08 else (back if vertex.z<-.08 and vertex.y>.001 and vertex.y<.999 else front or back),str(vertex))
 		assert(absf(uv[j].y-clampf(.975-vertex.y*1.05,.01,.975))<.003)
 	if "--photo" in OS.get_cmdline_user_args():
 		var g=load("res://game.tscn").instantiate()
