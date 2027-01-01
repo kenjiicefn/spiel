@@ -212,6 +212,7 @@ func build(wing,city):
 		tray.position=Vector3(x+.65,1.086,-6.98)
 		trays.append(tray)
 		staff.append(actor(x,-5.95,6+i,PI))
+		staff.back().private=false
 		preload("res://npc/schuerze.gd").fit(staff[i])
 		guests.append(actor(x,-7.87,10+i,0.))
 
