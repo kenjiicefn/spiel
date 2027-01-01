@@ -77,12 +77,20 @@
    "head_sha": "6ed5db6a8a048333432d5fb8556c1e3fb773056e",
    "display_title": "Parkplätze und Bus bringen wieder Gäste, Bekanntheit lässt das Café w…",
    "created_at": "2027-01-01T16:07:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.549",
+   "combined": true,
+   "file": {
+    "id": 18411102421,
+    "size_in_bytes": 237968791,
+    "expires_at": "2027-01-31T16:10:18Z",
+    "created_at": "2027-01-01T16:10:28Z"
+   }
   },
   {
    "id": 53163435284,
@@ -831,29 +839,7 @@
     "expires_at": "2027-01-31T12:53:48Z",
     "created_at": "2027-01-01T12:53:57Z"
    }
-  },
-  {
-   "id": 53141121602,
-   "run_number": 1933,
-   "head_branch": "team/kern",
-   "head_sha": "631cb445cd5fef725bedcb65d6d5d9ae147e9d1a",
-   "display_title": "Spielstart mit Vorgeschichte und Leben zu Hause",
-   "created_at": "2027-01-01T12:52:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.528",
-   "combined": true,
-   "file": {
-    "id": 18401648212,
-    "size_in_bytes": 237837559,
-    "expires_at": "2027-01-31T12:54:20Z",
-    "created_at": "2027-01-01T12:54:30Z"
-   }
   }
  ],
- "at": 1798819773592
+ "at": 1798819841977
 }
