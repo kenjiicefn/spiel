@@ -38,7 +38,46 @@ const TOPICS=[
 	["Zeigen und zurufen","Im Koop  /  Mausrad und Tasten 1 bis 4","Mausrad drücken markiert die Stelle, auf die du schaust, für alle. Am Gamepad ist es LT. Mit 1 bis 4 gibst du einen kurzen Zuruf, der über deiner Figur erscheint.","","koop mitspieler markieren ping chat hilfe freunde"],
 	["Tasten & Gamepad","Einstellungen  /  Tasten & Gamepad","Wähle ein Feld und drücke die gewünschte Taste. Linker Stick zum Laufen, rechter Stick zum Umsehen. Mit A interagierst du, mit X springst du.","options","controller steuerung tastatur belegung"],
 ]
-const ROWS=5
+# One model for each topic, in the same order.
+const MODELS=[
+	"produkte/bar/Siebtraeger.scn",
+	"interface/modelle/HbKasse.res",
+	"laden/vorrat/FrachtBohnen.scn",
+	"laden/vorrat/Karton.scn",
+	"ausbau/modelle/Besen.res",
+	"interface/modelle/HbSchild.res",
+	"stadt/wohnungen/Bett1.res",
+	"laden/modelle/Tisch0.res",
+	"spielsystem/modelle/Sofa16.res",
+	"ausbau/kuechentechnik/Steinofen.scn",
+	"interface/modelle/HbPokal.res",
+	"npc/modelle/Uniformschuerze.res",
+	"interface/modelle/HbPlan.res",
+	"laden/keramik/WC2.scn",
+	"produkte/bar/Muffin.scn",
+	"npc/modelle/Namensschild.res",
+	"interface/modelle/HbStand.res",
+	"interface/blender/rack.scn",
+	"interface/modelle/HbKasse.res",
+	"interface/modelle/HbLift.res",
+	"npc/modelle/Wachmarke.res",
+	"laden/vorrat/Hochregal.scn",
+	"interface/modelle/HbTresor.res",
+	"stadt/markt/Bonstation.scn",
+	"npc/atelier/orange.scn",
+	"laden/modelle/Milchkarton.res",
+	"produkte/bar/Handscanner.scn",
+	"spielsystem/modelle/Sofa15.res",
+	"interface/modelle/HbHandy.res",
+	"stadt/wohnungen/Brief.res",
+	"npc/blender/Schirm.scn",
+	"produkte/bar/Porzellan.scn",
+	"npc/blender/Tischbuch.scn",
+	"interface/modelle/Zurufblase.res",
+	"interface/modelle/HbGamepad.res",
+]
+const ROWS=8
+var picture
 var matches=[]
 var rows=[]
 var offset=0
@@ -86,12 +125,15 @@ func show(ui):
 	field.clear_button_enabled=true
 	ui.place(field,117,203,496,62)
 	rows.clear()
-	for i in ROWS: rows.append(ui.btn("",117,285+i*67,496,57,choose.bind(i,ui),ui.PAPER,20))
-	prev=ui.btn("‹",117,641,81,52,turn.bind(-1,ui),ui.GREEN,25)
-	next=ui.btn("›",532,641,81,52,turn.bind(1,ui),ui.GREEN,25)
-	count_label=ui.txt("",205,641,320,52,17,ui.SOFT,1)
+	for i in ROWS: rows.append(ui.btn("",117,279+i*46,496,41,choose.bind(i,ui),ui.PAPER,18))
+	for row in rows:
+		row.alignment=HORIZONTAL_ALIGNMENT_LEFT
+		for state in ["normal","hover","pressed","disabled"]: row.get_theme_stylebox(state).content_margin_left=20
+	prev=ui.btn("‹",117,655,81,52,turn.bind(-1,ui),ui.GREEN,25)
+	next=ui.btn("›",532,655,81,52,turn.bind(1,ui),ui.GREEN,25)
+	count_label=ui.txt("",205,655,320,52,17,ui.SOFT,1)
 	ui.box(654,203,667,490,ui.INK,16)
-	details=[ui.txt("",698,242,578,45,18,ui.GOLD),ui.txt("",698,300,580,59,32,ui.PAPER),ui.txt("",698,371,568,126,22,ui.PAPER,0,true),ui.txt("",698,505,568,72,17,ui.MINT,0,true)]
+	details=[ui.txt("",698,242,578,45,18,ui.GOLD),ui.txt("",698,300,580,59,32,ui.PAPER),ui.txt("",698,371,568,126,22,ui.PAPER,0,true),ui.txt("",698,505,330,80,17,ui.MINT,0,true)]
 	jump=ui.btn("Bereich öffnen",698,600,287,54,go.bind(ui),ui.GOLD)
 	field.text_changed.connect(filter_rows.bind(ui))
 	if ui.g.playing: field.text_submitted.connect(func(_value): go(ui))
@@ -125,11 +167,41 @@ func choose(row,ui):
 	details[1].text=item[0]
 	details[2].text=item[2].replace("WASD",ui.g.controls.directions())
 	details[3].text=""
+	draw_model(ui)
 	if selected==4:
 		var level=clampi(ui.g.state.get("cleaner",0),0,3) if ui.g.playing else 0
 		details[3].text=["Besen ab Level 1 für 15 €","Besen vorhanden · Staubsauger ab Level 6 für 145 €","Staubsauger vorhanden · Roboter ab Level 16 für 780 €","Roboter aktiv · G zum Nachsaugen"][level]
 	jump.visible=selected>=0 and ((ui.g.playing and item[3]!="") or !ui.g.playing)
 	jump.text="Bereich öffnen" if ui.g.playing else "Probeschicht starten"
+
+func draw_model(ui):
+	if is_instance_valid(picture): picture.queue_free()
+	picture=null
+	if selected<0: return
+	var source=load("res://"+MODELS[selected])
+	var model
+	if source is Mesh:
+		model=MeshInstance3D.new()
+		model.mesh=source
+		model.material_override=preload("res://kern/farbe.gd").coat()
+	else: model=source.instantiate()
+	var bounds=extent(model,Transform3D())
+	var holder=Node3D.new()
+	holder.add_child(model)
+	var size=bounds.size
+	# The colours shade everything above the street, so the model hangs just below it.
+	model.position-=bounds.get_center()+Vector3.UP*(size.y*.5+.01)
+	ui.Preview.draw(ui,holder,1030,478,270,200,-size.y*.5-.01,maxf(size.y*1.12+Vector2(size.x,size.z).length()*.3,Vector2(size.x,size.z).length()*.8),-.5,.3)
+	picture=ui.root.get_child(-1)
+
+func extent(node,at):
+	var all=AABB()
+	if node is MeshInstance3D and node.mesh: all=at*node.mesh.get_aabb()
+	for child in node.get_children():
+		if !child is Node3D: continue
+		var part=extent(child,at*child.transform)
+		if part.size!=Vector3.ZERO: all=part if all.size==Vector3.ZERO else all.merge(part)
+	return all
 
 func go(ui):
 	if !jump.visible or selected<0: return

@@ -9,6 +9,15 @@ func run():
 	assert(h.search("BESEN")==[4] and h.search("moebel").size()>=2)
 	h.filter_rows("nichtsxyz",g.screens)
 	assert(h.selected==-1 and !h.jump.visible)
+	# Each topic shows one model of its own, never two on top of each other.
+	assert(h.MODELS.size()==h.TOPICS.size())
+	h.filter_rows("",g.screens)
+	for i in h.TOPICS.size():
+		h.offset=i
+		h.draw_rows(g.screens)
+		assert(is_instance_valid(h.picture),h.MODELS[i])
+		await process_frame
+		assert(h.picture.get_parent().get_children().filter(func(c): return c is SubViewportContainer).size()==1)
 	g.screens.help_back()
 	assert(g.page=="home")
 	g.shot=true

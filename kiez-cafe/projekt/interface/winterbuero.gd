@@ -66,7 +66,7 @@ static func page(u):
 				u.txt("Kasse "+["I   ·   Erdgeschoss","II   ·   Lesesalon","III   ·   Lesesalon"][i],x+21,335,360,45,24)
 				var id=w.orders[i]
 				if id<0:
-					u.txt("Noch gesperrt" if i>0 and !W.has(w,5+i) else "Wartet auf Bestellungen",x+21,403,360,54,19,u.SOFT)
+					u.txt("Gibt es unter Ausbau, Geräte & Räume" if i>0 and !W.has(w,5+i) else "Wartet auf Bestellungen",x+21,403,360,54,19,u.SOFT)
 					continue
 				var stage=w.stage[i]
 				var k=W.missing(s,id)

@@ -1144,31 +1144,31 @@ func layout():
 	var extended=g.city.has_method("sync_fixed") and g.build.has_method("fixed_span")
 	for j in (11 if extended else 4):
 		var x=94+j%4*315
-		var y=247+int(j/4)*112
+		var y=241+int(j/4)*105
 		var id=6+j if j<4 else 10000+j
 		var open=j<4 or (g.state.level if j<8 else g.state.terrace)
 		var taken=open and g.build.occupied(g.state,id)
-		box(x,y,300,101,PAPER)
+		box(x,y,300,97,PAPER)
 		txt(["Gastraum","Anbau","Terrasse"][int(j/4)]+"   ·   Tisch %02d"%(j+1),x+14,y+3,270,38,19)
-		btn("Gesperrt" if !open else ("Belegt" if taken else ("Aus Inventar nehmen" if g.state.get("fixtures",{}).has(20000+id) else "Versetzen")),x+14,y+44,272,43,g.build.begin.bind(g,id),GREEN,17,!open or taken or !g.can_manage(8))
+		btn("Gesperrt" if !open else ("Belegt" if taken else ("Aus Inventar nehmen" if g.state.get("fixtures",{}).has(20000+id) else "Versetzen")),x+14,y+41,272,43,g.build.begin.bind(g,id),GREEN,17,!open or taken or !g.can_manage(8))
 	if !extended: return
 	if g.build.has_method("in_salon"):
 		var ready=g.city.wing.salon.room.visible
-		box(1039,471,300,101,PAPER)
-		txt("Lesesalon   ·   "+("Möbel" if ready else "geschlossen"),1053,474,270,38,19)
+		box(1039,451,300,97,PAPER)
+		txt("Lesesalon   ·   "+("Möbel" if ready else "geschlossen"),1053,454,270,38,19)
 		for k in 6:
 			var id=g.build.SALON+k
-			btn(["S1","S2","S3","S4","T1","T2"][k],1053+46*k,515,42,43,g.build.begin.bind(g,id),GREEN,16,!ready or g.build.occupied(g.state,id) or !g.can_manage(8))
+			btn(["S1","S2","S3","S4","T1","T2"][k],1053+46*k,492,42,43,g.build.begin.bind(g,id),GREEN,16,!ready or g.build.occupied(g.state,id) or !g.can_manage(8))
 	var stored=g.state.get("fixtures",{}).get(13,[true])[0]==null
 	for i in 3:
 		var x=94+420*i
-		box(x,596,403,116,PAPER)
-		txt(["Theke   ·   Servicezone","Tafel / TV   ·   Decke","Regal   ·   Lager"][i],x+16,605,371,36,19)
-		btn("Aus Inventar nehmen" if (stored and i==2) or (i==1 and g.state.get("fixtures",{}).has(30012)) else "Versetzen",x+16,650,371,46,g.build.begin.bind(g,10011+i),GREEN,17,!g.can_manage(8))
+		box(x,562,403,107,PAPER)
+		txt(["Theke   ·   Servicezone","Tafel / TV   ·   Decke","Regal   ·   Lager"][i],x+16,567,371,36,19)
+		btn("Aus Inventar nehmen" if (stored and i==2) or (i==1 and g.state.get("fixtures",{}).has(30012)) else "Versetzen",x+16,609,371,46,g.build.begin.bind(g,10011+i),GREEN,17,!g.can_manage(8))
 
 	for k in g.city.pots.size():
 		var label="Holen" if g.state.get("fixtures",{}).has(30014+k) else "Versetzen"
-		btn("Pflanze %d · %s"%[k+1,label],94+252*k,722,241,42,g.build.begin.bind(g,10014+k),GREEN,16,!g.can_manage(8))
+		btn("Pflanze %d · %s"%[k+1,label],94+252*k,683,241,44,g.build.begin.bind(g,10014+k),GREEN,16,!g.can_manage(8))
 
 const Shop=preload("res://spielsystem/sortiment.gd")
 var selected_decor=0
