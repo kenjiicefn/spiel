@@ -47,12 +47,20 @@
    "head_sha": "2e2d33474f7ddb108fc42446442345ea6d579804",
    "display_title": "Ältere Spielstände behalten ihr Level",
    "created_at": "2027-01-01T16:37:46Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.564",
+   "combined": true,
+   "file": {
+    "id": 18412032988,
+    "size_in_bytes": 238148499,
+    "expires_at": "2027-01-31T16:39:12Z",
+    "created_at": "2027-01-01T16:39:22Z"
+   }
   },
   {
    "id": 53167145146,
@@ -61,12 +69,42 @@
    "head_sha": "3f562735a418253db8763b241c126b98f20a6663",
    "display_title": "Merge pull request #518 from kenjiicefn/team/ausbau",
    "created_at": "2027-01-01T16:37:43Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.563",
+   "combined": true,
+   "file": {
+    "id": 18412157706,
+    "size_in_bytes": 238148499,
+    "expires_at": "2027-01-31T16:39:17Z",
+    "created_at": "2027-01-01T16:39:28Z"
+   }
+  },
+  {
+   "id": 53167145146,
+   "run_number": 1968,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "3f562735a418253db8763b241c126b98f20a6663",
+   "display_title": "Merge pull request #518 from kenjiicefn/team/ausbau",
+   "created_at": "2027-01-01T16:37:43Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.563",
+   "combined": false,
+   "file": {
+    "id": 18411753535,
+    "size_in_bytes": 238147364,
+    "expires_at": "2027-01-31T16:38:46Z",
+    "created_at": "2027-01-01T16:38:57Z"
+   }
   },
   {
    "id": 53166883009,
@@ -795,5 +833,5 @@
    }
   }
  ],
- "at": 1798821495367
+ "at": 1798821573894
 }
