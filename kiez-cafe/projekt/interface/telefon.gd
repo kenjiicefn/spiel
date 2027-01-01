@@ -61,6 +61,10 @@ static func messages(g):
 		var who=["Mika","Noa","Sam","Jule"][k]
 		if s.get("sick",-1)==k: out.append(["krank%d.%d"%[s.day,k],who,"Bin heute krank","Morgen geht es bestimmt besser.",false,"Dienstplan","@team"])
 		elif s.get("morale",[100,100,100,100])[k]<45: out.append(["müde%d.%d"%[s.day,k],who,"Ich brauche mal eine Pause","Motivation %d %%. Zwei Tage Urlaub helfen."%s.morale[k],true,"Dienstplan","@team"])
+	var talk=g.biz.M.get_script_constant_map().Concept.get_script_constant_map().get("Talk")
+	if talk!=null and talk.open(s)>=0:
+		var concern=talk.entry(s)
+		out.append(["anliegen%d"%s.bond.since,talk.NAMES[talk.open(s)],concern[0],concern[1],true,"Antworten","anliegen"])
 	if s.complaints>0: out.append(["klage%d.%d"%[s.day,s.complaints],"Gäste","%d %s heute"%[s.complaints,"Beschwerde" if s.complaints==1 else "Beschwerden"],"%d € wurden erstattet."%s.refund,false,"Bewertungen","@bewertungen"])
 	if s.lost_today>0: out.append(["weg%d.%d"%[s.day,s.lost_today],"Gäste","%d %s gegangen"%[s.lost_today,"Gast ist" if s.lost_today==1 else "Gäste sind"],"Die Wartezeit an der Kasse war zu lang.",false,"Bewertungen","@bewertungen"])
 	var D=duties(g)

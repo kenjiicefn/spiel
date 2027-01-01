@@ -42,7 +42,7 @@ func run():
 	assert(u.padding.handle(u,pull(JOY_AXIS_TRIGGER_RIGHT,.9)) and u.work.current=="netz")
 	assert(!u.padding.handle(u,pull(JOY_AXIS_TRIGGER_RIGHT,1.)))
 	assert(!u.padding.handle(u,pull(JOY_AXIS_TRIGGER_RIGHT,.1)))
-	assert(u.padding.handle(u,pull(JOY_AXIS_TRIGGER_RIGHT,.9)) and u.work.current=="viertel")
+	assert(u.padding.handle(u,pull(JOY_AXIS_TRIGGER_RIGHT,.9)) and u.work.current=="staedte")
 	# Every page of the office can be reached and offers a button.
 	for area in u.work.PAGES.size():
 		for entry in u.work.PAGES[area]:

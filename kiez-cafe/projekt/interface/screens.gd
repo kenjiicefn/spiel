@@ -258,6 +258,8 @@ func key():
 		return str([s.money,s.day,s.winter.fit,s.get("fruit_lots",{}),s.get("fruit_losses",[]),s.get("fruit",[]),s.get("fruit_menu",{}),g.can_manage(1),preload("res://spielsystem/winter.gd").capacity(s)])
 	if g.page=="viertel": return str([s.money,s.day,s.minute>=1200,s.district,s.get("interior",0),s.campaign,s.ad_today,district.live(g)])
 	if g.page=="security": return str([s.money,s.get("security",0),s.get("safety_stats",[]),s.get("guard_shift",0),s.get("guard_active",false),s.get("guard_log",[])])
+	if g.page=="anliegen" and s.has("bond"): return preload("res://interface/anliegen.gd").key(s,g)
+	if g.page=="staedte" and s.has("net"): return preload("res://interface/staedte.gd").key(s,g)
 	if g.page=="ereignis" and s.has("event"): return str([s.day,s.event,s.event_log,s.event_next,s.money,g.can_manage(1)])
 	if g.page=="brief": return str([s.home.get("post",{}),s.money,g.can_manage(1)])
 	if g.page=="erfolge": return str([s.get("awards",{}),s.sold,s.day,s.cleared,s.money])
@@ -381,6 +383,14 @@ func refresh():
 		var pages=preload("res://interface/konzept.gd")
 		if name=="richtung": pages.page(self)
 		else: pages.talents(self)
+		return
+	if name=="anliegen" and g.state.has("concept"):
+		shell("team")
+		preload("res://interface/anliegen.gd").page(self)
+		return
+	if name=="staedte" and g.state.has("net"):
+		shell("journal")
+		preload("res://interface/staedte.gd").page(self)
 		return
 	if name=="netz" and g.state.has("net"):
 		shell("journal")
@@ -840,7 +850,7 @@ func step(dt):
 	if g.page=="phone": phone.tick(g)
 	if g.page == "":
 		queue_redraw()
-	elif g.page in ["phone","hausrezept","kaffee","netz","zuhause","brief","richtung","eigenschaften","ereignis","erfolge","abgaben","marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
+	elif g.page in ["phone","hausrezept","kaffee","anliegen","staedte","netz","zuhause","brief","richtung","eigenschaften","ereignis","erfolge","abgaben","marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()
