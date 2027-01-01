@@ -105,6 +105,53 @@ def aurora():
         for e in(-1,1): rod((x+e*160,590,276),(x+e*160,590,286),31,gold,32); rod((x+e*160,590,284),(x+e*160,590,289),26,ivory,32); box(x+e*160+e*6,598,290,3,22,2,red,1,.0)
     lathe_front(0,642,282,18)
     save("Siebtraeger3")
+def volta():
+    """Bean-to-cup automat: one calm cabinet, three bean windows, one wide screen."""
+    feet(); tray(smoke,"66d2b1"); seats(smoke)
+    box(0,303,-118,1160,336,20,smoke,9)
+    for s in(-1,1): box(610*s,322,-30,48,400,540,green,20); box(635*s,322,-30,4,300,420,"0d3a33",2)
+    box(0,590,-40,1290,236,560,green,46); box(0,474,-40,1180,16,500,steel,4)
+    # Wide glass front with a slim light line and round dial keys.
+    box(0,596,238,1190,166,12,black,10); box(0,508,240,1190,5,10,"66d2b1",2)
+    for x in(-390,0,390):
+        box(x,612,246,250,96,3,"1d3b37",4); rod((x-78,612,247),(x-78,612,251),31,"66d2b1",32); rod((x-78,612,250),(x-78,612,253),24,"1d3b37",32)
+        for i in range(3): box(x+40,636-i*24,248,[120,92,106][i],9,3,ivory if i==0 else "66d2b1",2)
+        for i in range(3): rod((x-40+i*40,542,244),(x-40+i*40,542,252),11,[steel,gold,steel][i],20)
+    # Two clear hoppers stand between the cups, the cup rail keeps its height.
+    rng=random.Random(11); cuprail(steel,704)
+    for x in(-195,195):
+        box(x,716,-120,150,18,190,ink,7); box(x,792,-120,132,138,172,glass,8); box(x,772,-120,114,94,152,"3c2016",10); box(x,868,-120,148,16,188,green,7); rod((x,876,-120),(x,890,-120),17,gold,24)
+        for k in range(26): lathe(x+rng.uniform(-50,50),817,-120+rng.uniform(-68,68),[(0,0),(9,2),(8,7),(0,10)],rng.choice(["432015","572c19","693b23"]),6)
+    for s in(-1,1): wand(s); star(560*s,420,232,ink,24)
+    save("Siebtraeger4")
+
+def corona():
+    """Belle epoque showpiece: three domed boilers, enamel bands, a crown."""
+    feet(); tray("5a1f24",gold); seats(gold)
+    box(0,303,-118,1160,336,20,"5a1f24",9)
+    for s in(-1,1):
+        lathe(575*s,30,-60,[(0,0),(64,0),(66,16),(40,40),(30,90),(36,210),(30,330),(42,390),(62,408),(62,430),(0,430)],gold,40)
+    box(0,486,-60,1290,30,520,gold,10); box(0,540,-60,1250,90,500,"5a1f24",26); box(0,590,-60,1290,16,520,gold,6)
+    for j in range(25): rod(((j-12)*48,540,188),((j-12)*48,540,196),9,gold,12)
+    box(0,632,-60,1230,76,470,"5a1f24",20); cuprail(gold,684)
+    for x in(-390,0,390):
+        for e in(-1,1): lathe_z(x+e*140,632,176,34)
+    # Two slim domed boilers between the cups, each under its own crown.
+    for x in(-195,195):
+        lathe(x,670,-120,[(0,0),(84,0),(90,8),(90,18),(80,24),(80,104),(86,110),(86,120),(78,126),(72,148),(54,170),(28,182),(0,186)],copper,48)
+        for y in(26,100): lathe(x,670+y,-120,[(80,0),(85,0),(86,4),(85,8),(80,8)],gold,48)
+        y=852
+        lathe(x,y,-120,[(26,0),(36,0),(39,14),(34,15),(31,4),(26,4)],gold,32)
+        for i in range(6):
+            a=i*m.tau/6; c,q=m.cos(a),m.sin(a); tube([(x+37*c,y+12,-120+37*q),(x+41*c,y+32,-120+41*q),(x+24*c,y+50,-120+24*q),(x,y+53,-120)],3,gold); lathe(x+38*c,y+14,-120+38*q,[(0,0),(5,4),(5,8),(0,12)],red,8)
+        lathe(x,y+52,-120,[(0,0),(8,5),(8,11),(0,17)],gold,16)
+    for s in(-1,1): wand(s,gold); star(560*s,540,190,wood,30)
+    save("Siebtraeger5")
+def lathe_z(x,y,z,r):
+    """Enamel rosette with a gold rim on the front."""
+    rod((x,y,z-4),(x,y,z+5),r,gold,36); rod((x,y,z+4),(x,y,z+8),r*.8,cream,36)
+    for i in range(8): a=i*m.tau/8; rod((x+r*.45*m.cos(a),y+r*.45*m.sin(a),z+7),(x+r*.45*m.cos(a),y+r*.45*m.sin(a),z+10),r*.16,red,10)
+    rod((x,y,z+7),(x,y,z+12),r*.2,gold,16)
 def lathe_front(x,y,z,r):
     rod((x,y,z),(x,y,z+8),r,gold,6)
 
@@ -188,6 +235,6 @@ def roester():
     for i in range(3): rod((408,830,70+i*50),(420,830,70+i*50),11,[red,gold,"66d2b1"][i],20)
     save("Roester")
 
-jobs={"Siebtraeger1":bottega,"Siebtraeger2":tempo,"Siebtraeger3":aurora,"Muehle1":konus,"Muehle2":praezision,"Muehle3":autograd,"Roester":roester}
+jobs={"Siebtraeger1":bottega,"Siebtraeger2":tempo,"Siebtraeger3":aurora,"Siebtraeger4":volta,"Siebtraeger5":corona,"Muehle1":konus,"Muehle2":praezision,"Muehle3":autograd,"Roester":roester}
 if __name__=="__main__":
     for n in sys.argv[1:] or list(jobs): jobs[n]()
