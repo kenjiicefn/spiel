@@ -33,12 +33,42 @@
    "head_sha": "f6b1ce95d499088c2b02150421e0690cbd2c8fff",
    "display_title": "Papiertonne: Einwurf am neuen Platz",
    "created_at": "2027-01-01T23:20:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.682",
+   "combined": true,
+   "file": {
+    "id": 18431439835,
+    "size_in_bytes": 243836550,
+    "expires_at": "2027-01-31T23:21:58Z",
+    "created_at": "2027-01-01T23:22:08Z"
+   }
+  },
+  {
+   "id": 53215464568,
+   "run_number": 2087,
+   "head_branch": "team/spielsystem",
+   "head_sha": "f6b1ce95d499088c2b02150421e0690cbd2c8fff",
+   "display_title": "Papiertonne: Einwurf am neuen Platz",
+   "created_at": "2027-01-01T23:20:35Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.682",
+   "combined": false,
+   "file": {
+    "id": 18431208643,
+    "size_in_bytes": 243836110,
+    "expires_at": "2027-01-31T23:21:27Z",
+    "created_at": "2027-01-01T23:21:34Z"
+   }
   },
   {
    "id": 53215460751,
@@ -823,51 +853,7 @@
     "expires_at": "2027-01-31T23:00:12Z",
     "created_at": "2027-01-01T23:00:20Z"
    }
-  },
-  {
-   "id": 53212944366,
-   "run_number": 2064,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "a64efb40a3e6c0ee732ff25b428a4f45e8d50eb9",
-   "display_title": "Merge pull request #550 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T22:59:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.659",
-   "combined": true,
-   "file": {
-    "id": 18431285414,
-    "size_in_bytes": 243152524,
-    "expires_at": "2027-01-31T23:00:27Z",
-    "created_at": "2027-01-01T23:00:37Z"
-   }
-  },
-  {
-   "id": 53212944366,
-   "run_number": 2064,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "a64efb40a3e6c0ee732ff25b428a4f45e8d50eb9",
-   "display_title": "Merge pull request #550 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T22:59:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.659",
-   "combined": false,
-   "file": {
-    "id": 18431140761,
-    "size_in_bytes": 243146079,
-    "expires_at": "2027-01-31T23:00:07Z",
-    "created_at": "2027-01-01T23:00:16Z"
-   }
   }
  ],
- "at": 1798845727737
+ "at": 1798845739943
 }
