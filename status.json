@@ -33,12 +33,42 @@
    "head_sha": "cac976cadf90ee4e10b0183d9f713c0a0c887d47",
    "display_title": "Besucher auf dem Markt gehen echte Wege",
    "created_at": "2027-01-01T08:10:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.445",
+   "combined": true,
+   "file": {
+    "id": 18390760616,
+    "size_in_bytes": 215029035,
+    "expires_at": "2027-01-31T08:11:19Z",
+    "created_at": "2027-01-01T08:11:28Z"
+   }
+  },
+  {
+   "id": 53111220916,
+   "run_number": 1850,
+   "head_branch": "team/npc",
+   "head_sha": "cac976cadf90ee4e10b0183d9f713c0a0c887d47",
+   "display_title": "Besucher auf dem Markt gehen echte Wege",
+   "created_at": "2027-01-01T08:10:02Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.445",
+   "combined": false,
+   "file": {
+    "id": 18390108100,
+    "size_in_bytes": 215028587,
+    "expires_at": "2027-01-31T08:10:52Z",
+    "created_at": "2027-01-01T08:11:00Z"
+   }
   },
   {
    "id": 53111216099,
@@ -825,5 +855,5 @@
    }
   }
  ],
- "at": 1798791018533
+ "at": 1798791099339
 }
