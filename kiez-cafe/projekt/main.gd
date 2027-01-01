@@ -197,6 +197,8 @@ func _ready():
 	branches.g=self
 	home.g=self
 	fill_market()
+	city.add_child(animals)
+	animals.setup(self)
 	for l in [hud, hint, note, tracker, performance_label]:
 		ui.add_child(l)
 		l.add_theme_font_override("font", FONT)
@@ -818,6 +820,7 @@ func _input(e):
 		match target:
 			-14: branches.use()
 			-15: home.use()
+			-16: animals.use()
 			-13: send(212+sanitary_target)
 			-12: menu("table_menu")
 			-11: shops.take()
@@ -1165,6 +1168,7 @@ func _process(dt):
 				hint.text+="   /   F · Probesitzen"
 	branches.update(dt)
 	home.update(dt)
+	animals.update(dt)
 	if controls.pad and hint.visible: hint.text=controls.named(tr(hint.text))
 	if playing and host and (!build.active or online) and (page not in ["pause", "options","figur","intro","graduation"] or online):
 		state.time += dt
@@ -1273,6 +1277,7 @@ func _process(dt):
 		if passers[i].has_method("shelter"):
 			passers[i].pose_hand(Vector4.ZERO)
 			passers[i].shelter(state,true,since)
+	animals.follow(dt)
 
 
 const RUNS = [
@@ -1367,6 +1372,7 @@ func fill_market():
 
 var errands=preload("res://npc/marktgang.gd").new()
 var beat=preload("res://kern/takt.gd").new()
+var animals=preload("res://npc/tiere.gd").new()
 func walk_market(dt):
 	if errands.walkers.is_empty(): errands.enter(neighbours.slice(6,13))
 	var since=beat.step("markt",Vector3(errands.CENTRE.x,1.,errands.CENTRE.y),dt) if pos.y<22. else dt
