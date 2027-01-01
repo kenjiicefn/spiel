@@ -36,7 +36,7 @@ def door(tone,metal=GOLD,w=1.,side="front",x=0,inset=None):
 def sashes(side,x,y,w,h,tone,cross=.68):
     """Old double window with a transom."""
     with at(*frame(side)[0]):
-        for s in(-1,1): box(x+s*(w/2-.03),y+h/2,-.06,.09,h,.18,tone,.01); box(x+s*w/4,y+h*cross/2,-.06,w/2-.1,.05,.06,tone,.006) if 0 else None
+        for s in(-1,1): box(x+s*(w/2-.03),y+h/2,-.06,.09,h,.18,tone,.01)
         for q in(.03,h*cross,h-.03): box(x,y+q,-.06,w,.07,.14,tone,.01)
         box(x,y+h*cross/2,-.05,.09,h*cross,.12,tone,.01); box(x,y-.03,.08,w+.2,.05,.3,tone,.014); [knob(x+s*.03,y+h*cross/2,.02,.018,GOLD) for s in(-1,1)]
     plan["glass"].append([0,0,0,0,0,0]); plan["glass"].pop()
@@ -63,7 +63,6 @@ def keller():
     with at(*frame("front")[0]): [box(1.6+.0,1.5+i*.14,-.035,.0,.0,.0,K,0) for i in range(0)]; box(1.96,1.3,-.035,.1,.16,.02,"8d8f86/metal",.004); box(1.3,1.36,-.03,.2,.28,.004,"f3eee0/plain",0,0,0,.06); box(1.3,1.44,-.027,.16,.04,.002,"c8452f/plain",0,0,0,.06); [box(1.3,1.38-i*.03,-.027,.14,.008,.002,"8c877a/plain",0,0,0,.06) for i in range(4)]
     # Window at the height of the pavement, one pane is cardboard.
     with at(*frame("back")[0]):
-        box(1.5,1.695,-.06,1.2,.05,.12,"7c7060/wood",.01) if 0 else None
         for s in(-1,0,1): box(1.5+s*.56,1.695,-.07,.05,.55,.08,"8d8266/wood",.008)
         for h in(1.44,1.95): box(1.5,h,-.07,1.16,.05,.08,"8d8266/wood",.008)
         box(1.78,1.695,-.05,.52,.46,.01,"b98f5c/plain",.002); [box(1.78+s*.2,1.695,-.042,.05,.5,.003,"8f9a98/plain",0,0,0,.1*s) for s in(-1,1)]
@@ -109,7 +108,6 @@ def altbau():
     for i in range(-2,int(w/(l*.7071))+3):
         for j in range(-4,int(d/(q*1.4142))+4):
             s=1 if i%2 else -1; x=-w/2+i*l*.7071; z=-d/2+j*q*1.4142
-            if abs(x)<w/2-.16 and abs(z)<d/2-.16: slab(x,-.02,z,l-.004,.04,q-.004,tint("b9854f",i*5+j*3,6,.22)+"/wood",.0025) if 0 else None
             if abs(x)<w/2 and abs(z)<d/2:
                 with at(x,-.02,z,s*PI/4): box(0,0,0,l-.004,.04,q-.004,tint("b9854f",i*5+j*3,6,.22)+"/wood",0)
     for s in(-1,1): box(s*(w/2-.13),.001,0,.26,.006,d,"8a5a34/wood",.001); box(0,.0015,s*(d/2-.13),w,.006,.26,"8a5a34/wood",.001)
@@ -131,7 +129,7 @@ def altbau():
             for i in range(4):
                 for s in(0,1):
                     with at(0,0,0,PI/2 if s else 0): box(-.285+i*.19,.34+j*.19,.375,.18,.18,.05,tint("3f7566",i*3+j+s,5,.2)+"/enamel",.016)
-        box(0,1.0,0,.74,1.55,.74,"2c5448/enamel",.01); box(0,1.82,0,.88,.1,.88,"2f5a4f/enamel",.02); box(0,1.95,0,.7,.18,.7,"3f7566/enamel",.03); box(0,2.07,0,.78,.05,.78,"2f5a4f/enamel",.014); box(.0,.62,.41,.32,.3,.03,"b08a4a/metal",.01); [box(0,.54+i*.05,.428,.24,.016,.008,"3a2c18/metal",.002) for i in range(4)]; rod((0,2.05,0),(0,3.3,0),.16,IRON,16) if 0 else None
+        box(0,1.0,0,.74,1.55,.74,"2c5448/enamel",.01); box(0,1.82,0,.88,.1,.88,"2f5a4f/enamel",.02); box(0,1.95,0,.7,.18,.7,"3f7566/enamel",.03); box(0,2.07,0,.78,.05,.78,"2f5a4f/enamel",.014); box(.0,.62,.41,.32,.3,.03,"b08a4a/metal",.01); [box(0,.54+i*.05,.428,.24,.016,.008,"3a2c18/metal",.002) for i in range(4)]
     block(-3.72,-3.62,.95,.95)
     with at(*frame("right")[0]): picture(.2,1.75,.8,1.05,"efe3cb/plain",lambda a,c_:(ball(0,.05,0,.2,.26,.003,"5f8a63/plain",18,9),tube([(0,-.4,.002),(.02,0,.002),(0,.3,.002)],.008,"2f5a4f/plain",5)),GOLD)
     with at(*frame("front")[0]): box(1.3,1.55,.04,.9,.1,.06,T,.012); [tube([(1.+i*.2,1.55,.06),(1.+i*.2,1.5,.12),(1.+i*.2,1.55,.14)],.01,GOLD,6) for i in range(4)]; box(1.2,1.15,.12,.34,.75,.08,"5f6f63/cloth",.03); box(-1.5,1.7,.02,.7,1.1,.03,GOLD,.014); box(-1.5,1.7,.037,.6,1.,.006,"c8d6d8/metal",.001)
@@ -167,7 +165,7 @@ def loft():
     for z in(-3,-.5,2,4):
         with at(-5.2,3.55,z,0,PI/2): lathe(0,-.02,0,[(.212,0),(.235,.01),(.235,.03),(.212,.04)],"9aa2a2/metal",24)
         box(-5.2,3.98,z,.04,.5,.04,ST,.004)
-    for x in(-1.5,4.5) if 0 else (-1.5,):
+    for x in(-1.5,):
         z=.6; rod((x,0,z),(x,4.,z),.2,ST,22); turn(x,0,z,[(0,0),(200,0),(200,40),(110,90),(0,90)],ST,24); [knob(x+.16*m.cos(a),.05,z+.16*m.sin(a),.02,GOLD) for a in(.8,2.4,3.9,5.5)]; block(x,z,.36,.36)
     # Gallery of old type and a neon line.
     with at(*frame("front")[0]):
@@ -194,9 +192,8 @@ def stadthaus():
     drape("back",-5.75,.05,2.6,"e6dcc4",.3,5); drape("back",-1.05,.05,2.6,"e6dcc4",.3,5); ceiling("fdfaf2/plain",9,"d9b98a/wood")
     # Stair to the upper floor along the front wall.
     with at(3.55,0,4.55):
-        for i in range(13): box(-.3+i*.235 if 0 else -1.2+i*.245,.0+(i+1)*.11,0,.25,(i+1)*.22,.96,T,.004) if 0 else None
         for i in range(12): x=-1.25+i*.27; h=(i+1)*.235; box(x,h/2,0,.27,h,1.1,"fbf8f0/plain",0); box(x-.01,h+.015,0,.3,.035,1.12,"b9854f/wood",.008); rod((x,h,-.5),(x,h+.85,-.5),.028,T,6)
-        rod((-1.3,.98,-.5),(1.75,3.64,-.5),.06,"b9854f/wood",10) if 0 else tube([(-1.3,1.05,-.5),(.9,2.96,-.5)],.03,"b9854f/wood",10); pole(-1.38,.56,-.5,.1,1.12,"b9854f/wood",14); ball(-1.38,1.18,-.5,.075,.075,.075,"b9854f/wood",16,9)
+        tube([(-1.3,1.05,-.5),(.9,2.96,-.5)],.03,"b9854f/wood",10); pole(-1.38,.56,-.5,.1,1.12,"b9854f/wood",14); ball(-1.38,1.18,-.5,.075,.075,.075,"b9854f/wood",16,9)
     block(3.9,4.6,4.0,1.25)
     with at(*frame("left")[0]): [picture(-3.2+i*.72,1.85,.56,.72,["e9dfc8","dce4dc","efd9c4","dfe3ea"][i]+"/plain",[lambda a,c_:lathe_f(0,0,0,.14,.003,"c8452f/plain",24),lambda a,c_:[box(0,-.15+i*.1,0,.3,.05,.003,"3f6b50/plain",0) for i in range(4)],lambda a,c_:ball(0,0,0,.13,.2,.003,"d9a05f/plain",18,9),lambda a,c_:prism([(-.16,-.18),(.16,-.18),(0,.2)],0,.003,"2f5a63/plain")][i],T) for i in range(4)]
     for x,z in((-3.6,-1.4),(-3.6,2.2),(3.2,-1.9),(3.2,1.4)): pend(x,2.15,z,"f3e7cf/cloth",3.,.26); lampe(x,2.0,z,1.0,"ffe6c0")
@@ -236,14 +233,23 @@ def penthouse():
         for k in range(3): a=[(.0,0),(0,0)]; tube([(-7.8+.35*k,.3+.2*k,.06),(-6.2+.2*k,1.6+.25*k,.06),(-4.6,1.1+.35*k,.06),(-2.6+.1*k,2.8+.2*k,.06)],.006,GOLD,5)
         box(4.6,1.95,.1,2.2,1.5,.06,GOLD,.012); box(4.6,1.95,.132,2.08,1.38,.006,"f4efe4/plain",.001); ball(4.25,2.05,.135,.42,.42,.006,"2b3d5c/plain",32,16); ball(4.95,1.8,.137,.34,.5,.006,"c8452f/plain",28,14); tube([(3.7,1.5,.142),(4.3,2.3,.142),(5.1,1.6,.142),(5.5,2.4,.142)],.014,GOLD,6)
     with at(*frame("right")[0]):   # Walnut slats behind the bed
-        box(3.35,1.8,.02,6.1,3.5,.03,"4a3022/wood",.004); [box(.38+i*.152,1.8,.05,.1,3.5,.04,tint("6e4630",i,4,.12)+"/wood",.008) for i in range(40)]
-        for s in(-1,1): box(2.2+s*1.5,1.5,.1,.06,1.1,.05,GOLD,.008); box(2.2+s*1.5,1.5,.13,.03,1.0,.01,LED,.002)
-        box(5.1,1.9,.1,1.5,1.9,.05,GOLD,.01); box(5.1,1.9,.128,1.4,1.8,.006,"2b3d5c/plain",.001); lathe_f(5.1,2.2,.132,.42,.004,"d6ae6e/plain",36); [box(5.1,1.5-i*.16,.134,1.1-.16*i,.035,.004,"f4efe4/plain",0) for i in range(4)]
+        box(-3.35,1.8,.02,6.1,3.5,.03,"4a3022/wood",.004); [box(-6.33+i*.152,1.8,.05,.1,3.5,.04,tint("6e4630",i,4,.12)+"/wood",.008) for i in range(40)]
+        for s in(-1,1): box(-2.2+s*1.7,1.5,.1,.06,1.1,.05,GOLD,.008); box(-2.2+s*1.7,1.5,.13,.03,1.0,.01,LED,.002)
+        box(-5.3,1.9,.1,1.5,1.9,.05,GOLD,.01); box(-5.3,1.9,.128,1.4,1.8,.006,"2b3d5c/plain",.001); lathe_f(-5.3,2.2,.132,.42,.004,"d6ae6e/plain",36); [box(-5.3,1.5-i*.16,.134,1.1-.16*i,.035,.004,"f4efe4/plain",0) for i in range(4)]
     # Plinths with sculptures, olive trees.
     for x,z in((-2.1,5.95),(2.1,5.95)): box(x,.45,z,.42,.9,.42,"f4f0e8/stone",.01); block(x,z,.46,.46)
     with at(-2.1,.9,5.95): tube([(.0,.0,0),(.12,.15,0),(-.1,.32,.03),(.1,.48,0),(0,.62,0)],.05,GOLD,12,.02)
     with at(2.1,.9,5.95): ball(0,.15,0,.13,.15,.13,"2b3236/stone",22,12); ball(.03,.4,0,.1,.11,.1,GOLD,20,11)
     for x,z in((-7.9,-5.9),(7.9,-5.9),(7.9,5.9)): plant(x,z,1.5)
+    with at(5.0,0,2.0):   # Long table under a line of light
+        box(0,.745,0,2.7,.05,1.1,"f4f0e8/stone",.012); tube([(-1.3,.772,-.3),(-.5,.772,.1),(.4,.772,-.1),(1.3,.772,.35)],.003,GOLD,4); [box(s*.85,.36,0,.06,.72,.8,GOLD,.01) for s in(-1,1)]; box(0,.3,0,1.7,.05,.06,GOLD,.01)
+        for i in range(3):
+            for s in(-1,1):
+                with at(-.85+i*.85,0,s*.72,PI if s>0 else 0): box(0,.46,0,.5,.1,.48,"2b3d5c/cloth",.04); box(0,.74,-.21,.48,.5,.09,"2b3d5c/cloth",.04,0,-.12); [rod((a*.2,0,e*.19),(a*.17,.42,e*.16),.022,GOLD) for a in(-1,1) for e in(-1,1)]
+                turn(-.85+i*.85,.77,s*.34,[(0,0),(120,0),(140,10),(138,14),(0,8)],"fffdf8/enamel",28); turn(-.64+i*.85,.77,s*.26,[(0,0),(28,0),(4,8),(4,80),(32,110),(36,170),(33,170),(28,112),(0,100)],"dcecee/enamel",16)
+        turn(0,.77,0,[(0,0),(70,0),(90,60),(60,170),(40,200),(0,200)],"2b3236/enamel",24); [tube([(0,.95,0),(.1*m.cos(a),1.15,.1*m.sin(a)),(.2*m.cos(a),1.25+.05*(i%2),.2*m.sin(a))],.008,"5f8a4f/plain",5,.004) or ball(.2*m.cos(a),1.27+.05*(i%2),.2*m.sin(a),.05,.04,.05,["fff8ee","f0c9b8"][i%2]+"/plain",10,6) for i,a in enumerate([m.tau*q/7 for q in range(7)])]
+        box(0,2.15,0,2.3,.05,.07,GOLD,.01); box(0,2.12,0,2.24,.014,.05,LED,.002); [rod((s*.9,2.15,0),(s*.9,3.74,0),.006,GOLD,4) for s in(-1,1)]
+    block(5.0,2.0,2.8,2.1)
     slots([8.3,-2.2,-PI/2],[-8.3,4.7,PI/2],[3.9,6.25,PI],[-1.75,-1.2,PI/2],[-7.3,-6.2,0],[6.6,6.25,PI],[-1.4,-2.85,0],[0,-1.2,PI/2])
     extras([5.2,0,-6.2,0,[(0,1.05,2.2,2.5)]],[-5.3,0,6.3,PI,[(0,.3,2.3,.6)]],[-8.35,0,0,PI/2,[(0,.9,2.1,1.85)]]); mess([1.9,0,1.9,.4],[-1.6,0,3.2,.2],[-7.94,.92,5.4,PI/2]); plan["out"]=[0,6.5]; plan["start"]=[5.4,-2.2,0]
 HOMES=[keller,altbau,loft,stadthaus,penthouse]
@@ -252,9 +258,8 @@ HOMES=[keller,altbau,loft,stadthaus,penthouse]
 def schacht():
     """Light well: pavement at the height of the window, wheels and shoes pass by."""
     with side("back"):
-        box(1.5,1.1,-.5,2.6,.6,.06,"8a5a44/plain",0) if 0 else None
         flat(-4,7,-5,-.2,1.4,"a9a396/stone"); [box(-3.5+i*.7,1.402,-2.6,.02,.006,4.6,"8f897c/plain",0) for i in range(15)]; box(1.5,1.38,-2.9,11,.14,.2,"cfc7b6/stone",.01); flat(-4,7,-9,-3.,1.3,"54585b/plain")
-        haus(1.5,-9,1,7,2) if 0 else [haus(-4.4+i*5.6,-9.5,i+1) for i in range(3)]
+        [haus(-4.4+i*5.6,-9.5,i+1) for i in range(3)]
         with at(.2,1.3,-4.4): auto(0,0,"c8452f")
         for x,c in((.95,"2b3335"),(2.35,"6b3f2a")):
             for s in(-1,1): box(x+s*.1,1.46,-1.1-.12*s,.1,.11,.28,c+"/plain",.03); rod((x+s*.1,1.5,-1.16-.12*s),(x+s*.06,2.3,-1.2),.13,["3d5a63","c9b48c"][x>2]+"/plain",10)
@@ -292,7 +297,6 @@ def leerstand():
             box(x,y,Z+.004*((i+j)%3),.7,.6,.003,tint(c,i+j*2,4,.1)+"/plain",0,0,0,a)
             if (i*3+j*5)%4==1: box(x,y+.2,Z+.0125,.52,.07,.001,"6b6558/plain",0,0,0,a); [box(x-.14+.28*(q%2),y+.1-.05*(q//2),Z+.0125,.24,.012,.001,"8f897a/plain",0,0,0,a) for q in range(10)]
             if (i+j)%3==0: box(x+.3,y+.27,Z+.0135,.16,.05,.002,"b08a52/plain",0,0,0,a+.7)
-    for x in(-.52,.52): pass
     for y,a in((.85,.1),(1.55,-.13),(2.2,.06)): box(0,y,6.19,2.35,.17,.035,tint("9a7448",int(y*9),4,.2)+"/wood",.008,0,0,a); [knob(s*1.05,y+s*1.05*a,6.21,.012,IRON,6) for s in(-1,1)]
     # Banner over the sign, tied at the corners.
     n=24;L=5.0
