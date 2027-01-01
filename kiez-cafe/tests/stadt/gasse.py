@@ -292,7 +292,68 @@ def hofseite():
     # Rain pipe at the far pier.
     tube([(4.62,3.6,.11),(4.62,.25,.11),(4.62,.13,.15),(4.62,.07,.23)],.042,"8f6a4c/metal",12)
     for y in(.9,2.,3.1): lathe(4.62,y-.02,.11,[(0,0),(.055,0),(.055,.04),(0,.04)],"6f5038/metal",14)
-jobs={"Hofseite":hofseite,"Kurierdach":kurierdach,"Wandlaterne":wandlaterne,"Westschild":westschild,"Ampelkorb":ampelkorb,"Wimpelkette":wimpel,"Gassenlicht":gassenlicht,"Lastenrad":lastenrad,"Kistenstapel0":lambda:kistenstapel(0),"Kistenstapel1":lambda:kistenstapel(1),"Klappschild0":lambda:klappschild(0),"Klappschild1":lambda:klappschild(1),"Mosaik":mosaik}
+# ------------------------------------------------------------ winter on the market square
+ICE="8fcfe6/enamel"; SNOW="f6f9fc/plaster"; FIR=["184638","2c593a","3a6b45"]
+def schneerand(r0,r1,y,h,seed,n=96):
+    """Cushion of snow on a round rim, thicker and thinner along the way."""
+    vs=[];fs=[];prof=[(0,0),(.12,.55),(.35,.95),(.62,1),(.88,.6),(1,0)]; k=len(prof)
+    for i in range(n):
+        a=m.tau*i/n; u=h*(.72+.3*m.sin(a*3+seed)+.2*m.sin(a*7+seed*2)+.1*m.sin(a*17)); d=.02*m.sin(a*9+seed)
+        for q,(t,e) in enumerate(prof): r=r0+(r1-r0)*t+(d if q>3 else 0); vs.append((r*m.sin(a),y+e*u,r*m.cos(a)))
+    for i in range(n):
+        for q in range(k): a,b=i*k+q,i*k+(q+1)%k; c,d=((i+1)%n)*k+(q+1)%k,((i+1)%n)*k+q; fs.append((a,d,c,b))
+    add(vs,fs,SNOW)
+def eisbrunnen():
+    """Frozen market fountain: ice in both bowls, icicles, snow on the rims and a garland with lights. Origin at its foot."""
+    lathe(0,.514,0,[(2.52,0),(2.5,.012),(1.6,.02),(.5,.016),(0,.016)],ICE,64); lathe(0,1.625,0,[(1.04,0),(1.02,.012),(.5,.03),(0,.03)],ICE,48)
+    for i in range(11):
+        a=i*2.4; r=.75+.13*i; p=[(r*m.sin(a),.5375,r*m.cos(a))]
+        for j in range(5): a+=R.uniform(-.13,.2); r=min(2.4,max(.6,r+R.uniform(-.16,.2))); p.append((r*m.sin(a),.5375,r*m.cos(a)))
+        tube(p,.004,"f6fbfd/enamel",4)
+    for i in range(7):
+        a=i*2.1+.4; r=R.uniform(.8,2.2); ball(r*m.sin(a),.53,r*m.cos(a),R.uniform(.25,.5),.05,R.uniform(.16,.3),SNOW,18,6)
+    schneerand(2.5,2.8,.572,.075,1); schneerand(1.03,1.2,1.612,.05,4,64); ball(0,2.055,0,.15,.07,.15,SNOW,18,8); ball(.02,1.75,0,.3,.05,.28,SNOW,20,7)
+    for i in range(72):
+        a=m.tau*i/72+R.uniform(-.03,.03); r=1.17-R.uniform(0,.05); l=R.uniform(.07,.2)+(.3 if i%9==0 else .12 if i%4==1 else 0); y=1.53
+        x,z=r*m.sin(a),r*m.cos(a); tube([(x,y+.05,z),(x,y-l*.35,z),(x,y-l*.75,z),(x,y-l,z)],.016+.02*l,ICE,7,end=.0015); ball(x,y+.03,z,.024,.03,.024,ICE,7,4)
+    # Frozen water around the column.
+    for i in range(16):
+        a=m.tau*i/16; r=.36+.05*(i%2); tube([(r*m.sin(a),1.16,r*m.cos(a)),(r*.97*m.sin(a),.95,r*.97*m.cos(a)),(r*1.06*m.sin(a),.72,r*1.06*m.cos(a)),(r*1.3*m.sin(a),.54,r*1.3*m.cos(a))],.04,ICE,8,end=.07)
+    n=252; arcs=7; g=lambda t:(2.86*m.sin(t),.47-.15*abs(m.sin(arcs*t)),2.86*m.cos(t))
+    tube([g(m.tau*i/n) for i in range(n+1)],.032,"1d4a32/leaf",6)
+    for i in range(n*3):
+        t=m.tau*(i+.5)/(n*3); x,y,z=g(t); o=(m.sin(t),m.cos(t))
+        for k in range(3):
+            q=-1.2+i*2.4%.8+k*1.2; l=.1*m.cos(q)*.9+.012; e=R.uniform(-.06,.06); tube([(x,y,z),(x+o[0]*l+o[1]*e,y+.1*m.sin(q),z+o[1]*l-o[0]*e)],.011,FIR[(i+k)%3]+"/cloth",3,end=.003,caps=False)
+    for i in range(84):
+        t=m.tau*(i+.5)/84; x,y,z=g(t); ball(x+.085*m.sin(t),y-.03,z+.085*m.cos(t),.02,.026,.02,"ffdd93/lamp",7,5)
+    for i in range(arcs*2):
+        t=m.pi*i/arcs; x,y,z=g(t); o=(m.sin(t),m.cos(t)); w=(o[1],-o[0]); x+=.1*o[0]; z+=.1*o[1]; c="b23a45/enamel"
+        ball(x,y,z,.035,.035,.035,c,10,6)
+        for e in(-1,1): ball(x+w[0]*e*.075,y+.02,z+w[1]*e*.075,.06,.045,.06,c,12,7); tube([(x,y,z),(x+w[0]*e*.05,y-.1,z+w[1]*e*.05),(x+w[0]*e*.08,y-.2,z+w[1]*e*.08)],.02,c,5,end=.012)
+def tannentopf():
+    """Small decorated fir that stands in the planters of the square during winter. Hides the summer plant."""
+    tube([(0,.2,0),(0,1.2,0),(0,1.78,0)],.045,"5b4737/wood",8,end=.01); top=1.78
+    tiers=13
+    for j in range(tiers):
+        f=j/(tiers-1); y=.4+1.28*f; reach=.66*(1-f)**.9+.07; cnt=int(15-9*f)
+        for i in range(cnt):
+            a=m.tau*(i+.5*(j%2))/cnt+R.uniform(-.08,.08); l=reach*R.uniform(.88,1.06); o=(m.sin(a),m.cos(a)); w=(o[1],-o[0])
+            P=lambda t:(o[0]*l*t,y+.1*l*t-.34*l*t*t,o[1]*l*t)
+            tube([P(0),P(.5),P(1)],.014,"4f3a26/wood",4,end=.005)
+            k=max(4,int(l*19))
+            for q in range(k):
+                t=.22+.78*(q+.5)/k; p=P(t); g=.15*(1.05-t*.62)*(.55+.6*min(1,l*1.7))
+                for e in(-1,1): tube([p,(p[0]+o[0]*g*.62+w[0]*e*g*.8,p[1]-.02-R.uniform(0,.03),p[2]+o[1]*g*.62+w[1]*e*g*.8)],.023,FIR[(q+i+j)%3]+"/cloth",3,end=.003,caps=False)
+            p=P(1); tube([P(.85),(p[0]+o[0]*.06,p[1]-.02,p[2]+o[1]*.06)],.02,FIR[1]+"/cloth",4,end=.003)
+            if (i+j)%3==0: p=P(.72); ball(p[0],p[1]+.02,p[2],.085*(.5+l),.02,.085*(.5+l),SNOW,10,5)
+            if (i*2+j)%5==0: p=P(.97); ball(p[0]+o[0]*.02,p[1]-.07,p[2]+o[1]*.02,.042,.042,.042,["b23a45/enamel","dbab63/metal","f0e4c8/enamel"][(i+j)%3],14,9); lathe(p[0]+o[0]*.02,p[1]-.032,p[2]+o[1]*.02,[(.01,0),(.01,.022)],BRASS,7)
+    for i in range(78):
+        t=i/77; a=t*m.tau*6.5; y=.42+1.22*t; r=(.62*(1-t)**.9+.09); ball(r*m.sin(a),y-.06*(1-t),r*m.cos(a),.016,.021,.016,"ffdd93/lamp",6,4)
+    star=[((.1 if q%2==0 else .042)*m.sin(q*PI/5),top+.06+(.1 if q%2==0 else .042)*m.cos(q*PI/5)) for q in range(10)][::-1]
+    prism(star,-.014,.014,"dbab63/metal")
+
+jobs={"Eisbrunnen":eisbrunnen,"Tannentopf":tannentopf,"Hofseite":hofseite,"Kurierdach":kurierdach,"Wandlaterne":wandlaterne,"Westschild":westschild,"Ampelkorb":ampelkorb,"Wimpelkette":wimpel,"Gassenlicht":gassenlicht,"Lastenrad":lastenrad,"Kistenstapel0":lambda:kistenstapel(0),"Kistenstapel1":lambda:kistenstapel(1),"Klappschild0":lambda:klappschild(0),"Klappschild1":lambda:klappschild(1),"Mosaik":mosaik}
 if __name__=="__main__":
     names=sys.argv[1:] or list(jobs)
     if names==["list"]: print(" ".join(jobs)); sys.exit()

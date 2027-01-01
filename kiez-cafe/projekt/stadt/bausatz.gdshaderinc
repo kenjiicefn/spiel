@@ -132,12 +132,16 @@ void fragment(){
   bool road=abs(p.z-14.)<4.1;
   float lane=abs(abs(abs(p.z-14.)-2.05)-.8);
   float need=p.y>.25?.12:(road?.93+.5*(1.-smoothstep(.2,.5,lane)):.66);
+  // The wind sweeps the frozen fountain, blue ice shows between the drifts.
+  if(distance(p.xz,vec2(24.,31.))<2.48&&p.y<.56)need=.93;
   float cover=open?up*smoothstep(need-.1,need+.1,lay+snow*.5):0.;
   c=mix(c,vec3(.55,.565,.585)*(1.+.12*tex.g),cover*.94);
   rough=mix(rough,.78,cover);
   shine*=1.-cover;
   spec=mix(spec,.35,cover);
   ao=mix(ao,.9,cover);
+  // Snow throws the sky back, so its shade stays bright. AO only touches ambient light.
+  AO=1.+1.1*cover;
  }
  // Only walls darken towards the ground, indoor floors stay evenly lit.
  if(!street&&n.y>.65)ao=1.;
