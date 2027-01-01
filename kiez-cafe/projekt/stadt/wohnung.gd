@@ -13,14 +13,22 @@ const TIN=11
 const EXTRA=20
 const LETTER=15
 const GAME=16
+# Games that are played right at the furniture, in the order of Home.GAMES.
+const TABLES=[preload("res://stadt/dartspiel.gd"),preload("res://stadt/flipperspiel.gd"),preload("res://stadt/billardspiel.gd")]
+const PLAYS=["Dart spielen","Flipper spielen","Billard spielen"]
+const IDLE={"Dartscheibe":"Pfeile","Flipper":"FlipperRuhe","Billardtisch":"Kugelsatz"}
 const Corner=preload("res://stadt/zockerecke.gd")
 const Arcade=preload("res://stadt/kiezkurier.gd")
 # Ground the gaming corner needs: middle x, z, width and depth for desk, computer, chair and truss.
 const DESKS=[[-.06,.37,1.15,.7],[-.06,.37,1.15,.7],[0.,.4,1.84,.78],[0.,.43,2.1,.86]]
 # How far in front of a wide piece its sign stands.
-const AHEAD={"Sportwagen":2.2,"Billardtisch":.9,"Modellbahn":.9}
+const AHEAD={"Flipper":1.75,"Sportwagen":2.2,"Billardtisch":.9,"Modellbahn":.9}
 var corner
 var arcade
+# The game in progress, its number and the furniture by name.
+var table
+var match_no=-1
+var toys={}
 var ray
 var sitting=false
 var seat=0.
@@ -117,6 +125,8 @@ func close():
 	corner=null
 	arcade=null
 	ray=null
+	table=null
+	toys={}
 
 func piece(name,x,y,z,turn):
 	var part=MeshInstance3D.new()
@@ -196,15 +206,18 @@ func furnish():
 		var e=plan.slots[k]
 		parts.append(piece(Home.MODELS[k]+str(Home.grade(s,k)),e[0],.0,e[1],e[2]))
 	moving=[]
+	toys={}
+	table=null
 	var own=Home.extras_of(at)
 	for k in own.size():
 		if !Home.has_extra(s,own[k]): continue
 		var e=plan.extras[k]
 		parts.append(piece(Home.ART[own[k]],e[0],e[1],e[2],e[3]))
 		dress(parts[-1],Home.ART[own[k]])
+		toys[own[k]]=parts[-1]
 		plan.solid.append_array(plan.foot[k])
 		var ahead=Vector2(sin(e[3]),cos(e[3]))*AHEAD.get(Home.ART[own[k]],.5)
-		if home.story>2: goal(EXTRA+k,e[0]+ahead.x,e[2]+ahead.y,1.5,Home.EXTRAS[own[k]][0],44)
+		if home.story>2: goal(EXTRA+k,e[0]+ahead.x,e[2]+ahead.y,1.5,PLAYS[game_of(own[k])] if game_of(own[k])>=0 else Home.EXTRAS[own[k]][0],44)
 	if !Home.did(s,2):
 		for k in 3: parts.append(piece(["Kleiderhaufen","Pizzastapel","Abwasch"][k],plan.mess[k][0],plan.mess[k][1],plan.mess[k][2],plan.mess[k][3]))
 	if home.story<3:
@@ -242,7 +255,9 @@ func furnish():
 func dress(part,name):
 	var bits=[]
 	match name:
-		"Billardtisch": bits=[["Billardlampe",null]]
+		"Billardtisch": bits=[["Billardlampe",null],["Kugelsatz",null]]
+		"Dartscheibe": bits=[["Pfeile",null]]
+		"Flipper": bits=[["FlipperRuhe",null]]
 		"Modellbahn":
 			for k in 3: bits.append(["Zug" if k==0 else "Waggon",null])
 		"DjPult": bits=[["DjPultL",0.],["Bodenrahmen",null],["Tanzboden",1.]]
@@ -355,15 +370,69 @@ func sit():
 	arcade.mode="title"
 	arcade.hint=g.controls.named(g.tr("E   ·   Losfahren")+"        "+g.tr("Esc   ·   Aufstehen"))
 	arcade.picture()
-	g.message("")
+	g.timer=0.
 
 func stand_up():
 	sitting=false
+	table=null
 	shown=""
+
+# Number of the game that belongs to an extra, or -1.
+func game_of(n):
+	for k in Home.GAMES.size():
+		if Home.extra_of(k)==n: return k
+	return -1
+
+func play_at(k):
+	var part=toys[Home.extra_of(k)]
+	match_no=k
+	table=TABLES[k].new()
+	part.add_child(table)
+	for bit in part.get_children():
+		if str(bit.name)==IDLE[Home.GAMES[k][0]]: bit.hide()
+	sitting=true
+	seat=0.
+	for mark in spots: mark.hide()
+	g.timer=0.
+
+# Dart, pinball and pool take the mouse, two directions and one button to hold.
+func table_keys(e):
+	if e is InputEventMouseMotion:
+		table.look(e.relative*g.sensitivity/.0025)
+		return true
+	if e is InputEventMouseButton:
+		if e.button_index==MOUSE_BUTTON_LEFT: table.button("click",e.pressed)
+		if e.button_index==MOUSE_BUTTON_RIGHT: table.button("click2",e.pressed)
+		return true
+	if !(e is InputEventKey) or e.keycode in [KEY_F3,KEY_F11]: return false
+	if e.echo: return true
+	var keys=g.controls.keys
+	var cross=e.device==g.controls.RELAYED
+	if e.keycode==KEY_ESCAPE:
+		if e.pressed: stand_up()
+	elif e.keycode in [keys[2],KEY_LEFT] or (cross and e.keycode==KEY_Q): table.button("left",e.pressed)
+	elif e.keycode in [keys[3],KEY_RIGHT] or (cross and e.keycode==KEY_F): table.button("right",e.pressed)
+	elif e.keycode in [KEY_E,KEY_ENTER,KEY_SPACE]: table.button("fire",e.pressed)
+	return true
+
+func at_table(dt):
+	seat=minf(1.,seat+dt*2.2)
+	if g.controls.device>=0:
+		var tilt=Vector2(Input.get_joy_axis(g.controls.device,JOY_AXIS_LEFT_X),Input.get_joy_axis(g.controls.device,JOY_AXIS_LEFT_Y))
+		if tilt.length()>.18: table.look(tilt*dt*520.)
+	var was=table.mode
+	table.play(dt)
+	for key in table.heard.slice(0,2): g.sound.play(key,.4)
+	table.heard.clear()
+	if was=="run" and table.mode=="over": g.send(Home.match_order(match_no,table.score))
+	if !sitting: return
+	var to=table.get_parent().global_transform*table.eye()
+	g.cam.global_transform=g.cam.global_transform.interpolate_with(to,smoothstep(0.,1.,seat))
 
 # Keys while the player sits in front of the screen, nothing else hears them.
 func pressed(e):
 	if !sitting: return false
+	if table!=null: return table_keys(e)
 	if e is InputEventMouseButton:
 		if e.pressed and e.button_index==MOUSE_BUTTON_LEFT: fire()
 		return true
@@ -455,6 +524,7 @@ func use():
 		LETTER:
 			g.set_meta("brief",-1)
 			g.menu("brief")
+		_ when e[0]>=EXTRA and game_of(Home.extras_of(at)[e[0]-EXTRA])>=0: play_at(game_of(Home.extras_of(at)[e[0]-EXTRA]))
 		_:
 			if busy<0:
 				busy=aim
@@ -603,7 +673,8 @@ func update(dt):
 	animate()
 	if is_instance_valid(ray) and Home.corner(g.state).tone==5: shine()
 	if sitting:
-		game(dt)
+		if table!=null: at_table(dt)
+		else: game(dt)
 		return
 	aim=-1
 	plates()
