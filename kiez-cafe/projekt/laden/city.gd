@@ -219,6 +219,7 @@ func support(p):
 	return INF
 
 func allowed(p,clearance=0.):
+	if p.x>1250: return get_parent().home.clear(p)
 	if p.x>500: return get_parent().branches.clear(p)
 	if is_instance_valid(roaster) and ROASTER.has_point(p): return false
 	if get("retail")!=null and get("retail").is_inside_tree():
