@@ -88,7 +88,9 @@ func refresh(s,seasonal={},garlands=[]):
 		Kit.season(season,mode==2)
 		for id in seasonal: seasonal[id].visible=id==season
 		for i in garlands.size(): garlands[i].visible=i==maxi(0,season-1)
-		if is_inside_tree(): get_tree().set_group("springbrunnen","visible",season!=3)
+		if is_inside_tree():
+			get_tree().set_group("springbrunnen","visible",season!=3)
+			preload("res://stadt/hofwand.gd").winter(get_tree(),season==3)
 	if DisplayServer.get_name()=="headless": return
 	if mode==2 and season==3: mode=3
 	if mode==current: return

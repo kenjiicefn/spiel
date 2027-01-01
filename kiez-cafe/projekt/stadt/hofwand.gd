@@ -8,6 +8,13 @@ const WALLS=[[16.23,1],[31.77,-1]]
 const DEPTH=[25.35,28.6,31.85]
 const LEVELS=[.95,4.35]
 
+# Geraniums give way to fir and berries over the winter.
+static func winter(tree,on):
+	var mesh=preload("res://stadt/markt/Hoffenster_winter.res") if on else summer
+	if mesh==null: return
+	for node in tree.get_nodes_in_group("hoffenster"): (node.multimesh if node is MultiMeshInstance3D else node).mesh=mesh
+
+static var summer
 static func build(city):
 	var places=[]
 	for wall in WALLS:
@@ -28,6 +35,7 @@ static func build(city):
 	# One draw call per material for all windows.
 	var model=WINDOW.instantiate()
 	var item=model.find_children("*","MeshInstance3D",true,false)[0]
+	summer=item.mesh
 	var many=MultiMesh.new()
 	many.transform_format=MultiMesh.TRANSFORM_3D
 	many.mesh=item.mesh
@@ -35,6 +43,7 @@ static func build(city):
 	for i in places.size(): many.set_instance_transform(i,places[i]*item.transform)
 	var node=MultiMeshInstance3D.new()
 	node.name="Hoffenster"
+	node.add_to_group("hoffenster")
 	node.multimesh=many
 	city.add_child(node)
 	# Someone is at home behind three of the windows after dark.

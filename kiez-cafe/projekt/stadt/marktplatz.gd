@@ -51,6 +51,7 @@ func setup(city):
 				var window=preload("res://stadt/markt/Hoffenster.scn").instantiate()
 				add_child(window)
 				window.position=Vector3(x+dx,y,REAR)
+				window.find_children("*","MeshInstance3D",true,false)[0].add_to_group("hoffenster")
 		add("Hauseingang",Transform3D(Basis.IDENTITY,Vector3(x,0,REAR)))
 		var lamp=preload("res://stadt/markt/Wandlaterne.scn").instantiate()
 		add_child(lamp)
