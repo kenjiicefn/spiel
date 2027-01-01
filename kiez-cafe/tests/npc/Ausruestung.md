@@ -14,3 +14,5 @@ Im Winter tragen Gäste und Passanten `Schal0`/`Schal1` und `Strickmuetze0`/`Str
 Die `Uniformschuerze` liegt weich an: `npc/schuerze.gdshader` legt sie beim Gehen über den vorderen Oberschenkel, die Formel für das Bein steht so auch in `tailor.gdshader`. `uniform_import.gd` hat die frühere starre Schürze aus den Figuren 12 bis 16 genommen. Test: `uniform.gd`.
 
 `gepaeck.py` baut `Rucksack`, `Tasche` und `Kopfhoerer` (0 große, 1 kleine Figur). `rumpf.gd` schreibt dafür die Maße des Oberkörpers in den Zielordner, damit die Gurte anliegen. `person.gd` verteilt die Stücke (`pack`) und legt sie im Sitzen ab. Die Steppweste ist Stil 4 in `tailor.gdshader`. Test: `gepaeck.gd`.
+
+`garderobe.py` baut `Mantel0`/`Mantel1`, `Rock1` und `Kleid1`, `garderobe_import.gd` legt sie ab (UV.x nennt die Farbe der Figur). Die Stücke tragen den Stoff des Körpers, `tailor.gdshader` hängt sie im Gehen und Sitzen über die Beine. `npc/garderobe.gd` zieht Gäste und Passanten nach Jahreszeit an, im Sommer mit kurzen Ärmeln. Test: `garderobe.gd`.

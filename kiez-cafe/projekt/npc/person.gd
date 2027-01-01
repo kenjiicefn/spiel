@@ -388,10 +388,18 @@ static func yarn(k):
 		yarns[tone]=wool
 	return yarns[tone]
 
+# Coat, skirt or dress, see garderobe.gd.
+const Wardrobe=preload("res://npc/garderobe.gd")
+var garment
+var wearing=-1
+var own_style=null
+
 var umbrella
 var raised=0.
 func shelter(s,open_air,dt):
-	var winter=floori((s.get("day",1)-1)/7.)%4==3
+	var time=Wardrobe.season(s)
+	var winter=time==Wardrobe.WINTER
+	Wardrobe.dress(self,get_index()*5+CAST.find(get_meta("atelier")),time)
 	bundle(winter)
 	pack(get_index()*7+CAST.find(get_meta("atelier")))
 	carry_luggage()
