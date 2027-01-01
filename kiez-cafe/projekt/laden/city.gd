@@ -373,7 +373,7 @@ var sunset=0.
 var dusk=0.
 func business(s, b, w, food, order_name, total):
 	extension_lights.visible=bool(s.level)
-	for j in hands.size(): hands[j].rotation.z=-TAU*s.minute/[720.,60.][j]
+	for j in hands.size(): hands[j].rotation.z=-TAU*s.minute/[720.,60.][j%2]
 	var hour=clampf((s.minute-480.)/720.,0.,1.)
 	var cover=s.get("weather",0)
 	# The sun sinks from four o'clock on. Fine steps keep the sky cheap to redraw.
