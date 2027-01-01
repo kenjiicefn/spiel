@@ -33,12 +33,42 @@
    "head_sha": "b36fa40ae346b4268d441c9a22b4febefceda7b2",
    "display_title": "Mehrere Uhren laufen mit der Spielzeit",
    "created_at": "2027-01-01T09:49:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.484",
+   "combined": true,
+   "file": {
+    "id": 18394521420,
+    "size_in_bytes": 226982240,
+    "expires_at": "2027-01-31T09:51:02Z",
+    "created_at": "2027-01-01T09:51:11Z"
+   }
+  },
+  {
+   "id": 53121572804,
+   "run_number": 1889,
+   "head_branch": "team/laden",
+   "head_sha": "b36fa40ae346b4268d441c9a22b4febefceda7b2",
+   "display_title": "Mehrere Uhren laufen mit der Spielzeit",
+   "created_at": "2027-01-01T09:49:19Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.484",
+   "combined": false,
+   "file": {
+    "id": 18394995547,
+    "size_in_bytes": 226981800,
+    "expires_at": "2027-01-31T09:50:27Z",
+    "created_at": "2027-01-01T09:50:37Z"
+   }
   },
   {
    "id": 53121568837,
@@ -767,5 +797,5 @@
    }
   }
  ],
- "at": 1798797057997
+ "at": 1798797084284
 }
