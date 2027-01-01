@@ -28,7 +28,9 @@ uniform float pointing=0.;
 uniform float mood=.3;
 uniform float talk=0.;
 uniform float shoulder_height = 1.33;
-// 0 plain knit, 1 breton stripes, 2 buttoned jacket, 3 dark yoke
+// Colour of the quilted vest, only for style 4.
+uniform vec3 vest:source_color=vec3(.1,.16,.16);
+// 0 plain knit, 1 breton stripes, 2 buttoned jacket, 3 dark yoke, 4 quilted vest
 uniform int style=0;
 uniform vec3 shoe:source_color=vec3(.03,.025,.022);
 varying vec3 local;
@@ -77,8 +79,22 @@ float noise(vec2 p){
  vec4 h=fract(sin(vec4(dot(i,vec2(12.9,78.2)),dot(i+vec2(1.,0.),vec2(12.9,78.2)),dot(i+vec2(0.,1.),vec2(12.9,78.2)),dot(i+vec2(1.),vec2(12.9,78.2))))*43758.5);
  return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);
 }
+// How much of the vest covers a point of the torso, in metres from its edge.
+// It stays open at the front and ends above the hem of the jumper.
+float vest_edge(vec3 p,bool small){
+ float low=p.y-(small?.855:.925);
+ float high=(small?1.325:1.462)-p.y;
+ float front=p.z>0.?abs(p.x)-(.034+.05*smoothstep(small?1.18:1.3,small?1.32:1.46,p.y)):1.;
+ return min(min(low,high),front);
+}
+// Quilting: soft rolls between seams every 62 mm.
+float quilt(float y){ return sqrt(abs(sin((y-.03)*50.67))); }
 void vertex(){
  local=VERTEX;
+ if(style==4 && UV.y>.5){
+  float cover=smoothstep(0.,.022,vest_edge(local,shoulder_height<1.28));
+  VERTEX+=NORMAL*cover*(.009+.007*quilt(local.y))*smoothstep(.5,1.,UV.y);
+ }
  float arm=1.-UV.y;
  float seed=fract(dot(coat,vec3(3.21,7.19,1.43))+dot(hair,vec3(1.6,2.4,6.1)));
  float eye_y=shoulder_height<1.28?1.498:1.64;
@@ -358,6 +374,19 @@ void fragment(){
   bool band=edge<(sleeve?.042:.05);
   if(style==1 && local.y<(small?1.41:1.55) && !band && mod(local.y,.056)<.017) c=mix(coat,vec3(.86,.83,.76),.82);
   if(style==3 && local.y>shoulder_height-.1 && local.y<(small?1.41:1.55)) c=coat*.55;
+  if(style==4 && !sleeve){
+   float inside=vest_edge(local,small);
+   float soft=max(.0008,fwidth(inside));
+   float on=smoothstep(-soft,soft,inside);
+   // Dark seams, a light piping along the edge and two slanted pockets.
+   float roll_=quilt(local.y);
+   vec3 shell=vest*(.62+.5*roll_);
+   shell=mix(shell,vest*1.45+.03,(1.-smoothstep(.006,.006+2.*soft,inside)));
+   float pocket=abs(local.y-(small?.965:1.04)-.35*(abs(local.x)-.1));
+   if(local.z>0. && abs(abs(local.x)-.1)<.034) shell*=mix(.45,1.,smoothstep(.002,.002+2.*soft,pocket));
+   c=mix(c,shell,on);
+   band=band && on<.5;
+  }
   // Ribbed cuffs, hem and collar. Broad soft folds instead of a printed wave.
   bool roll=!sleeve && local.y>(small?1.335:1.478) && abs(local.x)<.125;
   float around=atan(local.x-(sleeve?sign(local.x)*.24:0.),local.z)*(sleeve?26.:70.);
