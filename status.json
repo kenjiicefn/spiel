@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53114220826,
+   "run_number": 1862,
+   "head_branch": "team/laden",
+   "head_sha": "0d994712eec0664b6316c31bb02779b29211c7e9",
+   "display_title": "Marktplatz wird wie draußen beleuchtet",
+   "created_at": "2027-01-01T08:38:23Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53114216691,
+   "run_number": 1861,
+   "head_branch": "team/laden",
+   "head_sha": "0d994712eec0664b6316c31bb02779b29211c7e9",
+   "display_title": "Marktplatz wird wie draußen beleuchtet",
+   "created_at": "2027-01-01T08:38:20Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53114208507,
    "run_number": 1860,
    "head_branch": "cafe-weiterentwicklung",
@@ -809,51 +837,7 @@
     "expires_at": "2027-01-31T07:45:39Z",
     "created_at": "2027-01-01T07:45:48Z"
    }
-  },
-  {
-   "id": 53108465460,
-   "run_number": 1838,
-   "head_branch": "team/stadt",
-   "head_sha": "498b4da4f45f3bd8dd90b015818af27093e6693a",
-   "display_title": "Schürzen in den Läden, Schilder besser lesbar",
-   "created_at": "2027-01-01T07:42:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.433",
-   "combined": true,
-   "file": {
-    "id": 18388388398,
-    "size_in_bytes": 214161620,
-    "expires_at": "2027-01-31T07:43:58Z",
-    "created_at": "2027-01-01T07:44:05Z"
-   }
-  },
-  {
-   "id": 53108465460,
-   "run_number": 1838,
-   "head_branch": "team/stadt",
-   "head_sha": "498b4da4f45f3bd8dd90b015818af27093e6693a",
-   "display_title": "Schürzen in den Läden, Schilder besser lesbar",
-   "created_at": "2027-01-01T07:42:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.433",
-   "combined": false,
-   "file": {
-    "id": 18388503108,
-    "size_in_bytes": 214161170,
-    "expires_at": "2027-01-31T07:43:43Z",
-    "created_at": "2027-01-01T07:43:50Z"
-   }
   }
  ],
- "at": 1798792698782
+ "at": 1798792711887
 }
