@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53111729885,
+   "run_number": 1855,
+   "head_branch": "team/kern",
+   "head_sha": "2dc25eca090183cb7b3c74c6522978505fe7094f",
+   "display_title": "Marktbesucher mit eigenen Wegen, Tütendruck ohne Naht",
+   "created_at": "2027-01-01T08:14:55Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53111725265,
+   "run_number": 1854,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "efb7dd191d84d5c5fcd04212496a2862d8353523",
+   "display_title": "Merge pull request #480 from kenjiicefn/team/produkte",
+   "created_at": "2027-01-01T08:14:52Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53111423558,
    "run_number": 1853,
    "head_branch": "team/produkte",
@@ -77,12 +105,20 @@
    "head_sha": "c85db83f342767db9d901650c0ba8ecf0c9264c5",
    "display_title": "Tüten auch von hinten richtig beschriftet",
    "created_at": "2027-01-01T08:11:54Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.447",
+   "combined": true,
+   "file": {
+    "id": 18390231814,
+    "size_in_bytes": 215029175,
+    "expires_at": "2027-01-31T08:14:32Z",
+    "created_at": "2027-01-01T08:14:41Z"
+   }
   },
   {
    "id": 53111415004,
@@ -787,73 +823,7 @@
     "expires_at": "2027-01-31T07:41:03Z",
     "created_at": "2027-01-01T07:41:13Z"
    }
-  },
-  {
-   "id": 53107916626,
-   "run_number": 1832,
-   "head_branch": "team/interface",
-   "head_sha": "1699a8a52616af61230267ccaaec78a500d05579",
-   "display_title": "Vorschau nutzt die neue Schürze",
-   "created_at": "2027-01-01T07:37:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.427",
-   "combined": true,
-   "file": {
-    "id": 18388658991,
-    "size_in_bytes": 214088986,
-    "expires_at": "2027-01-31T07:39:46Z",
-    "created_at": "2027-01-01T07:39:55Z"
-   }
-  },
-  {
-   "id": 53107916626,
-   "run_number": 1832,
-   "head_branch": "team/interface",
-   "head_sha": "1699a8a52616af61230267ccaaec78a500d05579",
-   "display_title": "Vorschau nutzt die neue Schürze",
-   "created_at": "2027-01-01T07:37:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.427",
-   "combined": false,
-   "file": {
-    "id": 18388093933,
-    "size_in_bytes": 214088513,
-    "expires_at": "2027-01-31T07:38:27Z",
-    "created_at": "2027-01-01T07:38:37Z"
-   }
-  },
-  {
-   "id": 53107913212,
-   "run_number": 1831,
-   "head_branch": "team/interface",
-   "head_sha": "1699a8a52616af61230267ccaaec78a500d05579",
-   "display_title": "Vorschau nutzt die neue Schürze",
-   "created_at": "2027-01-01T07:37:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.426",
-   "combined": true,
-   "file": {
-    "id": 18389650080,
-    "size_in_bytes": 214088958,
-    "expires_at": "2027-01-31T07:39:31Z",
-    "created_at": "2027-01-01T07:39:41Z"
-   }
   }
  ],
- "at": 1798791214817
+ "at": 1798791297490
 }
