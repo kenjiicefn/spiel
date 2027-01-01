@@ -36,7 +36,8 @@ func oven_panel(c):
 
 func build(c):
 	Fit.put(c,"Lagertafel")
-	Fit.put(c,"Papiertonne")
+	# In front of the pillar between the houses, the shop window stays free.
+	Fit.put(c,"Papiertonne",Vector3(-1.5,0,0))
 	panel=c.signpost("",5.75,1.85,-8.51,.135,-PI/2)
 	stock=c.signpost("",3.213,2.53,-7.55,.085,PI/2)
 	empty=Node3D.new()
@@ -44,7 +45,7 @@ func build(c):
 	empty.position=Vector3(3.32,.27,-6)
 	preload("res://laden/lager.gd").mount(empty,"Karton",Vector3.ZERO)
 	trash=c.signpost("",3.32,.69,-6,.069,-PI/2)
-	c.block(-4.65,6.85,1.36,.79)
+	c.block(-6.15,6.85,1.36,.79)
 	var ceiling=[]
 	for x in [20,24,28]:
 		for z in [-22,-26,-29]: ceiling.append(Vector3(x,3.71,z))
