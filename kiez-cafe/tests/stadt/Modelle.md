@@ -83,6 +83,8 @@ Links vorher, rechts nachher, unterste Reihe Filiale und Kiezkurier neu: `vorsch
     KIEZ_OUT=/tmp/barista KIEZ_DEST=res://stadt/filialen/ godot --headless -s ../tests/laden/einbau_import.gd -- Zug Raum0 Raum1 Raum2 Raum3 Raum4 Raum5 Raum6 Raum7 Raum8 Raum9 Hinweis Hinweisspitze Filmtasse Filmflamme Tischstrauss
     KIEZ_OUT=/tmp/barista godot --headless -s ../tests/stadt/filialraeume_import.gd
 
+Vor der Theke jeder Filiale steht ihr eigenes Hausprodukt auf einem gedrechselten Ständer, sobald es gekauft ist (`Hausprodukt0` bis `Hausprodukt5`, Quelle `hausprodukte.py`, Plätze in `SHOW` von `stadt/filialraum.gd`).
+
 `filialraum.gd` im Testordner prüft Wege, Aufgaben und die Fahrt hin und zurück.
 
 `laeden.py` baut die drei Marktläden `Marktladen0` (Obsthof, Scheune), `Marktladen1` (Rösterei mit Trommelröster) und `Marktladen2` (Backstube mit Steinofen) sowie `Palette` für den Bauhof. `Marmeladenglas0` bis `2` und `Backglas` stehen dort auf den Wandregalen.
@@ -103,3 +105,7 @@ Links vorher, rechts nachher, unterste Reihe Filiale und Kiezkurier neu: `vorsch
 Auf der Matte an der Wohnungstür liegt ein Brief (`wohnmoebel.py Brief`), sobald `spielsystem/post.gd` einen bereithält.
 
 `baustelle.py` baut die drei Stufen der Baustelle vor einer künftigen Filiale (`filialen/Bau1` bis `Bau3`), eine je bezahlter Etappe.
+
+Angekündigte Ereignisse stehen wirklich auf der Straße: Buden zum Straßenfest und Weihnachtsmarkt, Filmteam, Reisebus, Baustelle, Jury und mehr. `stadt/schauplatz.gd` baut die Szene zur passenden Uhrzeit auf und wieder ab, je nach Entscheidung sieht sie anders aus. Modelle in `stadt/ereignisse/`, Quelle `ereignisse.py` (Aufruf im Kopf der Datei), Test `schauplatz.gd`.
+
+Läuft eine Kampagne, hängt das beworbene Produkt in den Plakatrahmen an der Hauptstraße: `stadt/werbung.gd`, Quelle `werbung.py`, Test `werbung.gd`.
