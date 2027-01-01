@@ -441,6 +441,7 @@ func action(s, i, actor = 1):
 	if i>=M.Stories.ORDER and i<M.Stories.ORDER+24: return M.Stories.action(game.get_ref(),s,i)
 	if i>=M.Concept.ORDER and i<M.Concept.ORDER+40: return M.Concept.action(game.get_ref(),s,i)
 	if i>=Tours.Net.ORDER and i<Tours.Net.ORDER+260: return Tours.Net.action(game.get_ref(),s,i)
+	if i>=Tours.Net.HELP and i<Tours.Net.HELP+24: return Tours.Net.help(game.get_ref(),s,int((i-Tours.Net.HELP)/4),(i-Tours.Net.HELP)%4)
 	if i>=Coffee.ORDER and i<Coffee.ORDER+70: return Coffee.action(game.get_ref(),s,i)
 	if i>=Tours.ORDER and i<Tours.ORDER+20: return Tours.action(game.get_ref(),s,i)
 	if i>=SIDE_ORDER and i<SIDE_ORDER+140: return set_side(s,i-SIDE_ORDER)

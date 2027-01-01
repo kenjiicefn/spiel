@@ -51,17 +51,39 @@ func run():
 	assert(N.day(s,1,0)[0]==0)
 	g.biz.action(s,O+250,1)
 	# Price, team and weekend change the day.
+	s.day=12
+	g.biz.action(s,O+40+2,1)
 	var normal=N.demand(s,2)
 	g.biz.action(s,O+40+4,1)
 	assert(N.demand(s,2)<normal*.7)
 	g.biz.action(s,O+40+2,1)
-	s.day=6
+	s.day=13
 	assert(N.demand(s,2)<normal*.7 and N.demand(s,4)>N.PLACES[4][4]*N.SIZE_GUESTS[0])
 	s.day=3
 	var hands=N.day(s,1,0)[0]
 	g.biz.action(s,O+20+5,1)
 	assert(s.net.places[1].staff==1 and N.day(s,1,0)[0]<hands)
 	g.biz.action(s,O+20+6,1)
+	# Every place has its busy and quiet days, a plan pays off on them.
+	for p in 6:
+		var loud=range(1,60).filter(func(d): return N.busy(p,d))
+		var calm=range(1,60).filter(func(d): return N.occasion(p,d)==N.QUIET[p])
+		assert(loud.size()>4 and calm.size()>0 and N.upcoming(p,loud[0]-1)[1]==1,N.PLACES[p][0])
+	s.day=3
+	s.net.places[2].lead=-1
+	var plain=N.demand(s,2)
+	assert(N.busy(2,3))
+	g.biz.action(s,O+40+17,1)
+	assert(N.demand(s,2)>plain and N.day(s,2,0)[4]>N.WAGE)
+	g.biz.action(s,O+40+17,1)
+	s.net.places[2].lead=4
+	# The own product needs a name first.
+	s.net.places[2].rep=40
+	assert("Ruf" in g.biz.action(s,O+40+18,1))
+	s.net.places[2].rep=70
+	var takings=N.day(s,2,0)
+	g.biz.action(s,O+40+18,1)
+	assert(N.day(s,2,0)[2]==takings[2]+takings[0]*N.SPECIALS[2][2])
 	# The day is settled to the euro and exactly as announced.
 	s.branch_goods=20
 	var money=s.money
@@ -101,6 +123,41 @@ func run():
 	money=s.money
 	g.biz.action(s,O+120+60+12,1)
 	assert(s.money==money-N.CHECK and N.quality(s,3)==fresh and s.net.places[3].seen>0)
+	# Wishes: a yes costs money and lifts the mood, silence counts as a no.
+	var deal=s.net.places[3]
+	assert(g.biz.action(s,O+120+60+14,1)=="Kein Wunsch offen")
+	deal.wish=0
+	deal.asked=s.day
+	deal.mood=60
+	money=s.money
+	var level=N.quality(s,3)
+	g.biz.action(s,O+120+60+14,1)
+	assert(s.money==money-300 and deal.mood==74 and N.quality(s,3)==level+6 and deal.wish<0)
+	deal.wish=1
+	g.biz.action(s,O+120+60+14,1)
+	assert(N.day(s,3,0)[6]==0)
+	deal.pause=0
+	deal.wish=4
+	deal.asked=s.day-N.PATIENCE
+	var calm_mood=deal.mood
+	N.partner_day(s,3)
+	assert(deal.wish<0 and deal.mood<calm_mood)
+	level=N.quality(s,3)
+	for k in 4: g.biz.action(s,O+120+60+16,1)
+	assert(deal.skill==3 and N.quality(s,3)==level+15)
+	deal.skill=0
+	deal.boost=0
+	# The other chain takes a free place and makes it dearer.
+	s.net.claims=[]
+	for d in 200:
+		s.day+=1
+		N.chain_day(s)
+	assert(s.net.claims.size()>0 and s.net.claims.size()<=2)
+	for p in s.net.claims: assert(!s.net.places[p].kind and N.price_of(s,p)>N.PLACES[p][2])
+	s.net.claims=[]
+	s.day-=200
+	assert(N.league(s).size()>=4 and N.league(s).filter(func(row): return row[2]).size()==1)
+	assert("Koralle" in g.biz.action(s,O+256,1) and s.net.look==3)
 	# Squeezed for long enough a partner leaves and the brand suffers.
 	g.biz.action(s,O+120+60+8,1)
 	g.biz.action(s,O+120+60+11,1)
@@ -134,7 +191,7 @@ func run():
 	assert(s.branch==0 and s.net.places[0].kind==0)
 	# Odd numbers change nothing.
 	var before=var_to_bytes(s)
-	for i in [O+17,O+19,O+35,O+120+14,O+239,O+240,O+253,O+259]: g.biz.action(s,i,1)
+	for i in [O+19,O+35,O+120+17,O+239,O+240,O+258,O+259]: g.biz.action(s,i,1)
 	assert(var_to_bytes(s)==before)
 	assert(g.role_for_order(O)==4 and g.role_for_order(O+259)==4)
 	print("NETZ OK")
