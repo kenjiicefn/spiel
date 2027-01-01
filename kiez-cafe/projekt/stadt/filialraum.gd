@@ -150,11 +150,19 @@ func figure(i,role,x,z,turn,tone=""):
 	if tone: a.fabric.set_shader_parameter("coat",Color(tone))
 	return a
 
-# The next person not in the room yet, twelve faces go round before one returns.
+# The next person not in the room yet. Twelve faces go round before one returns,
+# and a returning face wears the other coat: below 24 their own, from 24 on the street one.
 static func stranger(i,faces):
-	if faces.size()==12: faces.clear()
-	while i%12 in faces: i+=1
-	faces.append(i%12)
+	for widen in 3:
+		for k in 36:
+			var who=12+posmod(i-12+k,36)
+			var free=true
+			for j in faces.size():
+				var same=faces[j]%12==who%12
+				if same and (widen==0 or (widen==1 and (faces[j]>=24)==(who>=24)) or j>=faces.size()-5): free=false
+			if free:
+				faces.append(who)
+				return who
 	return i
 
 # Everybody behind a counter wears an apron in the colour of the shop.
