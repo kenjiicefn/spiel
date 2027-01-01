@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53163872895,
+   "run_number": 1958,
+   "head_branch": "team/interface",
+   "head_sha": "40ba50e9fa4785dadfc357ebef565692b266e6b8",
+   "display_title": "Briefe lesen und beantworten, Anzeige für die Handgriffe zu Hause",
+   "created_at": "2027-01-01T16:10:51Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53163867905,
+   "run_number": 1957,
+   "head_branch": "team/interface",
+   "head_sha": "40ba50e9fa4785dadfc357ebef565692b266e6b8",
+   "display_title": "Briefe lesen und beantworten, Anzeige für die Handgriffe zu Hause",
+   "created_at": "2027-01-01T16:10:49Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53163857998,
+   "run_number": 1956,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "8811f8a9f9397780ff5145d1c5c499d83bf61d96",
+   "display_title": "Merge pull request #514 from kenjiicefn/team/spielsystem",
+   "created_at": "2027-01-01T16:10:44Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53163448387,
    "run_number": 1955,
    "head_branch": "team/spielsystem",
@@ -795,51 +837,7 @@
     "expires_at": "2027-01-31T12:55:35Z",
     "created_at": "2027-01-01T12:55:42Z"
    }
-  },
-  {
-   "id": 53141125675,
-   "run_number": 1934,
-   "head_branch": "team/kern",
-   "head_sha": "631cb445cd5fef725bedcb65d6d5d9ae147e9d1a",
-   "display_title": "Spielstart mit Vorgeschichte und Leben zu Hause",
-   "created_at": "2027-01-01T12:52:30Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.529",
-   "combined": true,
-   "file": {
-    "id": 18402377814,
-    "size_in_bytes": 237837557,
-    "expires_at": "2027-01-31T12:53:34Z",
-    "created_at": "2027-01-01T12:53:41Z"
-   }
-  },
-  {
-   "id": 53141125675,
-   "run_number": 1934,
-   "head_branch": "team/kern",
-   "head_sha": "631cb445cd5fef725bedcb65d6d5d9ae147e9d1a",
-   "display_title": "Spielstart mit Vorgeschichte und Leben zu Hause",
-   "created_at": "2027-01-01T12:52:30Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.529",
-   "combined": false,
-   "file": {
-    "id": 18402780360,
-    "size_in_bytes": 237837114,
-    "expires_at": "2027-01-31T12:53:48Z",
-    "created_at": "2027-01-01T12:53:57Z"
-   }
   }
  ],
- "at": 1798819841977
+ "at": 1798819869305
 }
