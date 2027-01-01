@@ -40,6 +40,7 @@ func settings(song: float, sfx: float):
 
 func play(key: String, gain: float = 1.0):
 	if volume <= 0.01 or channels.is_empty(): return
+	if !sounds.has(key): sounds[key]=load("res://kern/klang/%s.res"%key)
 	var s = channels[index]
 	index = (index + 1) % channels.size()
 	s.stream = sounds[key]
