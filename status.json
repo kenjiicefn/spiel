@@ -33,12 +33,42 @@
    "head_sha": "cdd21eeef5bf21531755f395267a269df583abbd",
    "display_title": "Startregal-Test kennt die Vorgeschichte",
    "created_at": "2027-01-01T12:39:29Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.526",
+   "combined": true,
+   "file": {
+    "id": 18400854742,
+    "size_in_bytes": 237836459,
+    "expires_at": "2027-01-31T12:40:55Z",
+    "created_at": "2027-01-01T12:41:05Z"
+   }
+  },
+  {
+   "id": 53139692804,
+   "run_number": 1931,
+   "head_branch": "team/interface",
+   "head_sha": "cdd21eeef5bf21531755f395267a269df583abbd",
+   "display_title": "Startregal-Test kennt die Vorgeschichte",
+   "created_at": "2027-01-01T12:39:29Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.526",
+   "combined": false,
+   "file": {
+    "id": 18401033668,
+    "size_in_bytes": 237836015,
+    "expires_at": "2027-01-31T12:40:47Z",
+    "created_at": "2027-01-01T12:40:56Z"
+   }
   },
   {
    "id": 53139688937,
@@ -47,12 +77,20 @@
    "head_sha": "cdd21eeef5bf21531755f395267a269df583abbd",
    "display_title": "Startregal-Test kennt die Vorgeschichte",
    "created_at": "2027-01-01T12:39:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.525",
+   "combined": true,
+   "file": {
+    "id": 18401342928,
+    "size_in_bytes": 237836459,
+    "expires_at": "2027-01-31T12:40:57Z",
+    "created_at": "2027-01-01T12:41:07Z"
+   }
   },
   {
    "id": 53139677646,
@@ -727,73 +765,7 @@
     "expires_at": "2027-01-31T10:54:29Z",
     "created_at": "2027-01-01T10:54:38Z"
    }
-  },
-  {
-   "id": 53128120589,
-   "run_number": 1910,
-   "head_branch": "team/kern",
-   "head_sha": "b1a24ee74ec2ec72e4c15ffe6c38535628489c7f",
-   "display_title": "Übersetzungen für Zugriffsrechte und Kassenseite",
-   "created_at": "2027-01-01T10:51:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.505",
-   "combined": true,
-   "file": {
-    "id": 18396149774,
-    "size_in_bytes": 229140050,
-    "expires_at": "2027-01-31T10:53:02Z",
-    "created_at": "2027-01-01T10:53:11Z"
-   }
-  },
-  {
-   "id": 53128120589,
-   "run_number": 1910,
-   "head_branch": "team/kern",
-   "head_sha": "b1a24ee74ec2ec72e4c15ffe6c38535628489c7f",
-   "display_title": "Übersetzungen für Zugriffsrechte und Kassenseite",
-   "created_at": "2027-01-01T10:51:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.505",
-   "combined": false,
-   "file": {
-    "id": 18397431508,
-    "size_in_bytes": 229139622,
-    "expires_at": "2027-01-31T10:52:49Z",
-    "created_at": "2027-01-01T10:53:00Z"
-   }
-  },
-  {
-   "id": 53128116498,
-   "run_number": 1909,
-   "head_branch": "team/kern",
-   "head_sha": "b1a24ee74ec2ec72e4c15ffe6c38535628489c7f",
-   "display_title": "Übersetzungen für Zugriffsrechte und Kassenseite",
-   "created_at": "2027-01-01T10:51:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.504",
-   "combined": true,
-   "file": {
-    "id": 18395904960,
-    "size_in_bytes": 229140069,
-    "expires_at": "2027-01-31T10:53:04Z",
-    "created_at": "2027-01-01T10:53:15Z"
-   }
   }
  ],
- "at": 1798807185419
+ "at": 1798807277319
 }
