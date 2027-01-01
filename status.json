@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53103192393,
+   "run_number": 1796,
+   "head_branch": "team/spielsystem",
+   "head_sha": "55d3f805588071cf4fcfcff86c7faa83cc43734b",
+   "display_title": "Kino Nova, Volta Automat und Corona Belle Époque",
+   "created_at": "2027-01-01T06:52:19Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53103187494,
+   "run_number": 1795,
+   "head_branch": "team/spielsystem",
+   "head_sha": "55d3f805588071cf4fcfcff86c7faa83cc43734b",
+   "display_title": "Kino Nova, Volta Automat und Corona Belle Époque",
+   "created_at": "2027-01-01T06:52:16Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53103178986,
+   "run_number": 1794,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "edb6dd2acb6f27aa868235dcaa3e8fc8d16f7d2d",
+   "display_title": "Merge pull request #460 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T06:52:12Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53102988723,
    "run_number": 1793,
    "head_branch": "team/stadt",
@@ -691,87 +733,7 @@
     "expires_at": "2027-01-31T02:01:35Z",
     "created_at": "2027-01-01T02:01:44Z"
    }
-  },
-  {
-   "id": 53071962349,
-   "run_number": 1773,
-   "head_branch": "team/stadt",
-   "head_sha": "eebfe7bea771e7e91cca4918db3ed27c0863ffd7",
-   "display_title": "Blumen Mira, Buchhaus und Plattenladen zum Betreten",
-   "created_at": "2027-01-01T01:52:27Z",
-   "status": "completed",
-   "conclusion": "failure",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 53071959143,
-   "run_number": 1772,
-   "head_branch": "team/stadt",
-   "head_sha": "eebfe7bea771e7e91cca4918db3ed27c0863ffd7",
-   "display_title": "Blumen Mira, Buchhaus und Plattenladen zum Betreten",
-   "created_at": "2027-01-01T01:52:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.367",
-   "combined": true,
-   "file": {
-    "id": 18373717386,
-    "size_in_bytes": 210471120,
-    "expires_at": "2027-01-31T01:53:38Z",
-    "created_at": "2027-01-01T01:53:47Z"
-   }
-  },
-  {
-   "id": 53071955059,
-   "run_number": 1771,
-   "head_branch": "team/spielsystem",
-   "head_sha": "91e6fca1d9a25097726a72f4023a7c9174bc96d7",
-   "display_title": "Läden nebenan, 40 Erfolge, Ereignisse für Filialen, neue Touren",
-   "created_at": "2027-01-01T01:52:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.366",
-   "combined": true,
-   "file": {
-    "id": 18374790720,
-    "size_in_bytes": 210471119,
-    "expires_at": "2027-01-31T01:53:36Z",
-    "created_at": "2027-01-01T01:53:43Z"
-   }
-  },
-  {
-   "id": 53071955059,
-   "run_number": 1771,
-   "head_branch": "team/spielsystem",
-   "head_sha": "91e6fca1d9a25097726a72f4023a7c9174bc96d7",
-   "display_title": "Läden nebenan, 40 Erfolge, Ereignisse für Filialen, neue Touren",
-   "created_at": "2027-01-01T01:52:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.366",
-   "combined": false,
-   "file": {
-    "id": 18373714884,
-    "size_in_bytes": 207049056,
-    "expires_at": "2027-01-31T01:53:29Z",
-    "created_at": "2027-01-01T01:53:37Z"
-   }
   }
  ],
- "at": 1798786329275
+ "at": 1798786359231
 }
