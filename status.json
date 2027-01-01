@@ -33,12 +33,42 @@
    "head_sha": "4c1e55b2dbb925e7936240bcdf3c2d1783ceebd8",
    "display_title": "Merge pull request #542 from kenjiicefn/team/interface",
    "created_at": "2027-01-01T22:18:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.635",
+   "combined": true,
+   "file": {
+    "id": 18428243016,
+    "size_in_bytes": 241773462,
+    "expires_at": "2027-01-31T22:19:36Z",
+    "created_at": "2027-01-01T22:19:46Z"
+   }
+  },
+  {
+   "id": 53208222056,
+   "run_number": 2040,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4c1e55b2dbb925e7936240bcdf3c2d1783ceebd8",
+   "display_title": "Merge pull request #542 from kenjiicefn/team/interface",
+   "created_at": "2027-01-01T22:18:14Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.635",
+   "combined": false,
+   "file": {
+    "id": 18429480569,
+    "size_in_bytes": 241773016,
+    "expires_at": "2027-01-31T22:19:09Z",
+    "created_at": "2027-01-01T22:19:18Z"
+   }
   },
   {
    "id": 53208004735,
@@ -809,51 +839,7 @@
     "expires_at": "2027-01-31T21:20:19Z",
     "created_at": "2027-01-01T21:20:28Z"
    }
-  },
-  {
-   "id": 53200997624,
-   "run_number": 2018,
-   "head_branch": "team/interface",
-   "head_sha": "b25ea33c9f8fc543adadc3838b3aaefd9c3c8800",
-   "display_title": "Anzeige für Dart, Flipper und Billard",
-   "created_at": "2027-01-01T21:17:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.613",
-   "combined": true,
-   "file": {
-    "id": 18425488923,
-    "size_in_bytes": 241036430,
-    "expires_at": "2027-01-31T21:18:47Z",
-    "created_at": "2027-01-01T21:18:58Z"
-   }
-  },
-  {
-   "id": 53200997624,
-   "run_number": 2018,
-   "head_branch": "team/interface",
-   "head_sha": "b25ea33c9f8fc543adadc3838b3aaefd9c3c8800",
-   "display_title": "Anzeige für Dart, Flipper und Billard",
-   "created_at": "2027-01-01T21:17:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.613",
-   "combined": false,
-   "file": {
-    "id": 18425767872,
-    "size_in_bytes": 241035985,
-    "expires_at": "2027-01-31T21:18:18Z",
-    "created_at": "2027-01-01T21:18:28Z"
-   }
   }
  ],
- "at": 1798841909437
+ "at": 1798841998069
 }
