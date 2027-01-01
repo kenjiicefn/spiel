@@ -5,8 +5,10 @@ extends SceneTree
 func _initialize():
 	var src=OS.get_environment("KIEZ_OUT")
 	if src.is_empty(): src="/tmp/barista"
-	for p in 9:
+	for p in 10:
 		var path="res://stadt/filialen/Raum%d.res"%p
+		# Only rooms that were built just now.
+		if !FileAccess.file_exists(src.path_join("Raum%d.json"%p)): continue
 		var mesh=load(path)
 		mesh.set_meta("plan",JSON.parse_string(FileAccess.get_file_as_string(src.path_join("Raum%d.json"%p))))
 		var failed=ResourceSaver.save(mesh,path,ResourceSaver.FLAG_COMPRESS)

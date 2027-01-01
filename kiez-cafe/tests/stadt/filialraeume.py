@@ -602,6 +602,102 @@ def platten():
     for x in(-2.5,0,2.5):
         rod((x,3.0,-1.4),(x,3.0,2.4),.04,INK); [rod((x,3.,z),(x,3.3,z),.02,INK) for z in(-1.2,2.2)]; [(lathe(x,2.78,z,[(.07,0),(.07,.16),(.03,.2),(0,.2)],"c8452f/enamel",20),lathe(x,2.782,z,[(.06,0),(0,.003)],LED,18)) for z in(-1,.5,2)]; lampe(x,2.6,.4,1.15,"ffe6c0")
     lampe(0,2.3,-2.9,.9,"ffc9a0"); plan["lead"]=[.3,-3.2,0]; way((0,3.6),(1.25,2.4),(1.25,-1.3),(.6,-1.5)); spot(-.7,-1.95); spot(2.5,.4); spot(-2.5,.4)
+def kino():
+    """Kino Nova: foyer with popcorn bar, arch with a curtain, hall and screen."""
+    begin(11,13,4.6); w,d=11,13; RD,WN,CR="8f2432/cloth","5e1a26/plain","ead9b8/plain"
+    # Carpet with fans in the foyer, dark boards in the hall.
+    box(0,-.02,-2.6,11,.04,7.8,"3a2420/wood",0); [box(0,.002,-6.3+i*.39,10.9,.004,.012,"2a1815/wood",0) for i in range(20)]
+    box(0,-.02,3.9,11,.04,5.2,"6d1f2c/cloth",0)
+    for i in range(10):
+        for j in range(5):
+            X=-4.95+i*1.1; Z=1.75+j*1.02
+            for r,c in((.46,"c79a4a"),(.36,"6d1f2c"),(.26,"c79a4a"),(.16,"243f46")): prism_fan(X,Z,r,c+"/cloth",.003+.0012*(.5-r)*10)
+    ceiling("2a2030/plain")
+    win=[(-3.3,.7,2.8,2.2),(3.3,.7,2.8,2.2)]; wall("front",WN,win+[(0,0,1.9,2.4)],"3a2018/wood",CR); [pane("front",*g,"3a2018/wood",3,0,view=street) for g in win]; entrance("3a2018/wood")
+    for side in("left","right"): wall(side,WN,(),"3a2018/wood")
+    wall("back","201a26/plain",(),"1b1519/wood")
+    # Screen: a cup lands on the moon, seen over the roofs of the city.
+    with at(0,0,-6.5):
+        box(0,2.55,.1,7.3,3.5,.1,"14121a/plain",.02); box(0,2.55,.16,7.,3.2,.02,"1e3a5c/lamp",0)
+        box(0,1.55,.172,7.,1.2,.004,"3d5f7d/lamp",0)
+        lathe_f(1.55,2.95,.176,.86,.01,"fff0c4/lamp",48); [lathe_f(1.55+x,2.95+y,.188,r,.004,"e8d29a/lamp",20) for x,y,r in((-.4,.25,.15),(.3,-.35,.2),(.35,.4,.1),(-.2,-.4,.09),(-.55,-.15,.07))]
+        rng=random.Random(4)
+        for i in range(34):
+            X,Y=rng.uniform(-3.4,3.4),rng.uniform(2.1,4.1)
+            if (X-1.55)**2+(Y-2.95)**2>1.05: lathe_f(X,Y,.176,.014+.01*(i%3),.004,"f4f8ff/lamp",8)
+        for i in range(15):
+            X=-3.27+i*.467; H=.35+.16*((i*5)%4); box(X,.95+H/2,.184,.45,H,.006,["10202f","162a3b","0c1926"][i%3]+"/plain",0)
+            i%3==1 and prism([(X-.22,.95+H),(X+.22,.95+H),(X,1.15+H)],.182,.187,"10202f/plain")
+            [box(X-.1+q*.2,1.1+r*.16,.19,.07,.07,.004,"ffd27a/lamp",0) for q in(0,1) for r in(0,1,2) if (i+q*2+r)%3 and r*.16<H-.2]
+        rod((-1.35,1.3,.186),(-1.35,2.7,.186),.03,"10202f/plain",8); lathe_f(-1.35,2.38,.184,.13,.008,"10202f/plain",20)
+        # Rocket cup with a flame.
+        with at(-.15,2.75,.2,0):
+            prism([(-.28,.22),(.28,.22),(.19,-.25),(-.19,-.25)],0,.01,"fff8ea/lamp"); tube([(.27,.15,.006),(.43,.13,.006),(.4,-.06,.006),(.22,-.1,.006)],.026,"fff8ea/lamp",6)
+            prism([(-.13,-.27),(.13,-.27),(0,-.72)],0,.008,"ff9a3c/lamp"); prism([(-.07,-.27),(.07,-.27),(0,-.52)],.009,.013,"ffe38a/lamp"); [tube([(q*.1,.28,.006),(q*.1+.04,.36,.006),(q*.1-.02,.44,.006)],.012,"d8e6ef/lamp",5) for q in(-1,0,1)]
+        # Pleated curtains, valance and stage edge.
+        for s in(-1,1): curtain(s*3.72 if s>0 else -5.2,.125,13,2.15,.28,.15,4.2,.16,RD,.05)
+        for i in range(28): box(-5.06+i*.375,4.2-.06*(i%2),.34,.36,.62,.1,RD,.05)
+        tube([(-5.3+i*.2,3.88-.05*m.sin(i*PI/2)**2,.42) for i in range(54)],.02,GOLD,6)
+        box(0,.16,.42,10.9,.32,.84,"2f1d1b/wood",.02); [ball(-4.5+i*1.,.34,.8,.05,.03,.05,"ffdca0/lamp",10,5) for i in range(10)]
+    block(0,-6.05,11,.95)
+    # Rows of folding seats, an aisle in the middle and along both walls.
+    for r in range(4):
+        Z=-4.25+r*1.12
+        for s in(-1,1):
+            for k in range(6):
+                X=s*(.95+k*.62)
+                box(X,.42,Z,.5,.12,.46,RD,.05); box(X,.72,Z+.25,.52,.72,.13,RD,.06,0,.13); box(X,.18,Z+.1,.06,.36,.3,IRON,.01); (r+k)%3 or seat(X,Z-.03,PI,-.02)
+            for k in range(7): box(s*(.64+k*.62),.58,Z+.02,.07,.07,.48,"6b3a24/wood",.02); box(s*(.64+k*.62),.3,Z+.1,.05,.5,.34,IRON,.01)
+            block(s*2.5,Z+.06,3.9,.72)
+    for s in(-1,1):
+        # Wall lights with fans of brass and padded panels.
+        for k in range(4):
+            Z=-4.6+k*1.5; box(s*5.44,1.6,Z,.08,2.2,1.3,"6d1f2c/cloth",.05)
+            lathe(s*5.4,2.95,Z,[(0,0),(.05,.02),(.13,.22),(.12,.22),(.04,.05),(0,.05)],GOLD,18); ball(s*5.38,3.06,Z,.06,.08,.06,"ffe2ae/lamp",10,7)
+    # Arch between hall and foyer.
+    for s in(-1,1):
+        box(s*3.75,2.3,1.,3.5,4.6,.24,WN,0); box(s*3.75,.5,1.14,3.5,1.,.04,CR,.01); box(s*3.75,1.03,1.15,3.5,.05,.06,GOLD,.01); block(s*3.75,1.,3.5,.3)
+        pole(s*1.92,1.6,1.,.3,3.2,"ead9b8/stone",26); turn(s*1.92,3.15,1.,[(0,0),(160,0),(210,110),(210,150),(0,150)],GOLD,26); turn(s*1.92,0,1.,[(0,0),(210,0),(210,80),(160,130),(0,130)],"ead9b8/stone",26)
+        for k in range(5): box(s*(1.66-k*.09),1.65,.9+.03*(k%2),.1,3.1,.12,RD,.05)
+        tube([(s*1.78,1.25,.98),(s*1.5,1.18,1.06),(s*1.26,1.3,.96)],.03,GOLD,8)
+    box(0,3.95,1.,4.1,1.3,.26,WN,0); say("SAAL 1",0,3.62,1.16,.3,0,"ffdf9c/lamp",.02)
+    for i in range(23): ball(-2.2+i*.2,3.34,1.15,.03,.03,.03,"ffe6b0/lamp",8,5)
+    # Popcorn bar with a brass machine, cones and a ticket till.
+    counter(-3.45,2.75,3.3,"8f2432/enamel","ead9b8/stone",GOLD,.72); till(-2.25,1.03,2.85)
+    with at(-4.3,1.03,2.7):
+        box(0,.05,0,.72,.1,.52,"b3202f/enamel",.02); box(0,.98,0,.78,.14,.58,"b3202f/enamel",.03); prism([(-.39,1.05),(.39,1.05),(0,1.27)],-.29,.29,"b3202f/enamel"); say("POPCORN",0,.98,.295,.1,0,"fff0c4/lamp",.006)
+        for a in(-1,1):
+            for c in(-1,1): rod((a*.34,.1,c*.24),(a*.34,.92,c*.24),.03,GOLD)
+        rng=random.Random(9); box(0,.22,0,.64,.24,.44,"f6dd8e/plain",.06)
+        for i in range(90): ball(rng.uniform(-.3,.3),.34+rng.uniform(0,.05),rng.uniform(-.2,.2),.028,.024,.028,["fff3cf/plain","f8df93/plain"][i%2],6,4)
+        turn(.0,.62,0,[(0,0),(90,0),(110,90),(100,90),(0,70)],STEEL,20); rod((0,.7,0),(0,.92,0),.02,STEEL)
+    for i in range(6):
+        x=-3.5+i%3*.24; z=2.62+i//3*.24; lathe(x,1.03,z,[(.055,0),(.085,.2),(0,.19)],"fff3e0/plain",14); [box(x+.071*m.cos(a*PI/3),1.13,z+.071*m.sin(a*PI/3),.022,.19,.022,"c9303f/plain",0,-a*PI/3) for a in range(6)]; [ball(x+.045*m.cos(q*1.25),1.235+.02*(q%2),z+.045*m.sin(q*1.25),.032,.028,.032,"fbe6a4/plain",6,4) for q in range(6)]
+    for i in range(3): bottle(-5.2+.0*i,1.03,2.45+i*.22,["a63a3a","d98a2b","3f7566"][i])
+    with at(-3.6,0,1.14): shelf(0,1.75,.1,3.1,"3a2018/wood"); [turn(-1.3+i*.37,1.765,.14,[(0,0),(55,0),(62,150),(48,160),(48,175),(0,178)],["c9303f","e9c46a","2f5a63","efe3c8"][i%4]+"/enamel",18) for i in range(8)]
+    # Posters, light boxes and a bench on the other side.
+    DR=[lambda a:(lathe_f(0,.15,a,.3,.004,"f2c14e/plain",30),prism([(-.42,-.5),(.42,-.5),(0,.1)],a+.002,a+.006,"243f46/plain")),
+        lambda a:([box(-.3+i*.2,-.1,a,.1,.9-.18*(i%2),.004,"ead9b8/plain",0) for i in range(4)],lathe_f(0,.2,a+.004,.16,.004,"c9303f/plain",24)),
+        lambda a:(prism([(-.3,.3),(.3,.3),(.2,-.25),(-.2,-.25)],a,a+.004,"fff3e0/plain"),tube([(.28,.2,a),(.44,.16,a),(.4,-.08,a),(.23,-.14,a)],.025,"fff3e0/plain",6),lathe_f(-.3,.5,a,.1,.004,"f2c14e/plain",18))]
+    with at(5.5,0,3.75,-PI/2):
+        for i in range(3):
+            x=-1.55+i*1.55; box(x,1.95,.04,1.16,1.62,.08,GOLD,.02); box(x,1.95,.085,1.04,1.5,.012,["8f2432","2f5a63","3b2a4a"][i]+"/plain",0)
+            with at(x,1.95,.092): DR[i](0); box(0,-.66,0,.7,.07,.004,"ead9b8/plain",0)
+            [ball(x-.5+q*.2,2.84,.07,.03,.03,.03,"ffe6b0/lamp",8,5) for q in range(6)]
+        box(0,.25,.42,2.4,.16,.5,RD,.06); [box(q*1.,.09,.42,.1,.18,.4,IRON,.01) for q in(-1,1)]
+    block(5.05,3.75,.75,2.5); seat(5.,3.1,-PI/2,-.1); seat(5.,4.3,-PI/2,-.1)
+    # Velvet ropes lead to the arch.
+    for s in(-1,1):
+        for Z in(1.9,3.1): turn(s*1.35,0,Z,[(0,0),(150,0),(150,18),(20,34),(20,920),(42,940),(42,985),(0,1000)],GOLD,20)
+        tube([(s*1.35,.86,1.9),(s*1.35,.66,2.2),(s*1.35,.6,2.5),(s*1.35,.66,2.8),(s*1.35,.86,3.1)],.032,RD,10); block(s*1.35,2.5,.3,1.5)
+    plant(-4.9,5.7,1.05); plant(4.9,5.8,1.05)
+    for x,z in((-2.6,3.9),(2.6,3.9)): turn(x,3.3,z,[(0,0),(160,40),(330,160),(340,190),(320,190),(0,120)],GOLD,32); turn(x,3.33,z,[(0,0),(140,40),(300,150),(0,130)],"ffe6b8/lamp",28); rod((x,3.45,z),(x,4.6,z),.03,GOLD); lampe(x,3.1,z,1.25,"ffd9a0")
+    lampe(-4.6,2.8,-2.4,.55,"ffc890"); lampe(4.6,2.8,-2.4,.55,"ffc890"); lampe(0,2.6,-5.,1.05,"a8c8ee"); lampe(-3.6,2.3,2.,.7,"ffd9a0")
+    plan["lead"]=[-3.3,1.9,0]; way((0,6.1),(.2,4.4),(-1.9,4.2),(-2.6,3.6)); spot(-3.,3.2); spot(0,-5.3); spot(4.6,4.9)
+def prism_fan(x,z,r,c,y):
+    """Half disc on the floor, one scale of the carpet."""
+    with at(x,y,z,0): lathe(0,0,0,[(r,0),(0,.0008)],c,20)
+
 def tischstrauss():
     """Small vase for the café tables, rim of the table top is the origin."""
     turn(0,0,0,[(0,0),(26,0),(38,30),(20,82),(27,100),(22,100),(15,80),(0,70)],"5d8f86/enamel",22); bunch(0,.095,0,.13,.065,[RED,CRE,YEL,PNK],9,1)
@@ -612,7 +708,7 @@ def zug():
         box(c*5,1.45,0,9.9,2.5,.1,"b33a2e/enamel",.05); box(c*5,2.78,0,9.7,.2,.08,"9aa3a4/metal",.03); box(c*5,1.0,.055,9.9,.16,.01,"f3f0e4/enamel",.002)
         for i in range(7): box(c*5-3.9+i*1.3,1.95,.056,1.0,.75,.012,"ffe9b8/lamp" if i not in(1,5) else "f3f0e4/enamel",.01); i not in(1,5) and i%2==0 and (ball(c*5-3.9+i*1.3,1.85,.064,.13,.17,.004,"3a4a50/plain",12,7),box(c*5-3.9+i*1.3,1.65,.064,.42,.16,.004,"3a4a50/plain",.02))
         box(c*5,.12,0,9.6,.2,.08,INK,.01)
-rooms={"Zug":zug,"Raum0":westend,"Raum1":bahnhof,"Raum2":universitaet,"Raum3":buero,"Raum4":stadtpark,"Raum5":altstadt,"Raum6":blumen,"Raum7":buecher,"Raum8":platten,"Tischstrauss":tischstrauss}
+rooms={"Zug":zug,"Raum0":westend,"Raum1":bahnhof,"Raum2":universitaet,"Raum3":buero,"Raum4":stadtpark,"Raum5":altstadt,"Raum6":blumen,"Raum7":buecher,"Raum8":platten,"Raum9":kino,"Tischstrauss":tischstrauss}
 if __name__=="__main__":
     for n in sys.argv[1:] or list(rooms):
         plan.clear(); R.seed(sum(map(ord,n))); rooms[n](); save(n)
