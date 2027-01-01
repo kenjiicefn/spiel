@@ -15,10 +15,11 @@ static func page(u):
 	var E=rules(g)
 	u.header("Ereignisse","Du erfährst einen Tag vorher, was im Kiez ansteht, und entscheidest, wie das Café reagiert.")
 	if s.event.is_empty():
-		u.box(94,247,1250,215,u.INK,14)
-		u.txt("Ruhige Tage",130,281,900,54,32,u.PAPER)
+		u.box(94,247,1250,112,u.INK,14)
+		u.txt("Ruhige Tage",126,256,900,48,31,u.PAPER)
 		var left=maxi(1,s.event_next-1-s.day)
-		u.txt("Gerade steht nichts an. Frühestens in %s gibt es Neuigkeiten."%("einem Tag" if left==1 else "%d Tagen"%left),130,347,1150,40,20,u.MINT)
+		u.txt("Gerade steht nichts an. Frühestens in %s gibt es Neuigkeiten."%("einem Tag" if left==1 else "%d Tagen"%left),126,306,1150,36,19,u.MINT)
+		prepared(u,E)
 	else:
 		var entry=E.LIST[s.event.id]
 		var open=s.event.choice<0 and s.event.stage==0
@@ -44,6 +45,30 @@ static func page(u):
 		u.box(94,601+i*39,1250,34,u.PAPER,7)
 		u.txt("Tag %d"%line[0],112,601+i*39,90,34,16,u.SOFT)
 		u.txt(E.LIST[line[1]][0]+"   ·   "+line[2],205,601+i*39,1120,34,16)
+
+# The time until the next event is for getting ready, so the page says how.
+static func checks(g,E):
+	var s=g.state
+	var clean=0
+	for part in E.District.factors(s):
+		if part[0]=="Sauberkeit": clean=part[1]
+	var food=E.ready(g,s)
+	return [
+		["Sauberkeit",clean>=0,"Das Amt findet nichts" if clean>=0 else "Krümel, Tische und WCs kosten bei einer Kontrolle","machines"],
+		["Fertige Speisen",food>=4,"%d auf der Theke, für Hochzeit und Straßenfest"%food,"recipes"],
+		["Versicherung",E.Duties.covered(s),"Wasserschäden kosten höchstens 10 €" if E.Duties.covered(s) else "Ohne Schutz zahlst du einen Wasserschaden ganz","abgaben"],
+		["Rücklage",s.money>=E.money(s,150),"Du hast %d € für eine gute Antwort"%s.money if s.money>=E.money(s,150) else "Lege %d € für eine gute Antwort zurück"%E.money(s,150),"finance"]]
+
+static func prepared(u,E):
+	u.txt("So gut bist du vorbereitet",100,371,700,34,21)
+	var list=checks(u.g,E)
+	for i in 4:
+		var x=94+i*316
+		u.box(x,411,302,139,u.PAPER,14)
+		u.txt(list[i][0],x+18,418,180,36,19)
+		u.txt("Bereit" if list[i][1] else "Offen",x+190,418,94,36,17,u.GREEN if list[i][1] else "b8752b",2)
+		u.txt(list[i][2],x+18,454,266,44,15,u.SOFT,0,true)
+		u.btn("Ansehen",x+18,504,266,36,u.g.menu.bind(list[i][3]),"e2ebe3",16)
 
 # Small reminder below the order card. Only while something is due.
 static func hud(u,y):

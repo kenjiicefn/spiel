@@ -63,10 +63,42 @@ static func settings(u,s,unit):
 	u.txt(hint,318,322,512,30,16,u.SOFT,2)
 	choice(u,118,428,440.,"Kaffeemenge",C.DOSE,s.dose[unit],40+unit*3,off)
 	if unit: choice(u,118,534,440.,"Milchschaum",C.FOAM,s.foam,50,off)
-	u.Preview.dish(u,unit,610,430,190)
-	u.btn("Eigenes Rezept abstimmen",118,640,300,46,func():
+	u.Preview.dish(u,unit,625,418,150)
+	u.btn("Eigenes Rezept abstimmen",580,572,250,44,func():
 		u.set_meta("blend",unit)
-		u.g.menu("hausrezept"),"e2ebe3",17)
+		u.g.menu("hausrezept"),"e2ebe3",16)
+	advice(u,s,unit,530 if !unit else 630)
+
+# The next machine or grinder that makes this cup better, as a short way there.
+static func next_step(s,unit):
+	var best=[]
+	for group in [[C.MACHINES,"brewer","brewer_own",1],[C.MILLS,"mill","mill_own",2]]:
+		for i in group[0].size():
+			var e=group[0][i]
+			var gain=e[3]-group[0][s[group[1]][unit]][3]
+			if gain<=0: continue
+			var own=s[group[2]][unit]&(1<<i)
+			var cost=0 if own else e[2]
+			if best.is_empty() or cost*best[2]<best[1]*gain: best=[e[0],cost,gain,group[3],e[1],i]
+	return best
+
+static func advice(u,s,unit,y):
+	var step=next_step(s,unit)
+	u.box(118,y,440 if y<600 else 712,160 if y<600 else 60,"eef4f0",12)
+	if step.is_empty():
+		u.txt("Bessere Geräte gibt es nicht. Jetzt zählen Bohne und Einstellung.",136,y+6,400 if y<600 else 676,48,16,u.SOFT,0,true)
+		return
+	var text="Schon gekauft" if step[1]==0 else ("Ab Level %d"%step[4] if u.P.rank(s)<step[4] else u.look.grouped(step[1])+" €")
+	if y<600:
+		var model=load("res://produkte/bar/%s%s.scn"%["Siebtraeger" if step[3]==1 else "Muehle",str(step[5]) if step[5] else ""]).instantiate()
+		u.Preview.draw(u,model,126,y+10,140,140,.33 if step[3]==1 else -.12,1.25 if step[3]==1 else .9,-.5,.2)
+		u.txt(step[0],284,y+12,262,32,20)
+		u.txt("Geschmack %+d"%step[2]+"   ·   "+text,284,y+46,262,30,16,u.SOFT)
+		u.btn("Ansehen",284,y+100,256,44,show.bind(u,"station_view",step[3]),u.GREEN,17)
+	else:
+		u.txt(step[0],136,y+4,260,52,19)
+		u.txt("Geschmack %+d"%step[2]+"   ·   "+text,400,y+4,250,52,16,u.SOFT)
+		u.btn("Ansehen",664,y+9,152,42,show.bind(u,"station_view",step[3]),u.GREEN,17)
 
 static func offers(u,s,unit,list,chosen,owned,code,lines,scene):
 	var g=u.g
