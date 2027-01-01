@@ -241,7 +241,8 @@ func open(name):
 		customer=g.state.sold+g.state.get("lost",0)
 		ticket.clear()
 		card_page=0
-	if name == "market": selected_market = g.target
+	# Whoever opens the page from elsewhere still aims at a door, a piece of furniture or nothing.
+	if name == "market": selected_market = clampi(g.target,0,g.NAMES.size()-1)
 	refresh()
 func key():
 	var s = g.state
