@@ -530,10 +530,30 @@ func stance(s, i, clock):
 
 # People who only pass by. They keep to the pavement opposite the café and
 # leave through the town gate or below the railway, out of the player's reach.
+# Those next to the shops stop twice on their way and look into a window.
+const STROLL=1.17
+const LINGER=10.5
+const WINDOWS=[[45.3,-14.4],[-4.6,-28.9],[45.3,-26.3],[-2.4,-19.2],[-14.4,-40.4]]
 func passer(i,clock):
-	var direction = 1 if i % 2 else -1
-	var x=wrapf(clock*1.17+floori(i/2.)*(142./5.),-71.,71.)*direction
-	return [Vector2(x,19.8 if direction>0 else 20.35),direction*PI*.5,1.,0.]
+	var spot=floori(i/2.)
+	if i%2: return [Vector2(wrapf(clock*STROLL+spot*(142./5.),-71.,71.),19.8),PI*.5,1.,0.]
+	var round=142./STROLL+2.*LINGER
+	var t=fposmod(clock+spot*round/5.,round)
+	var x=71.-t*STROLL
+	for at in WINDOWS[spot]:
+		if x>=at: break
+		var rest=at-x-LINGER*STROLL
+		if rest<0.: return [Vector2(at,21.38),0.,0.,0.]
+		x+=LINGER*STROLL
+	# A flat curve off the lane and back on, no corner.
+	var z=20.35
+	var drift=0.
+	for at in WINDOWS[spot]:
+		var near=1.-absf(x-at)/2.1
+		if near<=0.: continue
+		z+=1.03*smoothstep(0.,1.,near)
+		drift=1.03*6.*near*(1.-near)/2.1*(1. if x>at else -1.)
+	return [Vector2(x,z),atan2(-1.,drift),1.,0.]
 
 # A sale can call a guest forward early, or free a till at once. Let the body
 # walk there at a brisk pace instead of jumping to the timetable.

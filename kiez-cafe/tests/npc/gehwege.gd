@@ -9,13 +9,21 @@ func run():
 	g.Service.admin(g)
 	g.state.open=false
 	g._process(.01)
-	for frame in 820:
+	var last=[]
+	var looking={}
+	for frame in 1500:
 		var positions=[]
 		for i in g.passers.size():
-			var p=g.guests.passer(i,frame*.1/1.17)[0]
+			var p=g.guests.passer(i,frame*.1)[0]
 			assert(free_way(g,p),str(p))
 			for other in positions: assert(p.distance_to(other)>.5)
 			positions.append(p)
+			if last.size()==g.passers.size() and last[i].distance_to(p)<100.:
+				assert(last[i].distance_to(p)<.16,str(p))
+				if last[i]==p: looking[i]=looking.get(i,0)+1
+		last=positions
+	# Window shoppers stop, everybody else keeps walking.
+	assert(looking.size()==5 and looking.values().all(func(n): return n>150),str(looking))
 	# The lanes to the entrance stay clear with the whole district built.
 	for line in g.guests.lines:
 		# The first steps from a shop lead through its door.
