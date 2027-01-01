@@ -33,7 +33,7 @@
    "head_sha": "ab7a69ce246180dbf7fefb7956cfbe2a51c98033",
    "display_title": "Hoftore schließen die Ecken am Marktplatz",
    "created_at": "2027-01-01T10:42:14Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "ab7a69ce246180dbf7fefb7956cfbe2a51c98033",
    "display_title": "Hoftore schließen die Ecken am Marktplatz",
    "created_at": "2027-01-01T10:42:12Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -801,29 +801,7 @@
     "expires_at": "2027-01-31T09:31:37Z",
     "created_at": "2027-01-01T09:31:44Z"
    }
-  },
-  {
-   "id": 53119624518,
-   "run_number": 1885,
-   "head_branch": "team/stadt",
-   "head_sha": "27a2e77cec0b315a5fa420b9be7ef7d67a8d3110",
-   "display_title": "Glasdächer mit echtem Himmel, Bahnhofsuhr mit Spielzeit",
-   "created_at": "2027-01-01T09:30:48Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.480",
-   "combined": true,
-   "file": {
-    "id": 18394120371,
-    "size_in_bytes": 226982265,
-    "expires_at": "2027-01-31T09:32:08Z",
-    "created_at": "2027-01-01T09:32:18Z"
-   }
   }
  ],
- "at": 1798800140762
+ "at": 1798800150429
 }
