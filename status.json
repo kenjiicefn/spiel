@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53164105441,
+   "run_number": 1960,
+   "head_branch": "team/stadt",
+   "head_sha": "45608f8f136f7702519c4b5be0199640dcd809ed",
+   "display_title": "Aufgaben zu Hause als Handgriffe, Brief auf der Matte, dritte Baumstufe",
+   "created_at": "2027-01-01T16:12:46Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53164097294,
+   "run_number": 1959,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "6a9d6f1bbd3c41aca28b3003b3dcfaf5862e3783",
+   "display_title": "Merge pull request #515 from kenjiicefn/team/interface",
+   "created_at": "2027-01-01T16:12:42Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53163872895,
    "run_number": 1958,
    "head_branch": "team/interface",
@@ -795,51 +823,7 @@
     "expires_at": "2027-01-31T12:58:12Z",
     "created_at": "2027-01-01T12:58:21Z"
    }
-  },
-  {
-   "id": 53141370779,
-   "run_number": 1937,
-   "head_branch": "team/interface",
-   "head_sha": "e68607b8ab08669fc7911d6ff71d568623b0fb8d",
-   "display_title": "Seite Zuhause, Kiez-Anzeiger und Kaufvertrag",
-   "created_at": "2027-01-01T12:54:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.532",
-   "combined": true,
-   "file": {
-    "id": 18401509071,
-    "size_in_bytes": 237850361,
-    "expires_at": "2027-01-31T12:55:53Z",
-    "created_at": "2027-01-01T12:56:00Z"
-   }
-  },
-  {
-   "id": 53141370779,
-   "run_number": 1937,
-   "head_branch": "team/interface",
-   "head_sha": "e68607b8ab08669fc7911d6ff71d568623b0fb8d",
-   "display_title": "Seite Zuhause, Kiez-Anzeiger und Kaufvertrag",
-   "created_at": "2027-01-01T12:54:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.532",
-   "combined": false,
-   "file": {
-    "id": 18402099525,
-    "size_in_bytes": 237849920,
-    "expires_at": "2027-01-31T12:55:49Z",
-    "created_at": "2027-01-01T12:56:00Z"
-   }
   }
  ],
- "at": 1798819958353
+ "at": 1798819968358
 }
