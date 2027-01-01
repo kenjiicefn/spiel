@@ -77,12 +77,20 @@
    "head_sha": "24d0ee931f2748d998379a4291233adb3cb65ad1",
    "display_title": "Nachrichten zur Katze auf dem Telefon",
    "created_at": "2027-01-01T22:31:25Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.645",
+   "combined": true,
+   "file": {
+    "id": 18429951802,
+    "size_in_bytes": 242363007,
+    "expires_at": "2027-01-31T22:33:14Z",
+    "created_at": "2027-01-01T22:33:25Z"
+   }
   },
   {
    "id": 53209772226,
@@ -855,5 +863,5 @@
    }
   }
  ],
- "at": 1798842801158
+ "at": 1798842818181
 }
