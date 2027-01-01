@@ -47,12 +47,20 @@
    "head_sha": "a8cb530ba6122ad43d08546e2c9ac61d26373ecc",
    "display_title": "Kino Nova zum Betreten",
    "created_at": "2027-01-01T06:50:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.387",
+   "combined": true,
+   "file": {
+    "id": 18387162426,
+    "size_in_bytes": 213484731,
+    "expires_at": "2027-01-31T06:51:41Z",
+    "created_at": "2027-01-01T06:51:50Z"
+   }
   },
   {
    "id": 53102973629,
@@ -61,12 +69,42 @@
    "head_sha": "f5433406265110538bd83dde8a00f1d777f32662",
    "display_title": "Merge pull request #459 from kenjiicefn/team/produkte",
    "created_at": "2027-01-01T06:50:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.386",
+   "combined": true,
+   "file": {
+    "id": 18386777303,
+    "size_in_bytes": 213484653,
+    "expires_at": "2027-01-31T06:51:35Z",
+    "created_at": "2027-01-01T06:51:43Z"
+   }
+  },
+  {
+   "id": 53102973629,
+   "run_number": 1791,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "f5433406265110538bd83dde8a00f1d777f32662",
+   "display_title": "Merge pull request #459 from kenjiicefn/team/produkte",
+   "created_at": "2027-01-01T06:50:15Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.386",
+   "combined": false,
+   "file": {
+    "id": 18387011940,
+    "size_in_bytes": 212615473,
+    "expires_at": "2027-01-31T06:51:06Z",
+    "created_at": "2027-01-01T06:51:15Z"
+   }
   },
   {
    "id": 53102787508,
@@ -725,51 +763,7 @@
     "expires_at": "2027-01-31T01:53:26Z",
     "created_at": "2027-01-01T01:53:33Z"
    }
-  },
-  {
-   "id": 53071916587,
-   "run_number": 1769,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "dc8282f71edce3bd6ecd1112b93f3dc7cd2625d8",
-   "display_title": "Merge pull request #453 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T01:52:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.364",
-   "combined": true,
-   "file": {
-    "id": 18373363125,
-    "size_in_bytes": 207039421,
-    "expires_at": "2027-01-31T01:53:44Z",
-    "created_at": "2027-01-01T01:53:54Z"
-   }
-  },
-  {
-   "id": 53071916587,
-   "run_number": 1769,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "dc8282f71edce3bd6ecd1112b93f3dc7cd2625d8",
-   "display_title": "Merge pull request #453 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T01:52:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.364",
-   "combined": false,
-   "file": {
-    "id": 18373004743,
-    "size_in_bytes": 207038976,
-    "expires_at": "2027-01-31T01:52:56Z",
-    "created_at": "2027-01-01T01:53:06Z"
-   }
   }
  ],
- "at": 1798786231128
+ "at": 1798786316262
 }
