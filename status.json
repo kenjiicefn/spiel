@@ -33,12 +33,42 @@
    "head_sha": "dcc3d0a2648f35df652e3150e8164edcda8468d4",
    "display_title": "Echte Ausblicke aus Filialen und Nachbarläden",
    "created_at": "2027-01-01T09:12:17Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.475",
+   "combined": true,
+   "file": {
+    "id": 18392717552,
+    "size_in_bytes": 226960807,
+    "expires_at": "2027-01-31T09:13:49Z",
+    "created_at": "2027-01-01T09:14:00Z"
+   }
+  },
+  {
+   "id": 53117670096,
+   "run_number": 1880,
+   "head_branch": "team/stadt",
+   "head_sha": "dcc3d0a2648f35df652e3150e8164edcda8468d4",
+   "display_title": "Echte Ausblicke aus Filialen und Nachbarläden",
+   "created_at": "2027-01-01T09:12:17Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.475",
+   "combined": false,
+   "file": {
+    "id": 18391509748,
+    "size_in_bytes": 226960366,
+    "expires_at": "2027-01-31T09:13:12Z",
+    "created_at": "2027-01-01T09:13:22Z"
+   }
   },
   {
    "id": 53117664563,
@@ -767,5 +797,5 @@
    }
   }
  ],
- "at": 1798794815871
+ "at": 1798794853248
 }
