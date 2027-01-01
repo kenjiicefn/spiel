@@ -13,7 +13,9 @@ var gaze=0.
 # Blender/Kiezkaffee, 33e96d0. Shared geometry, per-person shader state.
 const CAST=["Benno","Frida","Cem","Yara","Hannes","Malin","Ravi","Ida","Theo","Esra","Anton","Vera","Mika","Noa","Sam","Jule","Fahrer","Spielerin","Spieler"]
 # Shader style, trousers, shoes. Seven sets against twelve figures avoid twins.
-const OUTFITS=[[0,"293a4b","2b211c"],[1,"33383d","d9d4c8"],[2,"6d5b45","4a2d1d"],[0,"4a5140","d9d4c8"],[3,"2b3038","20201f"],[1,"7d6f58","5a3420"],[2,"31455c","26211f"]]
+const OUTFITS=[[0,"293a4b","2b211c"],[1,"33383d","d9d4c8"],[2,"6d5b45","4a2d1d"],[4,"4a5140","d9d4c8"],[3,"2b3038","20201f"],[4,"7d6f58","5a3420"],[2,"31455c","26211f"]]
+# Quilted vests over the jumper, set 4.
+const VESTS=["24413c","7d3a2c","2a3a55","6a5a35","4b2f45"]
 # People in the street share the faces of the guests, so they dress and dye
 # differently. Per figure: jumper and hair, empty keeps the own hair.
 const STREET=[["7b8f6d","5b3a24"],["4d6a78","2c1c16"],["b9785a",""],["8f4a3a",""],["6b7a4a",""],["2f4a63","3a2418"],["b98a3e",""],["5d4468","9c4a26"],["3f7a7d","16100f"],["a9573f",""],["37404a","a88255"],["cbb998","2b1a16"]]
@@ -38,6 +40,14 @@ static func paint_for(tone,strands=false):
 			paint.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 		paints[key]=paint
 	return paints[key]
+
+static func vest_for(jumper,i):
+	# The next colour that stands out from the jumper.
+	for k in VESTS.size():
+		var tone=Color(VESTS[(i+k)%VESTS.size()])
+		var wool=Color(jumper)
+		if absf(wrapf(tone.h-wool.h,-.5,.5))>.14 or wool.s<.25: return tone
+	return Color(VESTS[0])
 
 # Warm lamps push deep skin tones towards orange, so these start calmer.
 static func natural(tone):
@@ -66,6 +76,7 @@ func build(i,role=-1):
 	if role<0 and i>=0:
 		fabric.set_shader_parameter("jeans",Color(outfit[1]))
 		fabric.set_shader_parameter("style",outfit[0])
+		if outfit[0]==4: fabric.set_shader_parameter("vest",vest_for(palette[1],i))
 	fabric.set_shader_parameter("shoe",Color(outfit[2]))
 	# Body remains child zero for held meals. Brows rotate around their own centres.
 	model.move_child(model.get_node("Body"),0)
@@ -323,6 +334,44 @@ func bundle(cold):
 		face_parts[hat]=hat.position
 	for piece in knitwear: piece.visibility_range_end=32.
 
+# What people carry through the day: a backpack, a shoulder bag or headphones.
+# Seated guests put their bags down. Staff and players have none.
+var luggage=[]
+var packed=-1
+func pack(look):
+	look=posmod(look,9)
+	if packed==look: return
+	packed=look
+	for piece in luggage:
+		face_parts.erase(piece)
+		remove_child(piece)
+		piece.queue_free()
+	luggage.clear()
+	var id=CAST.find(get_meta("atelier"))
+	if id<0 or id>11: return
+	var size=1 if small() else 0
+	var kinds=[["Rucksack"],[],["Tasche"],[],["Kopfhoerer"],["Rucksack"],["Tasche"],["Kopfhoerer","Rucksack"],[]][look]
+	# Straps would vanish under the thick quilting.
+	var vest=fabric.get_shader_parameter("style")==4
+	for kind in kinds:
+		var head_piece=kind=="Kopfhoerer"
+		if vest and !head_piece: continue
+		# Headphones do not fit over a cap.
+		if head_piece and get_node("Cloth").get_aabb().end.y>(1.5 if size else 1.6): continue
+		var piece=Model.put(self,"%s%d"%[kind,size],Vector3.ZERO,yarn(look+id))
+		piece.visibility_range_end=32.
+		luggage.append(piece)
+		if head_piece: face_parts[piece]=piece.position
+
+# The chest turns against the hips while walking, see tailor.gdshader.
+func carry_luggage():
+	for piece in luggage:
+		if face_parts.has(piece):
+			piece.visible=!bundled
+			continue
+		piece.visible=seated<.02
+		piece.rotation.y=.085*previous_stride.x if previous_stride.is_finite() else 0.
+
 static func yarn(k):
 	var tone=Color(KNITS[posmod(k,KNITS.size())])
 	if !yarns.has(tone):
@@ -340,6 +389,8 @@ var raised=0.
 func shelter(s,open_air,dt):
 	var winter=floori((s.get("day",1)-1)/7.)%4==3
 	bundle(winter)
+	pack(get_index()*7+CAST.find(get_meta("atelier")))
+	carry_luggage()
 	var raining=s.get("weather",0)==2 and !winter
 	raised=move_toward(raised,1. if raining and open_air else 0.,dt*2.4)
 	if raised<=0.:
