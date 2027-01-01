@@ -149,6 +149,10 @@ func lane_life():
 	for z in [2.6,-2.6]: kit.put("Gassenlicht",Vector3(24,5.3,z))
 	for z in [2.6,-2.6,-9.4,-14.2]:
 		for x in [20.,24.,28.]: lamp_spots.append(Vector3(x,.05,z))
+	# Old painted advert on the blank side of the depot.
+	kit.put("Altreklame",Vector3(30.032,0,-25),PI/2)
+	kit.put("Gassentor",Vector3(31.24,0,-30.02))
+	lamp_spots.append(Vector3(31.2,.05,-29.3))
 	# Wall lanterns between the doors, above head height.
 	for z in LANTERNS:
 		for side in [-1,1]:

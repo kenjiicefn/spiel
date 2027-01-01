@@ -439,7 +439,75 @@ def schmuckgirlande(w,art):
             elif i%4==0:
                 lathe(q,y-.13,z-.03,[(0,0),(.018,.012),(.045,.05),(.05,.075),(.036,.105),(.01,.125),(0,.127)],"d9652a/cloth",10); tube([(q,y-.01,z-.03),(q,y+.02,z-.05)],.005,"5b4a30/wood",4)
 
-jobs={"Bluetengirlande586":lambda:schmuckgirlande(5.86,0),"Bluetengirlande392":lambda:schmuckgirlande(3.92,0),"Laubgirlande586":lambda:schmuckgirlande(5.86,1),"Laubgirlande392":lambda:schmuckgirlande(3.92,1),"Tulpenkiste":tulpenkiste,"Sonnenblumen":sonnenblumen,"Kuerbisecke":kuerbisecke,"Eisbrunnen":eisbrunnen,"Tannentopf":tannentopf,"Tannentopf_fern":lambda:tannentopf(True),"Hofseite":hofseite,"Kurierdach":kurierdach,"Wandlaterne":wandlaterne,"Westschild":westschild,"Ampelkorb":ampelkorb,"Wimpelkette":wimpel,"Gassenlicht":gassenlicht,"Lastenrad":lastenrad,"Kistenstapel0":lambda:kistenstapel(0),"Kistenstapel1":lambda:kistenstapel(1),"Klappschild0":lambda:klappschild(0),"Klappschild1":lambda:klappschild(1),"Mosaik":mosaik}
+def altreklame():
+    """Faded painted advert on a blank side wall, 8.6 x 3.5 m, weathered down to plaster and brick. Front towards +z, foot at y=0."""
+    P="eee4d0"; old=lambda c,t=.34:"%02x%02x%02x"%tuple(round(int(c[q:q+2],16)*(1-t)+int(P[q:q+2],16)*t) for q in(0,2,4))+"/plaster"
+    oval=lambda x,y,rx,ry,z0,z1,c,n=48:prism([(x+rx*m.cos(i*m.tau/n),y+ry*m.sin(i*m.tau/n)) for i in range(n)],z0,z1,c)
+    def patch(x,y,rx,ry,z0,z1,c,n=17):
+        prism([(x+rx*R.uniform(.68,1.)*m.cos(i*m.tau/n),y+ry*R.uniform(.68,1.)*m.sin(i*m.tau/n)) for i in range(n)],z0,z1,c)
+    ground,ink="2f6b60","f5e6c4"; W=7.2; X=.35
+    box(X,2.02,.003,W,2.7,.006,old(ground,.26),0); box(X,2.02,.007,W-.24,2.46,.004,old(ink,.2),0); box(X,2.02,.0095,W-.34,2.36,.003,old(ground,.2),0)
+    oval(X-2.2,2.02,1.02,1.02,.011,.014,old("e0a53a",.25)); [prism([(X-2.2+r*m.cos(a),2.02+r*m.sin(a)) for r,a in((1.06,i*m.tau/24-.05),(1.06,i*m.tau/24+.05),(1.2,i*m.tau/24))],.011,.014,old("e0a53a",.3)) for i in range(24) if abs(1.2*m.sin(i*m.tau/24))<1.12]
+    x,y=X-2.24,1.62; prism([(x-.5,y+.62),(x-.44,y+.2),(x-.26,y),(x+.26,y),(x+.44,y+.2),(x+.5,y+.62)],.014,.018,old(ink,.1)); oval(x,y+.62,.5,.085,.016,.02,old("5a3424",.15)); oval(x,y-.04,.66,.075,.014,.019,old(ink,.18))
+    tube([(x+.44+.25*m.sin(j*PI/14),y+.36+.16*m.cos(j*PI/14),.018) for j in range(15)],.035,old(ink,.1),6)
+    for q in(-1,0,1): tube([(x+q*.2+.05*m.sin(j*1.1+q),y+.74+j*.055,.016) for j in range(8)],.016,old(ink,.3),5)
+    text("KAFFEE",X+1.2,2.28,.011,.94,old(ink,.1),.006); text("FRISCH VOM KIEZ",X+1.2,1.6,.011,.38,old("f0c35a",.2),.006); box(X+1.2,1.9,.012,3.7,.035,.004,old(ink,.25),0); text("SEIT 1926",X+1.2,1.14,.011,.24,old(ink,.25),.006)
+    # Weather: paint flaked off along the edges and below, plaster gone in two places.
+    for i in range(46):
+        side=i%4; x=R.uniform(-W/2,W/2); y=R.uniform(.72,3.3)
+        if side<2: y=.72+abs(R.gauss(0,.16))
+        elif side==2: x=(-1)**(i//4)*(W/2-abs(R.gauss(0,.2)))
+        patch(X+x,y,R.uniform(.03,.2),R.uniform(.02,.1),0,.021+.0002*i,shade(P,R.uniform(.93,1.))+"/plaster",11)
+    for x,y,rx,ry in((X+W/2-.5,.86,.62,.34),(X-W/2+.25,3.05,.42,.27)):
+        patch(x,y,rx,ry,0,.034,shade(P,.9)+"/plaster",19)
+        for j in range(-5,6):
+            for i in range(-4,5):
+                u,v=i*.26+(.13 if j%2 else 0),j*.082
+                if (abs(u)+.1)**2/(rx*.74)**2+(abs(v)+.03)**2/(ry*.74)**2<1: box(x+u,y+v,.034,.235,.064,.014,shade(R.choice(["a4553b","97492f","b0603f"]),R.uniform(.9,1.08))+"/brick",.006)
+    # Downpipe with brackets and a shoe, cable and a meter box.
+    Z="7f8b8a/metal"; x=-4.05
+    tube([(x,3.92,.1),(x,.34,.1),(x,.2,.13),(x,.12,.22)],.052,Z,14); [lathe(x,y,.1,[(.054,0),(.066,.01),(.066,.05),(.054,.06)],Z,14) for y in(.36,1.9,3.5)]; [box(x,y+.03,.03,.16,.03,.06,IRON,.006) for y in(.36,1.9,3.5)]
+    box(4.14,1.35,.07,.36,.52,.14,"5d6a66/enamel",.015); box(4.14,1.35,.143,.3,.46,.008,"6b7975/enamel",.01); ball(4.25,1.35,.15,.018,.018,.012,BRASS,10,6); tube([(4.14,1.6,.05),(4.14,3.9,.05)],.016,IRON,7); [box(4.14,y,.03,.07,.02,.06,IRON,.004) for y in(2.1,2.9,3.7)]
+
+def gassentor():
+    """Courtyard gate that closes the lane beside the depot: brick wall, stone arch, green plank doors. Front towards +z, 2.9 x 3.5 m."""
+    B="a4553b/brick"; ST="d9cdb6/stone"; G="2c5f54/wood"; r,h=.82,1.72; n=18
+    for s_ in(-1,1): box(s_*1.135,1.6,-.14,.63,3.2,.28,B,0)
+    arc=[(r*m.cos(i*PI/n),h+r*m.sin(i*PI/n)) for i in range(n+1)]
+    for i in range(n): a,b_=arc[i],arc[i+1]; prism([b_,a,(a[0],3.2),(b_[0],3.2)] if a[0]>b_[0] else [a,b_,(b_[0],3.2),(a[0],3.2)],-.28,0,B)
+    # Stone surround with a keystone, base course and a coping with drip edge.
+    for i in range(9):
+        a,b_=i*PI/9+.012,(i+1)*PI/9-.012; R1=r+(.3 if i==4 else .22); mid=(a+b_)/2
+        prism([(r*m.cos(a),h+r*m.sin(a)),(R1*m.cos(a),h+R1*m.sin(a)),(R1*m.cos(mid),h+R1*m.sin(mid)),(R1*m.cos(b_),h+R1*m.sin(b_)),(r*m.cos(b_),h+r*m.sin(b_)),(r*m.cos(mid),h+r*m.sin(mid))],-.2,.06 if i==4 else .04,shade(ST[:6],.96+.05*(i%2))+"/stone")
+    for s_ in(-1,1):
+        for j in range(5): box(s_*(r+(.13 if j%2 else .09)),.17+j*.344,-.08,.26 if j%2 else .18,.332,.24,shade(ST[:6],.95+.03*(j%3))+"/stone",.012)
+        box(s_*1.2,.14,.0,.5,.28,.06,ST,.012)
+    box(0,3.23,-.14,2.94,.09,.4,ST,.016); box(0,3.31,-.14,2.98,.07,.34,shade(ST[:6],.93)+"/stone",.02); box(0,.02,-.1,1.64,.05,.3,ST,.01)
+    # Two plank doors under the arch, one with a wicket handle and letter slot.
+    top=lambda x:h+m.sqrt(max(0,r*r-x*x))
+    prism([(-r-.01,.02),(r+.01,.02)]+[((r+.01)*m.cos(i*PI/18),h+(r+.01)*m.sin(i*PI/18)) for i in range(19)],-.2,-.14,"173b33/wood")
+    for i in range(14):
+        x=-r+(i+.5)*r/7; w=r/7-.006; c=shade("2c5f54",R.uniform(.9,1.1))+"/wood"
+        prism([(x-w/2,.05),(x+w/2,.05),(x+w/2,top(x+w/2)),(x,top(x)),(x-w/2,top(x-w/2))],-.16,-.12,c)
+    for s_ in(-1,1):
+        for y in(.35,1.1,1.72): box(s_*.41,y,-.105,.74,.11,.03,shade("2c5f54",.86)+"/wood",.006)
+        for y in(.35,1.72):
+            box(s_*.5,y,-.084,.6,.045,.012,IRON,.004); prism([(s_*.2,y-.05),(s_*.11,y),(s_*.2,y+.05)][::1 if s_<0 else -1],-.09,-.078,IRON); [ball(s_*(.28+q*.17),y,-.077,.014,.014,.008,IRON,8,4) for q in range(4)]
+    box(0,1.3,-.1,.05,2.5,.03,shade("2c5f54",.78)+"/wood",.006)
+    tube([(.13+.055*m.cos(a),1.05+.055*m.sin(a),-.07) for a in(i*m.tau/16 for i in range(17))],.009,BRASS,7); ball(.13,1.11,-.08,.022,.022,.02,BRASS,10,6)
+    box(-.36,1.27,-.085,.3,.085,.012,BRASS,.01); box(-.36,1.27,-.078,.22,.03,.008,shade("b8893f",.5)+"/metal",.004)
+    # House number, bell and a lantern on a bracket.
+    box(1.24,1.95,.012,.27,.2,.02,"253047/enamel",.03); text("47",1.24,1.95,.023,.13,"f3e6cb/enamel",.004)
+    box(1.24,1.52,.012,.1,.2,.02,BRASS,.01); ball(1.24,1.55,.025,.02,.02,.01,"f3e6cb/enamel",10,5)
+    tube([(0,2.94,.02),(0,3.02,.14),(0,2.98,.26),(0,2.9,.28)],.013,IRON,7); lathe(0,2.62,.28,[(0,0),(.05,.012),(.075,.03),(.1,.2),(.0,.2)],"ffd890/lamp",6); lathe(0,2.81,.28,[(.13,0),(.125,.015),(.045,.07),(.02,.1),(0,.105)],IRON,6)
+    for i in range(6): a=i*m.tau/6; rod_=[(.078*m.cos(a),2.65,.28+.078*m.sin(a)),(.104*m.cos(a),2.82,.28+.104*m.sin(a))]; tube(rod_,.006,IRON,5)
+    # Ivy comes over the wall from the yard.
+    for k in range(7):
+        x0=-1.4+k*.2+R.uniform(-.05,.05); l=R.uniform(.35,1.25)*(1.-k*.1); pts=[(x0+.05*m.sin(j*1.3+k),3.36-l*j/8,.075+.012*m.sin(j*2.+k)) for j in range(9)]; tube([(x0,3.37,-.1)]+pts,.008,"5b4a30/wood",5)
+        for j in range(int(l*26)):
+            t=j/(l*26); q=pts[min(8,int(t*8))]; a=j*2.4+k; blade((q[0]+.03*m.cos(a),3.36-l*t,q[2]+.01),PI/2-a,R.uniform(-.7,.1),R.uniform(.09,.13),R.uniform(.07,.1),R.choice(["41692f","4f7d37","355a2b"])+"/leaf")
+
+jobs={"Gassentor":gassentor,"Altreklame":altreklame,"Bluetengirlande586":lambda:schmuckgirlande(5.86,0),"Bluetengirlande392":lambda:schmuckgirlande(3.92,0),"Laubgirlande586":lambda:schmuckgirlande(5.86,1),"Laubgirlande392":lambda:schmuckgirlande(3.92,1),"Tulpenkiste":tulpenkiste,"Sonnenblumen":sonnenblumen,"Kuerbisecke":kuerbisecke,"Eisbrunnen":eisbrunnen,"Tannentopf":tannentopf,"Tannentopf_fern":lambda:tannentopf(True),"Hofseite":hofseite,"Kurierdach":kurierdach,"Wandlaterne":wandlaterne,"Westschild":westschild,"Ampelkorb":ampelkorb,"Wimpelkette":wimpel,"Gassenlicht":gassenlicht,"Lastenrad":lastenrad,"Kistenstapel0":lambda:kistenstapel(0),"Kistenstapel1":lambda:kistenstapel(1),"Klappschild0":lambda:klappschild(0),"Klappschild1":lambda:klappschild(1),"Mosaik":mosaik}
 if __name__=="__main__":
     names=sys.argv[1:] or list(jobs)
     if names==["list"]: print(" ".join(jobs)); sys.exit()
