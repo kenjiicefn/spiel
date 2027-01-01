@@ -73,22 +73,26 @@ static func offers(u,s,unit,list,chosen,owned,code,lines,scene):
 	var level=u.P.rank(s)
 	for i in list.size():
 		var x=94+i%2*384
-		var y=309+int(i/2)*200
+		# Six machines share the space of four grinders, their button sits below the picture.
+		var tight=list.size()>4
+		var y=309+int(i/2)*(133 if tight else 200)
 		var e=list[i]
 		var has=s[owned][unit]&(1<<i)
 		var on=s[chosen][unit]==i
-		u.box(x,y,376,193,u.PAPER,18)
+		var order=C.ORDER+code+unit*4+i if i<4 else C.ORDER+8+unit+(i-4)*10
+		var push=Rect2(x+10,y+88,146,32) if tight else Rect2(x+14,y+140,348,44)
+		u.box(x,y,376,126 if tight else 193,u.PAPER,18)
 		var model=load("res://produkte/bar/%s%s.scn"%[scene,"" if i==0 else str(i)]).instantiate()
-		u.Preview.draw(u,model,x+8,y+10,128,122,.33 if scene=="Siebtraeger" else -.12,1.45 if scene=="Siebtraeger" else .9,-.5,.2)
-		u.txt(e[0],x+144,y+10,226,32,19)
-		u.txt(lines.call(e),x+144,y+42,224,92,15,u.SOFT,0,true)
+		u.Preview.draw(u,model,x+(16 if tight else 8),y+(2 if tight else 10),128,88 if tight else 122,.33 if scene=="Siebtraeger" else -.12,1.45 if scene=="Siebtraeger" else .9,-.5,.2)
+		u.txt(e[0],x+(166 if tight else 144),y+10,206 if tight else 226,32,18 if tight else 19)
+		u.txt(lines.call(e),x+(166 if tight else 144),y+42,206 if tight else 224,78 if tight else 92,14 if tight else 15,u.SOFT,0,true)
 		var why="" if has else ("Ab Level %d"%e[1] if level<e[1] else ("%d € fehlen"%(e[2]-s.money) if s.money<e[2] else ""))
-		if on: u.txt("In Betrieb",x+14,y+140,348,44,18,u.GREEN,1)
-		else: u.btn(why if why else ("Anschließen" if has else "Kaufen   ·   %s €"%u.look.grouped(e[2])),x+14,y+140,348,44,g.send.bind(C.ORDER+code+unit*4+i),u.GREEN,17,why!="" or !g.can_manage(4) or s.jobs[unit]>0)
+		if on: u.txt("In Betrieb",push.position.x,push.position.y,push.size.x,push.size.y,16 if tight else 18,u.GREEN,1)
+		else: u.btn(why if why else ("Anschließen" if has else "Kaufen   ·   %s €"%u.look.grouped(e[2])),push.position.x,push.position.y,push.size.x,push.size.y,g.send.bind(order),u.GREEN,14 if tight else 17,why!="" or !g.can_manage(4) or s.jobs[unit]>0)
 
 static func machines(u,s,unit):
 	offers(u,s,unit,C.MACHINES,"brewer","brewer_own",0,func(e):
-		return "Geschmack %+d · Tempo %d %%\n%d Tassen · Strom +%d €/Tag\nVerschleiß %d %%\nHält %d Minuten heiß"%[e[3],roundi(100./e[4]),e[8],e[5],e[6],e[7]],"Siebtraeger")
+		return "Geschmack %+d · Tempo %d %%\n%d Tassen · Strom +%d €/Tag\n%s"%[e[3],roundi(100./e[4]),e[8],e[5],u.tr("Stellt sich selbst ein") if e==C.MACHINES[C.AUTOMAT] else u.tr("Verschleiß %d %% · %d Min.")%[e[6],e[7]]],"Siebtraeger")
 
 static func mills(u,s,unit):
 	offers(u,s,unit,C.MILLS,"mill","mill_own",10,func(e): return "Geschmack %+d\n%s"%[e[3],e[4]],"Muehle")
