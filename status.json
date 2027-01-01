@@ -47,12 +47,20 @@
    "head_sha": "d6b6a3cf04f36e634bddfb70e606f4ada2312f6b",
    "display_title": "Bewerber mit Eigenart und Vorgeschichte",
    "created_at": "2027-01-01T07:18:12Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.414",
+   "combined": true,
+   "file": {
+    "id": 18388171461,
+    "size_in_bytes": 214170553,
+    "expires_at": "2027-01-31T07:19:27Z",
+    "created_at": "2027-01-01T07:19:35Z"
+   }
   },
   {
    "id": 53105900213,
@@ -771,29 +779,7 @@
     "expires_at": "2027-01-31T06:55:17Z",
     "created_at": "2027-01-01T06:55:26Z"
    }
-  },
-  {
-   "id": 53103387484,
-   "run_number": 1798,
-   "head_branch": "team/kern",
-   "head_sha": "f883b7519d13301737d2196a2ec7b7cf8fb40ddb",
-   "display_title": "Freigabe und Übersetzung für Kino und neue Maschinen",
-   "created_at": "2027-01-01T06:54:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.393",
-   "combined": true,
-   "file": {
-    "id": 18387655420,
-    "size_in_bytes": 213485893,
-    "expires_at": "2027-01-31T06:55:18Z",
-    "created_at": "2027-01-01T06:55:25Z"
-   }
   }
  ],
- "at": 1798787909259
+ "at": 1798787986271
 }
