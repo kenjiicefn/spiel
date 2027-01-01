@@ -77,12 +77,20 @@
    "head_sha": "e68607b8ab08669fc7911d6ff71d568623b0fb8d",
    "display_title": "Seite Zuhause, Kiez-Anzeiger und Kaufvertrag",
    "created_at": "2027-01-01T12:54:48Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.531",
+   "combined": true,
+   "file": {
+    "id": 18402017788,
+    "size_in_bytes": 237850354,
+    "expires_at": "2027-01-31T12:56:48Z",
+    "created_at": "2027-01-01T12:56:57Z"
+   }
   },
   {
    "id": 53141363006,
@@ -789,5 +797,5 @@
    }
   }
  ],
- "at": 1798808189978
+ "at": 1798808230615
 }
