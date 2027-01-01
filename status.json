@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53212952377,
+   "run_number": 2066,
+   "head_branch": "team/spielsystem",
+   "head_sha": "aa31c5a0db6d00d38b0d73abb1a55dcccf8be40d",
+   "display_title": "Jede Filiale hat täglich ein eigenes Anliegen",
+   "created_at": "2027-01-01T22:59:08Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53212948311,
+   "run_number": 2065,
+   "head_branch": "team/spielsystem",
+   "head_sha": "aa31c5a0db6d00d38b0d73abb1a55dcccf8be40d",
+   "display_title": "Jede Filiale hat täglich ein eigenes Anliegen",
+   "created_at": "2027-01-01T22:59:06Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53212944366,
+   "run_number": 2064,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a64efb40a3e6c0ee732ff25b428a4f45e8d50eb9",
+   "display_title": "Merge pull request #550 from kenjiicefn/team/kern",
+   "created_at": "2027-01-01T22:59:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53212721695,
    "run_number": 2063,
    "head_branch": "team/kern",
@@ -699,73 +741,7 @@
     "expires_at": "2027-01-31T22:28:30Z",
     "created_at": "2027-01-01T22:28:41Z"
    }
-  },
-  {
-   "id": 53209302277,
-   "run_number": 2044,
-   "head_branch": "team/spielsystem",
-   "head_sha": "1e041259dc0ebb490ac769cc742aef569c1f21f9",
-   "display_title": "Katze Espresso und eine Miete, die mitwächst",
-   "created_at": "2027-01-01T22:27:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.639",
-   "combined": true,
-   "file": {
-    "id": 18428039398,
-    "size_in_bytes": 241776088,
-    "expires_at": "2027-01-31T22:28:46Z",
-    "created_at": "2027-01-01T22:28:56Z"
-   }
-  },
-  {
-   "id": 53209298462,
-   "run_number": 2043,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "5376a343aaf901484ff3ec4e4aa9473dce6c6d78",
-   "display_title": "Merge pull request #543 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T22:27:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.638",
-   "combined": true,
-   "file": {
-    "id": 18429382748,
-    "size_in_bytes": 241776071,
-    "expires_at": "2027-01-31T22:29:02Z",
-    "created_at": "2027-01-01T22:29:11Z"
-   }
-  },
-  {
-   "id": 53209298462,
-   "run_number": 2043,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "5376a343aaf901484ff3ec4e4aa9473dce6c6d78",
-   "display_title": "Merge pull request #543 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T22:27:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.638",
-   "combined": false,
-   "file": {
-    "id": 18429307340,
-    "size_in_bytes": 241773552,
-    "expires_at": "2027-01-31T22:28:22Z",
-    "created_at": "2027-01-01T22:28:33Z"
-   }
   }
  ],
- "at": 1798844333082
+ "at": 1798844355774
 }
