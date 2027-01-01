@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 53114208507,
+   "run_number": 1860,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d8fe411d78ddba126d575f9de7896ace3bd3acc8",
+   "display_title": "Merge pull request #482 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T08:38:16Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53114043842,
    "run_number": 1859,
    "head_branch": "team/stadt",
    "head_sha": "0e94f245c880525507ea73386470a5b1952bccf3",
    "display_title": "Winter auf dem Marktplatz",
    "created_at": "2027-01-01T08:36:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.454",
+   "combined": true,
+   "file": {
+    "id": 18390284206,
+    "size_in_bytes": 216447269,
+    "expires_at": "2027-01-31T08:37:58Z",
+    "created_at": "2027-01-01T08:38:08Z"
+   }
+  },
+  {
+   "id": 53114043842,
+   "run_number": 1859,
+   "head_branch": "team/stadt",
+   "head_sha": "0e94f245c880525507ea73386470a5b1952bccf3",
+   "display_title": "Winter auf dem Marktplatz",
+   "created_at": "2027-01-01T08:36:38Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.454",
+   "combined": false,
+   "file": {
+    "id": 18390603988,
+    "size_in_bytes": 216446811,
+    "expires_at": "2027-01-31T08:37:26Z",
+    "created_at": "2027-01-01T08:37:33Z"
+   }
   },
   {
    "id": 53114040615,
@@ -47,12 +91,20 @@
    "head_sha": "0e94f245c880525507ea73386470a5b1952bccf3",
    "display_title": "Winter auf dem Marktplatz",
    "created_at": "2027-01-01T08:36:37Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.453",
+   "combined": true,
+   "file": {
+    "id": 18391552050,
+    "size_in_bytes": 216447269,
+    "expires_at": "2027-01-31T08:37:43Z",
+    "created_at": "2027-01-01T08:37:50Z"
+   }
   },
   {
    "id": 53111938426,
@@ -801,29 +853,7 @@
     "expires_at": "2027-01-31T07:43:43Z",
     "created_at": "2027-01-01T07:43:50Z"
    }
-  },
-  {
-   "id": 53108461424,
-   "run_number": 1837,
-   "head_branch": "team/stadt",
-   "head_sha": "498b4da4f45f3bd8dd90b015818af27093e6693a",
-   "display_title": "Schürzen in den Läden, Schilder besser lesbar",
-   "created_at": "2027-01-01T07:42:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.432",
-   "combined": true,
-   "file": {
-    "id": 18388503167,
-    "size_in_bytes": 214161596,
-    "expires_at": "2027-01-31T07:44:13Z",
-    "created_at": "2027-01-01T07:44:23Z"
-   }
   }
  ],
- "at": 1798792631923
+ "at": 1798792698782
 }
