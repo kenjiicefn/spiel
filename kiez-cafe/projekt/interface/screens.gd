@@ -261,6 +261,7 @@ func key():
 	if g.page=="anliegen" and s.has("bond"): return preload("res://interface/anliegen.gd").key(s,g)
 	if g.page=="staedte" and s.has("net"): return preload("res://interface/staedte.gd").key(s,g)
 	if g.page=="ereignis" and s.has("event"): return str([s.day,s.event,s.event_log,s.event_next,s.money,g.can_manage(1)])
+	if g.page=="besuch" and s.has("net"): return preload("res://interface/besuch.gd").key(g,s)
 	if g.page=="brief": return str([s.home.get("post",{}),s.money,g.can_manage(1)])
 	if g.page=="erfolge": return str([s.get("awards",{}),s.sold,s.day,s.cleared,s.money])
 	if g.page=="abgaben" and s.has("tax_base"): return str([s.day,s.tax_base,s.insured,g.can_manage(1)])
@@ -345,8 +346,9 @@ func refresh():
 	var all=whole()
 	# The café behind the title pages stays bright.
 	if g.playing: box(all.position.x,all.position.y,all.size.x,all.size.y,"0a1d1b73",0)
-	if name in ["anzeige","kaufvertrag"]:
+	if name in ["anzeige","kaufvertrag","titelseite"]:
 		if name=="anzeige": Living.paper(self)
+		elif name=="titelseite": Living.front(self)
 		else: Living.contract(self)
 		return
 	if name=="brief":
@@ -391,6 +393,9 @@ func refresh():
 	if name=="staedte" and g.state.has("net"):
 		shell("journal")
 		preload("res://interface/staedte.gd").page(self)
+		return
+	if name=="besuch" and g.state.has("net"):
+		preload("res://interface/besuch.gd").page(self)
 		return
 	if name=="netz" and g.state.has("net"):
 		shell("journal")
@@ -854,7 +859,7 @@ func step(dt):
 		if g.beat.due("hud",dt,g.beat.DISPLAY) or drawn!=[g.target,g.playing]:
 			drawn=[g.target,g.playing]
 			queue_redraw()
-	elif g.page in ["phone","hausrezept","kaffee","anliegen","staedte","netz","zuhause","brief","richtung","eigenschaften","ereignis","erfolge","abgaben","marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
+	elif g.page in ["phone","hausrezept","kaffee","anliegen","staedte","netz","zuhause","brief","besuch","richtung","eigenschaften","ereignis","erfolge","abgaben","marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()
