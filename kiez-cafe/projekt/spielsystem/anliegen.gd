@@ -7,6 +7,8 @@ const PAUSE=3
 const WAIT=3
 const START=20
 const NAMES=["Mika","Noa","Sam","Jule"]
+# Chapters that only leave a keepsake on the wall with the first answer, see laden/andenken.gd.
+const FIRST_ONLY=[6,12]
 # What trust brings at two marks, in the order of the team.
 const MARKS=[50,90]
 const PERKS=[
@@ -103,7 +105,7 @@ const SMALL=[
 
 static func init(s):
 	s.merge({"bond":{}})
-	s.bond.merge({"trust":[START,START,START,START],"chapter":[0,0,0,0],"who":-1,"what":-1,"since":0,"next":FIRST_DAY,"last":-1,"count":0,"log":[]})
+	s.bond.merge({"trust":[START,START,START,START],"chapter":[0,0,0,0],"who":-1,"what":-1,"since":0,"next":FIRST_DAY,"last":-1,"count":0,"keep":[],"log":[]})
 static func hired(s,role): return (s.care if role==3 else s.crew[role])!=0
 static func open(s): return s.get("bond",{}).get("who",-1)
 # The concern on the table: title, words, answers.
@@ -165,7 +167,9 @@ static func settle(s,k):
 	var mood=answer[2]
 	var text=answer[4]
 	var extra=answer[5]
+	var kept=b.what<0 and k<2
 	if extra is String and extra=="mut" and b.trust[who]<MARKS[0]:
+		kept=false
 		gain=4
 		mood=-5
 		text="%s hätte dir gern geglaubt"%NAMES[who]
@@ -176,6 +180,8 @@ static func settle(s,k):
 	elif extra=="frei": s.leave_until[who]=s.day+1
 	elif extra=="stern": s.stars[who]=mini(5,s.stars[who]+1)
 	elif extra=="gerede": s.buzz=[s.day+2,.86]
+	var id=who*4+b.chapter[who]
+	if kept and !(k==1 and id in FIRST_ONLY) and !b.keep.has(id): b.keep.append(id)
 	b.log.push_front([s.day,who,entry(s)[0],text,gain])
 	b.log=b.log.slice(0,4)
 	if b.what<0: b.chapter[who]+=1

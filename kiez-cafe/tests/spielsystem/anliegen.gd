@@ -57,6 +57,12 @@ func run():
 		T.morning(s)
 		if T.open(s)>=0: g.order(T.ORDER,1)
 	assert(s.bond.chapter==[4,4,4,4] and s.bond.trust==[100,100,100,100] and s.bond.log.size()<=4)
+	# Every chapter left its keepsake except the one that waited in vain. Each has its own model.
+	assert(s.bond.keep.size()==15,str(s.bond.keep))
+	for id in 16:
+		if !s.bond.keep.has(id): s.bond.keep.append(id)
+	g.city.arrange(s,g.guests)
+	assert(g.city.memories.visible and g.city.memories.pieces.size()==16)
 	assert(T.quality(s,true)==7 and T.quality(s,false)==0 and T.demand(s)<1. and T.cheaper(s)<1. and T.wear(s)<1.)
 	# A bag of beans arrives, no money means no answer.
 	s.bond.merge({"who":0,"what":-1,"since":s.day},true)
@@ -73,6 +79,14 @@ func run():
 	s.bond.trust[0]=20
 	g.order(T.ORDER+1,1)
 	assert(s.bond.trust[0]==24)
+	# The last answer and broken promises leave nothing behind.
+	s.bond.keep=[]
+	s.bond.merge({"who":2,"what":-1,"since":s.day},true)
+	s.bond.chapter[2]=0
+	g.order(T.ORDER+2,1)
+	assert(s.bond.keep.is_empty())
+	g.city.arrange(s,g.guests)
+	assert(!g.city.memories.visible)
 	# Days off really are days off.
 	s.bond.merge({"who":3,"what":-1,"since":s.day},true)
 	s.bond.chapter[3]=2
