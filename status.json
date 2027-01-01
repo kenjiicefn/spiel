@@ -33,12 +33,42 @@
    "head_sha": "f7fe4db606dc06db150b8bd85da558a1e82b25f7",
    "display_title": "Übersetzungen für die Eigenarten der Bewerber",
    "created_at": "2027-01-01T07:14:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.409",
+   "combined": true,
+   "file": {
+    "id": 18387628058,
+    "size_in_bytes": 214169853,
+    "expires_at": "2027-01-31T07:16:07Z",
+    "created_at": "2027-01-01T07:16:17Z"
+   }
+  },
+  {
+   "id": 53105513476,
+   "run_number": 1814,
+   "head_branch": "team/kern",
+   "head_sha": "f7fe4db606dc06db150b8bd85da558a1e82b25f7",
+   "display_title": "Übersetzungen für die Eigenarten der Bewerber",
+   "created_at": "2027-01-01T07:14:40Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.409",
+   "combined": false,
+   "file": {
+    "id": 18387597578,
+    "size_in_bytes": 214169410,
+    "expires_at": "2027-01-31T07:15:27Z",
+    "created_at": "2027-01-01T07:15:36Z"
+   }
   },
   {
    "id": 53105509570,
@@ -811,5 +841,5 @@
    }
   }
  ],
- "at": 1798787776602
+ "at": 1798787788304
 }
