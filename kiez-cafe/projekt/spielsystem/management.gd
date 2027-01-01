@@ -97,8 +97,11 @@ static func demand(s):
 	if s.ratings>4: factor*=clampf(1.3-.08*s.stars_total/s.ratings,.9,1.22)
 	return factor
 
-# A well known café in a good street gets more expensive.
-static func rent_of(s): return 4+3*int(s.level)+2*int(s.terrace)+maxi(0,Progress.rank(s)-12)
+# A well known café in a good street gets more expensive. The first days stay
+# cheap, at level 30 it is some 50 € and at the very top 370 € a day.
+static func rent_of(s):
+	var fame=maxi(0,Progress.rank(s)-12)
+	return 4+3*int(s.level)+2*int(s.terrace)+2*fame+floori(fame*fame/42.)
 
 static func close(s):
 	if s.settled>=s.day: return
