@@ -44,10 +44,11 @@ func city():
 			if (side < 0 and i in [0, 1, 2]) or (side > 0 and i in [1, 2, 3]): continue
 			var name = ["PAPIER & STIFT", "GALERIE LINDE", "STUDIO NORD", "MIRA  /  FLORISTIK", "WERKSTATT", "BUCHHAUS", "ATELIER", "HOTEL LUX", "HAUS 47   /   MODE", "POST", "VINYL"][i + 5]
 			if i == 0: name = "KINO NOVA"
-			if i == -1: name = "BLUMEN MIRA" if side == 1 else "RADWERK"
+			if i == -1: name = "BLUMEN MIRA" if side == 1 else "VINYL"
 			if i == -2: name = "BUCHHAUS"
 			# No shop faces its own twin across the road.
-			if side>0: name={-5:"HOTEL LUX",-4:"WERKSTATT",-3:TO_LET,-2:"ATELIER",4:RIVAL_SPOT,5:"ANTIQUARIAT"}.get(i,name)
+			if side<0: name={-2:"ATELIER",5:"RADWERK"}.get(i,name)
+			if side>0: name={-5:"HOTEL LUX",-4:"WERKSTATT",-3:TO_LET,-2:"BUCHHAUS",4:RIVAL_SPOT,5:"ANTIQUARIAT"}.get(i,name)
 			facade(i * 12, 14 + side * 8, side, name, i + 6 + side)
 		for i in range(-6, 7):
 			var x = i * 8 + 4
