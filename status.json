@@ -33,12 +33,42 @@
    "head_sha": "971a105a74059c40308597f46c185a2a9e5c79fe",
    "display_title": "Briefe, Handgriffe und größere Bestellungen: Freigaben und Übersetzung",
    "created_at": "2027-01-01T16:05:27Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.547",
+   "combined": true,
+   "file": {
+    "id": 18410857449,
+    "size_in_bytes": 237960321,
+    "expires_at": "2027-01-31T16:06:42Z",
+    "created_at": "2027-01-01T16:06:50Z"
+   }
+  },
+  {
+   "id": 53163215975,
+   "run_number": 1952,
+   "head_branch": "team/kern",
+   "head_sha": "971a105a74059c40308597f46c185a2a9e5c79fe",
+   "display_title": "Briefe, Handgriffe und größere Bestellungen: Freigaben und Übersetzung",
+   "created_at": "2027-01-01T16:05:27Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.547",
+   "combined": false,
+   "file": {
+    "id": 18411361381,
+    "size_in_bytes": 237959872,
+    "expires_at": "2027-01-31T16:06:24Z",
+    "created_at": "2027-01-01T16:06:34Z"
+   }
   },
   {
    "id": 53163210093,
@@ -47,12 +77,20 @@
    "head_sha": "971a105a74059c40308597f46c185a2a9e5c79fe",
    "display_title": "Briefe, Handgriffe und größere Bestellungen: Freigaben und Übersetzung",
    "created_at": "2027-01-01T16:05:24Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.546",
+   "combined": true,
+   "file": {
+    "id": 18411447179,
+    "size_in_bytes": 237960321,
+    "expires_at": "2027-01-31T16:06:51Z",
+    "created_at": "2027-01-01T16:07:00Z"
+   }
   },
   {
    "id": 53163199666,
@@ -61,7 +99,7 @@
    "head_sha": "03b97cf15c458c6c07ea0daebd85c44272999814",
    "display_title": "Merge pull request #512 from kenjiicefn/team/npc",
    "created_at": "2027-01-01T16:05:19Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -771,29 +809,7 @@
     "expires_at": "2027-01-31T12:40:47Z",
     "created_at": "2027-01-01T12:40:56Z"
    }
-  },
-  {
-   "id": 53139688937,
-   "run_number": 1930,
-   "head_branch": "team/interface",
-   "head_sha": "cdd21eeef5bf21531755f395267a269df583abbd",
-   "display_title": "Startregal-Test kennt die Vorgeschichte",
-   "created_at": "2027-01-01T12:39:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.525",
-   "combined": true,
-   "file": {
-    "id": 18401342928,
-    "size_in_bytes": 237836459,
-    "expires_at": "2027-01-31T12:40:57Z",
-    "created_at": "2027-01-01T12:41:07Z"
-   }
   }
  ],
- "at": 1798819536912
+ "at": 1798819635997
 }
