@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53209786014,
+   "run_number": 2051,
+   "head_branch": "team/interface",
+   "head_sha": "24d0ee931f2748d998379a4291233adb3cb65ad1",
+   "display_title": "Nachrichten zur Katze auf dem Telefon",
+   "created_at": "2027-01-01T22:31:27Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53209780328,
+   "run_number": 2050,
+   "head_branch": "team/interface",
+   "head_sha": "24d0ee931f2748d998379a4291233adb3cb65ad1",
+   "display_title": "Nachrichten zur Katze auf dem Telefon",
+   "created_at": "2027-01-01T22:31:25Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53209772226,
+   "run_number": 2049,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "6442df3b54bd8afca351507fed31f58079472a17",
+   "display_title": "Merge pull request #545 from kenjiicefn/team/npc",
+   "created_at": "2027-01-01T22:31:21Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53209542414,
    "run_number": 2048,
    "head_branch": "team/npc",
@@ -795,51 +837,7 @@
     "expires_at": "2027-01-31T21:42:29Z",
     "created_at": "2027-01-01T21:42:38Z"
    }
-  },
-  {
-   "id": 53203655973,
-   "run_number": 2027,
-   "head_branch": "team/interface",
-   "head_sha": "f865ababfd414445a4b375039aaee0847a7d849f",
-   "display_title": "Seiten für Anliegen und andere Städte mit Deutschlandkarte",
-   "created_at": "2027-01-01T21:39:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.622",
-   "combined": true,
-   "file": {
-    "id": 18426483764,
-    "size_in_bytes": 241266319,
-    "expires_at": "2027-01-31T21:40:59Z",
-    "created_at": "2027-01-01T21:41:09Z"
-   }
-  },
-  {
-   "id": 53203655973,
-   "run_number": 2027,
-   "head_branch": "team/interface",
-   "head_sha": "f865ababfd414445a4b375039aaee0847a7d849f",
-   "display_title": "Seiten für Anliegen und andere Städte mit Deutschlandkarte",
-   "created_at": "2027-01-01T21:39:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.622",
-   "combined": false,
-   "file": {
-    "id": 18426413834,
-    "size_in_bytes": 241265877,
-    "expires_at": "2027-01-31T21:40:37Z",
-    "created_at": "2027-01-01T21:40:48Z"
-   }
   }
  ],
- "at": 1798842679862
+ "at": 1798842689876
 }
