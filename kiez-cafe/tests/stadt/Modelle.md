@@ -85,6 +85,6 @@ Links vorher, rechts nachher, unterste Reihe Filiale und Kiezkurier neu: `vorsch
 
 `filialraum.gd` im Testordner prüft Wege, Aufgaben und die Fahrt hin und zurück.
 
-`laeden.py` baut die drei Marktläden `Marktladen0` (Obsthof, Scheune), `Marktladen1` (Rösterei mit Trommelröster) und `Marktladen2` (Backstube mit Steinofen) sowie `Palette` für den Bauhof.
+`laeden.py` baut die drei Marktläden `Marktladen0` (Obsthof, Scheune), `Marktladen1` (Rösterei mit Trommelröster) und `Marktladen2` (Backstube mit Steinofen) sowie `Palette` für den Bauhof. `Marmeladenglas0` bis `2` und `Backglas` stehen dort auf den Wandregalen.
 
 `laeden.py` baut mit `Markthalle` die Ausstattung des Feinkostgeschosses: Balken, Blattfries, hängende Schinken und Kräuter, Fliesenfeld unter der Probierinsel und das Käsefass. Der Standplatz des Fasses ist in `stadt/feinkost.gd` als Hindernis eingetragen.

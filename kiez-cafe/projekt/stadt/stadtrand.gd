@@ -34,6 +34,12 @@ func setup(city):
 	for paint in [plain,wares]: paint.shader=preload("res://stadt/lack.gdshader")
 	place("Hochbahn",Transform3D(Basis(Vector3.UP,PI*.5),Vector3(WEST,0,14)))
 	place("Osttor",Transform3D(Basis(Vector3.UP,-PI*.5),Vector3(EAST,0,14)))
+	# The gate has a clock on both sides, the bridge one above the sign.
+	for face in [[Vector3(EAST,0,14),-PI*.5,Vector3(0,8.48,2.412),2.],[Vector3(EAST,0,14),PI*.5,Vector3(0,8.48,2.412),2.],[Vector3(-67.44,5.94,14),PI*.5,Vector3(0,1.02,.31),1.5]]:
+		var dial=Node3D.new()
+		add_child(dial)
+		dial.transform=Transform3D(Basis(Vector3.UP,face[1]),face[0])
+		preload("res://stadt/viertel.gd").clock(city,dial,face[2],face[3])
 	add_child(train)
 	for j in 3:
 		var wagon=load(FOLDER%"Bahnwagen").instantiate()
