@@ -11,6 +11,10 @@ const SUMMER=1
 const AUTUMN=2
 const WINTER=3
 
+# The season everybody dresses for. Set by the people in the street, who know
+# the calendar. Until then all figures keep the clothes they were built with.
+static var now=-1
+
 static func season(s): return floori((s.get("day",1)-1)/7.)%4
 
 # Which cut a figure wears: "", "Mantel", "Rock" or "Kleid".
