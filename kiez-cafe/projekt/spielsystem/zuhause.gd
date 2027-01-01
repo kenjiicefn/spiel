@@ -5,9 +5,12 @@ extends RefCounted
 const Progress=preload("res://ausbau/progress.gd")
 const Post=preload("res://spielsystem/post.gd")
 # 0-4 buy or move, 10-17 furniture, 20-34 extras, 40-45 evening tasks,
-# 50 go to sleep, 60-62 the story, 70-75 a task done with care, from 80 answers to letters.
+# 50 go to sleep, 60-62 the story, 70-75 a task done with care, 80-103 answers to letters,
+# 104-108 a better part for the gaming corner, 110-115 its colour, 120-129 big purchases,
+# from 300 a round of Kiezkurier with a tenth of its points.
 const ORDER=1700
-const LAST=1804
+const LAST=3000
+const ROUND=300
 const SAVINGS=12060
 const SHOP=12000
 # Name, place, level, price, costs a day, best furniture grade, comfort.
@@ -31,30 +34,86 @@ const EXTRAS=[
 	["Bücherwand",420],["Plattenspieler",560],["Zimmerjungle",190],
 	["Kicker",2400],["Boxsack",900],["Heimkino",5200],
 	["Kamin",12500],["Konzertflügel",28000],["Sauna",19500],
-	["Whirlpool",42000],["Aquarium",36000],["Goldene Bar",75000]]
-const ART=["Heizluefter","Lichterkette","Poster","Buecherwand","Plattenspieler","Zimmerjungle","Kicker","Boxsack","Heimkino","Kamin","Fluegel","Sauna","Whirlpool","Aquarium","Goldbar"]
+	["Whirlpool",42000],["Aquarium",36000],["Goldene Bar",75000],
+	["Dartscheibe",45],["Kühlschrank",140],
+	["Hängesessel",680],["Flipper",2900],
+	["Billardtisch",9800],["Motorrad",14500],
+	["Weinwand",26000],["Modelleisenbahn",18500],
+	["Sportwagen",245000],["DJ-Pult & Tanzboden",98000]]
+const ART=["Heizluefter","Lichterkette","Poster","Buecherwand","Plattenspieler","Zimmerjungle","Kicker","Boxsack","Heimkino","Kamin","Fluegel","Sauna","Whirlpool","Aquarium","Goldbar","Dartscheibe","Kuehlschrank","Haengesessel","Flipper","Billardtisch","Motorrad","Weinwand","Modellbahn","Sportwagen","DjPult"]
 # Evening tasks: name, piece of furniture (or -1 for the mess), points, points per grade.
 const TASKS=[["Abendessen kochen",1,6,2],["Duschen",2,5,2],["Aufräumen",-1,5,0],["Wäsche machen",5,4,1],["Entspannen",3,5,2],["Rechnungen sortieren",4,3,1]]
-const FRESH={"at":0,"owned":1,"items":[0,0,0,0,0,0,0,0],"extra":0,"done":0,"form":50,"bed":false,"story":3,"good":0,"post":{}}
+const FRESH={"at":0,"owned":1,"items":[0,0,0,0,0,0,0,0],"extra":0,"done":0,"form":50,"bed":false,"story":3,"good":0,"post":{},"zock":{}}
+# The gaming corner: five parts, 0 is not there yet, then four grades.
+const CORNER=["Rechner","Bildschirm","Stuhl","Tastatur & Ton","Licht"]
+const GEAR=[
+	["Büro-PC von 2004","Gebrauchter Zocker-PC","Glas-PC mit RGB","Wassergekühltes Monster"],
+	["Röhrenmonitor auf Böcken","24 Zoll mit Holztisch","Ultrawide mit Zockertisch","Drei Bildschirme, gebogen"],
+	["Campingstuhl","Bürostuhl vom Sperrmüll","Rennsitz","Chefsessel in Weiß und Gold"],
+	["Klebrige Tastatur","Leuchttastatur & Kopfhörer","Mechanische Tastatur","Studio mit Mikro & Mischpult"],
+	["Lavalampe","Lichtstreifen","Leuchtwaben","Neonwand"]]
+const PRICE=[[60,650,3200,16000],[40,340,2100,9800],[15,180,890,4600],[12,130,620,3400],[18,160,980,6200]]
+const COLORS=["Rot","Bernstein","Minze","Eisblau","Violett","Regenbogen"]
+const PLAY={"parts":[0,0,0,0,0],"tone":4,"best":0,"fans":0,"rounds":0}
+# Rounds that count in one day, every further one costs sleep.
+const ROUNDS=3
+const LATE=6
 # What a task brings on top if every move was right.
 const CARE=2
 
 static func init(s):
 	s.merge({"home":FRESH.duplicate(true)})
 	s.home.merge(FRESH.duplicate(true))
+	s.home.zock.merge(PLAY.duplicate(true))
 static func data(s): return s.get("home",FRESH)
 
 # The same piece looks as good as the home allows.
 static func grade(s,k): return mini(data(s).items[k],HOMES[data(s).at][5])
 static func has_extra(s,n): return data(s).extra&(1<<n)!=0
+# Three small extras and two big purchases for each home, a big one counts double.
+const BIG=15
+static func extras_of(h): return [h*3,h*3+1,h*3+2,BIG+h*2,BIG+1+h*2]
+static func home_of(n): return int(n/3) if n<BIG else int((n-BIG)/2)
+static func extra_order(n): return ORDER+(20+n if n<BIG else 120+n-BIG)
 static func extras(s):
 	var n=0
-	for k in 3: n+=int(has_extra(s,data(s).at*3+k))
+	for k in extras_of(data(s).at): n+=int(has_extra(s,k))*(1+int(k>=BIG))
 	return n
 static func owned(s,h): return data(s).owned&(1<<h)!=0
 static func did(s,t): return data(s).done&(1<<t)!=0
 static func evening(s): return s.minute>=1200.
 static func costs(s): return HOMES[data(s).at][4]
+
+# The gaming corner. Small homes only have room for the first grades.
+static func corner(s): return data(s).get("zock",{}) if data(s).get("zock",{}) else PLAY
+static func room_for(h): return HOMES[h][5]+1
+static func part(s,k): return mini(corner(s).parts[k],room_for(data(s).at))
+static func parts(s): return range(5).map(func(k): return part(s,k))
+static func can_play(s): return part(s,0)>0 and part(s,1)>0 and part(s,3)>0
+static func refusal_part(s,k):
+	var now=corner(s).parts[k]
+	if now>=4: return "Beste Stufe"
+	if now>=room_for(data(s).at): return "Erst umziehen"
+	return "%d € fehlen"%(PRICE[k][now]-s.money) if s.money<PRICE[k][now] else ""
+# A good picture, sound and light bring more people to the stream.
+static func draw_of(s):
+	var sum=0
+	for k in 5: sum+=part(s,k)
+	return sum/8.
+static func sponsors(s): return mini(600,int(corner(s).fans*.05))
+# A few rounds clear the head, half the night does not.
+static func unwound(s):
+	var n=corner(s).rounds
+	return (4+part(s,2) if n>0 else 0)-LATE*maxi(0,n-ROUNDS)
+static func played(s,points):
+	var z=s.home.zock
+	z.rounds+=1
+	var gain=int(points/30.*draw_of(s)) if z.rounds<=ROUNDS else 0
+	z.fans+=gain
+	var record=points>z.best
+	z.best=maxi(z.best,points)
+	if z.rounds>ROUNDS: return "Zu lange gezockt   ·   −%d Arbeitsqualität morgen"%LATE
+	return ("Neuer Rekord   ·   +%d Follower" if record else "Runde gestreamt   ·   +%d Follower")%gain
 
 static func worth(s,t): return TASKS[t][2]+TASKS[t][3]*(grade(s,TASKS[t][1]) if TASKS[t][1]>=0 else 0)
 # What a night at home would bring right now.
@@ -62,7 +121,7 @@ static func rested(s):
 	var sum=32+4*grade(s,0)+HOMES[data(s).at][6]+extras(s)+int(grade(s,6)>1)+int(grade(s,7)>1)
 	for t in TASKS.size(): sum+=worth(s,t)*int(did(s,t))
 	for t in TASKS.size(): sum+=CARE*int(data(s).get("good",0)&(1<<t)!=0)
-	return clampi(sum,0,100)
+	return clampi(sum+unwound(s),0,100)
 
 # 50 is an ordinary day, as before there was a home.
 static func form(s): return int(data(s).form)
@@ -82,6 +141,11 @@ static func night(g,s):
 	home.done=0
 	home.good=0
 	if costs(s): g.biz.charge(s,costs(s))
+	var z=home.zock
+	s.money+=sponsors(s)
+	# Who does not stream for a day is forgotten a little.
+	if z.rounds==0: z.fans=int(z.fans*.96)
+	z.rounds=0
 
 static func refusal(s,h):
 	if owned(s,h): return "Du wohnst hier" if data(s).at==h else ""
@@ -94,7 +158,7 @@ static func refusal_item(s,k):
 	return "%d € fehlen"%(COST[k][now+1]-s.money) if s.money<COST[k][now+1] else ""
 static func refusal_extra(s,n):
 	if has_extra(s,n): return "Steht schon da"
-	if int(n/3)!=data(s).at: return "Passt nur in: %s"%HOMES[int(n/3)][0]
+	if home_of(n)!=data(s).at: return "Passt nur in: %s"%HOMES[home_of(n)][0]
 	return "%d € fehlen"%(EXTRAS[n][1]-s.money) if s.money<EXTRAS[n][1] else ""
 
 static func action(g,s,order,actor):
@@ -120,12 +184,13 @@ static func action(g,s,order,actor):
 		g.biz.charge(s,COST[k][home.items[k]+1])
 		home.items[k]+=1
 		return "%s aufgestellt"%GRADES[home.items[k]][k]
-	if i>=20 and i<35:
-		var why=refusal_extra(s,i-20)
+	if (i>=20 and i<35) or (i>=120 and i<130):
+		var n=i-20 if i<35 else i-120+BIG
+		var why=refusal_extra(s,n)
 		if why: return why
-		g.biz.charge(s,EXTRAS[i-20][1])
-		home.extra|=1<<(i-20)
-		return "%s aufgestellt"%EXTRAS[i-20][0]
+		g.biz.charge(s,EXTRAS[n][1])
+		home.extra|=1<<n
+		return "%s aufgestellt"%EXTRAS[n][0]
 	if i>=Post.FIRST and i<Post.FIRST+2*Post.LIST.size(): return Post.action(g,s,i-Post.FIRST)
 	var care=i>=70 and i<70+TASKS.size()
 	if care or (i>=40 and i<40+TASKS.size()):
@@ -139,6 +204,19 @@ static func action(g,s,order,actor):
 		home.bed=true
 		s.open=false
 		return g.biz.action(s,11,actor)
+	if i>=104 and i<109:
+		var k=i-104
+		var why=refusal_part(s,k)
+		if why: return why
+		g.biz.charge(s,PRICE[k][home.zock.parts[k]])
+		home.zock.parts[k]+=1
+		return "%s aufgebaut"%GEAR[k][home.zock.parts[k]-1]
+	if i>=110 and i<116:
+		home.zock.tone=i-110
+		return "Licht   ·   "+COLORS[i-110]
+	if i>=ROUND and i<LAST-ORDER:
+		if !can_play(s): return "Hier fehlt noch etwas zum Zocken"
+		return played(s,(i-ROUND)*10)
 	return "Nicht verfügbar"
 
 # The way to the own café: savings from the tin, signature, or both at once.

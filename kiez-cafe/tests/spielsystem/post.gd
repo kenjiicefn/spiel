@@ -41,7 +41,7 @@ func run():
 		g.order(H.ORDER+P.FIRST+id*2+day%2,1)
 		assert(P.open(s)==-1 and s.home.post.has(id))
 	assert(seen.size()==P.LIST.size() and seen[-1]==11 and seen.find(10)>seen.find(7) and seen.find(7)>seen.find(5))
-	assert(H.ORDER+P.FIRST+2*P.LIST.size()==H.LAST)
+	assert(P.FIRST+2*P.LIST.size()<=104)
 	# Models, texts and answers are complete.
 	for e in P.LIST:
 		assert(ResourceLoader.exists("res://stadt/wohnungen/%s.res"%e[3]) and e[2].length()<330 and e.size()==6)
