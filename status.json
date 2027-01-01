@@ -33,7 +33,7 @@
    "head_sha": "10d349cbfccbc4c762c6019ce8c0d02a237c3a2e",
    "display_title": "Salonteam behält seine Arbeitskleidung",
    "created_at": "2027-01-01T23:05:16Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "10d349cbfccbc4c762c6019ce8c0d02a237c3a2e",
    "display_title": "Salonteam behält seine Arbeitskleidung",
    "created_at": "2027-01-01T23:05:14Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,12 +61,42 @@
    "head_sha": "bf27468fa3b19c978c3cfc881404b4a42d577f3f",
    "display_title": "Merge pull request #553 from kenjiicefn/team/stadt",
    "created_at": "2027-01-01T23:05:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.668",
+   "combined": true,
+   "file": {
+    "id": 18430943362,
+    "size_in_bytes": 243160023,
+    "expires_at": "2027-01-31T23:06:45Z",
+    "created_at": "2027-01-01T23:06:56Z"
+   }
+  },
+  {
+   "id": 53213664911,
+   "run_number": 2073,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "bf27468fa3b19c978c3cfc881404b4a42d577f3f",
+   "display_title": "Merge pull request #553 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T23:05:11Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.668",
+   "combined": false,
+   "file": {
+    "id": 18431605557,
+    "size_in_bytes": 243159718,
+    "expires_at": "2027-01-31T23:06:28Z",
+    "created_at": "2027-01-01T23:06:38Z"
+   }
   },
   {
    "id": 53213430684,
@@ -765,5 +795,5 @@
    }
   }
  ],
- "at": 1798844732046
+ "at": 1798844829089
 }
