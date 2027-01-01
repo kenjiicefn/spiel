@@ -6,11 +6,12 @@ const SERIF=preload("res://fonts/serif.ttf")
 const PATH="res://stadt/wohnungen/"
 # Height of the middle, span, turn and tilt of each piece in its small picture.
 const VIEW=[[.5,2.9,.55,.5],[1.05,3.1,.5,.35],[1.05,3.,.5,.35],[.5,2.9,.5,.45],[.55,2.2,.5,.45],[1.05,2.7,.5,.3],[.95,2.3,.3,.2],[0.,2.9,.35,.95]]
-const SPAN=[[.32,1.],[-.05,3.],[.05,1.5],[1.1,3.],[.5,1.7],[.55,2.],[.55,2.2],[1.3,2.6],[1.3,3.4],[1.35,3.5],[1.,3.1],[1.1,3.3],[.45,2.9],[.9,3.],[1.15,3.3]]
+const SPAN=[[.32,1.],[-.05,3.],[.05,1.5],[1.1,3.],[.5,1.7],[.55,2.],[.55,2.2],[1.3,2.6],[1.3,3.4],[1.35,3.5],[1.,3.1],[1.1,3.3],[.45,2.9],[.9,3.],[1.15,3.3],[0.,1.],[.85,2.],[1.02,2.5],[.95,2.5],[.45,2.7],[.55,2.3],[1.2,2.9],[.62,2.6],[.5,4.7],[.95,3.4]]
 # Where the picture of a whole home is taken from: x, z, turn, pitch.
 const EYE=[[2.7,2.9,.78,-.12],[3.6,3.6,.78,-.1],[5.3,4.6,.72,-.08],[5.6,3.4,.9,-.08],[7.6,5.6,.84,-.08]]
 
 static func show(u,key,value):
+	if key=="home_at": u.set_meta("home_look",false)
 	u.set_meta(key,value)
 	u.refresh()
 
@@ -40,7 +41,8 @@ static func page(u):
 		u.txt("Hier wohnst du" if h==at else ("Gehört dir" if H.owned(s,h) else euro(u,H.HOMES[h][3])),112,y+60,170,22,15,u.GOLD if on else u.GREEN)
 		if !H.owned(s,h): u.txt("Ab Stufe %d"%H.HOMES[h][2],262,y+60,134,22,15,"b5d5c9" if on else u.SOFT,2)
 	u.box(430,240,914,481,u.PAPER,16)
-	if shown==at and !u.get_meta("home_look",false): furnish(u,s)
+	if str(u.get_meta("home_look",""))=="zock": gaming(u,s)
+	elif shown==at and !u.get_meta("home_look",false): furnish(u,s)
 	else: estate(u,s,shown)
 
 static func tone(u,v): return u.GREEN if v>=60 else ("b8752b" if v>=40 else "9e372b")
@@ -50,9 +52,10 @@ static func furnish(u,s):
 	var h=H.data(s).at
 	u.txt(H.HOMES[h][0],456,250,330,44,27)
 	u.txt(H.WORDS[h],456,290,470,26,16,u.SOFT)
-	u.btn("Nach Hause gehen" if !g.home.inside() else "Du bist zu Hause",1116,256,204,48,g.home.visit,u.GOLD,18,g.home.inside())
-	u.btn("Ansehen",1002,256,106,48,show.bind(u,"home_look",true),"e2ebe3",17)
-	if H.data(s).get("post",{}): u.btn("Briefe",888,256,106,48,drawer.bind(u),"e2ebe3",17)
+	u.btn("Nach Hause gehen" if !g.home.inside() else "Du bist zu Hause",1116,250,204,42,g.home.visit,u.GOLD,18,g.home.inside())
+	u.btn("Ansehen",1002,250,106,42,show.bind(u,"home_look",true),"e2ebe3",17)
+	u.btn("Zockerecke",740,250,140,42,show.bind(u,"home_look","zock"),u.GREEN,17)
+	if H.data(s).get("post",{}): u.btn("Briefe",888,250,106,42,drawer.bind(u),"e2ebe3",17)
 	for k in 8:
 		var x=450+k%4*221
 		var y=326+k/4*128
@@ -65,16 +68,94 @@ static func furnish(u,s):
 		var why=H.refusal_item(s,k)
 		var next=mini(H.data(s).items[k]+1,3)
 		u.btn(why if why else "%s   %s"%[u.tr(H.GRADES[next][k]),euro(u,H.COST[k][next])],x+7,y+82,199,32,g.send.bind(H.ORDER+10+k),u.GREEN if why=="" else "e2ebe3",13,why!="" or !g.can_manage(1)).clip_text=true
-	for k in 3:
-		var n=h*3+k
-		var x=450+k*295
-		var own=H.has_extra(s,n)
-		u.box(x,584,285,123,"f0f4f4",12)
-		u.Preview.draw(u,model(H.ART[n]),x+6,590,112,110,SPAN[n][0],SPAN[n][1],.45,.3)
-		u.txt(H.EXTRAS[n][0],x+124,592,154,28,17,u.INK)
-		u.txt("Mehr Komfort, abends entspannen",x+124,619,154,38,13,u.SOFT,0,true)
+	var extras=H.extras_of(h)
+	for k in 5:
+		var n=extras[k]
+		var x=450+k*177
+		u.box(x,584,170,123,"f0f4f4",12)
+		u.Preview.draw(u,model(H.ART[n]),x+4,588,76,78,SPAN[n][0],SPAN[n][1],.45,.3)
+		u.txt(H.EXTRAS[n][0],x+82,590,84,72,14,u.INK,0,true)
 		var why=H.refusal_extra(s,n)
-		u.btn(why if why else euro(u,H.EXTRAS[n][1]),x+124,664,152,34,g.send.bind(H.ORDER+20+n),u.GREEN if why=="" else "e2ebe3",15,why!="" or !g.can_manage(1))
+		u.btn(why if why else euro(u,H.EXTRAS[n][1]),x+7,670,156,31,g.send.bind(H.extra_order(n)),u.GREEN if why=="" else "e2ebe3",14,why!="" or !g.can_manage(1)).clip_text=true
+
+# The gaming corner: what stands there on the left, the five parts on the right.
+static func gaming(u,s):
+	var g=u.g
+	var z=H.corner(s)
+	var own=H.parts(s)
+	u.txt("Zockerecke",456,250,330,44,27)
+	u.txt("Ein paar Runden Kiezkurier machen den Kopf frei, der Stream bringt Sponsoren.",456,290,580,26,15,u.SOFT)
+	u.btn("Möbel",1194,250,126,42,show.bind(u,"home_look",false),"e2ebe3",17)
+	u.btn("Losspielen",1040,250,146,42,begin.bind(u),u.GOLD,18,!H.can_play(s) or !g.home.inside())
+	u.box(450,330,410,286,"1d2230",14)
+	if own.max()==0: u.txt("Noch leer. Rechner, Bildschirm und Tastatur reichen für die erste Runde.",490,436,330,80,18,"c9cede",1,true)
+	else: corner_view(u,own,z.tone,450,330,410,286)
+	u.txt("Lichtfarbe",456,626,130,26,15,u.SOFT)
+	for k in 6:
+		var tone=g.home.Corner.TONES[k]
+		var on=z.tone==k
+		u.box(592+k*45,624,38,30,u.INK if on else "f0f4f4",10)
+		u.btn("",595+k*45,627,32,24,g.send.bind(H.ORDER+110+k),tone if tone else "e8e4da",12,!g.can_manage(1)).tooltip_text=H.COLORS[k]
+		if tone=="":
+			for i in 5: u.box(598+k*45+i*5.4,631,5.4,16,g.home.Corner.TONES[i],0)
+	var facts=[["Rekord",u.look.grouped(z.best)],["Follower",u.look.grouped(z.fans)],["Sponsoren am Tag",euro(u,H.sponsors(s))]]
+	for i in 3:
+		u.txt(facts[i][0],456+i*136,662,132,22,14,u.SOFT)
+		u.txt(facts[i][1],456+i*136,680,132,32,21,u.INK)
+	for k in 5:
+		var y=330+k*76
+		u.box(872,y,458,70,"f0f4f4",12)
+		u.txt(H.CORNER[k],888,y+5,250,22,14,u.SOFT)
+		u.txt(H.GEAR[k][own[k]-1] if own[k] else "Noch nichts",888,y+23,250,26,16,u.INK if own[k] else u.SOFT).clip_text=true
+		for i in H.room_for(H.data(s).at): u.box(888+i*29,y+54,25,6,u.GREEN if i<own[k] else "d3dcd9",3)
+		var why=H.refusal_part(s,k)
+		var next=mini(z.parts[k],3)
+		if z.parts[k]<4 and why!="Erst umziehen": u.txt(H.GEAR[k][next],1144,y+5,178,22,13,u.SOFT,1).clip_text=true
+		u.btn(why if why else euro(u,H.PRICE[k][next]),1144,y+27,178,35,g.send.bind(H.ORDER+104+k),u.GREEN if why=="" else "e2ebe3",15,why!="" or !g.can_manage(1))
+
+static func begin(u):
+	u.g.resume()
+	u.g.home.to_corner()
+
+static func corner_view(u,own,tone,x,y,w,h):
+	var holder=SubViewportContainer.new()
+	holder.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	u.place(holder,x,y,w,h)
+	var view=SubViewport.new()
+	view.size=Vector2i(w,h)
+	view.own_world_3d=true
+	view.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE if tone==5 else SubViewport.UPDATE_ONCE
+	view.msaa_3d=Viewport.MSAA_4X
+	holder.add_child(view)
+	var art=u.g.home.Corner.build(own,tone)
+	view.add_child(art)
+	if art.has_meta("screen"):
+		var game=u.g.home.Arcade.new()
+		view.add_child(game)
+		game.setup(own[1]-1,2,H.corner(u.g.state).best)
+		art.get_meta("screen").set_shader_parameter("picture",game.get_texture())
+		if !own[0]: art.get_meta("screen").set_shader_parameter("dark",1.)
+		# The small picture needs the big one first.
+		view.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
+	var air=WorldEnvironment.new()
+	air.environment=Environment.new()
+	air.environment.background_mode=Environment.BG_COLOR
+	air.environment.background_color=Color("1d2230")
+	view.add_child(air)
+	for e in [[Vector3(1.9,2.3,2.6),2.6,"ffe6c4"],[Vector3(-2.,1.9,1.9),1.9,"b9c8ff"]]:
+		var lamp=OmniLight3D.new()
+		view.add_child(lamp)
+		lamp.position=e[0]
+		lamp.omni_range=8.
+		lamp.light_energy=e[1]
+		lamp.light_color=Color(e[2])
+	var camera=Camera3D.new()
+	view.add_child(camera)
+	var big=own[1]>2 or own[4]>2
+	camera.fov=42
+	camera.position=Vector3(1.7,1.75,4.1) if big else Vector3(1.3,1.5,3.2)
+	camera.look_at(Vector3(.12,.98 if big else .68,.3))
+	camera.current=true
 
 static func estate(u,s,h):
 	var g=u.g
@@ -86,14 +167,15 @@ static func estate(u,s,h):
 	for i in rows.size():
 		u.txt(rows[i][0],1030,332+i*38,190,32,17,u.SOFT)
 		u.txt(rows[i][1],1180,332+i*38,140,32,18,u.INK,2)
-	u.txt("Nur hier möglich",1030,458,290,26,15,u.SOFT)
-	for k in 3:
-		u.txt(H.EXTRAS[h*3+k][0],1030,486+k*30,190,28,17)
-		u.txt(euro(u,H.EXTRAS[h*3+k][1]),1180,486+k*30,140,28,16,u.SOFT,2)
+	u.txt("Nur hier möglich",1030,446,290,26,15,u.SOFT)
+	var extras=H.extras_of(h)
+	for k in 5:
+		u.txt(H.EXTRAS[extras[k]][0],1030,472+k*26,200,26,16).clip_text=true
+		u.txt(euro(u,H.EXTRAS[extras[k]][1]),1210,472+k*26,110,26,15,u.SOFT,2)
 	if h==at:
 		u.btn("Einrichten",1030,646,290,56,show.bind(u,"home_look",false),u.GOLD,19)
 		return
-	u.txt("Deine Möbel ziehen mit um.",1030,606,290,30,15,u.SOFT)
+	u.txt("Deine Möbel ziehen mit um.",1030,612,290,30,15,u.SOFT)
 	var why=H.refusal(s,h)
 	u.btn(why if why else ("Umziehen" if H.owned(s,h) else "Kaufen   ·   "+euro(u,H.HOMES[h][3])),1030,646,290,56,move.bind(u,h),u.GREEN,19,why!="" or !g.can_manage(1))
 
@@ -126,9 +208,10 @@ static func scene(u,s,h,x,y,w,d):
 		view.add_child(part)
 		part.position=Vector3(plan.slots[k][0],0,plan.slots[k][1])
 		part.rotation.y=plan.slots[k][2]
-	for k in 3:
-		if !H.has_extra(s,h*3+k): continue
-		var part=model(H.ART[h*3+k])
+	var extras=H.extras_of(h)
+	for k in 5:
+		if !H.has_extra(s,extras[k]): continue
+		var part=model(H.ART[extras[k]])
 		view.add_child(part)
 		part.position=Vector3(plan.extras[k][0],plan.extras[k][1],plan.extras[k][2])
 		part.rotation.y=plan.extras[k][3]
@@ -292,6 +375,7 @@ static func moves(u,home):
 
 static func hud(u):
 	var g=u.g
+	if g.home.sitting: return
 	var s=g.state
 	var look=u.look
 	var home=g.home
