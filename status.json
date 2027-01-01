@@ -33,12 +33,42 @@
    "head_sha": "45608f8f136f7702519c4b5be0199640dcd809ed",
    "display_title": "Aufgaben zu Hause als Handgriffe, Brief auf der Matte, dritte Baumstufe",
    "created_at": "2027-01-01T16:12:49Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.556",
+   "combined": true,
+   "file": {
+    "id": 18411767013,
+    "size_in_bytes": 238148635,
+    "expires_at": "2027-01-31T16:14:02Z",
+    "created_at": "2027-01-01T16:14:11Z"
+   }
+  },
+  {
+   "id": 53164112917,
+   "run_number": 1961,
+   "head_branch": "team/stadt",
+   "head_sha": "45608f8f136f7702519c4b5be0199640dcd809ed",
+   "display_title": "Aufgaben zu Hause als Handgriffe, Brief auf der Matte, dritte Baumstufe",
+   "created_at": "2027-01-01T16:12:49Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.556",
+   "combined": false,
+   "file": {
+    "id": 18411836704,
+    "size_in_bytes": 238148230,
+    "expires_at": "2027-01-31T16:13:49Z",
+    "created_at": "2027-01-01T16:14:00Z"
+   }
   },
   {
    "id": 53164105441,
@@ -823,51 +853,7 @@
     "expires_at": "2027-01-31T12:58:39Z",
     "created_at": "2027-01-01T12:58:50Z"
    }
-  },
-  {
-   "id": 53141629751,
-   "run_number": 1938,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "4f7abeeddbe59d52b153a9cdb30bb76ae4e0aa22",
-   "display_title": "Merge pull request #508 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T12:57:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.533",
-   "combined": true,
-   "file": {
-    "id": 18402711117,
-    "size_in_bytes": 237954961,
-    "expires_at": "2027-01-31T12:58:48Z",
-    "created_at": "2027-01-01T12:58:56Z"
-   }
-  },
-  {
-   "id": 53141629751,
-   "run_number": 1938,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "4f7abeeddbe59d52b153a9cdb30bb76ae4e0aa22",
-   "display_title": "Merge pull request #508 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T12:57:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.533",
-   "combined": false,
-   "file": {
-    "id": 18403075076,
-    "size_in_bytes": 237849921,
-    "expires_at": "2027-01-31T12:58:12Z",
-    "created_at": "2027-01-01T12:58:21Z"
-   }
   }
  ],
- "at": 1798820050381
+ "at": 1798820062668
 }
