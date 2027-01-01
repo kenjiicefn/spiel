@@ -511,7 +511,7 @@ func front(name):
 			tab("Einstellungen", 92, 553, 206, 52, "options", dark)
 			tab("Meine Figur", 308, 553, 212, 52, "figur", dark)
 			btn("Übung verlassen" if g.lesson.active else ("Speichern & Hauptmenü" if g.host else "Verlassen"), 92, 617, 428, 52, g.leave, dark)
-			if g.online: tab("Teamrechte   ·   Möbelscanner",92,680,428,45,"rechte",dark)
+			if g.online: tab("Zugriffsrechte   ·   Möbelscanner",92,680,428,45,"rechte",dark)
 		"freunde":
 			Startmenue.friends(self)
 		"lobby":
@@ -532,7 +532,7 @@ func front(name):
 			var settings = [["Maus", "mouse", 0.0005, 0.006, 0.0001, 0.0024], ["Sichtfeld", "view", 55.0, 91.0, 1.0, 69.0], ["Musik", "music", 0.0, 1.0, 0.01, 0.16], ["Effekte", "effects", 0.0, 1.0, 0.01, 0.65], ["Straßenverkehr","traffic",0.,1.,.01,.24]]
 			for i in settings.size():
 				var entry = settings[i]
-				txt(entry[0], 92, 249 + i * 44, 146, 40, 19, PAPER)
+				txt(entry[0], 92, 259 + i * 44, 146, 40, 19, PAPER)
 				var bar = HSlider.new()
 				bar.min_value = entry[2]
 				bar.max_value = entry[3]
@@ -562,7 +562,7 @@ func overview():
 	btn("Spezialitätenkassen",793,148,308,46,winter_select.bind(4,-1),GOLD,18)
 	var s = g.state
 	header("Schicht %02d   /   %d von 10 Gästen" % [s.shift, s.daily], "Nach zehn Verkäufen erhältst du einen Bonus. Persönlicher Service bringt zusätzliches Trinkgeld.")
-	btn("Laden schließen" if s.open else ("Nächster Tag" if s.minute>=1200 else "Laden öffnen"), 1126, 151, 224, 45, g.send.bind(11), GREEN if !s.open else "e2ebe3")
+	btn("Laden schließen" if s.open else ("Nächster Tag" if s.minute>=1200 else "Laden öffnen"), 1121, 148, 224, 46, g.send.bind(11), GREEN if !s.open else "e2ebe3")
 	box(94, 255, 620, 212, PAPER)
 	txt("TAGESZIEL", 120, 276, 330, 31, 16, SOFT)
 	tab("Tafel   ·   %d P." % P.points(s), 526, 305, 158, 49, "board", GOLD)
@@ -645,7 +645,7 @@ func teamroom():
 	txt("Dienst und Kasse",118,451,760,39,23)
 	tab("Schichtplan",118,507,242,51,"schichten",GREEN)
 	tab("Sicherheit",384,507,242,51,"security",INK)
-	tab("Teamrechte",650,507,242,51,"rechte",INK)
+	tab("Zugriffsrechte",650,507,242,51,"rechte",INK)
 	var reports=s.get("guard_log",["Keine Meldungen"])
 	for i in mini(3,reports.size()):
 		txt(reports[i],118,582+i*34,790,34,17,SOFT)
@@ -668,20 +668,20 @@ func security():
 	txt("Im Dienst" if s.get("guard_active",false) else "Außer Dienst",1060,265,239,38,18,SOFT,2)
 	for j in 4:
 		var active=s.get("guard_shift",0)==j
-		btn(["Ganztags","Bis 14 Uhr","Ab 14 Uhr","Frei"][j],568+j*187,310,175,40,g.send.bind(462+j),GREEN if active else INK,16,!g.can_manage(4) or !level or active)
+		btn(["Ganztags","Bis 14 Uhr","Ab 14 Uhr","Frei"][j],568+j*187,310,175,40,g.send.bind(462+j),GREEN if active else "e2ebe3",16,!g.can_manage(4) or !level)
 	for i in 2:
-		var y=355+i*63
+		var y=362+i*69
 		txt(["Level 12    ·    Ladenschutz","Level 20    ·    Kassenschutz"][i],568,y,540,32,20)
 		txt(["Alex klärt Abweichungen bei der Abholung.","Alex fragt bei offenen Zahlungen nach."][i],568,y+33,593,30,17,SOFT)
 		txt("Aktiv" if level>i else "Inaktiv",1140,y+6,161,46,19,GREEN if level>i else SOFT,2)
 	for i in 3:
 		var x=566+i*248
-		box(x,490,229,76,BG)
-		txt(["Geklärt","Fehlbestand","Unbezahlt"][i],x+13,493,210,29,16,SOFT)
-		txt(str(s.get("safety_stats",[0,0,0])[i])+(" €" if i==2 else ""),x+13,521,209,38,23)
+		box(x,508,229,78,BG)
+		txt(["Geklärt","Fehlbestand","Unbezahlt"][i],x+13,512,210,29,16,SOFT)
+		txt(str(s.get("safety_stats",[0,0,0])[i])+(" €" if i==2 else ""),x+13,540,209,38,23)
 	var log=s.get("guard_log",[s.get("safety_news","Noch keine Vorfälle.")])
 	for j in mini(log.size(),4):
-		txt(log[j],568,572+j*30,740,29,16,INK if j==0 else SOFT)
+		txt(log[j],568,597+j*27,740,27,16,INK if j==0 else SOFT)
 
 func personnel():
 	Office.staff(self)
@@ -1753,22 +1753,38 @@ func online_panel():
 	,"286250")
 	tab("Zurück",92,630,428,50,"freunde","20473e")
 
+const RIGHTS=[["Einkauf","Waren bestellen und Geld des Cafés ausgeben"],["Personal","Leute einstellen, Dienste und Wachdienst planen"],["Ausbau","Räume, Maschinen und Rezepte freischalten"],["Scanner","Möbel kaufen, stellen und umräumen"]]
 func permissions():
-	header("Teamrechte","Gültig bis zur Trennung. Neue Gäste starten mit allen vier Rechten.")
+	header("Zugriffsrechte","Gültig bis zur Trennung. Neue Gäste starten mit allen vier Rechten.")
 	var row=0
 	for peer in g.poses:
 		if peer==1: continue
-		var y=251+row*79
-		box(94,y,1244,68,PAPER)
-		txt("Gast %d"%peer,110,y+10,139,48,19)
+		var y=243+row*64
+		box(94,y,1244,57,PAPER)
+		txt("Mitspieler %d"%(row+1),112,y+5,139,46,19)
 		for j in 4:
 			var flag=1<<j
 			var allowed=g.allowed_role(peer,flag)
-			var title=["Einkauf","Personal","Ausbau","Scanner"][j]
-			btn(title+(" · an" if allowed else " · aus"),256+j*203,y+10,194,48,g.toggle_role.bind(peer,flag),GREEN if allowed else INK,18,!g.host)
-		if g.host: btn("Bestätigen?" if removing==peer else "Entfernen",1080,y+10,236,48,remove_peer.bind(peer),GOLD,17)
+			btn(RIGHTS[j][0]+(" · an" if allowed else " · aus"),256+j*203,y+5,194,46,g.toggle_role.bind(peer,flag),GREEN if allowed else INK,18,!g.host)
+		if g.host: btn("Bestätigen?" if removing==peer else "Entfernen",1080,y+5,236,46,remove_peer.bind(peer),GOLD,17)
 		row+=1
-	if row==0: txt("Noch keine Mitspieler verbunden.",100,270,920,56,23)
+	if row==0:
+		box(94,243,1244,313,PAPER)
+		txt("Noch keine Mitspieler verbunden.",126,268,760,52,28)
+		var code=str(g.get("room_code") if g.get("room_code") else "")
+		if g.online and code!="":
+			txt("Gib diesen Code weiter. Deine Freunde wählen im Startmenü „Mit Freunden“ und dann „Online“.",126,330,760,64,20,SOFT,0,true)
+			box(926,284,380,142,INK)
+			txt("Einladungscode",950,299,332,34,18,MINT,1)
+			txt(code,950,335,332,72,48,GOLD,1)
+		else:
+			txt("Öffne das Café im Startmenü unter „Mit Freunden“. Online bekommst du einen Code zum Weitergeben, im Heimnetz reicht deine lokale IP.",126,330,760,64,20,SOFT,0,true)
+		txt("Bis zu fünf Freunde arbeiten mit. Gespeichert wird nur bei dir als Host.",126,478,1160,44,19,GREEN)
+	for j in 4:
+		var x=94+j*314
+		box(x,576,302,128,PAPER)
+		txt(RIGHTS[j][0],x+20,588,262,36,21)
+		txt(RIGHTS[j][1],x+20,627,262,64,17,SOFT,0,true)
 
 func personnel_access():
 	return g.host or (g.has_method("allowed_role") and g.allowed_role(g.multiplayer.get_unique_id(),2))

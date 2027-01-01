@@ -70,7 +70,9 @@ static func page(u):
 					continue
 				var stage=w.stage[i]
 				var k=W.missing(s,id)
-				u.txt(W.MENU[id][0]+" · %d €"%W.till_total(s,i),x+21,394,360,36,20,u.GREEN)
-				u.txt(W.ING[k]+" fehlt" if stage==0 and k>=0 else ["Bestellt","In Arbeit","Abholbereit","Verkauft"][stage],x+21,440,360,37,18,u.SOFT)
+				u.Preview.dish(u,20+id,x+279,391,106)
+				u.txt(W.MENU[id][0]+" · %d €"%W.till_total(s,i),x+21,394,256,36,20,u.GREEN)
+				u.txt(W.ING[k]+" fehlt" if stage==0 and k>=0 else ["Bestellt","In Arbeit","Abholbereit","Verkauft"][stage],x+21,440,256,37,18,u.SOFT)
 				u.btn(["Zubereiten","In Arbeit","Kassieren","Reinigen"][stage],x+21,510,364,55,u.g.send.bind(380+i),u.GREEN,18,!s.open or !u.g.can_manage(1) or stage==1)
-			u.txt("%d Verkäufe    /    Letzter Bon    %s"%[w.sold,w.receipt],97,623,1200,49,21)
+			u.txt("%d Spezialitäten verkauft"%w.sold,114,620,470,45,21)
+			if w.receipt!="": u.txt("Letzter Bon    %s"%w.receipt,600,620,730,45,18,u.SOFT,2)

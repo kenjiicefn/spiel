@@ -22,7 +22,7 @@ static func page(ui):
 		var idx=s.device_wear.find(s.wear)
 		device=["Espresso","Latte","Ofen","Grill"][idx] if idx<4 else g.Ausbau.MACHINES[idx-4][0]
 	ui.btn(device+" · alle warten · %d €"%(5+floori(s.wear/5.)),114,469,354,42,g.send.bind(403),ui.GOLD,17,blocked or s.wear==0)
-	ui.btn("Schulung %d / 5   ·   60 €"%s.training,114,520,354,42,g.send.bind(404),ui.GREEN,17,blocked or s.training>=5)
+	ui.btn("Team voll geschult" if s.training>=5 else "Schulung %d / 5   ·   60 €"%s.training,114,520,354,42,g.send.bind(404),ui.GREEN,17,blocked or s.training>=5)
 	ui.btn("Leitung entlassen" if s.manager else "Leitung   ·   150 € + 6 € täglich",114,571,354,42,g.send.bind(405),ui.GREEN,17,blocked)
 	if s.has("relief") and s.money<0:
 		ui.btn("Sanieren · auf 50 € · 12 % vom Umsatz",114,630,354,51,g.send.bind(429),ui.GOLD,15,blocked or s.day-s.sanitation_day<7)
