@@ -16,7 +16,7 @@ const TOPICS=[
 	["Stadt und Märkte","Tab  /  Stadtplan","Wähle ein Ziel auf dem Stadtplan. Im Depot aufs Regalfach zielen. E legt Ware in den Korb, G legt sie zurück. An der Kasse mit E bezahlen.","journal","karte navigation supermarkt wegweiser depot wohnen wohnwerk bauhof korb"],
 	["Kellerbad","Lager  /  Treppe","Gehe im Lager zur Treppe hinunter. Schau auf die Tür und drücke F zum Öffnen oder Schließen.","bath","toilette wc klo spiegel bad"],
 	["Rezepte","M  /  Speisekarte  /  Backwaren","Prüfe, wie viele Gäste du für die nächste Lizenz bedienen musst und welches Gerät du brauchst.","recipes","essen gebäck kuchen donut toast panino"],
-	["Teamrechte","M  /  Personal  /  Zugriffsrechte","Der Host vergibt Einkauf, Personal und Bauen einzeln. Nur der Host speichert das gemeinsame Café und entfernt Gäste.","rechte","koop online multiplayer freunde berechtigungen"],
+	["Zugriffsrechte","M  /  Personal  /  Zugriffsrechte","Der Host vergibt Einkauf, Personal und Bauen einzeln. Nur der Host speichert das gemeinsame Café und entfernt Gäste.","rechte","koop online multiplayer freunde berechtigungen"],
 	["Spielstand löschen","Hauptmenü  /  Einzelspieler","Blättere mit Weitere durch zwölf Plätze. Wähle beim richtigen Café Löschen und bestätige erst nach Prüfung der Nummer.","","speichern slots save"],
 	["Online spielen","Hauptmenü  /  Online","Alle brauchen dieselbe Version und Serveradresse. Der Host eröffnet das Café und teilt den Code aus dem Pausenmenü sowie das Spielpasswort.","","koop freunde multiplayer server lan"],
 	["Kasse B","Theke  /  Express","Lies den Artikel am zweiten Display ab. Nimm das fertige Produkt und drücke hinter Kasse B auf E. Die Kartenzahlung ist in der Übergabe enthalten.","","bon mitnehmen express zweite kasse"],
