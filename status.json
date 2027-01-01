@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53121985056,
+   "run_number": 1895,
+   "head_branch": "team/stadt",
+   "head_sha": "684f860b1e0e6118fabbe758691900779fbde546",
+   "display_title": "Stadtuhren gehen richtig, Hofladen mit echter Marmelade",
+   "created_at": "2027-01-01T09:53:23Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53121981104,
+   "run_number": 1894,
+   "head_branch": "team/stadt",
+   "head_sha": "684f860b1e0e6118fabbe758691900779fbde546",
+   "display_title": "Stadtuhren gehen richtig, Hofladen mit echter Marmelade",
+   "created_at": "2027-01-01T09:53:21Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53121975817,
+   "run_number": 1893,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "efb58842f66422ad95a7cd817181a92c8b255229",
+   "display_title": "Merge pull request #493 from kenjiicefn/team/npc",
+   "created_at": "2027-01-01T09:53:18Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53121792174,
    "run_number": 1892,
    "head_branch": "team/npc",
@@ -751,51 +793,7 @@
     "expires_at": "2027-01-31T09:03:36Z",
     "created_at": "2027-01-01T09:03:44Z"
    }
-  },
-  {
-   "id": 53116630932,
-   "run_number": 1872,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "3077e530dda0d0d4dfa283ba42853a882d4f3657",
-   "display_title": "Merge pull request #486 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T09:02:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.467",
-   "combined": true,
-   "file": {
-    "id": 18392148496,
-    "size_in_bytes": 217303853,
-    "expires_at": "2027-01-31T09:03:43Z",
-    "created_at": "2027-01-01T09:03:52Z"
-   }
-  },
-  {
-   "id": 53116630932,
-   "run_number": 1872,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "3077e530dda0d0d4dfa283ba42853a882d4f3657",
-   "display_title": "Merge pull request #486 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T09:02:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.467",
-   "combined": false,
-   "file": {
-    "id": 18392132642,
-    "size_in_bytes": 217303390,
-    "expires_at": "2027-01-31T09:03:19Z",
-    "created_at": "2027-01-01T09:03:27Z"
-   }
   }
  ],
- "at": 1798797188065
+ "at": 1798797211610
 }
