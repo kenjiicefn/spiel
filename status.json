@@ -33,7 +33,7 @@
    "head_sha": "6c28150bcdc4eb324261b054a39eea5c6ecb9bc8",
    "display_title": "Englische Texte und Rechte für Gespräche und Titelseite",
    "created_at": "2027-01-01T22:57:01Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -741,29 +741,7 @@
     "expires_at": "2027-01-31T22:25:56Z",
     "created_at": "2027-01-01T22:26:06Z"
    }
-  },
-  {
-   "id": 53209029741,
-   "run_number": 2041,
-   "head_branch": "team/kern",
-   "head_sha": "3ca40fd63b5d26c2e29c2db86c3c0ff57386e4f7",
-   "display_title": "Englische Texte für die Katze Espresso",
-   "created_at": "2027-01-01T22:25:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.636",
-   "combined": true,
-   "file": {
-    "id": 18429636166,
-    "size_in_bytes": 241774000,
-    "expires_at": "2027-01-31T22:26:51Z",
-    "created_at": "2027-01-01T22:27:00Z"
-   }
   }
  ],
- "at": 1798844226289
+ "at": 1798844237470
 }
