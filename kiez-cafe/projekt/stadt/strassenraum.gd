@@ -437,6 +437,7 @@ func vehicle(i):
 	var car=load("res://stadt/fahrzeuge/%d.scn"%(i%8)).instantiate()
 	add_child(car)
 	cars.append(car)
+	preload("res://kern/sicht.gd").silhouette(car)
 	var pair=[]
 	for axis in ["Axle0","Axle1"]:
 		var rims=car.get_node(axis)
