@@ -33,12 +33,42 @@
    "head_sha": "196c4a8893c99ddb8173ea593fef4ce5a72b72e8",
    "display_title": "Grafikprofil stellt sich selbst auf den Rechner ein",
    "created_at": "2027-01-01T17:17:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.583",
+   "combined": true,
+   "file": {
+    "id": 18415360331,
+    "size_in_bytes": 238319661,
+    "expires_at": "2027-01-31T17:18:41Z",
+    "created_at": "2027-01-01T17:18:50Z"
+   }
+  },
+  {
+   "id": 53171952480,
+   "run_number": 1988,
+   "head_branch": "team/kern",
+   "head_sha": "196c4a8893c99ddb8173ea593fef4ce5a72b72e8",
+   "display_title": "Grafikprofil stellt sich selbst auf den Rechner ein",
+   "created_at": "2027-01-01T17:17:22Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.583",
+   "combined": false,
+   "file": {
+    "id": 18414531625,
+    "size_in_bytes": 238319199,
+    "expires_at": "2027-01-31T17:18:23Z",
+    "created_at": "2027-01-01T17:18:32Z"
+   }
   },
   {
    "id": 53171947126,
@@ -47,12 +77,20 @@
    "head_sha": "196c4a8893c99ddb8173ea593fef4ce5a72b72e8",
    "display_title": "Grafikprofil stellt sich selbst auf den Rechner ein",
    "created_at": "2027-01-01T17:17:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.582",
+   "combined": true,
+   "file": {
+    "id": 18415155471,
+    "size_in_bytes": 238319647,
+    "expires_at": "2027-01-31T17:18:42Z",
+    "created_at": "2027-01-01T17:18:52Z"
+   }
   },
   {
    "id": 53170404239,
@@ -757,73 +795,7 @@
     "expires_at": "2027-01-31T16:38:46Z",
     "created_at": "2027-01-01T16:38:57Z"
    }
-  },
-  {
-   "id": 53166883009,
-   "run_number": 1967,
-   "head_branch": "team/ausbau",
-   "head_sha": "245c8912d21132cbe201c79ffd411aa2d598f840",
-   "display_title": "Level steigen langsamer, damit sie zum Geld passen",
-   "created_at": "2027-01-01T16:35:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.562",
-   "combined": true,
-   "file": {
-    "id": 18412661830,
-    "size_in_bytes": 238147807,
-    "expires_at": "2027-01-31T16:36:53Z",
-    "created_at": "2027-01-01T16:37:04Z"
-   }
-  },
-  {
-   "id": 53166883009,
-   "run_number": 1967,
-   "head_branch": "team/ausbau",
-   "head_sha": "245c8912d21132cbe201c79ffd411aa2d598f840",
-   "display_title": "Level steigen langsamer, damit sie zum Geld passen",
-   "created_at": "2027-01-01T16:35:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.562",
-   "combined": false,
-   "file": {
-    "id": 18412837540,
-    "size_in_bytes": 238147365,
-    "expires_at": "2027-01-31T16:36:27Z",
-    "created_at": "2027-01-01T16:36:37Z"
-   }
-  },
-  {
-   "id": 53166879603,
-   "run_number": 1966,
-   "head_branch": "team/ausbau",
-   "head_sha": "245c8912d21132cbe201c79ffd411aa2d598f840",
-   "display_title": "Level steigen langsamer, damit sie zum Geld passen",
-   "created_at": "2027-01-01T16:35:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.561",
-   "combined": true,
-   "file": {
-    "id": 18413095476,
-    "size_in_bytes": 238147796,
-    "expires_at": "2027-01-31T16:37:17Z",
-    "created_at": "2027-01-01T16:37:27Z"
-   }
   }
  ],
- "at": 1798823849140
+ "at": 1798823941587
 }
