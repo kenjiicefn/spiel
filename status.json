@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53073711774,
+   "run_number": 1784,
+   "head_branch": "team/stadt",
+   "head_sha": "f3d5c1be3bd86f942afbbc491f6b2128059def0d",
+   "display_title": "Blumen Mira, Buchhaus und Plattenladen zum Betreten",
+   "created_at": "2027-01-01T02:08:17Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53073707734,
+   "run_number": 1783,
+   "head_branch": "team/stadt",
+   "head_sha": "f3d5c1be3bd86f942afbbc491f6b2128059def0d",
+   "display_title": "Import meldet Fehler beim Speichern",
+   "created_at": "2027-01-01T02:08:15Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53073521067,
    "run_number": 1782,
    "head_branch": "cafe-weiterentwicklung",
@@ -743,5 +771,5 @@
    }
   }
  ],
- "at": 1798769280596
+ "at": 1798769305527
 }
