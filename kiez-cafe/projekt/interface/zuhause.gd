@@ -373,9 +373,54 @@ static func moves(u,home):
 
 # ------------------------------------------------------------ over the running game
 
+# Dart, pinball and pool: points on the left, who to beat on the right.
+static func table(u,t,k):
+	var look=u.look
+	var s=u.g.state
+	var best=H.sport(s).best[k]
+	look.glass(Rect2(24,24,300,142),20)
+	look.put(H.GAMES[k][0],46,58,19,look.MUTED,256)
+	look.put(look.grouped(t.score),46,106,42,look.PAPER,256,0,u.TITLE)
+	var facts=t.facts()
+	look.put(facts[0],46,146,16,look.PAPER,140)
+	look.put(facts[1],302,146,16,look.GOLD,130,2)
+	look.glass(Rect2(1116,24,300,142),20)
+	for i in 3:
+		var e=H.GAMES[k][2][2-i]
+		var beaten=maxi(best,t.score)>=e[1]
+		look.put(e[0],1138,54+i*26,16,look.GOLD if beaten else look.PAPER,150)
+		look.put(look.grouped(e[1]),1394,54+i*26,16,look.GOLD if beaten else look.PAPER,0.,2)
+	look.fill(Rect2(1138,122,256,1),Color(1,1,1,.16),0)
+	look.put("Dein Rekord",1138,148,16,look.MUTED,150)
+	look.put(look.grouped(best),1394,148,16,look.PAPER,0.,2)
+	if t.note_time>0. and t.mode=="run":
+		var wide=look.wide(u.tr(t.note),30,u.TITLE)+64.
+		look.glass(Rect2(720-wide*.5,98,wide,62),18)
+		look.put(t.note,720,140,30,look.GOLD,0.,1,u.TITLE)
+	if t.mode!="run":
+		look.glass(Rect2(500,640,440,104),20)
+		look.put("Bereit?" if t.mode=="title" else look.grouped(t.score),720,684,30,look.GOLD,0.,1,u.TITLE)
+		look.put(u.g.controls.named(u.tr("E   ·   Noch eine Runde" if t.mode=="over" else "E   ·   Anfangen")+"        "+u.tr("Esc   ·   Aufhören")),720,722,17,look.PAPER,0.,1)
+	else:
+		var keys=u.g.controls.keys
+		var line=u.tr(t.keys())
+		if "%s" in line: line=line%[OS.get_keycode_string(keys[2]),OS.get_keycode_string(keys[3])]
+		line=u.g.controls.named(line)
+		var wide=look.wide(line,17)+56.
+		look.glass(Rect2(720-wide*.5,744,wide,42),14)
+		look.put(line,720,771,17,look.PAPER,0.,1)
+	if k==2 and t.held>=0.:
+		look.glass(Rect2(560,690,320,34),12)
+		look.bar(576,703,288,8,t.power,look.GOLD)
+	if k==1 and t.held>=0. and t.waiting:
+		look.glass(Rect2(560,690,320,34),12)
+		look.bar(576,703,288,8,t.pull(),look.GOLD)
+
 static func hud(u):
 	var g=u.g
-	if g.home.sitting: return
+	if g.home.sitting:
+		if g.home.get("table")!=null: table(u,g.home.table,g.home.match_no)
+		return
 	var s=g.state
 	var look=u.look
 	var home=g.home
