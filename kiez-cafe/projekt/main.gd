@@ -447,6 +447,8 @@ func restore(old):
 	state.merge(old, true)
 	RangeShop.migrate(state)
 	if !old.has("skills"): Progress.migrate(state)
+	elif !old.has("curve"): Progress.keep_level(state)
+	state.curve=1
 	if !old.has("pantry"):
 		var qty = maxi(0, old.get("raw", 16))
 		state.pantry = [qty, ceili(qty * 0.6), qty, ceili(qty * 0.4)]
