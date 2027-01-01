@@ -342,8 +342,9 @@ func applicants(u):
 		u.txt("Im Dienst" if active else ("Pausiert" if hired else ("Sucht dringend Arbeit" if W.keen(s,r)==i else "Verfügbar")),188,y+38,190,28,16,u.GREEN if !hired and W.keen(s,r)==i else u.SOFT)
 		for level in 5:
 			u.box(386+level*26,y+20,21,9,u.GREEN if level<=i else "d3deda",3)
-		u.txt("Stufe %d"%(i+1),386,y+35,170,28,16,u.SOFT)
-		u.txt("%d € / Einsatz"%W.wage(i+1),545,y+10,184,54,18,u.INK,2)
+		u.txt("Stufe %d"%(i+1),386,y+35,76,28,16,u.SOFT)
+		u.txt(W.HABITS[W.habit(r,i)].get_slice(":",0),466,y+35,140,28,16,u.GREEN)
+		u.txt("%d € / Einsatz"%W.shift_cost(r,i),545,y+10,184,54,18,u.INK,2)
 	var k=candidate
 	var is_hired=w.staff[r]&(1<<k)
 	var working=mask&(1<<k)
@@ -351,12 +352,14 @@ func applicants(u):
 	u.box(776,309,570,403,u.PAPER,12)
 	u.Preview.face(u,5*r+k,801,324,156,true)
 	u.txt(W.NAMES[r][k],980,340,330,47,28)
-	u.txt(W.ROLES[r]+"    /    Stufe %d"%(k+1),980,393,322,37,19,u.SOFT)
-	u.txt(W.WORK[r],800,478,519,39,19)
+	u.txt(W.ROLES[r]+"    /    Stufe %d"%(k+1),980,386,322,34,19,u.SOFT)
+	u.txt(W.HABITS[W.habit(r,k)],980,422,345,56,17,u.GREEN,0,true)
+	u.txt(W.PAST[r][k],800,488,519,34,18)
+	u.txt(W.WORK[r],800,528,250,32,16,u.SOFT)
 	var perk=["+%d je Nachkauf"%maxi(0,k-1),"%.2f s Zubereitung"%(5.-(k+1)*.55),"+%d € Trinkgeld"%maxi(0,k-1),"%d s bis Folgeauftrag"%(6-k)][r]
-	u.txt(("Standardmenge" if r==0 and k<=1 else ("Kein Trinkgeldbonus" if r==2 and k<=1 else perk.replace(".",","))),800,518,513,35,17,u.GREEN)
-	u.txt("Zuverlässigkeit   %d %%"%(80+5*k),800,563,517,32,17,u.SOFT)
-	u.meter(800,602,518,u.GREEN,(80+5*k)/100.)
+	u.txt(("Standardmenge" if r==0 and k<=1 else ("Kein Trinkgeldbonus" if r==2 and k<=1 else perk.replace(".",","))),1050,528,268,32,16,u.SOFT,2)
+	u.txt("Zuverlässigkeit   %d %%"%(80+5*k),800,565,517,32,17,u.SOFT)
+	u.meter(800,604,518,u.GREEN,(80+5*k)/100.)
 	var reason=""
 	if !u.personnel_access(): reason="Personalrecht fehlt"
 	elif !working and occupied>=2: reason="Zuerst eine Person pausieren"
