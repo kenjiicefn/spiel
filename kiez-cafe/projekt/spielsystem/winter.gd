@@ -58,6 +58,10 @@ static func admin(s):
 	w.rest.fill(0)
 static func has(w,id):
 	return id<0 or (w.fit & (1<<id))!=0
+# Every week one person per role is looking for work and asks for less.
+const KEEN=.6
+static func keen(s,role): return hash([floori(s.get("day",1)/7.),role])%5
+static func asking(s,role,k): return roundi(price(k+1)*(KEEN if keen(s,role)==k else 1.))
 static func price(tier):
 	return 45+15*tier*tier
 static func wage(tier):
@@ -103,7 +107,7 @@ static func action(s,i,actor):
 		if w.staff[r]&bit:
 			w.rest[r]^=bit
 			return "Dienstplan aktualisiert"
-		if !buy(s,price(k+1)): return "Zu wenig Geld"
+		if !buy(s,asking(s,r,k)): return "Zu wenig Geld"
 		w.staff[r]|=bit
 		return NAMES[r][k]+" eingestellt"
 	if i>=330 and i<330+FIT.size():

@@ -26,6 +26,14 @@ const WORKS=15
 const Progress=preload("res://ausbau/progress.gd")
 const Duties=preload("res://spielsystem/abgaben.gd")
 # Title, first minute, last minute, sign of things to come, answers [label, price, effect].
+# Things that happen in the other shops: place, or -1 for any, then per answer
+# the change in reputation, the money it brings and what came of it.
+const BRANCH={
+	16:[1,[[6,60,"Die gestrandeten Gäste danken es euch"],[2,110,"Volle Kasse am Bahnhof"],[-5,0,"Die Schlange war vielen zu lang"]]],
+	17:[2,[[7,0,"Die Uni spricht von euch"],[3,70,"Kurze Nacht, gute Einnahmen"],[-3,0,"Die Studierenden lernen woanders"]]],
+	18:[3,[[5,190,"Das Büro bestellt jetzt jede Woche"],[3,90,"Die halbe Bestellung kam gut an"],[-2,0,"Das Büro fragt die Konkurrenz"]]],
+	19:[-1,[[5,0,"Das Team zieht wieder an einem Strang"],[3,0,"Die Wogen sind geglättet"],[-7,0,"In der Filiale wird weiter gestritten"]]],
+	20:[-1,[[8,0,"Ein schöner Artikel erscheint"],[4,0,"Ein kurzer Bericht erscheint"],[0,0,"Die Zeitung schreibt über andere"]]]}
 const LIST=[
 	["Stromausfall",780,870,"Die Stadtwerke arbeiten am Netz. Von 13:00 bis 14:30 Uhr gibt es keinen Strom.",[
 		["Notstrom mieten",35,"Alle Geräte laufen weiter"],
@@ -90,7 +98,34 @@ const LIST=[
 	["Baustelle vor der Tür",480,1080,"Morgen wird der Gehweg aufgerissen. Bis 18 Uhr ist es laut und staubig.",[
 		["Holzsteg mieten",30,"Der Eingang bleibt gut erreichbar"],
 		["Kaffee für den Bautrupp",0,"Zehn Tassen, dafür endet der Lärm um 13 Uhr"],
-		["Aushalten",0,"Deutlich weniger Gäste"]]]]
+		["Aushalten",0,"Deutlich weniger Gäste"]]],
+	["Zugausfall am Bahnhof",600,620,"Morgen fallen die Züge aus. Hunderte warten vor deiner Filiale.",[
+		["Decken und Tee verteilen",40,"Ruf der Filiale steigt deutlich"],
+		["Zusätzliche Theke aufbauen",25,"Mehr Umsatz, etwas mehr Ruf"],
+		["Nichts ändern",0,"Lange Schlangen kosten Ruf"]]],
+	["Lernnacht an der Uni",600,620,"Die Fachschaft fragt, ob deine Filiale bis Mitternacht öffnet.",[
+		["Öffnen und Suppe spendieren",45,"Ruf der Filiale steigt deutlich"],
+		["Länger öffnen",15,"Mehr Umsatz, etwas mehr Ruf"],
+		["Absagen",0,"Ruf der Filiale sinkt leicht"]]],
+	["Großauftrag im Büroviertel",600,620,"Eine Kanzlei will morgen Frühstück für sechzig Leute.",[
+		["Aushilfen schicken",60,"Alles kommt pünktlich an"],
+		["Die Hälfte zusagen",20,"Weniger Umsatz, weniger Aufwand"],
+		["Ablehnen",0,"Ruf der Filiale sinkt leicht"]]],
+	["Streit in der Filiale",600,620,"Zwei aus dem Filialteam reden nicht mehr miteinander.",[
+		["Gemeinsames Essen",35,"Gute Laune und mehr Ruf"],
+		["Gespräch anbieten",10,"Hilft ein wenig"],
+		["Laufen lassen",0,"Ruf der Filiale sinkt deutlich"]]],
+	["Zeitung besucht deine Filiale",600,620,"Die Kiezpost schreibt morgen über deine zweite Adresse.",[
+		["Verkostung vorbereiten",50,"Ruf der Filiale steigt deutlich"],
+		["Kurz durchwischen",10,"Ruf der Filiale steigt leicht"],
+		["Kein Interesse",0,"Nichts passiert"]]]]
+# The shop an event is about, or -1.
+static func shop_for(s,id):
+	if !s.has("net"): return -1
+	for p in s.net.places.size():
+		var place=s.net.places[p]
+		if place.kind and place.ready<=s.day and BRANCH[id][0] in [-1,p]: return p
+	return -1
 
 # Prices and rewards grow with the café, so a decision keeps its weight.
 static func scale(s): return 1.+maxi(0,Progress.rank(s)-8)*.05
@@ -120,6 +155,7 @@ static func power_cut(s): return running(s)==POWER and answer(s)!=0
 
 static func suits(s,id):
 	if id==s.event_last: return false
+	if BRANCH.has(id): return shop_for(s,id)>=0
 	if id==CHECK: return s.sold>=20
 	if id==GUEST: return s.ratings>=5
 	if id==ABSENCE: return s.crew.size()>s.crew.count(0)
@@ -183,6 +219,17 @@ static func step(g,s):
 
 static func start(g,s):
 	var k=answer(s)
+	if BRANCH.has(s.event.id):
+		var p=shop_for(s,s.event.id)
+		var result=BRANCH[s.event.id][1][k]
+		s.event.stage=2
+		if p<0:
+			note(g,s,"Nichts passiert")
+			return
+		s.net.places[p].rep=clampi(s.net.places[p].rep+result[0],0,100)
+		if result[1]: earn(s,money(s,result[1]))
+		note(g,s,result[2]+("   ·   +%d €"%money(s,result[1]) if result[1] else ""))
+		return
 	match s.event.id:
 		CHECK:
 			if k==0:

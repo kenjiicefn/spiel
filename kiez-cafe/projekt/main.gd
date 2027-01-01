@@ -582,6 +582,9 @@ func ask(i:int,receipt:int=-1):
 	if required and i not in [14,15,16,78,79,88,89,90,91,92,93,94]:
 		message.rpc_id(id,order(i,1))
 		return
+	if branches.may_help(i,poses[id][0]):
+		message.rpc_id(id,order(i,id))
+		return
 	if i in [1270,1271]:
 		if on_work_side(poses[id][0]) and poses[id][0].distance_to(POINTS[i-1270])<2.6: message.rpc_id(id,order(i,id))
 		return
@@ -1615,6 +1618,8 @@ func role_for_order(i):
 	if i>=1600 and i<1640: return 2 if i>=1620 else 4
 	# Answers to the regulars may cost money.
 	if i>=1640 and i<1664: return 1
+	# Flowers, books and records from next door.
+	if i>=1664 and i<1673: return 1
 	# New machines and the roaster are investments, settings belong to the menu.
 	if i>=1200 and i<1270: return 1 if i>=1262 else 4
 	if i>=110 and i<158: return 8

@@ -339,7 +339,7 @@ func applicants(u):
 		u.btn("",94,y,662,75,inspect.bind(u,i),TINT if candidate==i else u.PAPER)
 		u.Preview.face(u,5*r+i,105,y+3,69,true)
 		u.txt(W.NAMES[r][i],188,y+5,201,35,20)
-		u.txt("Im Dienst" if active else ("Pausiert" if hired else "Verfügbar"),188,y+38,190,28,16,u.SOFT)
+		u.txt("Im Dienst" if active else ("Pausiert" if hired else ("Sucht dringend Arbeit" if W.keen(s,r)==i else "Verfügbar")),188,y+38,190,28,16,u.GREEN if !hired and W.keen(s,r)==i else u.SOFT)
 		for level in 5:
 			u.box(386+level*26,y+20,21,9,u.GREEN if level<=i else "d3deda",3)
 		u.txt("Stufe %d"%(i+1),386,y+35,170,28,16,u.SOFT)
@@ -347,7 +347,7 @@ func applicants(u):
 	var k=candidate
 	var is_hired=w.staff[r]&(1<<k)
 	var working=mask&(1<<k)
-	var price=W.price(k+1)
+	var price=W.asking(s,r,k)
 	u.box(776,309,570,403,u.PAPER,12)
 	u.Preview.face(u,5*r+k,801,324,156,true)
 	u.txt(W.NAMES[r][k],980,340,330,47,28)

@@ -160,14 +160,14 @@ func fleet(u):
 		if s.tour>=0: u.box(460,300,clampi(roundi(855.*inverse_lerp(s.tour_from,s.tour_until,s.time)),8,855),8,u.GOLD,4)
 	for k in Tours.TOURS.size():
 		var tour=Tours.TOURS[k]
-		var y=(362 if !s.van else 316)+k*51
+		var y=(356 if !s.van else 316)+k*(30 if !s.van else 36)
 		var goods=[]
 		for j in 4: goods.append("%d %s"%[tour[3][j],g.biz.ING[j]])
-		u.txt(tour[0],460,y,225,45,18)
-		u.txt("  ·  ".join(goods),690,y,325,45,15,u.SOFT)
-		u.txt("+%d €"%tour[4] if k!=Tours.SUPPLY else "+%d Portionen"%Tours.LOAD,1010,y,117,45,16,u.GREEN,2)
+		u.txt(tour[0],460,y,225,32,17)
+		u.txt("  ·  ".join(goods),690,y,325,32,15,u.SOFT)
+		u.txt("+%d €"%tour[4] if k!=Tours.SUPPLY else "+%d Portionen"%Tours.LOAD,1010,y,117,32,16,u.GREEN,2)
 		var why=Tours.refusal(g,s,k) if g.can_manage(1) else "Freigabe fehlt"
-		if s.van: u.btn(why if why else "Losfahren",1142,y,173,43,g.send.bind(Tours.ORDER+1+k),u.GREEN,15 if why else 17,why!="")
+		if s.van: u.btn(why if why else "Losfahren",1142,y,173,32,g.send.bind(Tours.ORDER+1+k),u.GREEN,15 if why else 17,why!="")
 	u.box(450,572,874,142,"eaf1ee",12)
 	u.txt("Filialen",465,578,330,40,22)
 	u.txt("%d Portionen im Filiallager. Eigene Ware spart den Großhandel."%s.branch_goods,465,617,840,34,17,u.SOFT)

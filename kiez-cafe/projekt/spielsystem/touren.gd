@@ -12,7 +12,10 @@ const TOURS=[
 	["Frühstück fürs Büro",22,75.,[8,6,4,2],46],
 	["Kuchen für die Werft",27,110.,[6,8,16,4],80],
 	["Wochenmarkt Südstadt",34,150.,[18,14,20,12],142],
-	["Ware für die Filialen",28,70.,[14,10,12,6],0]]
+	["Ware für die Filialen",28,70.,[14,10,12,6],0],
+	["Kantine der Klinik",40,130.,[24,18,12,16],160],
+	["Festival am Fluss",46,190.,[30,22,34,18],210],
+	["Hochzeit auf dem Land",55,210.,[20,26,40,30],255]]
 const SUPPLY=3
 const LOAD=60
 const STORE=180
