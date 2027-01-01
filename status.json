@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 53169913266,
+   "run_number": 1982,
+   "head_branch": "team/stadt",
+   "head_sha": "78e1fb07e65ac4e9891ec874dc5913b0651a64b5",
+   "display_title": "Altbau, Loft und Penthouse bekommen Esstisch, Werktisch und Feuerlounge",
+   "created_at": "2027-01-01T17:00:54Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53169907040,
+   "run_number": 1981,
+   "head_branch": "team/stadt",
+   "head_sha": "78e1fb07e65ac4e9891ec874dc5913b0651a64b5",
+   "display_title": "Altbau, Loft und Penthouse bekommen Esstisch, Werktisch und Feuerlounge",
+   "created_at": "2027-01-01T17:00:52Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53169900018,
    "run_number": 1980,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "c570749d72fc017571a484a56aaca3589dbcf1eb",
    "display_title": "Merge pull request #522 from kenjiicefn/team/kern",
    "created_at": "2027-01-01T17:00:49Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -811,5 +839,5 @@
    }
   }
  ],
- "at": 1798822852115
+ "at": 1798822862901
 }
