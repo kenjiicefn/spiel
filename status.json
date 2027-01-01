@@ -33,12 +33,42 @@
    "head_sha": "341bfcf74921db7dc4cccbfeff42b084936b201e",
    "display_title": "Regeln für Dart, Flipper und Billard zu Hause",
    "created_at": "2027-01-01T21:13:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.607",
+   "combined": true,
+   "file": {
+    "id": 18425449475,
+    "size_in_bytes": 240475030,
+    "expires_at": "2027-01-31T21:14:40Z",
+    "created_at": "2027-01-01T21:14:49Z"
+   }
+  },
+  {
+   "id": 53200531848,
+   "run_number": 2012,
+   "head_branch": "team/spielsystem",
+   "head_sha": "341bfcf74921db7dc4cccbfeff42b084936b201e",
+   "display_title": "Regeln für Dart, Flipper und Billard zu Hause",
+   "created_at": "2027-01-01T21:13:21Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.607",
+   "combined": false,
+   "file": {
+    "id": 18425373748,
+    "size_in_bytes": 240474516,
+    "expires_at": "2027-01-31T21:14:15Z",
+    "created_at": "2027-01-01T21:14:24Z"
+   }
   },
   {
    "id": 53200525123,
@@ -759,5 +789,5 @@
    }
   }
  ],
- "at": 1798838062458
+ "at": 1798838099762
 }
