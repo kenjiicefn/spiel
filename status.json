@@ -27,13 +27,69 @@
  ],
  "runs": [
   {
+   "id": 53071962349,
+   "run_number": 1773,
+   "head_branch": "team/stadt",
+   "head_sha": "eebfe7bea771e7e91cca4918db3ed27c0863ffd7",
+   "display_title": "Blumen Mira, Buchhaus und Plattenladen zum Betreten",
+   "created_at": "2027-01-01T01:52:27Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53071959143,
+   "run_number": 1772,
+   "head_branch": "team/stadt",
+   "head_sha": "eebfe7bea771e7e91cca4918db3ed27c0863ffd7",
+   "display_title": "Blumen Mira, Buchhaus und Plattenladen zum Betreten",
+   "created_at": "2027-01-01T01:52:25Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53071955059,
+   "run_number": 1771,
+   "head_branch": "team/spielsystem",
+   "head_sha": "91e6fca1d9a25097726a72f4023a7c9174bc96d7",
+   "display_title": "Läden nebenan, 40 Erfolge, Ereignisse für Filialen, neue Touren",
+   "created_at": "2027-01-01T01:52:23Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53071950848,
+   "run_number": 1770,
+   "head_branch": "team/spielsystem",
+   "head_sha": "91e6fca1d9a25097726a72f4023a7c9174bc96d7",
+   "display_title": "Läden nebenan, 40 Erfolge, Ereignisse für Filialen, neue Touren",
+   "created_at": "2027-01-01T01:52:20Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53071916587,
    "run_number": 1769,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "dc8282f71edce3bd6ecd1112b93f3dc7cd2625d8",
    "display_title": "Merge pull request #453 from kenjiicefn/team/interface",
    "created_at": "2027-01-01T01:52:02Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -661,65 +717,7 @@
     "expires_at": "2027-01-31T00:59:47Z",
     "created_at": "2027-01-01T01:00:11Z"
    }
-  },
-  {
-   "id": 52976283505,
-   "run_number": 1749,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "b0b6b5739306df4fc6f9deb1290499456fac8318",
-   "display_title": "Merge pull request #447 from kenjiicefn/team/interface",
-   "created_at": "2026-12-31T13:50:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.344",
-   "combined": true,
-   "file": {
-    "id": 18334911919,
-    "size_in_bytes": 198365040,
-    "expires_at": "2027-01-30T13:51:34Z",
-    "created_at": "2026-12-31T13:51:41Z"
-   }
-  },
-  {
-   "id": 52976283505,
-   "run_number": 1749,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "b0b6b5739306df4fc6f9deb1290499456fac8318",
-   "display_title": "Merge pull request #447 from kenjiicefn/team/interface",
-   "created_at": "2026-12-31T13:50:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.344",
-   "combined": false,
-   "file": {
-    "id": 18334457084,
-    "size_in_bytes": 198364520,
-    "expires_at": "2027-01-30T13:51:26Z",
-    "created_at": "2026-12-31T13:51:35Z"
-   }
-  },
-  {
-   "id": 52976240291,
-   "run_number": 1748,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ca4ea5f30785083be0e0030173a222ec910d097e",
-   "display_title": "Merge pull request #446 from kenjiicefn/team/kern",
-   "created_at": "2026-12-31T13:50:07Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798768329839
+ "at": 1798768350790
 }
