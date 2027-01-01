@@ -27,6 +27,76 @@
  ],
  "runs": [
   {
+   "id": 53072870650,
+   "run_number": 1778,
+   "head_branch": "team/laden",
+   "head_sha": "0319111af1b3a0fb4fbe3c60b2e56420153a099e",
+   "display_title": "Blumen auf den Tischen",
+   "created_at": "2027-01-01T02:00:50Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53072866136,
+   "run_number": 1777,
+   "head_branch": "team/laden",
+   "head_sha": "0319111af1b3a0fb4fbe3c60b2e56420153a099e",
+   "display_title": "Blumen auf den Tischen",
+   "created_at": "2027-01-01T02:00:48Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53072863428,
+   "run_number": 1776,
+   "head_branch": "team/kern",
+   "head_sha": "ee1a1a06553ee3082e4ec28030fdea902ed9adde",
+   "display_title": "Freigabe und Übersetzung für die Läden nebenan",
+   "created_at": "2027-01-01T02:00:46Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53072859249,
+   "run_number": 1775,
+   "head_branch": "team/kern",
+   "head_sha": "ee1a1a06553ee3082e4ec28030fdea902ed9adde",
+   "display_title": "Freigabe und Übersetzung für die Läden nebenan",
+   "created_at": "2027-01-01T02:00:44Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53072849435,
+   "run_number": 1774,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "f71f2264d5ae563fbf3382aae2c50c6a72e922b5",
+   "display_title": "Merge pull request #454 from kenjiicefn/team/spielsystem",
+   "created_at": "2027-01-01T02:00:40Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53071962349,
    "run_number": 1773,
    "head_branch": "team/stadt",
@@ -661,139 +731,7 @@
     "expires_at": "2027-01-31T01:06:45Z",
     "created_at": "2027-01-01T01:06:52Z"
    }
-  },
-  {
-   "id": 53065766051,
-   "run_number": 1753,
-   "head_branch": "team/stadt",
-   "head_sha": "de0e87695a87582964633a9ff2dcc2b6a8a4bd4c",
-   "display_title": "Begehbare Filialen und eigene Ladenräume aus Blender",
-   "created_at": "2027-01-01T00:58:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.348",
-   "combined": true,
-   "file": {
-    "id": 18371104003,
-    "size_in_bytes": 207034626,
-    "expires_at": "2027-01-31T00:59:08Z",
-    "created_at": "2027-01-01T00:59:14Z"
-   }
-  },
-  {
-   "id": 53065766051,
-   "run_number": 1753,
-   "head_branch": "team/stadt",
-   "head_sha": "de0e87695a87582964633a9ff2dcc2b6a8a4bd4c",
-   "display_title": "Begehbare Filialen und eigene Ladenräume aus Blender",
-   "created_at": "2027-01-01T00:58:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.348",
-   "combined": false,
-   "file": {
-    "id": 18372155139,
-    "size_in_bytes": 207025157,
-    "expires_at": "2027-01-31T00:58:51Z",
-    "created_at": "2027-01-01T00:58:59Z"
-   }
-  },
-  {
-   "id": 53065762960,
-   "run_number": 1752,
-   "head_branch": "team/stadt",
-   "head_sha": "de0e87695a87582964633a9ff2dcc2b6a8a4bd4c",
-   "display_title": "Begehbare Filialen und eigene Ladenräume aus Blender",
-   "created_at": "2027-01-01T00:58:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.347",
-   "combined": true,
-   "file": {
-    "id": 18370484539,
-    "size_in_bytes": 207034672,
-    "expires_at": "2027-01-31T00:59:29Z",
-    "created_at": "2027-01-01T00:59:39Z"
-   }
-  },
-  {
-   "id": 53065751569,
-   "run_number": 1751,
-   "head_branch": "team/spielsystem",
-   "head_sha": "4546566c6c9344ecb2131c6ab3ef44d52b39b645",
-   "display_title": "Filialen lohnen sich, jeder Standort hat eigene Regeln, Partner haben Wünsche",
-   "created_at": "2027-01-01T00:57:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.346",
-   "combined": true,
-   "file": {
-    "id": 18372150513,
-    "size_in_bytes": 207034681,
-    "expires_at": "2027-01-31T00:59:03Z",
-    "created_at": "2027-01-01T00:59:09Z"
-   }
-  },
-  {
-   "id": 53065751569,
-   "run_number": 1751,
-   "head_branch": "team/spielsystem",
-   "head_sha": "4546566c6c9344ecb2131c6ab3ef44d52b39b645",
-   "display_title": "Filialen lohnen sich, jeder Standort hat eigene Regeln, Partner haben Wünsche",
-   "created_at": "2027-01-01T00:57:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.346",
-   "combined": false,
-   "file": {
-    "id": 18371890692,
-    "size_in_bytes": 198373180,
-    "expires_at": "2027-01-31T00:58:52Z",
-    "created_at": "2027-01-01T00:59:01Z"
-   }
-  },
-  {
-   "id": 53065744768,
-   "run_number": 1750,
-   "head_branch": "team/spielsystem",
-   "head_sha": "4546566c6c9344ecb2131c6ab3ef44d52b39b645",
-   "display_title": "Filialen lohnen sich, jeder Standort hat eigene Regeln, Partner haben…",
-   "created_at": "2027-01-01T00:57:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.345",
-   "combined": true,
-   "file": {
-    "id": 18371930975,
-    "size_in_bytes": 207034624,
-    "expires_at": "2027-01-31T00:59:47Z",
-    "created_at": "2027-01-01T01:00:11Z"
-   }
   }
  ],
- "at": 1798768691030
+ "at": 1798768853675
 }
