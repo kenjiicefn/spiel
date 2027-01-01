@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 53073521067,
+   "run_number": 1782,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "bb00fa56a26ff6438775553d8e5a65810ceab4b0",
+   "display_title": "Merge pull request #458 from kenjiicefn/team/interface",
+   "created_at": "2027-01-01T02:06:34Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53073461963,
    "run_number": 1781,
    "head_branch": "cafe-weiterentwicklung",
@@ -697,73 +711,7 @@
     "expires_at": "2027-01-31T01:44:23Z",
     "created_at": "2027-01-01T01:44:34Z"
    }
-  },
-  {
-   "id": 53066902138,
-   "run_number": 1759,
-   "head_branch": "team/kern",
-   "head_sha": "2a63610413d0bd66777d38b0960b5970fd72c8b8",
-   "display_title": "Filialen betreten, Licht und Übersetzung",
-   "created_at": "2027-01-01T01:07:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.354",
-   "combined": true,
-   "file": {
-    "id": 18371268590,
-    "size_in_bytes": 207037527,
-    "expires_at": "2027-01-31T01:09:08Z",
-    "created_at": "2027-01-01T01:09:16Z"
-   }
-  },
-  {
-   "id": 53066902138,
-   "run_number": 1759,
-   "head_branch": "team/kern",
-   "head_sha": "2a63610413d0bd66777d38b0960b5970fd72c8b8",
-   "display_title": "Filialen betreten, Licht und Übersetzung",
-   "created_at": "2027-01-01T01:07:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.354",
-   "combined": false,
-   "file": {
-    "id": 18371829120,
-    "size_in_bytes": 207037091,
-    "expires_at": "2027-01-31T01:09:03Z",
-    "created_at": "2027-01-01T01:09:13Z"
-   }
-  },
-  {
-   "id": 53066896814,
-   "run_number": 1758,
-   "head_branch": "team/kern",
-   "head_sha": "2a63610413d0bd66777d38b0960b5970fd72c8b8",
-   "display_title": "Merge remote-tracking branch 'origin/cafe-weiterentwicklung' into tea…",
-   "created_at": "2027-01-01T01:07:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.353",
-   "combined": true,
-   "file": {
-    "id": 18371338821,
-    "size_in_bytes": 207037529,
-    "expires_at": "2027-01-31T01:09:10Z",
-    "created_at": "2027-01-01T01:09:18Z"
-   }
   }
  ],
- "at": 1798769191919
+ "at": 1798769204802
 }
