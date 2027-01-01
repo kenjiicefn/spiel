@@ -19,6 +19,10 @@ func run():
 	var count=func(kit): return kit.get_children().reduce(func(n,node): return n+node.get_meta("orte").size(),0)
 	print("Laub ",count.call(autumn),"   Schnee ",count.call(winter))
 	assert(count.call(spring)>12 and count.call(autumn)>20 and count.call(winter)>20)
+	# Once bought, the garland of the cafe hangs all year and changes its dress.
+	g.Service.admin(g)
+	var festive=g.city.festive.get_children()
+	assert(festive.size()==3)
 	for row in [[1,0,0.,0.],[8,0,0.,0.],[15,2,1.,0.],[22,0,0.,.72],[23,2,0.,1.],[29,2,0.,0.]]:
 		g.state.day=row[0]
 		g.state.weather=row[1]
@@ -30,6 +34,8 @@ func run():
 		assert(spring.visible==bloom and is_equal_approx(paint.get_shader_parameter("spring"),float(bloom)))
 		# The fountain freezes: no jet, no drop, no water, but ice and small firs.
 		for water in g.get_tree().get_nodes_in_group("springbrunnen"): assert(water.visible==(row[3]==0.))
+		assert(g.city.festive.visible and festive.filter(func(kit): return kit.visible).size()==1)
+		assert(festive[2].visible==(row[3]>0.) and festive[1].visible==(row[2]>0.))
 		assert(summer.visible==(row[0]==8))
 		assert(autumn.visible==(row[2]>0.) and winter.visible==(row[3]>0.))
 	assert(g.get_tree().get_nodes_in_group("springbrunnen").size()==4)

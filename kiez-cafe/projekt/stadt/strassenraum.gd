@@ -101,11 +101,14 @@ func city():
 	seasonal[3].put("Girlande1186",Vector3(24,2.93,-19.49))
 	lane_life()
 	add_child(festive)
-	var lights=Kit.new()
-	festive.add_child(lights)
-	for x in [-3,3]: lights.put("Girlande586",Vector3(x,3.58,6.56))
-	for x in [-4,0,4]: lights.put("Girlande392",Vector3(x,3.53,-1.8))
-	lights.finish()
+	# The bought garland follows the season: blossoms, leaves, baubles.
+	for look in ["Bluetengirlande","Laubgirlande","Girlande"]:
+		var lights=Kit.new()
+		festive.add_child(lights)
+		lights.name=look
+		for x in [-3,3]: lights.put(look+"586",Vector3(x,3.58,6.56))
+		for x in [-4,0,4]: lights.put(look+"392",Vector3(x,3.53,-1.8))
+		lights.finish()
 	festive.hide()
 	for i in 6: objects.append(District.furniture(self,i))
 	block(24, 31, 5.3, 5.3)
@@ -446,7 +449,7 @@ func _process(_dt):
 		courier.step(self,get_parent().state,_dt)
 		branch.step(get_parent().state.get("branch",0)>0)
 		rival.step(get_parent().state.get("rival",{}).get("on",0)!=0)
-	if get_parent().get("state")!=null: sky_effects.refresh(get_parent().state,seasonal)
+	if get_parent().get("state")!=null: sky_effects.refresh(get_parent().state,seasonal,festive.get_children())
 	if get_parent().get("state")!=null: festive.visible=(get_parent().state.get("winter",{}).get("fit",0)&256)!=0
 	roaming+=_dt
 	var t = roaming

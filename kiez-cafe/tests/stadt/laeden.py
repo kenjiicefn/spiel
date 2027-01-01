@@ -87,8 +87,8 @@ def kachel(x,y,z,w,h,d,c,r=.006,face=1):
 def hofstube():
     """Orchard: a barn with whitewashed boards, oak posts and brick paving."""
     for i in range(32):
-        for j in range(16):
-            a=-4.62+j*.6-(i%2)*.3; e=min(4.62,a+.6); a=max(-4.62,a)
+        for j in range(17):
+            a=-4.8+j*.6-(i%2)*.3; e=min(4.76,a+.6); a=max(-4.76,a)
             if e-a>.05: box((a+e)/2,.006,-4.62+(i+.5)*.289,e-a-.008,.024,.281,shade("b0674a",R.uniform(.84,1.1))+"/stone",.004)
     def wand(s):
         for i in range(12): box(0,.33+i*.3,.008,9.3,.288,.03,shade("efe9da",R.uniform(.93,1.02))+"/wood",.01)
@@ -103,6 +103,20 @@ def hofstube():
             x=-3.9+q*1.3; rod((x,3.54,z),(x,3.36,z),.01,"d9b98a/cloth",5)
             for n in range(9): a=n*.7; tube([(x,3.38,z),(x+.1*m.cos(a),3.13,z+.1*m.sin(a))],.013,["6f8f4a/plaster","8a6fa0/plaster","d9a441/plaster"][(i+q//2)%3],5)
     slats(42,-4.7,.229,1.9,4.6,.215,3.8,.03,"efe9da/wood"); box(0,1.24,4.57,9.6,.07,.06,OAK,.01)
+    # Board behind the shop name, a picking ladder and two baskets on hooks.
+    box(0,2.77,4.562,2.3,.46,.045,"234c43/wood",.014)
+    for q in(-1,1): box(0,2.77+q*.195,4.538,2.2,.012,.006,BRASS,0); [ball(q*1.08,2.77+e*.15,4.538,.014,.014,.008,BRASS,8,5) for e in(-1,1)]
+    with at(-4.28,0,4.49):
+        for q in(-1,1): tube([(q*.24,.02,0),(q*.13,2.3,0)],.026,OAK,8)
+        for i in range(8): y=.24+i*.27; w=.24-.11*y/2.3; rod((-w,y,0),(w,y,0),.032,"b98a5c/wood",8)
+        rod((0,2.1,.05),(0,2.1,-.03),.02,IRON,6)
+    for k,(x,y,c) in enumerate(((-3.3,.62,"c89a5e"),(3.35,.62,"b98448"))):
+        with at(x,y,4.36):
+            rod((0,.36,.16),(0,.36,-.03),.016,IRON,6)
+            lathe(0,-.2,0,[(0,0),(.11,0),(.135,.02),(.165,.2),(.17,.23),(.15,.23),(.145,.2),(.12,.03),(0,.03)],c+"/wood",22)
+            for r in range(6): lathe(0,-.18+r*.034,0,[(.136+.006*r,0),(.15+.006*r,.01),(.136+.006*r,.022)],shade(c,.86+.22*(r%2))+"/wood",22)
+            tube([(.155*m.cos(PI*t/8),.02+.34*m.sin(PI*t/8),0) for t in range(9)],.012,OAK,7)
+            for i in range(7): a=i*2.4; q=.09 if i else 0; ball(q*m.cos(a),.035+(.03 if not i else 0),q*m.sin(a),.046,.043,.046,["c33f34","d9a62f","8fae46"][(i+k)%3]+"/enamel",12,8)
     for s in(-1,1):   # Half barrels and a wheelbarrow wheel for the back wall
         with at(s*.0+ s*3.9,2.98,4.55,0,PI/2): lathe(0,0,0,[(.34,-.03),(.4,-.03),(.4,.03),(.34,.03),(.34,-.03)],OAK,30); lathe(0,0,0,[(0,-.05),(.07,-.05),(.07,.05),(0,.05)],IRON,16); [rod((0,0,0),(.36*m.cos(q*PI/4),0,.36*m.sin(q*PI/4)),.04,OAK,8) for q in range(8)]
 def scheibe_z(x,y,z,r,d,c,n=20):
@@ -297,6 +311,7 @@ def depot():
         for col in(2.05,5.25):
             a=24+s*col; name=("MOLKEREI" if s<0 else "BACKSTUBE") if col<3 else ("KAFFEE" if s<0 else "FEINKOST")
             box(a,2.32,-22.5,1.02,.32,.07,G,.02); say(name,a,2.32,-22.462,.115); box(a,2.185,-22.462,.86,.01,.004,BRASS,0)
+            say(name,a,2.32,-22.538,.115,PI); box(a,2.185,-22.538,.86,.01,.004,BRASS,0)
             for o in(-.32,.32): rod((a+o,2.47,-22.5),(a+o,3.9,-22.5),.012,STEEL,6)
             box(a,.91,-22.46,.79,1.79,.06,OAK,.01); box(a,1.9,-22.31,.86,.1,.4,G,.02); box(a,.04,-22.32,.84,.08,.36,INK,.01)
             for q in(-1,1): box(a+q*.415,.95,-22.33,.025,1.86,.3,OAK,.006); box(a+q*.415,.95,-22.175,.03,1.86,.012,BRASS,.003)

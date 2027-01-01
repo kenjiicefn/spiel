@@ -32,7 +32,7 @@ Straße, Häuser, Bäume, Straßenmöbel, Marktläden, Depot, Kaufhäuser, Bus-E
 
 ## Depotgasse, Mosaik und Abteilungsbilder
 
-`gasse.py` baut die Gassenseite der beiden äußeren Marktläden (`Hofseite`), den vereisten Marktbrunnen (`Eisbrunnen`) und die Tannen in den Kübeln (`Tannentopf`), beide nur im Winter zu sehen, dazu `Tulpenkiste`, `Sonnenblumen` und `Kuerbisecke` für die übrigen Jahreszeiten, Wimpelkette, Gassenlicht, Lastenrad, Kistenstapel, Klappschilder, das Dachgepäck des Kiezkuriers (`Kurierdach`) und das Mosaik um den Brunnen. Import wie die übrigen Baukastenmodelle:
+`gasse.py` baut die Gassenseite der beiden äußeren Marktläden (`Hofseite`), den vereisten Marktbrunnen (`Eisbrunnen`) und die Tannen in den Kübeln (`Tannentopf`), beide nur im Winter zu sehen, dazu `Tulpenkiste`, `Sonnenblumen` und `Kuerbisecke` für die übrigen Jahreszeiten, die `Bluetengirlande` und die `Laubgirlande` am Café, Wimpelkette, Gassenlicht, Lastenrad, Kistenstapel, Klappschilder, das Dachgepäck des Kiezkuriers (`Kurierdach`) und das Mosaik um den Brunnen. Import wie die übrigen Baukastenmodelle:
 
     KIEZ_OUT=/tmp/barista python ../tests/stadt/gasse.py [Name ...]
     KIEZ_OUT=/tmp/barista godot --headless -s ../tests/stadt/bausatz_import.gd -- Name ...
