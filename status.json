@@ -33,12 +33,42 @@
    "head_sha": "688df2c43ecce7ebe1d64bd07148b1b4b17d15a7",
    "display_title": "Hunde, Tauben und eine Katze aus Blender",
    "created_at": "2027-01-01T22:29:32Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.643",
+   "combined": true,
+   "file": {
+    "id": 18430025491,
+    "size_in_bytes": 242362522,
+    "expires_at": "2027-01-31T22:30:57Z",
+    "created_at": "2027-01-01T22:31:07Z"
+   }
+  },
+  {
+   "id": 53209542414,
+   "run_number": 2048,
+   "head_branch": "team/npc",
+   "head_sha": "688df2c43ecce7ebe1d64bd07148b1b4b17d15a7",
+   "display_title": "Hunde, Tauben und eine Katze aus Blender",
+   "created_at": "2027-01-01T22:29:32Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.643",
+   "combined": false,
+   "file": {
+    "id": 18429491523,
+    "size_in_bytes": 242362079,
+    "expires_at": "2027-01-31T22:30:29Z",
+    "created_at": "2027-01-01T22:30:40Z"
+   }
   },
   {
    "id": 53209539768,
@@ -69,12 +99,42 @@
    "head_sha": "b79b26d2687c04a5543d61b740cb8493c5983f21",
    "display_title": "Merge pull request #544 from kenjiicefn/team/spielsystem",
    "created_at": "2027-01-01T22:29:25Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.641",
+   "combined": true,
+   "file": {
+    "id": 18430160463,
+    "size_in_bytes": 242362525,
+    "expires_at": "2027-01-31T22:30:57Z",
+    "created_at": "2027-01-01T22:31:08Z"
+   }
+  },
+  {
+   "id": 53209529955,
+   "run_number": 2046,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b79b26d2687c04a5543d61b740cb8493c5983f21",
+   "display_title": "Merge pull request #544 from kenjiicefn/team/spielsystem",
+   "created_at": "2027-01-01T22:29:25Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.641",
+   "combined": false,
+   "file": {
+    "id": 18428718756,
+    "size_in_bytes": 241775608,
+    "expires_at": "2027-01-31T22:30:26Z",
+    "created_at": "2027-01-01T22:30:36Z"
+   }
   },
   {
    "id": 53209305817,
@@ -779,29 +839,7 @@
     "expires_at": "2027-01-31T21:40:37Z",
     "created_at": "2027-01-01T21:40:48Z"
    }
-  },
-  {
-   "id": 53203650925,
-   "run_number": 2026,
-   "head_branch": "team/interface",
-   "head_sha": "f865ababfd414445a4b375039aaee0847a7d849f",
-   "display_title": "Seiten für Anliegen und andere Städte mit Deutschlandkarte",
-   "created_at": "2027-01-01T21:39:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.621",
-   "combined": true,
-   "file": {
-    "id": 18426929601,
-    "size_in_bytes": 241266320,
-    "expires_at": "2027-01-31T21:41:07Z",
-    "created_at": "2027-01-01T21:41:18Z"
-   }
   }
  ],
- "at": 1798842654722
+ "at": 1798842679862
 }
