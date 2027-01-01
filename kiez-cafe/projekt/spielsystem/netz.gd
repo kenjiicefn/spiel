@@ -15,7 +15,29 @@ const PLACES=[
 	["Büroviertel",66,60000,90,128,2,68,.3,1.1,"Anspruchsvolle Gäste, am Wochenende leer"],
 	["Stadtpark",38,18000,28,76,1,50,1.7,.3,"Ausflügler, nur bei gutem Wetter"],
 	["Altstadt",76,90000,130,150,2,75,1.35,.8,"Reisende, die das Besondere suchen"]]
-const PRICE=[5,7,9]
+# What one guest leaves on average.
+const PRICE=[10,14,18]
+const SPEND=[1.,1.,1.12,1.3,1.,1.6]
+# Students count every euro, elsewhere one level more costs some guests.
+const PICKY=[1.,1.,.55,1.,1.,1.]
+static func price(p,k): return roundi(PRICE[k]*SPEND[p])
+# Every place has its own rhythm: name, repeats after so many days, first day,
+# length, guests. The second row is the quiet counterpart.
+const BUSY=[["Kindertag",7,6,1,1.3],["Ferienverkehr",9,3,2,1.5],["Prüfungswoche",14,2,5,1.4],["Messetage",10,4,3,1.45],["Picknicktag",5,1,2,1.4],["Reisegruppen",6,2,2,1.45]]
+const QUIET=[["Schulferien",28,16,4,.8],["Bahnstreik",17,9,1,.35],["Semesterferien",28,19,6,.45],["Brückentag",21,12,2,.4],["Dauerregen",19,10,2,.5],["Straßensperrung",23,13,2,.6]]
+# What the team can get ready for the busy days, cost per day.
+const PLANS=[["Spielnachmittag",45],["Schnellausgabe",90],["Lange Lernnacht",60],["Konferenzservice",130],["Picknickdecken",40],["Stadtführung",150]]
+const PLAN_GUESTS=1.2
+const PLAN_HANDS=1.35
+# From this skill on a manager gets ready without being asked.
+const PLANNER=4
+# One product only this shop has: name, price, more per guest.
+const SPECIALS=[["Kakao mit Streuseln",2400,1],["Reisebecher",5200,2],["Lernkanne",3200,1],["Konferenzbox",6800,3],["Picknickkorb",2200,2],["Hauspralinen",9000,3]]
+const SPECIAL_REP=60
+# Three jobs wait in every shop each day, done on a visit.
+const HELP=1560
+const JOBS=[["Spielecke aufräumen","Tisch abwischen","Kuchen nachlegen"],["Vitrine auffüllen","Becher stapeln","Stehtisch abwischen"],["Aushang erneuern","Bücher einsortieren","Kuchen nachlegen"],["Vitrine ordnen","Besprechung vorbereiten","Lounge aufräumen"],["Krümel aufkehren","Eistruhe prüfen","Pflanzen gießen"],["Pralinen ordnen","Flaschen sortieren","Fässer prüfen"]]
+const HELPED=1.12
 const PRICES=["Günstig","Normal","Gehoben"]
 const SIZES=["Kleiner Laden","Mit zweiter Theke","Großes Café"]
 const SIZE_GUESTS=[.72,1.,1.3]
@@ -49,12 +71,29 @@ const RULES=["Locker","Klar","Streng"]
 const CARE=["Nachlässig","Ordentlich","Sorgfältig"]
 const CHECK=35
 const QUIT=400
+# What partners ask for: text, cost, mood with a yes, mood with a no.
+const WISHES=[
+	["möchte eine neue Kaffeemaschine",300,14,-10],
+	["bittet um eine Woche ohne Gebühr",0,16,-12],
+	["will ein eigenes Gericht verkaufen",0,12,-8],
+	["wünscht sich gemeinsame Werbung",180,6,-5],
+	["hat Streit mit dem Vermieter",120,10,-6]]
+const PATIENCE=3
+const COURSE=250
+const LESSONS=3
+# A second chain takes free places, the previous tenant then wants money too.
+const CHAIN="Bohnenwerk"
+const CHAIN_LEAD=15
+const CHAIN_FEE=1.25
+# The other names in the city with their size and how they grow.
+const LEAGUE=[["Bohnenwerk",240,2.2],["Krone Kaffee",130,1.1],["Morgenrot",60,.7]]
+const LOOKS=[["Eigener Stil je Laden",""],["Kiezgrün","1f6a50"],["Nachtblau","2b3f63"],["Koralle","c8553d"],["Senfgelb","c9962f"]]
 const RIVAL="Kaffeewerk Nord"
 const TASTING=90
 const TAKEOVER=[70,75000]
 const RIVAL_LEVEL=12
 
-static func empty(): return {"kind":0,"size":0,"lead":-1,"staff":0,"price":1,"rep":50,"partner":-1,"fee":1,"rules":1,"mood":70,"check":0,"seen":-1,"ready":0,"last":[]}
+static func empty(): return {"kind":0,"size":0,"lead":-1,"staff":0,"price":1,"rep":50,"partner":-1,"fee":1,"rules":1,"mood":70,"check":0,"seen":-1,"ready":0,"last":[],"plan":false,"special":false,"visit":0,"help":0,"wish":-1,"asked":0,"pause":0,"boost":0,"skill":0}
 
 static func init(s):
 	if !s.has("net"):
@@ -95,6 +134,41 @@ static func employed(s,k):
 		if s.net.places[p].kind==1 and s.net.places[p].lead==k: return p
 	return -1
 
+static func helped(s,p): return s.net.places[p].get("help",0) if s.net.places[p].get("visit",0)==s.day else 0
+# Somebody finished job k in shop p.
+static func help(g,s,p,k):
+	var place=s.net.places[p]
+	if !place.kind or building(s,p) or k>2 or s.minute>=1200.: return "Gerade geschlossen"
+	var done=helped(s,p)
+	if done&(1<<k): return "Heute schon erledigt"
+	place.visit=s.day
+	place.help=done|(1<<k)
+	if place.help<7: return "%s · Erledigt"%JOBS[p][k]
+	if place.kind==2:
+		# Looking into every corner is a full inspection, without the travel bill.
+		place.check=s.day
+		place.seen=quality(s,p)
+		return "Kontrolle fertig · Qualität %d"%place.seen
+	place.rep=mini(100,place.rep+3)
+	return "Alles erledigt · Ruf +3 und heute mehr Gäste"
+
+# The occasion on this day, or an empty list.
+static func hits(row,day): return posmod(day-row[2],row[1])<row[3]
+static func occasion(p,day):
+	if hits(QUIET[p],day): return QUIET[p]
+	return BUSY[p] if hits(BUSY[p],day) else []
+static func busy(p,day): return occasion(p,day)==BUSY[p]
+# The next occasion after today: [row, days until then].
+static func upcoming(p,day):
+	for d in range(1,30):
+		var row=occasion(p,day+d)
+		if !row.is_empty() and row!=occasion(p,day): return [row,d]
+	return []
+static func planner(place): return place.lead>=0 and LEADS[place.lead][1]>=PLANNER
+static func planned(s,p):
+	var place=s.net.places[p]
+	return busy(p,s.day) if planner(place) else place.get("plan",false)
+
 static func count(s,kind): return s.net.places.filter(func(place): return place.kind==kind).size()
 # Own branches allowed: three with the office, all with the headquarters.
 static func most(s): return 6 if s.network&128 else (3 if s.network&8 else 0)
@@ -113,7 +187,7 @@ static func quality(s,p):
 		return clampi(roundi(22+lead[1]*8+.28*house(s)+(12 if lead[3]==3 else 0)),0,100)
 	if place.kind==2:
 		var partner=PARTNERS[place.partner]
-		return clampi(roundi(20+partner[1]*7+partner[2]*9+place.rules*7+.15*house(s)-mini(24,maxi(0,s.day-place.check-2)*(3-partner[2]))),0,100)
+		return clampi(roundi(20+partner[1]*7+partner[2]*9+place.rules*7+place.get("skill",0)*5+(6 if place.get("boost",0)>s.day else 0)+.15*house(s)-mini(24,maxi(0,s.day-place.check-2)*(3-partner[2]))),0,100)
 	return 0
 
 static func weekend(s): return s.day%7 in [0,6]
@@ -123,11 +197,16 @@ static func demand(s,p):
 	var data=PLACES[p]
 	var place=s.net.places[p]
 	var f=SIZE_GUESTS[place.size-1]
-	f*=[1.25,1.16,1.,.74,.48][clampi(place.price-data[5],-2,2)+2]
+	f*=[1.22,1.12,1.,.6,.32][clampi(place.price-data[5],-2,2)+2]
+	if place.price>data[5]: f*=PICKY[p]
 	f*=.6+.008*place.rep
 	f*=.88+.0024*s.net.brand
 	if weekend(s): f*=data[7]
 	if s.weather==2: f*=data[8]
+	if place.kind==1 and helped(s,p)==7: f*=HELPED
+	var mood=occasion(p,s.day)
+	if !mood.is_empty(): f*=mood[4]
+	if place.kind==1 and busy(p,s.day) and planned(s,p): f*=PLAN_GUESTS
 	return roundi(data[4]*f)
 
 # One day in one shop with this many portions in the shared store:
@@ -139,16 +218,16 @@ static func day(s,p,stock):
 	var wish=demand(s,p)
 	if place.kind==2:
 		var served=roundi(wish*(.75+.05*PARTNERS[place.partner][1]))
-		var income=served*PRICE[place.price]
-		return [served,wish-served,income,0,0,0,roundi(income*FEES[place.fee]/100.),0]
+		var income=served*price(p,place.price)
+		return [served,wish-served,income,0,0,0,0 if place.get("pause",0)>s.day else roundi(income*FEES[place.fee]/100.),0]
 	var lead=LEADS[place.lead] if place.lead>=0 else null
-	var hands=roundi(place.staff*PER_HEAD*(.7 if !lead else (1.2 if lead[3]==2 else 1.)))
+	var hands=roundi(place.staff*PER_HEAD*(.7 if !lead else (1.2 if lead[3]==2 else 1.))*(PLAN_HANDS if planned(s,p) else 1.))
 	var served=mini(wish,hands)
 	var taken=mini(stock,served)
 	if !s.net.auto: served=taken
 	var bought=ceili((served-taken)*GOODS*(.85 if lead and lead[3]==1 else 1.)*(.8 if s.network&128 else 1.))
-	var wages=place.staff*WAGE+(lead[2] if lead else 0)
-	var income=served*PRICE[place.price]
+	var wages=place.staff*WAGE+(lead[2] if lead else 0)+(PLANS[p][1] if planned(s,p) else 0)
+	var income=served*(price(p,place.price)+(SPECIALS[p][2] if place.get("special",false) else 0))
 	return [served,wish-served,income,PLACES[p][3],wages,bought,income-PLACES[p][3]-wages-bought,taken]
 
 # The same for all shops, the store is shared in their order.
@@ -203,16 +282,61 @@ static func close(s):
 	s.card+=total[1]
 	brand(s)
 	rival_day(s)
+	chain_day(s)
 	return total
 
 # A partner stays as long as fee, rules and business suit them.
 static func partner_day(s,p):
 	var place=s.net.places[p]
 	place.mood=clampi(place.mood+[3,0,-3][place.fee]+[1,0,-2][place.rules]+(2 if place.rep>=50 else -2),0,100)
+	var wish=place.get("wish",-1)
+	if wish>=0 and s.day-place.asked>=PATIENCE: answer(s,p,false)
+	elif wish<0 and s.day-place.get("asked",0)>=6 and hash([p,s.day,place.partner])%4==0:
+		place.wish=hash([s.day,p])%WISHES.size()
+		place.asked=s.day
+		tell(s,"%s %s"%[PARTNERS[place.partner][0],WISHES[place.wish][0]])
 	if place.mood>0: return
 	tell(s,"%s kündigt den Vertrag in %s"%[PARTNERS[place.partner][0],PLACES[p][0]])
 	s.net.brand=maxi(0,s.net.brand-5)
 	clear(s,p)
+
+static func answer(s,p,yes):
+	var place=s.net.places[p]
+	var wish=place.wish
+	place.wish=-1
+	place.asked=s.day
+	place.mood=clampi(place.mood+WISHES[wish][2 if yes else 3],1,100)
+	if !yes:
+		if wish==4: place.rep=maxi(0,place.rep-6)
+		return
+	match wish:
+		0: place.boost=s.day+20
+		1: place.pause=s.day+7
+		2: s.net.brand=maxi(0,s.net.brand-1)
+		3: place.rep=mini(100,place.rep+8)
+
+# Free places far below your level do not stay free for ever.
+static func chain_day(s):
+	if !s.net.has("claims"): s.net.claims=[]
+	if s.net.claims.size()>=2: return
+	for p in PLACES.size():
+		if s.net.places[p].kind or claimed(s,p) or Progress.rank(s)<PLACES[p][1]+CHAIN_LEAD: continue
+		if hash([p,s.day,"kette"])%25: continue
+		s.net.claims.append(p)
+		tell(s,"%s zieht in %s ein"%[CHAIN,PLACES[p][0]])
+		return
+
+# Size of a chain: its guests per day. Rows of [name, guests, yours], biggest first.
+static func league(s):
+	var mine=45
+	for p in PLACES.size():
+		var day=s.net.places[p].last
+		if !day.is_empty(): mine+=day[0]
+	var rows=[["Dein Name",mine,true]]
+	for e in LEAGUE: rows.append([e[0],roundi(e[1]+minf(s.day,250.)*e[2]),false])
+	if s.rival.on>0: rows.append([RIVAL,80+s.rival.quality,false])
+	rows.sort_custom(func(a,b): return a[1]>b[1])
+	return rows
 
 static func clear(s,p):
 	s.net.places[p]=empty()
@@ -285,9 +409,11 @@ static func refusal(s,p,partner=false):
 	if !s.get("van",false): return "Lieferwagen fehlt"
 	if count(s,1)>=most(s): return "Filialbüro fehlt" if most(s)==0 else "Café-Zentrale fehlt"
 	if stars(s)<STARS: return "Dein Café braucht %d Sterne"%int(STARS)
-	if s.money<data[2]: return "%d € fehlen"%(data[2]-s.money)
+	if s.money<price_of(s,p): return "%d € fehlen"%(price_of(s,p)-s.money)
 	return ""
 
+static func claimed(s,p): return s.net.get("claims",[]).has(p)
+static func price_of(s,p): return roundi(PLACES[p][2]*(CHAIN_FEE if claimed(s,p) else 1.)/50.)*50
 static func upgrade_cost(s,p):
 	var size=s.net.places[p].size
 	return roundi(PLACES[p][2]*SIZE_COST[size]/50.)*50 if size<3 else 0
@@ -307,7 +433,8 @@ static func action(g,s,i,actor=1):
 	if k==0:
 		var why=refusal(s,p)
 		if why: return why
-		g.biz.charge(s,PLACES[p][2])
+		g.biz.charge(s,price_of(s,p))
+		if claimed(s,p): s.net.claims.erase(p)
 		s.net.places[p]=open_place(s,1)
 		s.net.places[p].ready=s.day+WORKS
 		if p==0: s.branch=1
@@ -337,6 +464,17 @@ static func action(g,s,i,actor=1):
 		if other>=0: s.net.places[other].lead=place.lead
 		place.lead=lead
 		return "%s leitet jetzt %s"%[LEADS[lead][0],PLACES[p][0]]
+	if k==17:
+		if planner(place): return "%s plant das selbst"%LEADS[place.lead][0]
+		place.plan=!place.get("plan",false)
+		return "%s · %s"%[PLANS[p][0],"Ab heute" if place.plan else "Beendet"]
+	if k==18:
+		if place.get("special",false): return "Schon im Angebot"
+		if place.rep<SPECIAL_REP: return "Ruf %d nötig"%SPECIAL_REP
+		if s.money<SPECIALS[p][1]: return "%d € fehlen"%(SPECIALS[p][1]-s.money)
+		g.biz.charge(s,SPECIALS[p][1])
+		place.special=true
+		return "%s · Neu in %s"%[SPECIALS[p][0],PLACES[p][0]]
 	if k==16:
 		var back=deposit(p)+roundi((PLACES[p][2]-deposit(p))*.3)
 		s.money+=back
@@ -378,6 +516,20 @@ static func franchise(g,s,p,k):
 		g.biz.charge(s,QUIT)
 		clear(s,p)
 		return "Vertrag beendet"
+	if k==14 or k==15:
+		if place.get("wish",-1)<0: return "Kein Wunsch offen"
+		var wish=WISHES[place.wish]
+		if k==14:
+			if s.money<wish[1]: return "%d € fehlen"%(wish[1]-s.money)
+			if wish[1]: g.biz.charge(s,wish[1])
+		answer(s,p,k==14)
+		return "%s %s"%[PARTNERS[place.partner][0],"freut sich" if k==14 else "ist enttäuscht"]
+	if k==16:
+		if place.get("skill",0)>=LESSONS: return "Alle Schulungen besucht"
+		if s.money<COURSE: return "%d € fehlen"%(COURSE-s.money)
+		g.biz.charge(s,COURSE)
+		place.skill=place.get("skill",0)+1
+		return "Schulung %d von %d · Qualität +5"%[place.skill,LESSONS]
 	return "Ungültige Auswahl"
 
 static func general(g,s,k):
@@ -400,4 +552,7 @@ static func general(g,s,k):
 		r.on=-1
 		tell(s,"%s gehört jetzt dir"%RIVAL)
 		return "%s übernommen"%RIVAL
+	if k>=3 and k<3+LOOKS.size():
+		s.net.look=k-3
+		return "Auftritt · "+LOOKS[k-3][0]
 	return "Ungültige Auswahl"
