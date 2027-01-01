@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 53123217688,
+   "run_number": 1899,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "904c14bf1ccf830b64f7ddabe752001c5ec82fc9",
+   "display_title": "Merge pull request #495 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T10:05:12Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53123025890,
    "run_number": 1898,
    "head_branch": "team/stadt",
    "head_sha": "61babaf835022c9ef3993c9f0b13e9abd06a2870",
    "display_title": "Blumenladen mit echten Ranken, Kerzen im Gewölbe, Eistafel im Park",
    "created_at": "2027-01-01T10:03:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.493",
+   "combined": true,
+   "file": {
+    "id": 18394283344,
+    "size_in_bytes": 228513456,
+    "expires_at": "2027-01-31T10:04:53Z",
+    "created_at": "2027-01-01T10:05:03Z"
+   }
+  },
+  {
+   "id": 53123025890,
+   "run_number": 1898,
+   "head_branch": "team/stadt",
+   "head_sha": "61babaf835022c9ef3993c9f0b13e9abd06a2870",
+   "display_title": "Blumenladen mit echten Ranken, Kerzen im Gewölbe, Eistafel im Park",
+   "created_at": "2027-01-01T10:03:22Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.493",
+   "combined": false,
+   "file": {
+    "id": 18395555621,
+    "size_in_bytes": 228513016,
+    "expires_at": "2027-01-31T10:04:14Z",
+    "created_at": "2027-01-01T10:04:23Z"
+   }
   },
   {
    "id": 53123021860,
@@ -767,5 +811,5 @@
    }
   }
  ],
- "at": 1798797907001
+ "at": 1798797918485
 }
