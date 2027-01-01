@@ -29,6 +29,19 @@ func run():
 	s.money=N.PLACES[1][2]-1
 	assert("fehlen" in g.biz.action(s,O+20,1) and N.count(s,1)==0)
 	s.money=200000
+	# Three payments ahead count towards the price, keep the chain out and
+	# give the shop a better start.
+	var spare=s.duplicate(true)
+	for k in 3:
+		g.biz.action(s,O+19,1)
+		assert(N.step(s,0)==k+1)
+	assert(g.biz.action(s,O+19,1)=="Alles vorbereitet" and s.money==200000-N.paid(s,0) and N.paid(s,0)+N.price_of(s,0)==N.PLACES[0][2])
+	assert(N.refusal(s,0,true)=="Vorvertrag läuft")
+	g.biz.action(s,O,1)
+	assert(s.money==200000-N.PLACES[0][2] and s.net.places[0].ready==s.day+N.PLANNED and s.net.places[0].rep==N.FURNISHED and N.step(s,0)==0)
+	assert(g.biz.action(s,O+19,1)=="Bereits eröffnet")
+	s.clear()
+	s.merge(spare)
 	g.biz.action(s,O+20,1)
 	assert(s.net.places[1].kind==1 and s.money==200000-N.PLACES[1][2])
 	# Building work: rent without guests, then the shop opens.
@@ -201,7 +214,7 @@ func run():
 	assert(s.branch==0 and s.net.places[0].kind==0)
 	# Odd numbers change nothing.
 	var before=var_to_bytes(s)
-	for i in [O+19,O+35,O+120+17,O+239,O+240,O+258,O+259]: g.biz.action(s,i,1)
+	for i in [O+7,O+35,O+120+17,O+239,O+240,O+258,O+259]: g.biz.action(s,i,1)
 	assert(var_to_bytes(s)==before)
 	assert(g.role_for_order(O)==4 and g.role_for_order(O+259)==4)
 	print("NETZ OK")

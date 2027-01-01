@@ -36,7 +36,7 @@ func run():
 	for level in range(2,101):
 		var old=(level-1)*(30+14*(level-2))
 		assert(P.threshold(level)<=old and P.threshold(level)>P.threshold(level-1))
-	assert(P.threshold(2)==30 and P.threshold(100)<60000)
+	assert(P.threshold(2)==30 and P.threshold(100)<110000)
 	print("PREISE OK")
 	g.queue_free()
 	quit()

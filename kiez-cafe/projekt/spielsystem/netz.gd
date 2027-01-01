@@ -46,6 +46,13 @@ const SIZE_COST=[0.,.35,.5]
 const DEPOSIT=60
 # Days of building work, rent is due from the first one.
 const WORKS=5
+# The way to an own shop: three payments in advance, each counts towards the
+# price and brings something of its own. They start earlier than the opening.
+const STEPS=[["Vorvertrag",.1,"Der Platz ist für dich reserviert"],["Bauplan",.2,"Der Umbau dauert nur zwei Tage"],["Einrichtung",.25,"Der Laden startet mit Ruf 58"]]
+const STEP_LEAD=12
+const STEP_XP=80
+const PLANNED=2
+const FURNISHED=58
 # What the first café has to prove, in stars, and a branch before partners come.
 const STARS=4.
 const PROOF=60
@@ -93,7 +100,7 @@ const TASTING=90
 const TAKEOVER=[70,75000]
 const RIVAL_LEVEL=12
 
-static func empty(): return {"kind":0,"size":0,"lead":-1,"staff":0,"price":1,"rep":50,"partner":-1,"fee":1,"rules":1,"mood":70,"check":0,"seen":-1,"ready":0,"last":[],"plan":false,"special":false,"visit":0,"help":0,"wish":-1,"asked":0,"pause":0,"boost":0,"skill":0}
+static func empty(): return {"kind":0,"size":0,"lead":-1,"staff":0,"price":1,"rep":50,"partner":-1,"fee":1,"rules":1,"mood":70,"check":0,"seen":-1,"ready":0,"last":[],"plan":false,"special":false,"visit":0,"help":0,"wish":-1,"step":0,"asked":0,"pause":0,"boost":0,"skill":0}
 
 static func init(s):
 	if !s.has("net"):
@@ -320,7 +327,7 @@ static func chain_day(s):
 	if !s.net.has("claims"): s.net.claims=[]
 	if s.net.claims.size()>=2: return
 	for p in PLACES.size():
-		if s.net.places[p].kind or claimed(s,p) or Progress.rank(s)<PLACES[p][1]+CHAIN_LEAD: continue
+		if s.net.places[p].kind or claimed(s,p) or step(s,p) or Progress.rank(s)<PLACES[p][1]+CHAIN_LEAD: continue
 		if hash([p,s.day,"kette"])%25: continue
 		s.net.claims.append(p)
 		tell(s,"%s zieht in %s ein"%[CHAIN,PLACES[p][0]])
@@ -402,6 +409,7 @@ static func refusal(s,p,partner=false):
 	if s.net.places[p].kind: return "Bereits eröffnet"
 	if s.minute>=1200.: return "Nächster Tag"
 	if partner:
+		if step(s,p): return "Vorvertrag läuft"
 		if !(s.network&32): return "Franchise-Lizenz fehlt"
 		if !s.net.places.any(func(place): return place.kind==1 and place.rep>=PROOF): return "Eigene Filiale mit Ruf %d nötig"%PROOF
 		return ""
@@ -413,7 +421,20 @@ static func refusal(s,p,partner=false):
 	return ""
 
 static func claimed(s,p): return s.net.get("claims",[]).has(p)
-static func price_of(s,p): return roundi(PLACES[p][2]*(CHAIN_FEE if claimed(s,p) else 1.)/50.)*50
+static func price_of(s,p): return roundi(PLACES[p][2]*(CHAIN_FEE if claimed(s,p) else 1.)/50.)*50-paid(s,p)
+static func step_cost(p,k): return roundi(PLACES[p][2]*STEPS[k][1]/50.)*50
+static func step(s,p): return int(s.net.places[p].get("step",0)) if !s.net.places[p].kind else 0
+static func paid(s,p):
+	var sum=0
+	for k in step(s,p): sum+=step_cost(p,k)
+	return sum
+static func refusal_step(s,p):
+	var k=step(s,p)
+	if s.net.places[p].kind: return "Bereits eröffnet"
+	if k>=STEPS.size(): return "Alles vorbereitet"
+	if claimed(s,p): return "%s ist schon da"%CHAIN
+	if Progress.rank(s)<PLACES[p][1]-STEP_LEAD: return "Ab Stufe %d"%(PLACES[p][1]-STEP_LEAD)
+	return "%d € fehlen"%(step_cost(p,k)-s.money) if s.money<step_cost(p,k) else ""
 static func upgrade_cost(s,p):
 	var size=s.net.places[p].size
 	return roundi(PLACES[p][2]*SIZE_COST[size]/50.)*50 if size<3 else 0
@@ -433,12 +454,23 @@ static func action(g,s,i,actor=1):
 	if k==0:
 		var why=refusal(s,p)
 		if why: return why
+		var done=step(s,p)
 		g.biz.charge(s,price_of(s,p))
 		if claimed(s,p): s.net.claims.erase(p)
 		s.net.places[p]=open_place(s,1)
-		s.net.places[p].ready=s.day+WORKS
+		var works=PLANNED if done>1 else WORKS
+		s.net.places[p].ready=s.day+works
+		if done>2: s.net.places[p].rep=FURNISHED
 		if p==0: s.branch=1
-		return "Umbau in %s · Eröffnung in %d Tagen"%[PLACES[p][0],WORKS]
+		return "Umbau in %s · Eröffnung in %d Tagen"%[PLACES[p][0],works]
+	if k==19:
+		var why=refusal_step(s,p)
+		if why: return why
+		var now=step(s,p)
+		g.biz.charge(s,step_cost(p,now))
+		place.step=now+1
+		s.xp_credit+=STEP_XP
+		return "%s · %s   ·   +%d XP"%[PLACES[p][0],STEPS[now][0],STEP_XP]
 	if place.kind!=1: return "Filiale fehlt"
 	if building(s,p) and k in [1,16]: return "Umbau abwarten"
 	if k==1:
