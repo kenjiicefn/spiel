@@ -33,7 +33,7 @@
    "head_sha": "1d7a1d10dba8e2d820e677d62308a61ebf4b457c",
    "display_title": "Filialseite mit Hinfahren, Tagesplan, Wünschen und Rangliste",
    "created_at": "2027-01-01T01:43:40Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,7 +75,7 @@
    "head_sha": "c97548407a2b2fdf338d9293ab920ac48f939a00",
    "display_title": "Höhe in den Filialräumen",
    "created_at": "2027-01-01T01:43:34Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -103,7 +103,7 @@
    "head_sha": "42f9ad1a8b72ab8b780f724b79bf0c0fe7305421",
    "display_title": "Laufwege der Filialräume",
    "created_at": "2027-01-01T01:43:29Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -679,21 +679,7 @@
     "expires_at": "2027-01-30T13:42:10Z",
     "created_at": "2026-12-31T13:42:18Z"
    }
-  },
-  {
-   "id": 52974944864,
-   "run_number": 1742,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8d666d6d8fb2b7dd3571526e68bba9f44277b2b5",
-   "display_title": "Merge pull request #444 from kenjiicefn/team/kern",
-   "created_at": "2026-12-31T13:40:59Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798767823952
+ "at": 1798767834158
 }
