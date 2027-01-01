@@ -73,7 +73,8 @@ func wage(s, i, cost):
 	s.strain[i]+=1
 func unit_price(i):
 	var price=M.unit(game.get_ref().state,i,PACKS[i][1])
-	return maxi(1,floori(price*.92)) if M.Concept.talent(game.get_ref().state,0,0,1) else price
+	var less=(.92 if M.Concept.talent(game.get_ref().state,0,0,1) else 1.)*M.Concept.Talk.cheaper(game.get_ref().state)
+	return maxi(1,floori(price*less)) if less<1. else price
 func delivery_fee(subtotal):
 	if M.Concept.talent(game.get_ref().state,0,1,1): return 0
 	return 2 if subtotal>0 and subtotal<20 else 0
@@ -445,6 +446,8 @@ func action(s, i, actor = 1):
 	if i>=Home.ORDER and i<Home.LAST: return Home.action(game.get_ref(),s,i,actor)
 	if i>=Local.ORDER and i<Local.ORDER+3*Local.SHOPS.size(): return Local.action(game.get_ref(),s,i)
 	if i>=M.Stories.ORDER and i<M.Stories.ORDER+24: return M.Stories.action(game.get_ref(),s,i)
+	if i>=M.Concept.Talk.ORDER and i<M.Concept.Talk.ORDER+3: return M.Concept.Talk.action(game.get_ref(),s,i)
+	if i>=Tours.Net.Cities.ORDER and i<Tours.Net.Cities.LAST: return Tours.Net.Cities.action(game.get_ref(),s,i)
 	if i>=M.Concept.ORDER and i<M.Concept.ORDER+40: return M.Concept.action(game.get_ref(),s,i)
 	if i>=Tours.Net.ORDER and i<Tours.Net.ORDER+260: return Tours.Net.action(game.get_ref(),s,i)
 	if i>=Tours.Net.HELP and i<Tours.Net.HELP+24: return Tours.Net.help(game.get_ref(),s,int((i-Tours.Net.HELP)/4),(i-Tours.Net.HELP)%4)
@@ -570,6 +573,7 @@ func action(s, i, actor = 1):
 			s.weather=posmod(s.day*7+M.season(s),3)
 			M.rest(s)
 			news=M.Events.morning(s)
+			M.Concept.Talk.morning(s)
 			s.team_energy=100
 			Home.night(game.get_ref(),s)
 			for k in 4:
