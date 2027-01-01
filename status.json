@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 53108640601,
+   "run_number": 1839,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "030c0d4f17fc55e2fff2e2bf7f8819dee7cd8a18",
+   "display_title": "Merge pull request #475 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T07:44:43Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53108465460,
    "run_number": 1838,
    "head_branch": "team/stadt",
@@ -99,12 +113,42 @@
    "head_sha": "9c12aebc7d4b93226a3e194f5466694b17591841",
    "display_title": "Merge pull request #474 from kenjiicefn/team/ausbau",
    "created_at": "2027-01-01T07:42:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.431",
+   "combined": true,
+   "file": {
+    "id": 18389591241,
+    "size_in_bytes": 214161616,
+    "expires_at": "2027-01-31T07:44:25Z",
+    "created_at": "2027-01-01T07:44:34Z"
+   }
+  },
+  {
+   "id": 53108453696,
+   "run_number": 1836,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "9c12aebc7d4b93226a3e194f5466694b17591841",
+   "display_title": "Merge pull request #474 from kenjiicefn/team/ausbau",
+   "created_at": "2027-01-01T07:42:47Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.431",
+   "combined": false,
+   "file": {
+    "id": 18388563391,
+    "size_in_bytes": 214076185,
+    "expires_at": "2027-01-31T07:43:38Z",
+    "created_at": "2027-01-01T07:43:46Z"
+   }
   },
   {
    "id": 53108202560,
@@ -765,51 +809,7 @@
     "expires_at": "2027-01-31T07:18:50Z",
     "created_at": "2027-01-01T07:18:57Z"
    }
-  },
-  {
-   "id": 53105729733,
-   "run_number": 1817,
-   "head_branch": "team/npc",
-   "head_sha": "892b5ab8983256d8c4da8b956da919f35f8dd2dd",
-   "display_title": "Keine Steppweste unter der Schürze",
-   "created_at": "2027-01-01T07:16:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.412",
-   "combined": true,
-   "file": {
-    "id": 18388107496,
-    "size_in_bytes": 214169814,
-    "expires_at": "2027-01-31T07:17:51Z",
-    "created_at": "2027-01-01T07:17:59Z"
-   }
-  },
-  {
-   "id": 53105729733,
-   "run_number": 1817,
-   "head_branch": "team/npc",
-   "head_sha": "892b5ab8983256d8c4da8b956da919f35f8dd2dd",
-   "display_title": "Keine Steppweste unter der Schürze",
-   "created_at": "2027-01-01T07:16:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.412",
-   "combined": false,
-   "file": {
-    "id": 18387094094,
-    "size_in_bytes": 214169375,
-    "expires_at": "2027-01-31T07:17:25Z",
-    "created_at": "2027-01-01T07:17:33Z"
-   }
   }
  ],
- "at": 1798789469196
+ "at": 1798789488324
 }
