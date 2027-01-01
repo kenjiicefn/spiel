@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 53114617495,
+   "run_number": 1866,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "22b72630d9d046fb1d662fb0c28e6674d78d877e",
+   "display_title": "Merge pull request #484 from kenjiicefn/team/kern",
+   "created_at": "2027-01-01T08:42:18Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53114435794,
    "run_number": 1865,
    "head_branch": "team/kern",
@@ -795,51 +809,7 @@
     "expires_at": "2027-01-31T07:53:31Z",
     "created_at": "2027-01-01T07:53:41Z"
    }
-  },
-  {
-   "id": 53109288182,
-   "run_number": 1844,
-   "head_branch": "team/ausbau",
-   "head_sha": "90e36f7fa5183d1b2b7318abed889ba49a98a2d4",
-   "display_title": "Kellerabgang mit Holzsockel und Bilderreihe",
-   "created_at": "2027-01-01T07:51:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.439",
-   "combined": true,
-   "file": {
-    "id": 18388389206,
-    "size_in_bytes": 214384041,
-    "expires_at": "2027-01-31T07:52:20Z",
-    "created_at": "2027-01-01T07:52:29Z"
-   }
-  },
-  {
-   "id": 53109288182,
-   "run_number": 1844,
-   "head_branch": "team/ausbau",
-   "head_sha": "90e36f7fa5183d1b2b7318abed889ba49a98a2d4",
-   "display_title": "Kellerabgang mit Holzsockel und Bilderreihe",
-   "created_at": "2027-01-01T07:51:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.439",
-   "combined": false,
-   "file": {
-    "id": 18390125468,
-    "size_in_bytes": 214383602,
-    "expires_at": "2027-01-31T07:52:01Z",
-    "created_at": "2027-01-01T07:52:09Z"
-   }
   }
  ],
- "at": 1798792930502
+ "at": 1798792940753
 }
