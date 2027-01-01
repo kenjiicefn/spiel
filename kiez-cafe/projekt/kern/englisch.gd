@@ -2391,6 +2391,7 @@ const TEXTE={
 	"Kasse II":"Till II",
 	"Kasse III":"Till III",
 	"Winterbeleuchtung":"Winter lights",
+	"Lichtergirlande":"Light garland",
 	"Matcha":"Matcha",
 	"Matcha Latte":"Matcha latte",
 	"Iced Matcha":"Iced matcha",
