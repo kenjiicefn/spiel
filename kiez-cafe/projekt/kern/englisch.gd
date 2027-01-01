@@ -4048,4 +4048,8 @@ const TEXTE={
 	"Lege %d € für eine gute Antwort zurück":"Put %d € aside for a good answer",
 	"Bessere Geräte gibt es nicht. Jetzt zählen Bohne und Einstellung.":"There are no better machines. Now beans and settings count.",
 	"Gibt es unter Ausbau, Geräte & Räume":"Available under Expansion, Devices & Rooms",
+	"Automatisch":"Automatic",
+	"Das Spiel misst die Bildrate und wählt selbst. Gerade läuft %s.":"The game measures the frame rate and chooses. Now running: %s.",
+	"Fest eingestellt. Automatisch passt das Profil an deinen Rechner an.":"Fixed. Automatic adapts the profile to your computer.",
+	"Grafik angepasst   ·   %s":"Graphics adjusted   ·   %s",
 }
