@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 53102973629,
+   "run_number": 1791,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "f5433406265110538bd83dde8a00f1d777f32662",
+   "display_title": "Merge pull request #459 from kenjiicefn/team/produkte",
+   "created_at": "2027-01-01T06:50:15Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53102787508,
    "run_number": 1790,
    "head_branch": "team/produkte",
    "head_sha": "0a10ddd0b6d4bcd003a78a8a1ec8aea14ab52bbf",
    "display_title": "Zwei neue Kaffeemaschinen: Volta Automat und Corona Belle Époque",
    "created_at": "2027-01-01T06:48:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.385",
+   "combined": true,
+   "file": {
+    "id": 18387011803,
+    "size_in_bytes": 212615917,
+    "expires_at": "2027-01-31T06:49:58Z",
+    "created_at": "2027-01-01T06:50:07Z"
+   }
+  },
+  {
+   "id": 53102787508,
+   "run_number": 1790,
+   "head_branch": "team/produkte",
+   "head_sha": "0a10ddd0b6d4bcd003a78a8a1ec8aea14ab52bbf",
+   "display_title": "Zwei neue Kaffeemaschinen: Volta Automat und Corona Belle Époque",
+   "created_at": "2027-01-01T06:48:26Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.385",
+   "combined": false,
+   "file": {
+    "id": 18387022679,
+    "size_in_bytes": 212615476,
+    "expires_at": "2027-01-31T06:49:18Z",
+    "created_at": "2027-01-01T06:49:27Z"
+   }
   },
   {
    "id": 53102786503,
@@ -697,65 +741,7 @@
     "expires_at": "2027-01-31T01:52:56Z",
     "created_at": "2027-01-01T01:53:06Z"
    }
-  },
-  {
-   "id": 53071466966,
-   "run_number": 1768,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "265112b0a9473dcd8707983e23f62f03c3ae0d1c",
-   "display_title": "Merge pull request #452 from kenjiicefn/team/ausbau",
-   "created_at": "2027-01-01T01:47:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.363",
-   "combined": true,
-   "file": {
-    "id": 18374391025,
-    "size_in_bytes": 207039404,
-    "expires_at": "2027-01-31T01:48:59Z",
-    "created_at": "2027-01-01T01:49:06Z"
-   }
-  },
-  {
-   "id": 53071466966,
-   "run_number": 1768,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "265112b0a9473dcd8707983e23f62f03c3ae0d1c",
-   "display_title": "Merge pull request #452 from kenjiicefn/team/ausbau",
-   "created_at": "2027-01-01T01:47:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.363",
-   "combined": false,
-   "file": {
-    "id": 18374340627,
-    "size_in_bytes": 207037313,
-    "expires_at": "2027-01-31T01:48:56Z",
-    "created_at": "2027-01-01T01:49:04Z"
-   }
-  },
-  {
-   "id": 53071437820,
-   "run_number": 1767,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "81840ff3b6d1416bfe5d1c185219e0328de2c38e",
-   "display_title": "Merge pull request #451 from kenjiicefn/team/laden",
-   "created_at": "2027-01-01T01:47:42Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798786202488
+ "at": 1798786220545
 }
