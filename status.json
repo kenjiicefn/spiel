@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53106381404,
+   "run_number": 1826,
+   "head_branch": "team/stadt",
+   "head_sha": "1c51ab8b8ec0f4695941c4bd8ed12c2f13a5d522",
+   "display_title": "Im Kino Nova läuft ein Film",
+   "created_at": "2027-01-01T07:22:45Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53106378113,
+   "run_number": 1825,
+   "head_branch": "team/stadt",
+   "head_sha": "1c51ab8b8ec0f4695941c4bd8ed12c2f13a5d522",
+   "display_title": "Im Kino Nova läuft ein Film",
+   "created_at": "2027-01-01T07:22:43Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53106367555,
+   "run_number": 1824,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "7610a3d0e8806570ed6142acd854729715412b51",
+   "display_title": "Merge pull request #470 from kenjiicefn/team/interface",
+   "created_at": "2027-01-01T07:22:37Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53106204707,
    "run_number": 1823,
    "head_branch": "team/interface",
@@ -751,51 +793,7 @@
     "expires_at": "2027-01-31T07:05:00Z",
     "created_at": "2027-01-01T07:05:09Z"
    }
-  },
-  {
-   "id": 53103803012,
-   "run_number": 1803,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "286c3c3113fb02429a2c1c92be12c984ab54b6ae",
-   "display_title": "Merge pull request #463 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T06:58:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.398",
-   "combined": true,
-   "file": {
-    "id": 18386744893,
-    "size_in_bytes": 213485934,
-    "expires_at": "2027-01-31T06:59:41Z",
-    "created_at": "2027-01-01T06:59:49Z"
-   }
-  },
-  {
-   "id": 53103803012,
-   "run_number": 1803,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "286c3c3113fb02429a2c1c92be12c984ab54b6ae",
-   "display_title": "Merge pull request #463 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T06:58:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.398",
-   "combined": false,
-   "file": {
-    "id": 18387925058,
-    "size_in_bytes": 213485491,
-    "expires_at": "2027-01-31T06:59:21Z",
-    "created_at": "2027-01-01T06:59:31Z"
-   }
   }
  ],
- "at": 1798788156656
+ "at": 1798788168742
 }
