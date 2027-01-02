@@ -77,12 +77,20 @@
    "head_sha": "7006641d2aebb6657e6c23eafee6c0cfa7aa1f2a",
    "display_title": "Der gekaufte Laden muss erst renoviert werden",
    "created_at": "2027-01-02T01:34:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.726",
+   "combined": true,
+   "file": {
+    "id": 18438396292,
+    "size_in_bytes": 258427030,
+    "expires_at": "2027-02-01T01:35:44Z",
+    "created_at": "2027-01-02T01:35:56Z"
+   }
   },
   {
    "id": 53230163521,
@@ -91,12 +99,42 @@
    "head_sha": "f25f9a68bc5f013804ff9340e3f8928874253aa1",
    "display_title": "Merge pull request #572 from kenjiicefn/team/kern",
    "created_at": "2027-01-02T01:34:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.725",
+   "combined": true,
+   "file": {
+    "id": 18437153975,
+    "size_in_bytes": 258427032,
+    "expires_at": "2027-02-01T01:35:41Z",
+    "created_at": "2027-01-02T01:35:53Z"
+   }
+  },
+  {
+   "id": 53230163521,
+   "run_number": 2130,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "f25f9a68bc5f013804ff9340e3f8928874253aa1",
+   "display_title": "Merge pull request #572 from kenjiicefn/team/kern",
+   "created_at": "2027-01-02T01:34:05Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.725",
+   "combined": false,
+   "file": {
+    "id": 18437882753,
+    "size_in_bytes": 258422369,
+    "expires_at": "2027-02-01T01:35:05Z",
+    "created_at": "2027-01-02T01:35:14Z"
+   }
   },
   {
    "id": 53229970789,
@@ -727,73 +765,7 @@
     "expires_at": "2027-02-01T00:59:46Z",
     "created_at": "2027-01-02T00:59:57Z"
    }
-  },
-  {
-   "id": 53226120928,
-   "run_number": 2111,
-   "head_branch": "team/stadt",
-   "head_sha": "8d7cdc1cebc240fd9257662b7e74d24dd4e302a6",
-   "display_title": "Filialen wachsen sichtbar, sechs verschiedene Läden in der Depotgasse",
-   "created_at": "2027-01-02T00:56:41Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.706",
-   "combined": true,
-   "file": {
-    "id": 18435572651,
-    "size_in_bytes": 252651898,
-    "expires_at": "2027-02-01T00:58:08Z",
-    "created_at": "2027-01-02T00:58:19Z"
-   }
-  },
-  {
-   "id": 53226120928,
-   "run_number": 2111,
-   "head_branch": "team/stadt",
-   "head_sha": "8d7cdc1cebc240fd9257662b7e74d24dd4e302a6",
-   "display_title": "Filialen wachsen sichtbar, sechs verschiedene Läden in der Depotgasse",
-   "created_at": "2027-01-02T00:56:41Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.706",
-   "combined": false,
-   "file": {
-    "id": 18435637541,
-    "size_in_bytes": 252651508,
-    "expires_at": "2027-02-01T00:57:46Z",
-    "created_at": "2027-01-02T00:57:57Z"
-   }
-  },
-  {
-   "id": 53226116630,
-   "run_number": 2110,
-   "head_branch": "team/stadt",
-   "head_sha": "8d7cdc1cebc240fd9257662b7e74d24dd4e302a6",
-   "display_title": "Filialen wachsen sichtbar, sechs verschiedene Läden in der Depotgasse",
-   "created_at": "2027-01-02T00:56:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.705",
-   "combined": true,
-   "file": {
-    "id": 18436980236,
-    "size_in_bytes": 252651896,
-    "expires_at": "2027-02-01T00:58:17Z",
-    "created_at": "2027-01-02T00:58:28Z"
-   }
   }
  ],
- "at": 1798853749497
+ "at": 1798853764733
 }
