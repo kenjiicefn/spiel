@@ -33,7 +33,7 @@
    "head_sha": "a5e0485cec4b5b71b4c8b34ec8414e40fed37635",
    "display_title": "Spiegel im Gäste-WC auch vom Café aus",
    "created_at": "2027-01-02T00:58:54Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -793,51 +793,7 @@
     "expires_at": "2027-01-31T23:58:17Z",
     "created_at": "2027-01-01T23:58:28Z"
    }
-  },
-  {
-   "id": 53219491932,
-   "run_number": 2091,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "a9d4356d1b7fe02f64ec74d72ad762ea66a56471",
-   "display_title": "Merge pull request #559 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T23:56:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.686",
-   "combined": true,
-   "file": {
-    "id": 18433263065,
-    "size_in_bytes": 248429968,
-    "expires_at": "2027-01-31T23:58:03Z",
-    "created_at": "2027-01-01T23:58:12Z"
-   }
-  },
-  {
-   "id": 53219491932,
-   "run_number": 2091,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "a9d4356d1b7fe02f64ec74d72ad762ea66a56471",
-   "display_title": "Merge pull request #559 from kenjiicefn/team/kern",
-   "created_at": "2027-01-01T23:56:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.686",
-   "combined": false,
-   "file": {
-    "id": 18434250108,
-    "size_in_bytes": 243837105,
-    "expires_at": "2027-01-31T23:57:40Z",
-    "created_at": "2027-01-01T23:57:48Z"
-   }
   }
  ],
- "at": 1798851540865
+ "at": 1798851550395
 }
