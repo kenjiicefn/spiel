@@ -61,12 +61,42 @@
    "head_sha": "4863b760e03d1ff8d13cfeb28e543f3cdf860776",
    "display_title": "Merge pull request #566 from kenjiicefn/team/stadt",
    "created_at": "2027-01-02T00:58:42Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.707",
+   "combined": true,
+   "file": {
+    "id": 18435833131,
+    "size_in_bytes": 252652635,
+    "expires_at": "2027-02-01T00:59:45Z",
+    "created_at": "2027-01-02T00:59:53Z"
+   }
+  },
+  {
+   "id": 53226317512,
+   "run_number": 2112,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4863b760e03d1ff8d13cfeb28e543f3cdf860776",
+   "display_title": "Merge pull request #566 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-02T00:58:42Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.707",
+   "combined": false,
+   "file": {
+    "id": 18436361678,
+    "size_in_bytes": 252651504,
+    "expires_at": "2027-02-01T00:59:46Z",
+    "created_at": "2027-01-02T00:59:57Z"
+   }
   },
   {
    "id": 53226120928,
@@ -771,29 +801,7 @@
     "expires_at": "2027-01-31T23:58:15Z",
     "created_at": "2027-01-01T23:58:24Z"
    }
-  },
-  {
-   "id": 53219498081,
-   "run_number": 2092,
-   "head_branch": "team/stadt",
-   "head_sha": "b8e0b2ff029b7647ef3af4f54231e167b7be8d13",
-   "display_title": "Ereignisse und Werbung stehen wirklich auf der Straße",
-   "created_at": "2027-01-01T23:56:48Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.687",
-   "combined": true,
-   "file": {
-    "id": 18433157678,
-    "size_in_bytes": 248429970,
-    "expires_at": "2027-01-31T23:58:17Z",
-    "created_at": "2027-01-01T23:58:28Z"
-   }
   }
  ],
- "at": 1798851550395
+ "at": 1798851609063
 }
