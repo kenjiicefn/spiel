@@ -33,12 +33,42 @@
    "head_sha": "df91eeac413788837afaaab17e7501f8861447d2",
    "display_title": "Firmenwand im Büro",
    "created_at": "2027-01-02T00:22:48Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.703",
+   "combined": true,
+   "file": {
+    "id": 18435305428,
+    "size_in_bytes": 248800498,
+    "expires_at": "2027-02-01T00:23:55Z",
+    "created_at": "2027-01-02T00:24:02Z"
+   }
+  },
+  {
+   "id": 53222373373,
+   "run_number": 2108,
+   "head_branch": "team/ausbau",
+   "head_sha": "df91eeac413788837afaaab17e7501f8861447d2",
+   "display_title": "Firmenwand im Büro",
+   "created_at": "2027-01-02T00:22:48Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.703",
+   "combined": false,
+   "file": {
+    "id": 18434337868,
+    "size_in_bytes": 248800054,
+    "expires_at": "2027-02-01T00:23:52Z",
+    "created_at": "2027-01-02T00:24:02Z"
+   }
   },
   {
    "id": 53222369141,
@@ -839,5 +869,5 @@
    }
   }
  ],
- "at": 1798849380281
+ "at": 1798849469672
 }
