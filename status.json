@@ -47,12 +47,20 @@
    "head_sha": "78eeb66d9b9e6ca6e27dd93db0a75b73464143ab",
    "display_title": "Englische Zahlen und fehlende Wörter, Steam-Mappe ergänzt",
    "created_at": "2027-01-02T09:32:34Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.786",
+   "combined": true,
+   "file": {
+    "id": 18457887349,
+    "size_in_bytes": 261608388,
+    "expires_at": "2027-02-01T09:33:45Z",
+    "created_at": "2027-01-02T09:33:54Z"
+   }
   },
   {
    "id": 53240520825,
@@ -759,5 +767,5 @@
    }
   }
  ],
- "at": 1798882390280
+ "at": 1798882444422
 }
