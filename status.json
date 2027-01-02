@@ -55,12 +55,42 @@
    "head_sha": "6a62ab52e036f417460380098b9b93fb9e1bc6a1",
    "display_title": "Jedes Geschäft bekommt ein zweites Schaufenster",
    "created_at": "2027-01-02T01:18:43Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.720",
+   "combined": true,
+   "file": {
+    "id": 18437860606,
+    "size_in_bytes": 258422565,
+    "expires_at": "2027-02-01T01:20:16Z",
+    "created_at": "2027-01-02T01:20:26Z"
+   }
+  },
+  {
+   "id": 53228516417,
+   "run_number": 2125,
+   "head_branch": "team/stadt",
+   "head_sha": "6a62ab52e036f417460380098b9b93fb9e1bc6a1",
+   "display_title": "Jedes Geschäft bekommt ein zweites Schaufenster",
+   "created_at": "2027-01-02T01:18:43Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.720",
+   "combined": false,
+   "file": {
+    "id": 18437321379,
+    "size_in_bytes": 258422124,
+    "expires_at": "2027-02-01T01:19:51Z",
+    "created_at": "2027-01-02T01:20:03Z"
+   }
   },
   {
    "id": 53228506070,
@@ -69,8 +99,8 @@
    "head_sha": "d42e762d7038b15c7b964546905319beef2bce18",
    "display_title": "Merge pull request #570 from kenjiicefn/team/laden",
    "created_at": "2027-01-02T01:18:37Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -735,51 +765,7 @@
     "expires_at": "2027-02-01T00:23:45Z",
     "created_at": "2027-01-02T00:23:54Z"
    }
-  },
-  {
-   "id": 53222141144,
-   "run_number": 2105,
-   "head_branch": "team/stadt",
-   "head_sha": "c3c998a2815f0c5ec9e65819dd09cf81726ea200",
-   "display_title": "Pokalwand zu Hause",
-   "created_at": "2027-01-02T00:20:41Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.700",
-   "combined": true,
-   "file": {
-    "id": 18433518576,
-    "size_in_bytes": 248500236,
-    "expires_at": "2027-02-01T00:21:48Z",
-    "created_at": "2027-01-02T00:21:56Z"
-   }
-  },
-  {
-   "id": 53222141144,
-   "run_number": 2105,
-   "head_branch": "team/stadt",
-   "head_sha": "c3c998a2815f0c5ec9e65819dd09cf81726ea200",
-   "display_title": "Pokalwand zu Hause",
-   "created_at": "2027-01-02T00:20:41Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.700",
-   "combined": false,
-   "file": {
-    "id": 18435130220,
-    "size_in_bytes": 248499831,
-    "expires_at": "2027-02-01T00:21:51Z",
-    "created_at": "2027-01-02T00:22:02Z"
-   }
   }
  ],
- "at": 1798852815146
+ "at": 1798852837715
 }
