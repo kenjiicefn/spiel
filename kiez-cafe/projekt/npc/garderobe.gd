@@ -4,7 +4,7 @@ extends RefCounted
 # wardrobe, so regulars stay recognisable. Models: tests/npc/garderobe.py.
 const Model=preload("res://npc/modell.gd")
 const COATS=["b08a5b","2c3440","5b3a34","3e4a3f","6a6f76","8c3b2e"]
-const SKIRTS=["6d3f35","2f4038","39435c","8a6a3c","4b3348","a8553a"]
+const SKIRTS=["6d3f35","2f4038","39435c","8a6a3c","4b3348","74402f"]
 const TIGHTS=["1d1f26","3a2626","2a2f2b"]
 const SPRING=0
 const SUMMER=1
