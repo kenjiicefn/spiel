@@ -47,12 +47,20 @@
    "head_sha": "d592904a5e02b07fa8d3add75a4d88fb7772923b",
    "display_title": "Möbelkatalog, Stellen, Wartung und Depot mit Bildern",
    "created_at": "2027-01-02T02:15:54Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.768",
+   "combined": true,
+   "file": {
+    "id": 18440002061,
+    "size_in_bytes": 261241288,
+    "expires_at": "2027-02-01T02:17:21Z",
+    "created_at": "2027-01-02T02:17:32Z"
+   }
   },
   {
    "id": 53234576042,
@@ -61,12 +69,42 @@
    "head_sha": "b53ec662be0eef8e8ee349918c74a2e713d8bb73",
    "display_title": "Merge pull request #586 from kenjiicefn/team/ausbau",
    "created_at": "2027-01-02T02:15:52Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.767",
+   "combined": true,
+   "file": {
+    "id": 18440355363,
+    "size_in_bytes": 261241295,
+    "expires_at": "2027-02-01T02:17:21Z",
+    "created_at": "2027-01-02T02:17:31Z"
+   }
+  },
+  {
+   "id": 53234576042,
+   "run_number": 2172,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b53ec662be0eef8e8ee349918c74a2e713d8bb73",
+   "display_title": "Merge pull request #586 from kenjiicefn/team/ausbau",
+   "created_at": "2027-01-02T02:15:52Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.767",
+   "combined": false,
+   "file": {
+    "id": 18440525162,
+    "size_in_bytes": 261240928,
+    "expires_at": "2027-02-01T02:16:48Z",
+    "created_at": "2027-01-02T02:16:56Z"
+   }
   },
   {
    "id": 53234374692,
@@ -785,29 +823,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 53232272564,
-   "run_number": 2151,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "6888391ee2343e980878d54e81eb1058251bfddc",
-   "display_title": "Merge pull request #579 from kenjiicefn/team/interface",
-   "created_at": "2027-01-02T01:54:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.746",
-   "combined": false,
-   "file": {
-    "id": 18438982305,
-    "size_in_bytes": 261236651,
-    "expires_at": "2027-02-01T01:55:20Z",
-    "created_at": "2027-01-02T01:55:32Z"
-   }
   }
  ],
- "at": 1798856201001
+ "at": 1798856262059
 }
