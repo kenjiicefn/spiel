@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53234131398,
+   "run_number": 2168,
+   "head_branch": "team/npc",
+   "head_sha": "352b56f93fd9e1d3e4afa412326dfd95ab1fc398",
+   "display_title": "Mäntel, Schals und Mützen im richtigen Licht",
+   "created_at": "2027-01-02T02:11:43Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53234126238,
+   "run_number": 2167,
+   "head_branch": "team/npc",
+   "head_sha": "352b56f93fd9e1d3e4afa412326dfd95ab1fc398",
+   "display_title": "Mäntel, Schals und Mützen im richtigen Licht",
+   "created_at": "2027-01-02T02:11:40Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53234122295,
+   "run_number": 2166,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "bf8238c2b24ce42a36323df495ab3420d799b2e5",
+   "display_title": "Merge pull request #584 from kenjiicefn/team/kern",
+   "created_at": "2027-01-02T02:11:38Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53233858212,
    "run_number": 2165,
    "head_branch": "team/kern",
@@ -795,73 +837,7 @@
     "expires_at": "2027-02-01T01:50:52Z",
     "created_at": "2027-01-02T01:51:02Z"
    }
-  },
-  {
-   "id": 53231666321,
-   "run_number": 2144,
-   "head_branch": "team/kern",
-   "head_sha": "faa6b3f605a2bd43bd6a8f0126d024395f153900",
-   "display_title": "Koop: Katze und Renovierung für alle, neue Klänge",
-   "created_at": "2027-01-02T01:48:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.739",
-   "combined": true,
-   "file": {
-    "id": 18438183040,
-    "size_in_bytes": 261233731,
-    "expires_at": "2027-02-01T01:49:26Z",
-    "created_at": "2027-01-02T01:49:33Z"
-   }
-  },
-  {
-   "id": 53231666321,
-   "run_number": 2144,
-   "head_branch": "team/kern",
-   "head_sha": "faa6b3f605a2bd43bd6a8f0126d024395f153900",
-   "display_title": "Koop: Katze und Renovierung für alle, neue Klänge",
-   "created_at": "2027-01-02T01:48:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.739",
-   "combined": false,
-   "file": {
-    "id": 18437974598,
-    "size_in_bytes": 261233288,
-    "expires_at": "2027-02-01T01:49:19Z",
-    "created_at": "2027-01-02T01:49:30Z"
-   }
-  },
-  {
-   "id": 53231661642,
-   "run_number": 2143,
-   "head_branch": "team/kern",
-   "head_sha": "faa6b3f605a2bd43bd6a8f0126d024395f153900",
-   "display_title": "Koop: Katze und Renovierung für alle, neue Klänge",
-   "created_at": "2027-01-02T01:48:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.738",
-   "combined": true,
-   "file": {
-    "id": 18437274979,
-    "size_in_bytes": 261233731,
-    "expires_at": "2027-02-01T01:49:31Z",
-    "created_at": "2027-01-02T01:49:41Z"
-   }
   }
  ],
- "at": 1798855897901
+ "at": 1798855908098
 }
