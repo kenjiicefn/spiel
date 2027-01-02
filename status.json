@@ -793,51 +793,7 @@
     "expires_at": "2027-02-01T01:17:53Z",
     "created_at": "2027-01-02T01:18:02Z"
    }
-  },
-  {
-   "id": 53228277898,
-   "run_number": 2121,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "347cff124cd234f6d2836708d9bfb2df9067d36c",
-   "display_title": "Merge pull request #569 from kenjiicefn/team/kern",
-   "created_at": "2027-01-02T01:16:30Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.716",
-   "combined": true,
-   "file": {
-    "id": 18437610427,
-    "size_in_bytes": 253212580,
-    "expires_at": "2027-02-01T01:18:00Z",
-    "created_at": "2027-01-02T01:18:11Z"
-   }
-  },
-  {
-   "id": 53228277898,
-   "run_number": 2121,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "347cff124cd234f6d2836708d9bfb2df9067d36c",
-   "display_title": "Merge pull request #569 from kenjiicefn/team/kern",
-   "created_at": "2027-01-02T01:16:30Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.716",
-   "combined": false,
-   "file": {
-    "id": 18436667593,
-    "size_in_bytes": 253212203,
-    "expires_at": "2027-02-01T01:17:38Z",
-    "created_at": "2027-01-02T01:17:48Z"
-   }
   }
  ],
- "at": 1798854499531
+ "at": 1798854528269
 }
