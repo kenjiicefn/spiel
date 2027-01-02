@@ -29,5 +29,18 @@ func run():
 	for c in C.LIST.size():
 		var mesh=load(chart.MODEL%chart.ART[c])
 		assert((chart.transform*chart.land.transform*mesh.get_meta("at")).y>1.45)
+	# Every company step adds its picture beside the door and keeps the doorway free.
+	var steps=g.city.wing.office.steps
+	s.network=0
+	steps.refresh(s)
+	assert(steps.get_child_count()==0)
+	for k in steps.COUNT:
+		s.network|=1<<k
+		steps.refresh(s)
+		assert(steps.get_child_count()==k+1)
+	for picture in steps.get_children():
+		var box=steps.transform*(picture.transform*picture.get_aabb())
+		assert(box.position.z> -11.35 and box.end.z< -10.3 and box.position.y>.6 and box.end.y<2.6,str(box))
+	assert(steps.COUNT==preload("res://spielsystem/management.gd").PROJECTS.size())
 	print("LANDKARTE OK")
 	quit()
