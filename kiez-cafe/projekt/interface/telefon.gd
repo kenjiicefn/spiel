@@ -286,7 +286,7 @@ func app_einkauf(u,s,y):
 	if s.shipment>=0:
 		var here=s.time>=s.arrival
 		u.box(X+18,y+186,W-36,118,"3c6f9c",18)
-		u.txt("DEINE SENDUNG",X+36,y+195,W-72,24,13,"d9ecff")
+		u.txt("Deine Sendung",X+36,y+195,W-72,24,13,"d9ecff")
 		u.txt(s.package_name,X+36,y+218,W-72,34,21,"ffffff")
 		u.status=u.txt(u.supply(),X+36,y+254,W-72,30,16,"d9ecff")
 		u.btn("Weg zur Warenannahme zeigen",X+18,y+318,W-36,48,u.route.bind(12),u.GOLD if here else u.GREEN,17)

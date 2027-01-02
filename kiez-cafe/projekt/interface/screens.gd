@@ -595,7 +595,7 @@ func overview():
 	header("Schicht %02d   /   %d von 10 Gästen" % [s.shift, s.daily], "Nach zehn Verkäufen erhältst du einen Bonus. Persönlicher Service bringt zusätzliches Trinkgeld.")
 	btn("Laden schließen" if s.open else ("Nächster Tag" if s.minute>=1200 else "Laden öffnen"), 1121, 148, 224, 46, g.send.bind(11), GREEN if !s.open else "e2ebe3")
 	box(94, 255, 620, 212, PAPER)
-	txt("TAGESZIEL", 120, 276, 330, 31, 16, SOFT)
+	txt("Tagesziel", 120, 276, 330, 31, 16, SOFT)
 	tab("Tafel   ·   %d P." % P.points(s), 526, 305, 158, 49, "board", GOLD)
 	txt("%d / 10 Gäste" % s.daily, 120, 308, 362, 49, 32)
 	meter(121, 380, 561, GREEN, s.daily / 10.0)
@@ -605,7 +605,7 @@ func overview():
 	for i in 3:
 		if s.skills[i] and !s.crew[i]: upcoming = i;break
 	var item = g.wanted()
-	txt("NÄCHSTER SCHRITT", 762, 276, 545, 31, 16, GOLD)
+	txt("Nächster Schritt", 762, 276, 545, 31, 16, GOLD)
 	var heading = "Café ausbauen"
 	var goal = "Neue Geräte und Sitzplätze steigern deinen Umsatz."
 	var target = "expand"
@@ -785,7 +785,7 @@ func atlas():
 	btn("Café", 954, 361, 123, 40, choose.bind(13), "e2ebe3", 17)
 	btn("Wareneingang", 1088, 361, 246, 40, choose.bind(12), "e2ebe3", 17)
 	box(936, 428, 420, 297, INK)
-	txt("NEBENAUFTRAG     /     %d €" % task[3], 955, 441, 378, 29, 16, GOLD)
+	txt("Nebenauftrag   ·   %d €" % task[3], 955, 441, 378, 29, 16, GOLD)
 	txt(task[4], 955, 475, 382, 35, 23, PAPER)
 	txt(task[5], 955, 514, 378, 88, 17, PAPER, 0, true)
 	txt("%d / %d × %s   ·   %s" % [s.stock[task[1]], task[2], g.FOOD[task[1]], g.NAMES[task[0]]], 955, 605, 393, 42, 18, MINT)
@@ -1154,8 +1154,10 @@ func projects():
 		var x=94+(i%3)*424
 		var y=251+floori(i/3.)*235
 		box(x,y,404,214,PAPER)
-		txt(plan[0],x+24,y+18,350,48,25)
-		txt(plan[1],x+24,y+67,360,61,17,SOFT,0,true)
+		txt(plan[0],x+24,y+14,236,44,24)
+		txt(plan[1],x+24,y+60,232,76,17,SOFT,0,true)
+		box(x+268,y+14,122,118,"e4ede7",12)
+		Preview.model(self,["laden/vorrat/FrachtBohnen.scn","laden/modelle/Milchkarton.res","ausbau/modelle/Besen.res","laden/vorrat/Karton.scn","laden/modelle/Milchkuehler.res","produkte/bar/Siebtraeger.scn"][i],x+273,y+17,112,112)
 		var off=!g.can_manage(4) or s.permits[i] or s.day<plan[2] or s.money<plan[3] or P.points(s)<1
 		btn("Aktiv" if s.permits[i] else "Tag %d   ·   1 Punkt + %d €"%[plan[2],plan[3]],x+24,y+145,356,49,g.send.bind(72+i),GREEN,18,off)
 func layout():
@@ -1219,7 +1221,7 @@ func design_shop():
 	box(552,246,794,458,PAPER,21)
 	box(568,262,330,426,"ded6c0",16)
 	showroom(id)
-	txt("ATELIER     /     %02d  —  06"%(id+1),927,280,385,36,16,SOFT)
+	txt("Atelier   ·   %d von 6"%(id+1),927,280,385,36,16,SOFT)
 	txt(item[0],925,320,399,60,35)
 	txt(["Gedrehtes Messing und ein warmer Lichtkegel für deine Leseecke.","Schmale Blätter in einem tiefgrünen Topf mit Goldrand.","Zwei Fächer voller Schallplatten und ein Plattenspieler.","Ein hoher Terrakotta-Sockel mit einem bunten Strauß.","Die Zeiger folgen der Uhrzeit in deinem Café.","Ein kleines Steinbecken mit einer goldenen Kugel."][id],927,391,374,102,20,SOFT,0,true)
 	status=txt(supply() if s.shipment>=0 else ("Im Café" if s.furniture[id]>=0 else "Im Lager" if owned else "Lieferung inklusive"),927,492,385,67,17,GREEN,0,true)
@@ -1356,7 +1358,7 @@ func build_hud():
 		accent=MINT if b.device_reason=="" else "ff947d"
 	var tint=Color(accent)
 	look.glass(Rect2(24,24,372,92),20)
-	look.put("BAUMODUS",46,55,15,tint)
+	look.put("Baumodus",46,55,15,tint)
 	look.put(heading,46,90,25,look.PAPER,328)
 	if b.held>=10 and b.held<10000 and g.state.extra[b.held-10][0]==9:
 		look.glass(Rect2(24,124,372,78),15)
@@ -1478,7 +1480,7 @@ func career():
 	portrait.angle=-.24
 	box(94,247,367,459,INK,16)
 	portrait.preview(self,105,260,345,306)
-	txt("LEVEL %d   /   100"%P.rank(s),116,576,315,33,18,GOLD,1)
+	txt("Level %d von 100"%P.rank(s),116,576,315,33,18,GOLD,1)
 	txt(P.status(s),109,615,335,33,17,PAPER,1)
 	meter(121,663,312,MINT,P.fraction(s))
 	box(482,247,861,185,PAPER)
@@ -1730,13 +1732,15 @@ func furniture_store():
 		var locked=i==14 and P.rank(s)<g.Lounge.LEVEL
 		var y=204+row*71
 		var amount=b.count(s,i)
+		box(94,y-4,66,64,"e4ede7",10)
+		Preview.fitted(self,b.Studio.make(i) if i>6 else b.model(g,i).duplicate(0),96,y-2,62,60)
 		if i>=26 and i<32 and ResourceLoader.exists("res://spielsystem/werkstatt.gd"):
-			txt(b.title(i),100,y,315,31,20)
-			txt(load("res://spielsystem/werkstatt.gd").EFFECTS[i-26],100,y+30,315,24,16,GREEN)
+			txt(b.title(i),172,y,243,31,19)
+			txt(load("res://spielsystem/werkstatt.gd").EFFECTS[i-26],172,y+30,243,24,15,GREEN)
 		elif g.biz.District.has_method("gain_text"):
-			txt(b.title(i),100,y,315,31,20)
-			txt(g.biz.District.gain_text(s,i),100,y+30,315,24,16,GREEN)
-		else: txt(b.title(i),100,y,315,55,21)
+			txt(b.title(i),172,y,243,31,19)
+			txt(g.biz.District.gain_text(s,i),172,y+30,243,24,15,GREEN)
+		else: txt(b.title(i),172,y,243,55,19)
 		var limit=b.limit(s)
 		txt("%d / %d"%[amount,limit],417,y,81,55,20,SOFT)
 		var stored=stored_model(s,i) if amount>=limit else -1

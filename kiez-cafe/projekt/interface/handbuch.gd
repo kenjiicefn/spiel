@@ -9,6 +9,7 @@ const TOPICS=[
 	["Besen und Staubsauger","M  /  Ausbau  /  Maschinen","Kaufe das Werkzeug oben rechts. Es ist sofort dabei. Geh direkt an den Schmutz und drücke G. Du musst nichts abholen.","machines","putzen schmutz müll saugroboter staubsauger reinigen sauber dreck krümel boden fegen"],
 	["Schicht und Öffnung","M  /  Heute  /  Übersicht","Oben rechts in der Übersicht öffnest oder schließt du das Café. Nach Feierabend startest du dort den nächsten Tag.","desktop","tag zeit morgen öffnen schließen uhr"],
 	["Zuhause und Arbeitsqualität","Tagesabschluss  /  Nach Hause","Koche, dusche, räum auf und geh ins Bett. Je besser du wohnst und schläfst, desto schneller arbeitest du am nächsten Tag. Möbel, Zockerecke und neue Wohnungen kaufst du unter Stadt, Zuhause.","zuhause","wohnung schlafen bett haus penthouse möbel müde umziehen zocken gaming rechner streamen follower sportwagen dart flipper billard"],
+	["Den alten Laden renovieren","Im Café  /  E","Dein Laden war vorher ein Imbiss. Stell dich vor Zeitungen, Tapete, Linoleum, Röhren, Theke oder draußen unter das Schild und reiß mit E Stück für Stück heraus. Je weniger übrig ist, desto mehr Gäste kommen.","","renovierung tapete imbiss grill alt zeitung fenster schild boden linoleum abreißen"],
 	["Möbel verschieben","B  /  Baumodus","Mit E aufnehmen, mit R drehen und mit E abstellen. Q und T ändern den Abstand. Rechtsklick bricht ab.","layout","scanner bauen drehen platzieren tisch stuhl inventar"],
 	["Möbel kaufen","M  /  Einrichtung  /  Wohnstudio","Im Wohnwerk und Bauhof warten je zwei Etagen. E packt ein, G legt zurück. Bezahle mit E an der Kasse im Erdgeschoss.","atelier","einrichtung deko sofa schrank terminal"],
 	["Geräte und Hinterküche","M  /  Ausbau  /  Maschinen","Im Maschinenpark siehst du die Geräte und ihre Anforderungen. Oben kannst du nach dem Ausbau in die Hinterküche umziehen.","machines","küche maschinenpark ofen maschine"],
@@ -49,6 +50,7 @@ const MODELS=[
 	"ausbau/modelle/Besen.res",
 	"interface/modelle/HbSchild.res",
 	"stadt/wohnungen/Bett1.res",
+	"laden/modelle/AltTheke1.res",
 	"laden/modelle/Tisch0.res",
 	"spielsystem/modelle/Sofa16.res",
 	"ausbau/kuechentechnik/Steinofen.scn",
@@ -182,30 +184,8 @@ func draw_model(ui):
 	if is_instance_valid(picture): picture.queue_free()
 	picture=null
 	if selected<0: return
-	var source=load("res://"+MODELS[selected])
-	var model
-	if source is Mesh:
-		model=MeshInstance3D.new()
-		model.mesh=source
-		model.material_override=preload("res://kern/farbe.gd").coat()
-	else: model=source.instantiate()
-	var bounds=extent(model,Transform3D())
-	var holder=Node3D.new()
-	holder.add_child(model)
-	var size=bounds.size
-	# The colours shade everything above the street, so the model hangs just below it.
-	model.position-=bounds.get_center()+Vector3.UP*(size.y*.5+.01)
-	ui.Preview.draw(ui,holder,1030,478,270,200,-size.y*.5-.01,maxf(size.y*1.12+Vector2(size.x,size.z).length()*.3,Vector2(size.x,size.z).length()*.8),-.5,.3)
+	ui.Preview.model(ui,MODELS[selected],1030,478,270,200)
 	picture=ui.root.get_child(-1)
-
-func extent(node,at):
-	var all=AABB()
-	if node is MeshInstance3D and node.mesh: all=at*node.mesh.get_aabb()
-	for child in node.get_children():
-		if !child is Node3D: continue
-		var part=extent(child,at*child.transform)
-		if part.size!=Vector3.ZERO: all=part if all.size==Vector3.ZERO else all.merge(part)
-	return all
 
 func go(ui):
 	if !jump.visible or selected<0: return

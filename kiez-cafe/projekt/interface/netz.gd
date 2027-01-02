@@ -195,7 +195,7 @@ static func partners(u,s,p):
 		var y=308+k*66
 		var busy=s.net.places.any(func(place): return place.partner==k)
 		u.box(456,y,862,58,"f0f4f3",12)
-		Visit.portrait(u,Visit.Visits.PARTNERS[k],464,y+3,54)
+		Visit.portrait(u,Visit.Visits.PARTNERS[k],464,y+3,54,Visit.Visits.PARTNER_COATS[k])
 		u.txt(e[0],532,y+4,174,26,18)
 		u.txt("Erfahrung %d von 5"%e[1],532,y+30,174,24,15,u.SOFT)
 		u.txt(e[3],712,y+4,390,50,17,u.SOFT)

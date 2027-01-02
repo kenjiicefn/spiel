@@ -29,7 +29,7 @@ func show_page(u):
 	u.btn("›",1233,323,90,40,turn.bind(u,1),u.INK,22)
 	var columns=[116,302,466,918,1204]
 	var widths=[176,158,442,270,110]
-	for j in 5: u.txt(["TAG / UHRZEIT","PLATZ / BON","ARTIKEL","STATUS","SUMME"][j],columns[j],374,widths[j],30,15,u.SOFT,2 if j==4 else 0)
+	for j in 5: u.txt(["Tag und Uhrzeit","Platz und Bon","Artikel","Status","Summe"][j],columns[j],374,widths[j],30,15,u.SOFT,2 if j==4 else 0)
 	for i in PER_PAGE:
 		var y=408+44*i
 		if i%2==0: u.box(105,y,1226,44,u.PAPER,5)

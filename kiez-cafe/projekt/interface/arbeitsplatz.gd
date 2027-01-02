@@ -142,7 +142,7 @@ func dashboard(u):
 		action="Vorräte"
 		cb=go.bind(u,"w3")
 	u.box(112,548,574,1,"d9e3df",0)
-	u.txt("WARENEINGANG" if s.shipment>=0 else "NACHSCHUB",117,566,390,31,14,u.SOFT)
+	u.txt("Wareneingang" if s.shipment>=0 else "Nachschub",117,566,390,31,14,u.SOFT)
 	u.status=u.txt(description,117,602,372,89,18,u.INK,0,true)
 	u.btn(action,496,617,181,50,cb,u.GREEN,17)
 	u.box(724,398,618,328,u.PAPER,14)
@@ -410,8 +410,10 @@ func workshop(u,devices):
 			u.txt(data[0],x+152,y+19,244,36,21)
 			u.txt(data[3]+"\n"+data[4],x+152,y+59,235,77,18,u.SOFT)
 		else:
-			u.txt(data[0],x+22,y+12,365,45,22)
-			u.txt(data[3],x+22,y+58,362,76,18,u.SOFT,0,true)
+			u.txt(data[0],x+22,y+12,240,45,22)
+			u.txt(data[3],x+22,y+54,238,92,17,u.SOFT,0,true)
+			u.box(x+272,y+16,120,124,TINT,12)
+			u.Preview.model(u,["laden/vorrat/Hochregal.scn","ausbau/modelle/Treppe.res","laden/vorrat/Teig.scn","ausbau/kuechentechnik/Steinofen.scn","produkte/bar/Muffin.scn","interface/modelle/HbPokal.res"][i],x+276,y+20,112,116)
 		var reason=""
 		if !edit: reason="Baurecht fehlt"
 		elif room: reason="Nebenraum nötig"

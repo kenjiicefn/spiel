@@ -11,7 +11,10 @@ func begin(g,new_slot=false):
 	stage=-1
 	g.screens.cart.fill(0)
 	g.screens.aisle=0
+	# The trial shift takes place in the shop just bought, old wallpaper and all.
+	var old=g.state.get("reno",[]).duplicate() if new_slot else []
 	g.start(false)
+	if !old.is_empty(): g.state.reno=old
 	g.state.arrive=5.
 	g.state.requested=0
 	g.timer=0
@@ -61,27 +64,30 @@ func step(g):
 
 func dialog(ui,done):
 	var g=ui.g
-	ui.box(330,120,780,570,"fcf9f1",12)
-	ui.box(330,120,780,8,ui.GOLD,4)
-	ui.txt("KIEZKAFFEE    /    PROBESCHICHT",386,164,580,29,16,ui.GREEN)
-	ui.txt("Schicht geschafft!" if done else "Dein erster Espresso",384,205,690,72,48)
+	ui.box(210,104,1020,602,ui.PAPER,22)
+	ui.txt("Schicht geschafft!" if done else "Deine erste Schicht",254,132,930,66,44,ui.INK)
+	ui.txt("Mit G fegen oder saugen. Im Personalbüro hilft Jule bei Boden und Tischen." if done else "Nur zum Üben: Dein Guthaben und deine Spielstände bleiben, wie sie sind.",254,198,930,34,19,ui.SOFT)
 	var rows=[
-		["Maschine bedienen","Mit %s laufen und mit der Maus umsehen."%g.controls.directions()],
-		["Einen Testgast bedienen","Mit E oder Linksklick Geräte und Kasse benutzen."],
+		["Espresso machen","Mit %s laufen, mit der Maus umsehen und mit E die Maschine bedienen."%g.controls.directions()],
+		["Den Gast bedienen","Tasse nehmen und an der Kasse übergeben, mit E oder Linksklick."],
 		["Nachschub holen","Im Büro bestellen und die Lieferung ins Lager bringen."]]
 	if done:
 		rows=[["Verkauf","Du hast %d € eingenommen."%g.state.sales],["Lager","Deine Bestellung ist eingeräumt. M öffnet das Büro."],["Dein Startregal","B → Tab → Startregal aufstellen. R dreht, E stellt es ab."] if launch else ["Dein nächstes Ziel","Sammle XP und öffne die Tafel mit L."]]
 	for i in 3:
-		var y=298+i*73
-		ui.txt("0%d"%(i+1),388,y,55,33,19,ui.GREEN)
-		ui.txt(rows[i][0],445,y,610,31,21)
-		ui.txt(rows[i][1],445,y+29,625,30,17,ui.SOFT)
-	ui.txt("Mit G fegen oder saugen. Im Personalbüro hilft Jule bei Boden und Tischen." if done else "Die Übung hat keinen Einfluss auf dein Guthaben oder deine Spielstände.",386,524,680,39,17,ui.SOFT)
+		var x=254+i*316
+		ui.box(x,252,300,186,["22483f","d9a441","b4553a"][i],16)
+		if i==0: ui.Preview.dish(ui,0,x+60,255,180)
+		elif i==1 and !done: ui.Preview.face(ui,5,x+57,252,186)
+		elif i==2 and done: ui.Preview.fitting(ui,9,x+60,255,180)
+		else: ui.Preview.stock(ui,0,x+60,255,180)
+		ui.txt(rows[i][0],x+2,452,296,34,24,ui.INK)
+		var note=ui.txt(rows[i][1],x+2,490,292,84,18,ui.SOFT,0,true)
+		note.vertical_alignment=VERTICAL_ALIGNMENT_TOP
 	if done:
-		ui.btn("Café eröffnen" if launch else "Café auswählen",386,586,667,61,finish.bind(g))
+		ui.btn("Café eröffnen" if launch else "Café auswählen",254,606,932,64,finish.bind(g),ui.GREEN,23)
 	else:
-		ui.btn("Probeschicht starten",386,586,393,61,g.resume)
-		ui.btn("Überspringen",793,586,260,61,finish.bind(g),"e2ebe3")
+		ui.btn("Probeschicht starten",254,606,632,64,g.resume,ui.GREEN,23)
+		ui.btn("Überspringen",902,606,284,64,finish.bind(g),"e2ebe3",20)
 
 static func cup(g):
 	# The finished espresso waits below the machine or on the counter.
@@ -117,7 +123,7 @@ func hud(ui):
 				ui.draw_circle(pixel,4,Color(ui.GOLD))
 	var look=ui.look
 	look.glass(Rect2(24,136,372,186),20)
-	look.put("PROBESCHICHT     %d / 5"%(stage+1),46,168,15,look.GOLD)
+	look.put("Probeschicht   ·   %d von 5"%(stage+1),46,168,15,look.GOLD)
 	look.put("F1   Überspringen",374,168,14,look.MUTED,0.,2)
 	look.put(row[0],46,205,23,look.PAPER,328)
 	for i in 2: look.put(g.controls.named(tr(row[i+1])),46,238+i*26,17,look.MUTED.lightened(.4),328)
