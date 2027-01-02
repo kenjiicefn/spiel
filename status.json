@@ -69,12 +69,42 @@
    "head_sha": "010a187d74304fe8b19769a266618962cd99d3e4",
    "display_title": "Merge pull request #567 from kenjiicefn/team/laden",
    "created_at": "2027-01-02T01:00:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.710",
+   "combined": true,
+   "file": {
+    "id": 18434754855,
+    "size_in_bytes": 253212544,
+    "expires_at": "2027-02-01T01:02:05Z",
+    "created_at": "2027-01-02T01:02:16Z"
+   }
+  },
+  {
+   "id": 53226523289,
+   "run_number": 2115,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "010a187d74304fe8b19769a266618962cd99d3e4",
+   "display_title": "Merge pull request #567 from kenjiicefn/team/laden",
+   "created_at": "2027-01-02T01:00:35Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.710",
+   "combined": false,
+   "file": {
+    "id": 18435772677,
+    "size_in_bytes": 252652190,
+    "expires_at": "2027-02-01T01:01:44Z",
+    "created_at": "2027-01-02T01:01:55Z"
+   }
   },
   {
    "id": 53226337637,
@@ -735,51 +765,7 @@
     "expires_at": "2027-02-01T00:01:30Z",
     "created_at": "2027-01-02T00:01:37Z"
    }
-  },
-  {
-   "id": 53219703948,
-   "run_number": 2096,
-   "head_branch": "team/laden",
-   "head_sha": "b8e51a0c4989b45e796a8aedd8358c7c390011b5",
-   "display_title": "Buden der Ereignisse sind feste Hindernisse",
-   "created_at": "2027-01-01T23:58:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.691",
-   "combined": true,
-   "file": {
-    "id": 18433032435,
-    "size_in_bytes": 248430241,
-    "expires_at": "2027-02-01T00:00:08Z",
-    "created_at": "2027-01-02T00:00:19Z"
-   }
-  },
-  {
-   "id": 53219703948,
-   "run_number": 2096,
-   "head_branch": "team/laden",
-   "head_sha": "b8e51a0c4989b45e796a8aedd8358c7c390011b5",
-   "display_title": "Buden der Ereignisse sind feste Hindernisse",
-   "created_at": "2027-01-01T23:58:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.691",
-   "combined": false,
-   "file": {
-    "id": 18433187777,
-    "size_in_bytes": 248429814,
-    "expires_at": "2027-01-31T23:59:36Z",
-    "created_at": "2027-01-01T23:59:43Z"
-   }
   }
  ],
- "at": 1798851739722
+ "at": 1798851749142
 }
