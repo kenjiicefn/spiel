@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 53226766248,
+   "run_number": 2118,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "89ad6b5fedffa2770e66b64c6db6cfe21b2ee49c",
+   "display_title": "Merge pull request #568 from kenjiicefn/team/ausbau",
+   "created_at": "2027-01-02T01:02:44Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53226535708,
    "run_number": 2117,
    "head_branch": "team/ausbau",
    "head_sha": "4b288853c289c4110f25a8953ebe4d051808867c",
    "display_title": "Werkzeugwand und Packtisch im Lager",
    "created_at": "2027-01-02T01:00:41Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.712",
+   "combined": true,
+   "file": {
+    "id": 18435977935,
+    "size_in_bytes": 253212544,
+    "expires_at": "2027-02-01T01:02:20Z",
+    "created_at": "2027-01-02T01:02:29Z"
+   }
+  },
+  {
+   "id": 53226535708,
+   "run_number": 2117,
+   "head_branch": "team/ausbau",
+   "head_sha": "4b288853c289c4110f25a8953ebe4d051808867c",
+   "display_title": "Werkzeugwand und Packtisch im Lager",
+   "created_at": "2027-01-02T01:00:41Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.712",
+   "combined": false,
+   "file": {
+    "id": 18435923071,
+    "size_in_bytes": 253212099,
+    "expires_at": "2027-02-01T01:02:00Z",
+    "created_at": "2027-01-02T01:02:11Z"
+   }
   },
   {
    "id": 53226529813,
@@ -767,5 +811,5 @@
    }
   }
  ],
- "at": 1798851749142
+ "at": 1798851782234
 }
