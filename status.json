@@ -77,12 +77,20 @@
    "head_sha": "a5770ad8f0b8623b96a63baeb3166d92b3e8313a",
    "display_title": "Logo für Steam als Blender-Modell",
    "created_at": "2027-01-02T09:34:53Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.789",
+   "combined": true,
+   "file": {
+    "id": 18458445897,
+    "size_in_bytes": 261608393,
+    "expires_at": "2027-02-01T09:37:28Z",
+    "created_at": "2027-01-02T09:37:39Z"
+   }
   },
   {
    "id": 53279101439,
@@ -721,51 +729,7 @@
     "expires_at": "2027-02-01T02:19:23Z",
     "created_at": "2027-01-02T02:19:31Z"
    }
-  },
-  {
-   "id": 53234823819,
-   "run_number": 2175,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c328e9d6ead71e3bd2160019f3a0f70687257040",
-   "display_title": "Merge pull request #587 from kenjiicefn/team/interface",
-   "created_at": "2027-01-02T02:18:13Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.770",
-   "combined": true,
-   "file": {
-    "id": 18439751764,
-    "size_in_bytes": 261608343,
-    "expires_at": "2027-02-01T02:19:29Z",
-    "created_at": "2027-01-02T02:19:38Z"
-   }
-  },
-  {
-   "id": 53234823819,
-   "run_number": 2175,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c328e9d6ead71e3bd2160019f3a0f70687257040",
-   "display_title": "Merge pull request #587 from kenjiicefn/team/interface",
-   "created_at": "2027-01-02T02:18:13Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.770",
-   "combined": false,
-   "file": {
-    "id": 18440411155,
-    "size_in_bytes": 261240841,
-    "expires_at": "2027-02-01T02:19:28Z",
-    "created_at": "2027-01-02T02:19:40Z"
-   }
   }
  ],
- "at": 1798882637542
+ "at": 1798882671523
 }
