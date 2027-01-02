@@ -729,51 +729,7 @@
     "expires_at": "2027-02-01T02:37:29Z",
     "created_at": "2027-01-02T02:37:41Z"
    }
-  },
-  {
-   "id": 53236521561,
-   "run_number": 2180,
-   "head_branch": "team/npc",
-   "head_sha": "0fcb64e407d2b42501bd17a24a61648f9c4e0c9f",
-   "display_title": "Team: Ruckler durch feststeckende Personen beheben",
-   "created_at": "2027-01-02T02:34:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.775",
-   "combined": true,
-   "file": {
-    "id": 18439379407,
-    "size_in_bytes": 261608217,
-    "expires_at": "2027-02-01T02:36:01Z",
-    "created_at": "2027-01-02T02:36:11Z"
-   }
-  },
-  {
-   "id": 53236521561,
-   "run_number": 2180,
-   "head_branch": "team/npc",
-   "head_sha": "0fcb64e407d2b42501bd17a24a61648f9c4e0c9f",
-   "display_title": "Team: Ruckler durch feststeckende Personen beheben",
-   "created_at": "2027-01-02T02:34:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.775",
-   "combined": false,
-   "file": {
-    "id": 18441051305,
-    "size_in_bytes": 261607770,
-    "expires_at": "2027-02-01T02:35:24Z",
-    "created_at": "2027-01-02T02:35:34Z"
-   }
   }
  ],
- "at": 1798882948616
+ "at": 1798904504377
 }
