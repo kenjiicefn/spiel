@@ -33,7 +33,7 @@
    "head_sha": "4b288853c289c4110f25a8953ebe4d051808867c",
    "display_title": "Werkzeugwand und Packtisch im Lager",
    "created_at": "2027-01-02T01:00:41Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -793,51 +793,7 @@
     "expires_at": "2027-02-01T00:00:08Z",
     "created_at": "2027-01-02T00:00:18Z"
    }
-  },
-  {
-   "id": 53219695270,
-   "run_number": 2094,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0ea939c1b386434c857830d9ed452e87c0ebc068",
-   "display_title": "Merge pull request #560 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T23:58:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.689",
-   "combined": true,
-   "file": {
-    "id": 18433806242,
-    "size_in_bytes": 248430240,
-    "expires_at": "2027-02-01T00:00:11Z",
-    "created_at": "2027-01-02T00:00:22Z"
-   }
-  },
-  {
-   "id": 53219695270,
-   "run_number": 2094,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0ea939c1b386434c857830d9ed452e87c0ebc068",
-   "display_title": "Merge pull request #560 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T23:58:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.689",
-   "combined": false,
-   "file": {
-    "id": 18433732548,
-    "size_in_bytes": 248429523,
-    "expires_at": "2027-02-01T00:00:01Z",
-    "created_at": "2027-01-02T00:00:10Z"
-   }
   }
  ],
- "at": 1798851644720
+ "at": 1798851655227
 }
