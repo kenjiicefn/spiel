@@ -89,6 +89,8 @@ Vor der Theke jeder Filiale steht ihr eigenes Hausprodukt auf einem gedrechselte
 
 An vollen Tagen baut eine eigene Filiale auf, wofür sie bezahlt hat: Kasperletheater, Schnellausgabe, Lernnacht, Konferenzservice, Picknickdecken oder Treffpunkt der Stadtführung (`Aktion0` bis `Aktion5`, Quelle `aktionen.py`, Plätze in `BUSY_SPOT` von `stadt/filialraum.gd`, Test `aktionen.gd`).
 
+`Kette1` bis `Kette4` sind die Banner in der Farbe der eigenen Kette (`kettenbanner.py`, Plätze in `BANNER` von `stadt/filialraum.gd`).
+
 Franchise-Partner bringen auf denselben Platz ein eigenes Stück mit (`Partner0` bis `Partner5`: Backstand der Familie Yildiz, Ladenwand von Gastro Hansen, Blumenkarren von Pia Sommer, Wachstumskurve von Lars Kern, Roller des Duos Ferrara, Schichtplan von Awa Diallo). Quelle `partnerstuecke.py`, Auswahl in `extra()` von `stadt/filialraum.gd`, Test `aktionen.gd`.
 
 Eine Filiale mit zweiter Theke zeigt sie im Raum (`Theke0` bis `Theke5`: Waffeln, Brötchen, Suppen, Tee, Limonade, Torten), das große Café bekommt einen Tisch mehr (`Tisch0` bis `Tisch5`). Quelle `erweiterung.py`, Plätze in `GROWN` von `stadt/filialraum.gd`, Test `erweiterung.gd`.

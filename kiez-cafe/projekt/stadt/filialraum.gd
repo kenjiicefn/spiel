@@ -148,6 +148,8 @@ func close():
 	film=[]
 	product=null
 	booth=null
+	banner=null
+	brewer=null
 	aim=-1
 	busy=-1
 
@@ -310,6 +312,8 @@ func open(p):
 		spots.append(mark)
 	show_product()
 	show_action()
+	show_look()
+	show_machine()
 	refresh()
 	# The sun stays outside: everything in here sits on a layer of its own.
 	for part in room.find_children("*","VisualInstance3D",true,false):
@@ -332,6 +336,43 @@ func show_product():
 	product.layers=LAYER
 	room.add_child(product)
 	plan.block.append([SHOW[at][0]-.22,SHOW[at][1]-.22,.44,.44])
+
+# The new coffee machine a partner asked for covers the old one. Place and groups.
+const BREWER=[[2.4,-2.8,2],[-2.2,-1.85,3],[-1.6,-3.15,2],[-1.5,-2.85,3],[1.,-3.05,2],[-1.1,-3.05,2]]
+var brewer
+func show_machine():
+	if brewer or shop(at)>=0 or !g.state.net.places[at].get("boost",0): return
+	brewer=MeshInstance3D.new()
+	brewer.mesh=load("res://stadt/filialen/Neumaschine%d.res"%BREWER[at][2])
+	brewer.material_override=preload("res://kern/farbe.gd").coat(true)
+	brewer.position=Vector3(BREWER[at][0],1.03,BREWER[at][1])
+	brewer.layers=LAYER
+	room.add_child(brewer)
+
+# One look for the whole chain: its banner hangs in every shop. Place and turn.
+const BANNER=[[4.62,2.3,-4.49,0.],[4.6,2.25,-2.99,0.],[5.99,2.25,-2.4,-PI/2],[6.465,2.25,-2.2,-PI/2],[-4.72,2.1,-4.97,0.,.68],[4.5,2.25,-4.465,0.]]
+var banner
+func show_look():
+	if shop(at)>=0: return
+	var look=int(g.state.net.get("look",0))
+	var name=str(g.state.brand)
+	if banner!=null:
+		if banner.get_meta("look")==[look,name]: return
+		banner.queue_free()
+		banner=null
+	if !look: return
+	banner=MeshInstance3D.new()
+	banner.mesh=load("res://stadt/filialen/Kette%d.res"%look)
+	banner.material_override=preload("res://kern/farbe.gd").coat()
+	banner.set_meta("look",[look,name])
+	var spot=BANNER[at]
+	banner.position=Vector3(spot[0],spot[1],spot[2])
+	banner.rotation.y=spot[3]
+	if spot.size()>4: banner.scale=Vector3.ONE*spot[4]
+	room.add_child(banner)
+	var title=Arrival.label(banner,name,Vector3(0,-.235,.056),minf(.15,2.3/maxi(1,name.length())))
+	title.modulate=Color("fff3df")
+	banner.layers=LAYER
 
 # Faces tell how a shop is doing: whoever runs it by mood or quality, the guests
 # by the name of the shop, the crew by whether there are enough of them.
@@ -552,6 +593,8 @@ func update(dt):
 	if p!=at: open(p)
 	show_product()
 	show_action()
+	show_look()
+	show_machine()
 	tempers()
 	var here=g.pos-middle(p)
 	for mark in spots:

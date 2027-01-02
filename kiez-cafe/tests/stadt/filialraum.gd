@@ -163,6 +163,45 @@ func run():
 		g._process(.05)
 		assert(r.product!=null and !r.clear(r.middle(p)+q))
 		assert(r.clear(r.middle(p)+Vector2(0,r.doorstep(p))))
+	# Coats and skirts put on inside take the light of the room, not the sun.
+	r.close()
+	r.travel(1)
+	for i in 3: g._process(.05)
+	var worn=0
+	for a in r.guests+([r.visitor] if r.visitor else []):
+		if !a.garment: continue
+		worn+=1
+		assert(a.garment.layers==r.LAYER,str(a.garment.layers))
+	s.day=22
+	g._process(.05)
+	for a in r.guests+r.crew:
+		for part in a.find_children("*","MeshInstance3D",true,false): assert(part.layers==r.LAYER,str(part.name))
+	s.day=8
+	assert(worn>0)
+	# The colour of the chain hangs in every shop and changes at once.
+	for p in 6:
+		r.close()
+		r.travel(p)
+		s.net.look=0
+		g._process(.05)
+		assert(r.banner==null)
+		s.net.look=2
+		g._process(.05)
+		assert(r.banner!=null and r.banner.mesh.resource_path.ends_with("Kette2.res") and r.banner.layers==r.LAYER)
+		var area=r.banner.transform*r.banner.mesh.get_aabb()
+		assert(absf(area.get_center().x)<r.plan.size[0]/2. and absf(area.get_center().z)<r.plan.size[1]/2.,str(p,area))
+	s.net.look=0
+	# A new coffee machine stands exactly once, over the old one.
+	for p in 6:
+		r.close()
+		s.net.places[p].boost=0
+		r.travel(p)
+		for i in 2: g._process(.05)
+		assert(r.brewer==null)
+		s.net.places[p].boost=s.day+20
+		for i in 3: g._process(.05)
+		assert(r.brewer!=null and r.room.get_children().filter(func(n): return n is MeshInstance3D and n.mesh==r.brewer.mesh).size()==1)
+		s.net.places[p].boost=0
 	# Partners look as happy as they are and show the dish they were allowed to sell.
 	var own=s.net.places[2].duplicate(true)
 	s.net.places[2].merge({"kind":2,"partner":1,"lead":-1,"special":false,"mood":20},true)
