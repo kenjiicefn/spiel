@@ -234,21 +234,37 @@ func update(s, b, dt, w):
 			carry.position=parcel.position.lerp(carry.position,grasp)
 			carry.rotation.y=lerp_angle(parcel.rotation.y,angle,grasp)
 
+func way_out(pos):
+	for ring in range(1,9):
+		for k in 16:
+			var spot=pos+Vector2.from_angle(TAU*k/16.)*ring*.2
+			if routes.city.allowed(spot): return spot
+	return null
+
 func follow(actor,i,goal,dt,limit,due=-1.):
 	var pos=Vector2(actor.position.x,actor.position.z)
 	var plan=plans[i]
 	# A closed crossing may clear without any furniture moving.
 	var stale=plan.get("goal")!=goal or plan.get("layout")!=routes.layout
 	if !stale and plan.path.is_empty() and !pos.is_equal_approx(goal):
-		plan.retry=plan.get("retry",.8+i*.07)-dt
+		# A door or a colleague clears soon. After three failed searches the pauses grow.
+		plan.retry=plan.get("retry",minf(6.4,.8*pow(2.,maxi(0,plan.get("tries",0)-2)))+i*.07)-dt
 		stale=plan.retry<=0.
 		if stale: routes.floor_cells.clear()
 	if stale:
 		var path=routes.solve([pos,goal],false)
 		# A failed search must never fall back to walking through a partition.
 		if path.size()>1: path.pop_front()
-		plan={"goal":goal,"layout":routes.layout,"path":path}
+		var tries=plan.get("tries",0)+1 if path.is_empty() and plan.get("goal")==goal and plan.get("layout")==routes.layout else 0
+		plan={"goal":goal,"layout":routes.layout,"path":path,"tries":tries}
 		plans[i]=plan
+		# Somebody put a table where this person stands: step out of it.
+		if tries>1 and !routes.city.allowed(pos):
+			var free=way_out(pos)
+			if free!=null:
+				actor.position=Vector3(free.x,actor.position.y,free.y)
+				plans[i]={}
+				return
 	if plan.path.is_empty():
 		pace[i]=0.
 		return
