@@ -5,7 +5,7 @@ func _initialize():
 	if src.is_empty(): src="/tmp/barista"
 	var dest="res://stadt/rand/"
 	DirAccess.make_dir_recursive_absolute(dest)
-	for trade in OS.get_cmdline_user_args() if !OS.get_cmdline_user_args().is_empty() else ["Buch","Platten","Blumen","Papier","Lampen","Werkzeug","Bilder","Lobby","Mode","Pakete","Kino","Rad","Markt","Rathaus","Leer","Miete","Filiale","Kaffeewerk","Rueck","Raum0","Raum1","Raum2"]:
+	for trade in OS.get_cmdline_user_args() if !OS.get_cmdline_user_args().is_empty() else ["Buch","Platten","Blumen","Papier","Lampen","Werkzeug","Bilder","Lobby","Mode","Pakete","Kino","Rad","Markt","Rathaus","Leer","Miete","Filiale","Kaffeewerk","Rueck","Raum0","Raum1","Raum2","Mode2","Buch2","Platten2","Blumen2","Papier2","Lampen2","Werkzeug2","Bilder2","Lobby2","Pakete2","Kino2","Rad2","Rathaus2"]:
 		var key="Auslage"+trade
 		var doc=GLTFDocument.new()
 		var state=GLTFState.new()

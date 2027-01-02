@@ -401,7 +401,8 @@ func facade(x, z, s, title, index):
 	if trade=="": trade="Leer"
 	for k in [0,1,3,4]:
 		if title in [TO_LET,RIVAL_SPOT]: break
-		shop_display(trade,Vector3(x-4.8+k*2.4,.24,z-s*.16),turn)
+		# Two displays take turns along the front, see auslagen_zwei.py.
+		shop_display(trade+("2" if k%3==1 and !trade in ["Leer","Markt"] else ""),Vector3(x-4.8+k*2.4,.24,z-s*.16),turn)
 	for side in [-1,1]:
 		var centre=Vector3(x+side*3.6,.24,z-s*.16)
 		# The storeroom of the café lies behind these two windows.

@@ -389,4 +389,5 @@ def room(k):
     save("AuslageRaum%d"%k)
 
 jobs=dict(Miete=vacant,Filiale=branch,Kaffeewerk=rival,Leer=plain,Rueck=back,Raum0=lambda:room(0),Raum1=lambda:room(1),Raum2=lambda:room(2),Buch=books,Platten=records,Blumen=flowers,Papier=paper,Lampen=lamps,Werkzeug=tools,Bilder=art,Lobby=lobby,Mode=fashion,Pakete=parcels,Kino=cinema,Rad=bikes,Markt=produce,Rathaus=hall)
-for name in sys.argv[1:] or jobs: jobs[name]()
+if __name__=="__main__":
+    for name in sys.argv[1:] or jobs: jobs[name]()
