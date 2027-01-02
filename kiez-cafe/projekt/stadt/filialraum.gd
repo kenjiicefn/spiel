@@ -329,23 +329,32 @@ func show_product():
 	room.add_child(product)
 	plan.block.append([SHOW[at][0]-.22,SHOW[at][1]-.22,.44,.44])
 
-# Paid for the busy day, so it stands there on that day and on no other. Nobody
-# gets it on their feet or is shut in, it waits until they have stepped away.
+# What stands on the free spot of the room today. An own team sets up what was
+# paid for the busy day, a franchise partner brings something of their own.
+func extra():
+	if shop(at)>=0: return ""
+	var place=g.state.net.places[at]
+	if place.kind==2: return "Partner%d"%place.partner
+	return "Aktion%d"%at if place.kind==1 and Net.busy(at,g.state.day) and Net.planned(g.state,at) else ""
+
+# Nobody gets it on their feet or is shut in, it waits until they have stepped away.
 func show_action():
 	if shop(at)>=0: return
 	var e=BUSY_SPOT[at]
 	var foot=Rect2(e[0]-e[3]/2.,e[1]-e[4]/2.,e[3],e[4])
-	var wanted=g.state.net.places[at].kind==1 and Net.busy(at,g.state.day) and Net.planned(g.state,at)
-	if wanted==(booth!=null) or (wanted and foot.grow(1.2).has_point(g.pos-middle(at))): return
+	var wanted=extra()
+	var standing=str(booth.get_meta("stueck")) if booth!=null else ""
+	if wanted==standing or (wanted!="" and foot.grow(1.2).has_point(g.pos-middle(at))): return
 	var wall=[foot.position.x,foot.position.y,e[3],e[4]]
-	if !wanted:
+	if booth!=null:
 		booth.queue_free()
 		booth=null
 		plan.block.erase(wall)
-		return
+	if wanted=="": return
 	booth=MeshInstance3D.new()
 	booth.name="Aktion"
-	booth.mesh=load("res://stadt/filialen/Aktion%d.res"%at)
+	booth.set_meta("stueck",wanted)
+	booth.mesh=load("res://stadt/filialen/%s.res"%wanted)
 	booth.material_override=preload("res://kern/farbe.gd").coat(true)
 	booth.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	booth.position=Vector3(e[0],0,e[1])
