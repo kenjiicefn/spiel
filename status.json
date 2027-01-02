@@ -837,51 +837,7 @@
     "expires_at": "2027-02-01T01:41:29Z",
     "created_at": "2027-01-02T01:41:41Z"
    }
-  },
-  {
-   "id": 53230620183,
-   "run_number": 2138,
-   "head_branch": "team/interface",
-   "head_sha": "7d6922d573ccbdde8bc6406dcc0ae4ef39b9effb",
-   "display_title": "Frau Brandt meldet sich wegen der Renovierung",
-   "created_at": "2027-01-02T01:38:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.733",
-   "combined": true,
-   "file": {
-    "id": 18436864336,
-    "size_in_bytes": 259913983,
-    "expires_at": "2027-02-01T01:39:51Z",
-    "created_at": "2027-01-02T01:40:01Z"
-   }
-  },
-  {
-   "id": 53230620183,
-   "run_number": 2138,
-   "head_branch": "team/interface",
-   "head_sha": "7d6922d573ccbdde8bc6406dcc0ae4ef39b9effb",
-   "display_title": "Frau Brandt meldet sich wegen der Renovierung",
-   "created_at": "2027-01-02T01:38:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.733",
-   "combined": false,
-   "file": {
-    "id": 18437293885,
-    "size_in_bytes": 259913538,
-    "expires_at": "2027-02-01T01:39:36Z",
-    "created_at": "2027-01-02T01:39:48Z"
-   }
   }
  ],
- "at": 1798855242187
+ "at": 1798855251278
 }
