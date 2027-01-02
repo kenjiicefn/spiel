@@ -771,29 +771,7 @@
     "expires_at": "2027-02-01T00:21:51Z",
     "created_at": "2027-01-02T00:22:02Z"
    }
-  },
-  {
-   "id": 53222136743,
-   "run_number": 2104,
-   "head_branch": "team/stadt",
-   "head_sha": "c3c998a2815f0c5ec9e65819dd09cf81726ea200",
-   "display_title": "Pokalwand zu Hause",
-   "created_at": "2027-01-02T00:20:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.699",
-   "combined": true,
-   "file": {
-    "id": 18434661645,
-    "size_in_bytes": 248500268,
-    "expires_at": "2027-02-01T00:22:23Z",
-    "created_at": "2027-01-02T00:22:33Z"
-   }
   }
  ],
- "at": 1798852738933
+ "at": 1798852749998
 }
