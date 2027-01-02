@@ -33,12 +33,42 @@
    "head_sha": "157e9f958894a211c57c375b3edf566ca8048bc7",
    "display_title": "Bilder statt Textkarten in den Menüs",
    "created_at": "2027-01-02T01:52:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.745",
+   "combined": true,
+   "file": {
+    "id": 18438008060,
+    "size_in_bytes": 261237095,
+    "expires_at": "2027-02-01T01:53:39Z",
+    "created_at": "2027-01-02T01:53:50Z"
+   }
+  },
+  {
+   "id": 53232066551,
+   "run_number": 2150,
+   "head_branch": "team/interface",
+   "head_sha": "157e9f958894a211c57c375b3edf566ca8048bc7",
+   "display_title": "Bilder statt Textkarten in den Menüs",
+   "created_at": "2027-01-02T01:52:04Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.745",
+   "combined": false,
+   "file": {
+    "id": 18438253310,
+    "size_in_bytes": 261236678,
+    "expires_at": "2027-02-01T01:53:14Z",
+    "created_at": "2027-01-02T01:53:27Z"
+   }
   },
   {
    "id": 53232062006,
@@ -47,12 +77,20 @@
    "head_sha": "157e9f958894a211c57c375b3edf566ca8048bc7",
    "display_title": "Bilder statt Textkarten in den Menüs",
    "created_at": "2027-01-02T01:52:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.744",
+   "combined": true,
+   "file": {
+    "id": 18439355482,
+    "size_in_bytes": 261237095,
+    "expires_at": "2027-02-01T01:53:26Z",
+    "created_at": "2027-01-02T01:53:37Z"
+   }
   },
   {
    "id": 53232057252,
@@ -61,12 +99,42 @@
    "head_sha": "d93553acd9e3c93d2217b5e2e135d0524c65959f",
    "display_title": "Merge pull request #578 from kenjiicefn/team/spielsystem",
    "created_at": "2027-01-02T01:51:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.743",
+   "combined": true,
+   "file": {
+    "id": 18438681516,
+    "size_in_bytes": 261237094,
+    "expires_at": "2027-02-01T01:53:23Z",
+    "created_at": "2027-01-02T01:53:34Z"
+   }
+  },
+  {
+   "id": 53232057252,
+   "run_number": 2148,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d93553acd9e3c93d2217b5e2e135d0524c65959f",
+   "display_title": "Merge pull request #578 from kenjiicefn/team/spielsystem",
+   "created_at": "2027-01-02T01:51:59Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.743",
+   "combined": false,
+   "file": {
+    "id": 18438357941,
+    "size_in_bytes": 261233834,
+    "expires_at": "2027-02-01T01:53:10Z",
+    "created_at": "2027-01-02T01:53:22Z"
+   }
   },
   {
    "id": 53231842277,
@@ -793,51 +861,7 @@
     "expires_at": "2027-02-01T01:33:35Z",
     "created_at": "2027-01-02T01:33:45Z"
    }
-  },
-  {
-   "id": 53228743930,
-   "run_number": 2127,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "61c0c54c826257c802e36216d25b5afc326302f1",
-   "display_title": "Merge pull request #571 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-02T01:20:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.722",
-   "combined": true,
-   "file": {
-    "id": 18436949892,
-    "size_in_bytes": 258422565,
-    "expires_at": "2027-02-01T01:22:08Z",
-    "created_at": "2027-01-02T01:22:17Z"
-   }
-  },
-  {
-   "id": 53228743930,
-   "run_number": 2127,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "61c0c54c826257c802e36216d25b5afc326302f1",
-   "display_title": "Merge pull request #571 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-02T01:20:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.722",
-   "combined": false,
-   "file": {
-    "id": 18436579063,
-    "size_in_bytes": 258422120,
-    "expires_at": "2027-02-01T01:21:48Z",
-    "created_at": "2027-01-02T01:21:57Z"
-   }
   }
  ],
- "at": 1798854755443
+ "at": 1798854844147
 }
