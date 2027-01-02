@@ -48,6 +48,17 @@ func _ready():
 # Whether the wall with the mirrors can be in the picture of this camera.
 func seen(at,ahead): return within(at) and ahead.z>-.55
 
+# The guest washroom is also seen from the cafe, through its doorway.
+const DOOR=-6.
+const GAP=Vector2(2.06,3.64)
+func through(at,ahead):
+	if panes.size()<2 or at.x<=DOOR or at.x>2. or at.y<0. or at.y>3.: return false
+	for x in [panes[0]-SIZE.x*.5,panes[-1]+SIZE.x*.5]:
+		var z=lerpf(at.z,wall,(at.x-DOOR)/(at.x-x))
+		var way=Vector2(x-at.x,wall-at.z).normalized()
+		if z>GAP.x and z<GAP.y and way.dot(Vector2(ahead.x,ahead.z))>.4: return true
+	return false
+
 func within(at): return area.has_point(Vector2(at.x,at.z)) and at.y>0. and at.y<3.
 
 func _process(_dt):
@@ -56,7 +67,8 @@ func _process(_dt):
 	# The rooms are moved but never turned, so depth stays along z.
 	var at=to_local(cam.global_position)
 	inside=is_visible_in_tree() and within(at)
-	var on=inside and seen(at,-cam.global_basis.z)
+	var ahead=-cam.global_basis.z
+	var on=is_visible_in_tree() and (seen(at,ahead) or through(at,ahead))
 	view.render_target_update_mode=SubViewport.UPDATE_ALWAYS if on else SubViewport.UPDATE_DISABLED
 	if !on: return
 	var middle=Vector3((panes[0]+panes[-1])*.5,HEIGHT,wall)

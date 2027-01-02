@@ -15,6 +15,12 @@ func run():
 		mirror._process(0.)
 		assert(mirror.inside==look[2],str(look))
 		assert((mirror.view.render_target_update_mode==SubViewport.UPDATE_ALWAYS)==look[3],str(look))
+	# From the cafe only through the doorway, and never with the back to it.
+	for look in [[Vector3(-4.2,1.65,1.2),2.2,true],[Vector3(-4.2,1.65,1.2),-PI/2.,false],[Vector3(-4.2,1.65,-3.),2.2,false],[Vector3(5.,1.65,1.2),2.2,false]]:
+		cam.position=look[0]
+		cam.rotation.y=look[1]
+		mirror._process(0.)
+		assert(!mirror.inside and (mirror.view.render_target_update_mode==SubViewport.UPDATE_ALWAYS)==look[2],str(look))
 	# A point on the glass sits at the same place in the reflected picture.
 	cam.position=Vector3(-10.6,1.65,3.1)
 	cam.rotation.y=PI
