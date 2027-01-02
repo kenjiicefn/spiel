@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 53236744001,
+   "run_number": 2183,
+   "head_branch": "team/spielsystem",
+   "head_sha": "8ceda7d857c4b874a3bea092bd84d21afe359b1e",
+   "display_title": "Reinigungskraft sucht Wege auf mehrere Bilder verteilt",
+   "created_at": "2027-01-02T02:36:24Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53236740963,
    "run_number": 2182,
    "head_branch": "team/spielsystem",
    "head_sha": "8ceda7d857c4b874a3bea092bd84d21afe359b1e",
    "display_title": "Reinigungskraft sucht Wege auf mehrere Bilder verteilt",
    "created_at": "2027-01-02T02:36:23Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -757,29 +771,7 @@
     "expires_at": "2027-02-01T02:01:25Z",
     "created_at": "2027-01-02T02:01:36Z"
    }
-  },
-  {
-   "id": 53232888720,
-   "run_number": 2161,
-   "head_branch": "team/stadt",
-   "head_sha": "8bfa67938969d8ede082b722f762b828e7796bbb",
-   "display_title": "Filialen: Gesichter zeigen die Stimmung",
-   "created_at": "2027-01-02T02:00:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.756",
-   "combined": true,
-   "file": {
-    "id": 18438254274,
-    "size_in_bytes": 261238728,
-    "expires_at": "2027-02-01T02:01:38Z",
-    "created_at": "2027-01-02T02:01:49Z"
-   }
   }
  ],
- "at": 1798857386471
+ "at": 1798857396063
 }
