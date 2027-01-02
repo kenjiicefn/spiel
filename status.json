@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 53231055587,
+   "run_number": 2142,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "7bace6e30bc7880d347402fb87061737c5741176",
+   "display_title": "Merge pull request #576 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-02T01:42:22Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53230828692,
    "run_number": 2141,
    "head_branch": "team/stadt",
    "head_sha": "ed9f7588b344405778ae6e8460687e363cff011d",
    "display_title": "Franchise-Partner bringen ihr eigenes Stück mit",
    "created_at": "2027-01-02T01:40:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.736",
+   "combined": true,
+   "file": {
+    "id": 18437498577,
+    "size_in_bytes": 261108700,
+    "expires_at": "2027-02-01T01:41:41Z",
+    "created_at": "2027-01-02T01:41:50Z"
+   }
+  },
+  {
+   "id": 53230828692,
+   "run_number": 2141,
+   "head_branch": "team/stadt",
+   "head_sha": "ed9f7588b344405778ae6e8460687e363cff011d",
+   "display_title": "Franchise-Partner bringen ihr eigenes Stück mit",
+   "created_at": "2027-01-02T01:40:19Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.736",
+   "combined": false,
+   "file": {
+    "id": 18437703014,
+    "size_in_bytes": 261108260,
+    "expires_at": "2027-02-01T01:41:44Z",
+    "created_at": "2027-01-02T01:41:56Z"
+   }
   },
   {
    "id": 53230824182,
@@ -47,12 +91,20 @@
    "head_sha": "ed9f7588b344405778ae6e8460687e363cff011d",
    "display_title": "Franchise-Partner bringen ihr eigenes Stück mit",
    "created_at": "2027-01-02T01:40:17Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.735",
+   "combined": true,
+   "file": {
+    "id": 18438745495,
+    "size_in_bytes": 261108701,
+    "expires_at": "2027-02-01T01:42:02Z",
+    "created_at": "2027-01-02T01:42:14Z"
+   }
   },
   {
    "id": 53230816488,
@@ -771,29 +823,7 @@
     "expires_at": "2027-02-01T01:15:25Z",
     "created_at": "2027-01-02T01:15:36Z"
    }
-  },
-  {
-   "id": 53228021363,
-   "run_number": 2119,
-   "head_branch": "team/kern",
-   "head_sha": "abcfc034554c4420e927e23426e9f6fe0facf13f",
-   "display_title": "Spiegel passend zur neuen Tonkurve",
-   "created_at": "2027-01-02T01:14:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.714",
-   "combined": true,
-   "file": {
-    "id": 18436003734,
-    "size_in_bytes": 253212648,
-    "expires_at": "2027-02-01T01:16:09Z",
-    "created_at": "2027-01-02T01:16:20Z"
-   }
   }
  ],
- "at": 1798854119068
+ "at": 1798854153446
 }
