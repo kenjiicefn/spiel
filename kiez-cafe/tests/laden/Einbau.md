@@ -14,3 +14,7 @@ Raumhülle, Theken, Vitrine, Tische, Leuchten, Regale, Waschräume, Milchbar, Hi
 Die Spiegel im Gäste-WC (`laden/waschspiegel.gd`) nutzen die Scheibe `ausbau/modelle/Spiegelglas.res` und teilen sich eine Spiegelung, die nur beim Blick zur Wand gezeichnet wird. Test: `waschspiegel.gd`.
 
 Im linken Schaufenster steht ein Bord mit den Ausbauten der gewählten Café-Richtung (`laden/schaufenster.gd`, Modelle aus `schaufenster.py`, Test `schaufenster.gd`). Jeder gekaufte Ausbau bringt ein Stück, das von innen und von der Straße aus gut aussieht.
+
+## Der heruntergekommene Laden
+
+`altbau.py` baut, was der Imbiss „Grill Stube 88“ hinterlassen hat: sechs Arbeiten (`AltFenster`, `AltWand`, `AltBoden`, `AltDecke`, `AltTheke`, `AltSchild`) mit je drei Stücken. Aufruf wie bei `einbau.py`, Import mit `einbau_import.gd`. Regeln in `spielsystem/renovierung.gd`, Anzeige in `laden/altbau.gd`, Test `laden/altbau.gd`.
