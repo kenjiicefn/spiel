@@ -27,18 +27,90 @@
  ],
  "runs": [
   {
-   "id": 53234374692,
-   "run_number": 2171,
-   "head_branch": "team/ausbau",
-   "head_sha": "fa49d91c4a8ed51634461bf8bda70389da51df89",
-   "display_title": "Stellplan mit echten Maschinen",
-   "created_at": "2027-01-02T02:14:03Z",
+   "id": 53234585286,
+   "run_number": 2174,
+   "head_branch": "team/interface",
+   "head_sha": "d592904a5e02b07fa8d3add75a4d88fb7772923b",
+   "display_title": "Möbelkatalog, Stellen, Wartung und Depot mit Bildern",
+   "created_at": "2027-01-02T02:15:57Z",
    "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
    "common": false
+  },
+  {
+   "id": 53234580608,
+   "run_number": 2173,
+   "head_branch": "team/interface",
+   "head_sha": "d592904a5e02b07fa8d3add75a4d88fb7772923b",
+   "display_title": "Möbelkatalog, Stellen, Wartung und Depot mit Bildern",
+   "created_at": "2027-01-02T02:15:54Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53234576042,
+   "run_number": 2172,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b53ec662be0eef8e8ee349918c74a2e713d8bb73",
+   "display_title": "Merge pull request #586 from kenjiicefn/team/ausbau",
+   "created_at": "2027-01-02T02:15:52Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 53234374692,
+   "run_number": 2171,
+   "head_branch": "team/ausbau",
+   "head_sha": "fa49d91c4a8ed51634461bf8bda70389da51df89",
+   "display_title": "Stellplan mit echten Maschinen",
+   "created_at": "2027-01-02T02:14:03Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.766",
+   "combined": true,
+   "file": {
+    "id": 18439402521,
+    "size_in_bytes": 261241374,
+    "expires_at": "2027-02-01T02:15:29Z",
+    "created_at": "2027-01-02T02:15:40Z"
+   }
+  },
+  {
+   "id": 53234374692,
+   "run_number": 2171,
+   "head_branch": "team/ausbau",
+   "head_sha": "fa49d91c4a8ed51634461bf8bda70389da51df89",
+   "display_title": "Stellplan mit echten Maschinen",
+   "created_at": "2027-01-02T02:14:03Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.766",
+   "combined": false,
+   "file": {
+    "id": 18439636467,
+    "size_in_bytes": 261240932,
+    "expires_at": "2027-02-01T02:14:55Z",
+    "created_at": "2027-01-02T02:15:02Z"
+   }
   },
   {
    "id": 53234370562,
@@ -705,73 +777,7 @@
     "expires_at": "2027-02-01T01:55:20Z",
     "created_at": "2027-01-02T01:55:32Z"
    }
-  },
-  {
-   "id": 53232066551,
-   "run_number": 2150,
-   "head_branch": "team/interface",
-   "head_sha": "157e9f958894a211c57c375b3edf566ca8048bc7",
-   "display_title": "Bilder statt Textkarten in den Menüs",
-   "created_at": "2027-01-02T01:52:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.745",
-   "combined": true,
-   "file": {
-    "id": 18438008060,
-    "size_in_bytes": 261237095,
-    "expires_at": "2027-02-01T01:53:39Z",
-    "created_at": "2027-01-02T01:53:50Z"
-   }
-  },
-  {
-   "id": 53232066551,
-   "run_number": 2150,
-   "head_branch": "team/interface",
-   "head_sha": "157e9f958894a211c57c375b3edf566ca8048bc7",
-   "display_title": "Bilder statt Textkarten in den Menüs",
-   "created_at": "2027-01-02T01:52:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.745",
-   "combined": false,
-   "file": {
-    "id": 18438253310,
-    "size_in_bytes": 261236678,
-    "expires_at": "2027-02-01T01:53:14Z",
-    "created_at": "2027-01-02T01:53:27Z"
-   }
-  },
-  {
-   "id": 53232062006,
-   "run_number": 2149,
-   "head_branch": "team/interface",
-   "head_sha": "157e9f958894a211c57c375b3edf566ca8048bc7",
-   "display_title": "Bilder statt Textkarten in den Menüs",
-   "created_at": "2027-01-02T01:52:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.744",
-   "combined": true,
-   "file": {
-    "id": 18439355482,
-    "size_in_bytes": 261237095,
-    "expires_at": "2027-02-01T01:53:26Z",
-    "created_at": "2027-01-02T01:53:37Z"
-   }
   }
  ],
- "at": 1798856145006
+ "at": 1798856174437
 }
