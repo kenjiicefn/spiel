@@ -33,12 +33,42 @@
    "head_sha": "d042cc4bd24aaa865d391cc02f7fde7116e335f3",
    "display_title": "Merge pull request #583 from kenjiicefn/team/stadt",
    "created_at": "2027-01-02T02:02:31Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.758",
+   "combined": true,
+   "file": {
+    "id": 18439186722,
+    "size_in_bytes": 261238731,
+    "expires_at": "2027-02-01T02:04:47Z",
+    "created_at": "2027-01-02T02:04:59Z"
+   }
+  },
+  {
+   "id": 53233152157,
+   "run_number": 2163,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d042cc4bd24aaa865d391cc02f7fde7116e335f3",
+   "display_title": "Merge pull request #583 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-02T02:02:31Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.758",
+   "combined": false,
+   "file": {
+    "id": 18438912582,
+    "size_in_bytes": 261238289,
+    "expires_at": "2027-02-01T02:03:45Z",
+    "created_at": "2027-01-02T02:03:56Z"
+   }
   },
   {
    "id": 53232894606,
@@ -853,29 +883,7 @@
     "expires_at": "2027-02-01T01:41:44Z",
     "created_at": "2027-01-02T01:41:56Z"
    }
-  },
-  {
-   "id": 53230824182,
-   "run_number": 2140,
-   "head_branch": "team/stadt",
-   "head_sha": "ed9f7588b344405778ae6e8460687e363cff011d",
-   "display_title": "Franchise-Partner bringen ihr eigenes Stück mit",
-   "created_at": "2027-01-02T01:40:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.735",
-   "combined": true,
-   "file": {
-    "id": 18438745495,
-    "size_in_bytes": 261108701,
-    "expires_at": "2027-02-01T01:42:02Z",
-    "created_at": "2027-01-02T01:42:14Z"
-   }
   }
  ],
- "at": 1798855362045
+ "at": 1798855511570
 }
