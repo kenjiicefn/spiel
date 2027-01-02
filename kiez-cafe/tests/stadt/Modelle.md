@@ -85,6 +85,10 @@ Links vorher, rechts nachher, unterste Reihe Filiale und Kiezkurier neu: `vorsch
 
 Vor der Theke jeder Filiale steht ihr eigenes Hausprodukt auf einem gedrechselten Ständer, sobald es gekauft ist (`Hausprodukt0` bis `Hausprodukt5`, Quelle `hausprodukte.py`, Plätze in `SHOW` von `stadt/filialraum.gd`).
 
+An vollen Tagen baut eine eigene Filiale auf, wofür sie bezahlt hat: Kasperletheater, Schnellausgabe, Lernnacht, Konferenzservice, Picknickdecken oder Treffpunkt der Stadtführung (`Aktion0` bis `Aktion5`, Quelle `aktionen.py`, Plätze in `BUSY_SPOT` von `stadt/filialraum.gd`, Test `aktionen.gd`).
+
+Eine Filiale mit zweiter Theke zeigt sie im Raum (`Theke0` bis `Theke5`: Waffeln, Brötchen, Suppen, Tee, Limonade, Torten), das große Café bekommt einen Tisch mehr (`Tisch0` bis `Tisch5`). Quelle `erweiterung.py`, Plätze in `GROWN` von `stadt/filialraum.gd`, Test `erweiterung.gd`.
+
 `filialraum.gd` im Testordner prüft Wege, Aufgaben und die Fahrt hin und zurück.
 
 `laeden.py` baut die drei Marktläden `Marktladen0` (Obsthof, Scheune), `Marktladen1` (Rösterei mit Trommelröster) und `Marktladen2` (Backstube mit Steinofen) sowie `Palette` für den Bauhof. `Marmeladenglas0` bis `2` und `Backglas` stehen dort auf den Wandregalen.
@@ -111,3 +115,5 @@ Angekündigte Ereignisse stehen wirklich auf der Straße: Buden zum Straßenfest
 Läuft eine Kampagne, hängt das beworbene Produkt in den Plakatrahmen an der Hauptstraße: `stadt/werbung.gd`, Quelle `werbung.py`, Test `werbung.gd`.
 
 Erfolge stehen zu Hause als kleine Pokale in Bronze, Silber und Gold: `stadt/pokalwand.gd`, Quelle `pokale.py`, Test `pokalwand.gd`. Für jede Wohnung steht der Platz an der Wand in `PLACE`.
+
+In der Depotgasse verkauft jeder kleine Laden etwas anderes: `Ladenbucht` aus `stadtrand.py`, Spielzeug, Uhren, Hüte, Seifen und Instrumente (`Ladenbucht1` bis `Ladenbucht5`) aus `ladenbuchten.py`. Einlesen mit `stadtrand_import.gd -- Name …`, Test `ladenzeile.gd`.

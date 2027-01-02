@@ -20,9 +20,14 @@ const WORK=2.2
 const COATS=["3f7566","2f6a78","d9702e","26343a","4f8a5c","4a2c1c"]
 # Where the product only this shop sells stands, in front of the counter.
 const SHOW=[[1.9,-2.1],[2.4,-1.1],[-1.7,-2.],[3.1,-1.85],[1.7,-2.3],[-.6,-2.2]]
+# What the team sets up for the busy days: x, z, turn, width and depth on the floor.
+const BUSY_SPOT=[[-4.5,1.7,PI/2.,.66,1.4],[3.6,2.5,PI,1.4,.66],[-3.8,4.5,PI,1.36,.66],[-1.65,3.6,PI/2.,.66,1.5],[-2.7,-2.15,0.,1.36,.62],[1.85,3.65,-PI/2.,.6,1.4]]
+# A bigger shop has a second counter, the biggest one more table: x, z, turn.
+const GROWN=[[[1.4,3.55,-PI/2.],[-3.6,-1.35,PI/2.]],[[2.05,2.1,PI],[-3.45,1.9,0.]],[[-3.95,-3.3,0.],[5.3,-2.05,PI/2.]],[[-5.25,-2.,0.],[-5.15,3.2,0.]],[[-4.8,2.85,PI/2.],[-5.,.35,PI/2.]],[[-5.1,-3.65,PI/2.],[-1.1,1.65,PI/2.]]]
 var g
 var room
 var product
+var booth
 var at=-1
 var plan={}
 var spots=[]
@@ -142,6 +147,7 @@ func close():
 	view=null
 	film=[]
 	product=null
+	booth=null
 	aim=-1
 	busy=-1
 
@@ -169,9 +175,35 @@ static func stranger(i,faces):
 				return who
 	return i
 
+# The teammate of the second counter comes right after the first one.
+func grow(p):
+	for k in clampi(g.state.net.places[p].size-1,0,2):
+		var e=GROWN[p][k]
+		var part=MeshInstance3D.new()
+		part.name=["Theke","Tisch"][k]
+		part.mesh=load("res://stadt/filialen/%s%d.res"%[part.name,p])
+		part.material_override=preload("res://kern/farbe.gd").coat(true)
+		part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		part.position=Vector3(e[0],0,e[1])
+		part.rotation.y=e[2]
+		room.add_child(part)
+		var size=Vector2(1.5,1.2) if k==0 else Vector2(2.1,.75)
+		if absf(sin(e[2]))>.5: size=Vector2(size.y,size.x)
+		plan.block.append([e[0]-size.x/2.,e[1]-size.y/2.,size.x,size.y])
+		var spot=func(x,z): return Vector2(e[0],e[1])+Vector2(x,z).rotated(-e[2])
+		if k==0:
+			var q=spot.call(0.,-.33)
+			plan.staff.insert(1,[q.x,q.y,e[2]])
+			continue
+		for side in [-1,1]:
+			# The station has a rail to lean on.
+			var q=spot.call(side*.72,0.) if p!=1 else spot.call(side*.5,side*.42)
+			if p==1: plan.stand.append([q.x,q.y,e[2]+(PI if side>0 else 0.)])
+			else: plan.seats.append([q.x,q.y,e[2]-side*PI/2.,0.])
+
 # Everybody behind a counter wears an apron in the colour of the shop.
-func worker(i,role,x,z,tone):
-	var a=figure(i,role,x,z,0.)
+func worker(i,role,x,z,tone,turn=0.):
+	var a=figure(i,role,x,z,turn)
 	Apron.fit(a,false,tone)
 	return a
 
@@ -215,8 +247,9 @@ func open(p):
 	# Team, manager or partner, and as many guests as the day brings.
 	var local=shop(p)
 	var place=s.net.places[p] if local<0 else {"staff":1,"kind":3,"lead":0}
+	if local<0: grow(p)
 	for k in mini(plan.staff.size(),maxi(1,place.staff)):
-		var a=worker(9+(p*3+k)%8,[9,6,3,0,7,2][(p+k*2)%6],plan.staff[k][0],plan.staff[k][1],Net.LOOKS[s.net.get("look",0)][1] if s.net.get("look",0) else COATS[p])
+		var a=worker(9+(p*3+k)%8,[9,6,3,0,7,2][(p+k*2)%6],plan.staff[k][0],plan.staff[k][1],Net.LOOKS[s.net.get("look",0)][1] if s.net.get("look",0) else COATS[p],plan.staff[k][2])
 		crew.append(a)
 	if local>=0:
 		chief=figure([31,8,19,26][local],[2,5,11,8][local],plan.lead[0],plan.lead[1],plan.lead[2],["6f8f5a","5a3f34","c8603a","7a2733"][local])
@@ -275,6 +308,7 @@ func open(p):
 		mount(mark)
 		spots.append(mark)
 	show_product()
+	show_action()
 	refresh()
 	# The sun stays outside: everything in here sits on a layer of its own.
 	for part in room.find_children("*","VisualInstance3D",true,false):
@@ -294,6 +328,31 @@ func show_product():
 	product.layers=LAYER
 	room.add_child(product)
 	plan.block.append([SHOW[at][0]-.22,SHOW[at][1]-.22,.44,.44])
+
+# Paid for the busy day, so it stands there on that day and on no other. Nobody
+# gets it on their feet or is shut in, it waits until they have stepped away.
+func show_action():
+	if shop(at)>=0: return
+	var e=BUSY_SPOT[at]
+	var foot=Rect2(e[0]-e[3]/2.,e[1]-e[4]/2.,e[3],e[4])
+	var wanted=g.state.net.places[at].kind==1 and Net.busy(at,g.state.day) and Net.planned(g.state,at)
+	if wanted==(booth!=null) or (wanted and foot.grow(1.2).has_point(g.pos-middle(at))): return
+	var wall=[foot.position.x,foot.position.y,e[3],e[4]]
+	if !wanted:
+		booth.queue_free()
+		booth=null
+		plan.block.erase(wall)
+		return
+	booth=MeshInstance3D.new()
+	booth.name="Aktion"
+	booth.mesh=load("res://stadt/filialen/Aktion%d.res"%at)
+	booth.material_override=preload("res://kern/farbe.gd").coat(true)
+	booth.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	booth.position=Vector3(e[0],0,e[1])
+	booth.rotation.y=e[2]
+	booth.layers=LAYER
+	room.add_child(booth)
+	plan.block.append(wall)
 
 # The day the trains fail, announced in spielsystem/ereignisse.gd.
 func stranded():
@@ -471,6 +530,7 @@ func update(dt):
 		return
 	if p!=at: open(p)
 	show_product()
+	show_action()
 	var here=g.pos-middle(p)
 	for mark in spots:
 		mark.rotation.y=atan2(here.x-mark.position.x,here.y-mark.position.z)

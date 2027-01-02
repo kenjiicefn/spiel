@@ -61,6 +61,10 @@ func run():
 		key(g,KEY_E,false)
 		assert(t.mode=="run" and t.score==0)
 		t.dice.seed=7+k
+		# The balls were racked with a draw of their own.
+		if k==2:
+			t.rack()
+			t.place()
 		var time=0.
 		while t.mode=="run" and time<240.:
 			player(t,k)
