@@ -33,12 +33,42 @@
    "head_sha": "d592904a5e02b07fa8d3add75a4d88fb7772923b",
    "display_title": "Möbelkatalog, Stellen, Wartung und Depot mit Bildern",
    "created_at": "2027-01-02T02:15:57Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.769",
+   "combined": true,
+   "file": {
+    "id": 18439318127,
+    "size_in_bytes": 261241286,
+    "expires_at": "2027-02-01T02:17:40Z",
+    "created_at": "2027-01-02T02:17:52Z"
+   }
+  },
+  {
+   "id": 53234585286,
+   "run_number": 2174,
+   "head_branch": "team/interface",
+   "head_sha": "d592904a5e02b07fa8d3add75a4d88fb7772923b",
+   "display_title": "Möbelkatalog, Stellen, Wartung und Depot mit Bildern",
+   "created_at": "2027-01-02T02:15:57Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.769",
+   "combined": false,
+   "file": {
+    "id": 18438694025,
+    "size_in_bytes": 261240840,
+    "expires_at": "2027-02-01T02:16:59Z",
+    "created_at": "2027-01-02T02:17:09Z"
+   }
   },
   {
    "id": 53234580608,
@@ -765,51 +795,7 @@
     "expires_at": "2027-02-01T01:57:32Z",
     "created_at": "2027-01-02T01:57:43Z"
    }
-  },
-  {
-   "id": 53232280799,
-   "run_number": 2153,
-   "head_branch": "team/laden",
-   "head_sha": "e92a1fd492edb17994e7ac600d58ae860ba069db",
-   "display_title": "Renovieren mit Geräuschen",
-   "created_at": "2027-01-02T01:54:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.748",
-   "combined": true,
-   "file": {
-    "id": 18438183708,
-    "size_in_bytes": 261237547,
-    "expires_at": "2027-02-01T01:55:29Z",
-    "created_at": "2027-01-02T01:55:39Z"
-   }
-  },
-  {
-   "id": 53232280799,
-   "run_number": 2153,
-   "head_branch": "team/laden",
-   "head_sha": "e92a1fd492edb17994e7ac600d58ae860ba069db",
-   "display_title": "Renovieren mit Geräuschen",
-   "created_at": "2027-01-02T01:54:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.748",
-   "combined": false,
-   "file": {
-    "id": 18438429078,
-    "size_in_bytes": 261237103,
-    "expires_at": "2027-02-01T01:55:21Z",
-    "created_at": "2027-01-02T01:55:32Z"
-   }
   }
  ],
- "at": 1798856272559
+ "at": 1798856284231
 }
