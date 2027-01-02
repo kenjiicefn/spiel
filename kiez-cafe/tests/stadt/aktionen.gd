@@ -66,11 +66,15 @@ func run():
 		s.day=full+r.Net.BUSY[p][3]
 		r.show_action()
 		assert(r.booth==null and r.plan.block.size()==count-1,"cleared away %d"%p)
-		# Franchise partners run their own shop.
+		# Franchise partners bring something of their own, every day, in any shop.
 		s.day=full
-		s.net.places[p].merge({"kind":2,"partner":1,"lead":-1},true)
-		r.show_action()
-		assert(r.booth==null,"partner %d"%p)
+		for k in N.PARTNERS.size():
+			s.net.places[p].merge({"kind":2,"partner":k,"lead":-1,"plan":false},true)
+			r.show_action()
+			assert(r.booth!=null and r.booth.get_meta("stueck")=="Partner%d"%k and r.plan.block.size()==count,"partner %d in %d"%[k,p])
+			box=r.booth.transform*r.booth.mesh.get_aabb()
+			assert(absf(box.position.y)<.01 and box.size.y<2.05 and box.size.y>.9,str(p,box))
+			assert(Rect2(box.position.x,box.position.z,box.size.x,box.size.z).grow(-.07).intersection(foot).get_area()>.9*(box.size.x-.14)*(box.size.z-.14),str(p,box,foot))
 		g.pos=Vector2(0,7)
 		g._process(.05)
 	print("AKTIONEN OK")
