@@ -47,12 +47,20 @@
    "head_sha": "4b5682ae353eac6991db1705693f5899eba90b3c",
    "display_title": "Erfolge ansehen auf Englisch",
    "created_at": "2027-01-02T00:18:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.696",
+   "combined": true,
+   "file": {
+    "id": 18433253863,
+    "size_in_bytes": 248458828,
+    "expires_at": "2027-02-01T00:19:47Z",
+    "created_at": "2027-01-02T00:19:57Z"
+   }
   },
   {
    "id": 53220141795,
@@ -869,5 +877,5 @@
    }
   }
  ],
- "at": 1798849118546
+ "at": 1798849210555
 }
