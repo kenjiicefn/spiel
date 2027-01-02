@@ -163,6 +163,20 @@ func run():
 		g._process(.05)
 		assert(r.product!=null and !r.clear(r.middle(p)+q))
 		assert(r.clear(r.middle(p)+Vector2(0,r.doorstep(p))))
+	# Partners look as happy as they are and show the dish they were allowed to sell.
+	var own=s.net.places[2].duplicate(true)
+	s.net.places[2].merge({"kind":2,"partner":1,"lead":-1,"special":false,"mood":20},true)
+	r.close()
+	r.travel(2)
+	g._process(.05)
+	var sour=r.chief.calm
+	assert(r.product==null and sour<.2)
+	s.net.places[2].merge({"wish":2,"mood":70},true)
+	N.answer(s,2,true)
+	g._process(.05)
+	assert(r.product!=null and r.chief.calm>.8,str(r.chief.calm))
+	s.net.places[2]=own
+	r.close()
 	s.event={"id":16,"day":s.day,"choice":2,"stage":2}
 	r.travel(1)
 	g._process(.05)
