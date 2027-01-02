@@ -27,18 +27,76 @@
  ],
  "runs": [
   {
+   "id": 53236740963,
+   "run_number": 2182,
+   "head_branch": "team/spielsystem",
+   "head_sha": "8ceda7d857c4b874a3bea092bd84d21afe359b1e",
+   "display_title": "Reinigungskraft sucht Wege auf mehrere Bilder verteilt",
+   "created_at": "2027-01-02T02:36:23Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53236736459,
+   "run_number": 2181,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "e9bf50c03e2be916da134eb5afdfc2ef74e02007",
+   "display_title": "Merge pull request #589 from kenjiicefn/team/npc",
+   "created_at": "2027-01-02T02:36:20Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53236521561,
    "run_number": 2180,
    "head_branch": "team/npc",
    "head_sha": "0fcb64e407d2b42501bd17a24a61648f9c4e0c9f",
    "display_title": "Team: Ruckler durch feststeckende Personen beheben",
    "created_at": "2027-01-02T02:34:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.775",
+   "combined": true,
+   "file": {
+    "id": 18439379407,
+    "size_in_bytes": 261608217,
+    "expires_at": "2027-02-01T02:36:01Z",
+    "created_at": "2027-01-02T02:36:11Z"
+   }
+  },
+  {
+   "id": 53236521561,
+   "run_number": 2180,
+   "head_branch": "team/npc",
+   "head_sha": "0fcb64e407d2b42501bd17a24a61648f9c4e0c9f",
+   "display_title": "Team: Ruckler durch feststeckende Personen beheben",
+   "created_at": "2027-01-02T02:34:18Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.775",
+   "combined": false,
+   "file": {
+    "id": 18441051305,
+    "size_in_bytes": 261607770,
+    "expires_at": "2027-02-01T02:35:24Z",
+    "created_at": "2027-01-02T02:35:34Z"
+   }
   },
   {
    "id": 53236517530,
@@ -721,51 +779,7 @@
     "expires_at": "2027-02-01T02:01:38Z",
     "created_at": "2027-01-02T02:01:49Z"
    }
-  },
-  {
-   "id": 53232884576,
-   "run_number": 2160,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "3f5fd1ae94d37ced69d1e5c7a8e459272b8a6000",
-   "display_title": "Merge pull request #582 from kenjiicefn/team/npc",
-   "created_at": "2027-01-02T02:00:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.755",
-   "combined": true,
-   "file": {
-    "id": 18438734571,
-    "size_in_bytes": 261238730,
-    "expires_at": "2027-02-01T02:01:26Z",
-    "created_at": "2027-01-02T02:01:34Z"
-   }
-  },
-  {
-   "id": 53232884576,
-   "run_number": 2160,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "3f5fd1ae94d37ced69d1e5c7a8e459272b8a6000",
-   "display_title": "Merge pull request #582 from kenjiicefn/team/npc",
-   "created_at": "2027-01-02T02:00:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.755",
-   "combined": false,
-   "file": {
-    "id": 18439066709,
-    "size_in_bytes": 261237578,
-    "expires_at": "2027-02-01T02:01:25Z",
-    "created_at": "2027-01-02T02:01:36Z"
-   }
   }
  ],
- "at": 1798857358960
+ "at": 1798857386471
 }
