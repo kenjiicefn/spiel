@@ -1382,6 +1382,8 @@ const TEXTE={
 	"Wohnstudio    /    Möbel":"Home studio    /    Furniture",
 	"Kanten rasten ein   ·   R dreht   ·   F wechselt die Oberfläche":"Edges snap   ·   R turns   ·   F changes the surface",
 	"Zusatzmöbel je Modell  ·  +1 alle vier Level, maximal vier":"Extra furniture per model  ·  +1 every four levels, four at most",
+	"Möbelkatalog":"Furniture catalogue",
+	"Gekaufte Zusatzmöbel erscheinen hier.":"Extra furniture you buy shows up here.",
 	"Dein Inventar":"Your inventory",
 	"Design  ›":"Design  ›",
 	"Lounge  ›":"Lounge  ›",
