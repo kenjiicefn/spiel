@@ -47,12 +47,20 @@
    "head_sha": "3d884005af9b874a5de84d902d8d5d35fe32cfe5",
    "display_title": "Weicheres Tageslicht, Wolken machen sanfte Schatten",
    "created_at": "2027-01-02T01:16:33Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.717",
+   "combined": true,
+   "file": {
+    "id": 18437286261,
+    "size_in_bytes": 253212580,
+    "expires_at": "2027-02-01T01:17:53Z",
+    "created_at": "2027-01-02T01:18:02Z"
+   }
   },
   {
    "id": 53228277898,
@@ -771,29 +779,7 @@
     "expires_at": "2027-02-01T00:19:25Z",
     "created_at": "2027-01-02T00:19:33Z"
    }
-  },
-  {
-   "id": 53221883002,
-   "run_number": 2101,
-   "head_branch": "team/kern",
-   "head_sha": "4b5682ae353eac6991db1705693f5899eba90b3c",
-   "display_title": "Erfolge ansehen auf Englisch",
-   "created_at": "2027-01-02T00:18:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.696",
-   "combined": true,
-   "file": {
-    "id": 18433253863,
-    "size_in_bytes": 248458828,
-    "expires_at": "2027-02-01T00:19:47Z",
-    "created_at": "2027-01-02T00:19:57Z"
-   }
   }
  ],
- "at": 1798852605012
+ "at": 1798852695327
 }
