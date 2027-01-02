@@ -24,6 +24,9 @@ func _ready():
 	env.sky.sky_material.sky_top_color = Color("3975ae")
 	env.sky.sky_material.sky_horizon_color = Color("bad8e9")
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	# Sunlit plaster keeps its colour. The mirrors undo the same curve.
+	env.tonemap_white=1.9
+	env.tonemap_exposure=1.16
 	var we = WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
@@ -381,6 +384,7 @@ func spot(x, y, z, vertical, angle, energy):
 const CLIMB=[41.,49.,37.,27.]
 var sunset=0.
 var dusk=0.
+var overcast=0.
 func business(s, b, w, food, order_name, total):
 	extension_lights.visible=bool(s.level)
 	for j in hands.size(): hands[j].rotation.z=-TAU*s.minute/[720.,60.][j%2]
@@ -404,7 +408,10 @@ func business(s, b, w, food, order_name, total):
 			mat.set_shader_parameter("wall_paint",paint)
 			mat.set_shader_parameter("floor_style",s.get("floor",0))
 			mat.set_shader_parameter("paper_style",s.get("paper",0))
-		daylight.light_energy = 0.17 if s.evening else [1.28,.88,.57][cover]
+		daylight.light_energy = 0.17 if s.evening else [1.28,.62,.34][cover]
+		# Clouds spread the light: weaker sun, softer shadows, more from the sky.
+		daylight.shadow_opacity=1. if s.evening else [1.,.72,.45][cover]
+		overcast=0. if s.evening else [0.,.07,.1][cover]
 		daylight.light_color = Color("b1c9ff" if s.evening else "ffebc8")
 		sky_env.sky.sky_material.sky_top_color = Color("14172d" if s.evening else "3975ae")
 		sky_env.sky.sky_material.sky_horizon_color = Color("b77562" if s.evening else "bad8e9")
@@ -672,4 +679,4 @@ func skylight(evening,warm=0.):
 	open_sky=goal if open_sky<0. else move_toward(open_sky,goal,get_process_delta_time()*1.6)
 	sky_env.ambient_light_color=Color("b9bfd7" if evening else "f5e8da").lerp(Color("aab8e0" if evening else "dfe8f4"),open_sky)
 	sky_env.ambient_light_color=sky_env.ambient_light_color.lerp(Color("e3c3c0"),warm*.6*open_sky)
-	sky_env.ambient_light_energy=lerpf(.24 if evening else .32,.31 if evening else lerpf(.66,.42,warm),open_sky)
+	sky_env.ambient_light_energy=lerpf(.24 if evening else .32,.31 if evening else lerpf(.66,.42,warm)+overcast,open_sky)
