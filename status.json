@@ -27,18 +27,90 @@
  ],
  "runs": [
   {
-   "id": 53219703948,
-   "run_number": 2096,
-   "head_branch": "team/laden",
-   "head_sha": "b8e51a0c4989b45e796a8aedd8358c7c390011b5",
-   "display_title": "Buden der Ereignisse sind feste Hindernisse",
-   "created_at": "2027-01-01T23:58:44Z",
+   "id": 53219922333,
+   "run_number": 2099,
+   "head_branch": "team/ausbau",
+   "head_sha": "1537020889f4952ec491c435b3c480507b42cb62",
+   "display_title": "Landkarte im Büro zeigt die eigenen Städte",
+   "created_at": "2027-01-02T00:00:39Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53219916813,
+   "run_number": 2098,
+   "head_branch": "team/ausbau",
+   "head_sha": "1537020889f4952ec491c435b3c480507b42cb62",
+   "display_title": "Landkarte im Büro zeigt die eigenen Städte",
+   "created_at": "2027-01-02T00:00:37Z",
    "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
    "common": false
+  },
+  {
+   "id": 53219910207,
+   "run_number": 2097,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "23c6fb244c241f55aa165d132f7f6b77068d0eba",
+   "display_title": "Merge pull request #561 from kenjiicefn/team/laden",
+   "created_at": "2027-01-02T00:00:34Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 53219703948,
+   "run_number": 2096,
+   "head_branch": "team/laden",
+   "head_sha": "b8e51a0c4989b45e796a8aedd8358c7c390011b5",
+   "display_title": "Buden der Ereignisse sind feste Hindernisse",
+   "created_at": "2027-01-01T23:58:44Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.691",
+   "combined": true,
+   "file": {
+    "id": 18433032435,
+    "size_in_bytes": 248430241,
+    "expires_at": "2027-02-01T00:00:08Z",
+    "created_at": "2027-01-02T00:00:19Z"
+   }
+  },
+  {
+   "id": 53219703948,
+   "run_number": 2096,
+   "head_branch": "team/laden",
+   "head_sha": "b8e51a0c4989b45e796a8aedd8358c7c390011b5",
+   "display_title": "Buden der Ereignisse sind feste Hindernisse",
+   "created_at": "2027-01-01T23:58:44Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.691",
+   "combined": false,
+   "file": {
+    "id": 18433187777,
+    "size_in_bytes": 248429814,
+    "expires_at": "2027-01-31T23:59:36Z",
+    "created_at": "2027-01-01T23:59:43Z"
+   }
   },
   {
    "id": 53219699411,
@@ -47,12 +119,20 @@
    "head_sha": "b8e51a0c4989b45e796a8aedd8358c7c390011b5",
    "display_title": "Buden der Ereignisse sind feste Hindernisse",
    "created_at": "2027-01-01T23:58:42Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.690",
+   "combined": true,
+   "file": {
+    "id": 18433875969,
+    "size_in_bytes": 248430238,
+    "expires_at": "2027-02-01T00:00:08Z",
+    "created_at": "2027-01-02T00:00:18Z"
+   }
   },
   {
    "id": 53219695270,
@@ -61,12 +141,42 @@
    "head_sha": "0ea939c1b386434c857830d9ed452e87c0ebc068",
    "display_title": "Merge pull request #560 from kenjiicefn/team/stadt",
    "created_at": "2027-01-01T23:58:39Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.689",
+   "combined": true,
+   "file": {
+    "id": 18433806242,
+    "size_in_bytes": 248430240,
+    "expires_at": "2027-02-01T00:00:11Z",
+    "created_at": "2027-01-02T00:00:22Z"
+   }
+  },
+  {
+   "id": 53219695270,
+   "run_number": 2094,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "0ea939c1b386434c857830d9ed452e87c0ebc068",
+   "display_title": "Merge pull request #560 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T23:58:39Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.689",
+   "combined": false,
+   "file": {
+    "id": 18433732548,
+    "size_in_bytes": 248429523,
+    "expires_at": "2027-02-01T00:00:01Z",
+    "created_at": "2027-01-02T00:00:10Z"
+   }
   },
   {
    "id": 53219503043,
@@ -727,117 +837,7 @@
     "expires_at": "2027-01-31T23:09:00Z",
     "created_at": "2027-01-01T23:09:11Z"
    }
-  },
-  {
-   "id": 53213676154,
-   "run_number": 2075,
-   "head_branch": "team/ausbau",
-   "head_sha": "10d349cbfccbc4c762c6019ce8c0d02a237c3a2e",
-   "display_title": "Salonteam behält seine Arbeitskleidung",
-   "created_at": "2027-01-01T23:05:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.670",
-   "combined": true,
-   "file": {
-    "id": 18430799830,
-    "size_in_bytes": 243160019,
-    "expires_at": "2027-01-31T23:07:01Z",
-    "created_at": "2027-01-01T23:07:10Z"
-   }
-  },
-  {
-   "id": 53213676154,
-   "run_number": 2075,
-   "head_branch": "team/ausbau",
-   "head_sha": "10d349cbfccbc4c762c6019ce8c0d02a237c3a2e",
-   "display_title": "Salonteam behält seine Arbeitskleidung",
-   "created_at": "2027-01-01T23:05:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.670",
-   "combined": false,
-   "file": {
-    "id": 18430628101,
-    "size_in_bytes": 243159580,
-    "expires_at": "2027-01-31T23:06:29Z",
-    "created_at": "2027-01-01T23:06:39Z"
-   }
-  },
-  {
-   "id": 53213671729,
-   "run_number": 2074,
-   "head_branch": "team/ausbau",
-   "head_sha": "10d349cbfccbc4c762c6019ce8c0d02a237c3a2e",
-   "display_title": "Salonteam behält seine Arbeitskleidung",
-   "created_at": "2027-01-01T23:05:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.669",
-   "combined": true,
-   "file": {
-    "id": 18431281136,
-    "size_in_bytes": 243160023,
-    "expires_at": "2027-01-31T23:07:32Z",
-    "created_at": "2027-01-01T23:07:41Z"
-   }
-  },
-  {
-   "id": 53213664911,
-   "run_number": 2073,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "bf27468fa3b19c978c3cfc881404b4a42d577f3f",
-   "display_title": "Merge pull request #553 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T23:05:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.668",
-   "combined": true,
-   "file": {
-    "id": 18430943362,
-    "size_in_bytes": 243160023,
-    "expires_at": "2027-01-31T23:06:45Z",
-    "created_at": "2027-01-01T23:06:56Z"
-   }
-  },
-  {
-   "id": 53213664911,
-   "run_number": 2073,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "bf27468fa3b19c978c3cfc881404b4a42d577f3f",
-   "display_title": "Merge pull request #553 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T23:05:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.668",
-   "combined": false,
-   "file": {
-    "id": 18431605557,
-    "size_in_bytes": 243159718,
-    "expires_at": "2027-01-31T23:06:28Z",
-    "created_at": "2027-01-01T23:06:38Z"
-   }
   }
  ],
- "at": 1798847945932
+ "at": 1798848054915
 }
