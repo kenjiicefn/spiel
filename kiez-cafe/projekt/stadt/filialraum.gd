@@ -255,8 +255,9 @@ func open(p):
 		chief=figure([31,8,19,26][local],[2,5,11,8][local],plan.lead[0],plan.lead[1],plan.lead[2],["6f8f5a","5a3f34","c8603a","7a2733"][local])
 		if local==0: Apron.fit(chief,false,"d8b9a0")
 	elif place.kind==2 or place.lead>=0:
-		var who=preload("res://spielsystem/besuche.gd").face(place)
-		chief=figure(who,who%12,plan.lead[0],plan.lead[1],plan.lead[2],"e9dfc8")
+		const Visits=preload("res://spielsystem/besuche.gd")
+		var who=Visits.face(place)
+		chief=figure(who,who%12,plan.lead[0],plan.lead[1],plan.lead[2],Visits.coat(place))
 	var wish=Net.demand(s,p)/float(maxi(1,Net.PLACES[p][4])) if local<0 else .8
 	var hour=clampf(1.-absf(s.minute-780.)/620.,.35,1.)
 	var faces=[]
@@ -319,7 +320,10 @@ func open(p):
 # Bought for thousands, so it stands where everybody sees it. Bought during a
 # visit it appears at once.
 func show_product():
-	if product or shop(at)>=0 or !g.state.net.places[at].get("special",false): return
+	if product or shop(at)>=0: return
+	# A partner allowed to sell a dish of their own shows it here as well.
+	var place=g.state.net.places[at]
+	if !place.get("special",false) and !(place.kind==2 and place.get("dish",false)): return
 	product=MeshInstance3D.new()
 	product.mesh=load("res://stadt/filialen/Hausprodukt%d.res"%at)
 	product.material_override=preload("res://kern/farbe.gd").coat(true)
@@ -328,6 +332,14 @@ func show_product():
 	product.layers=LAYER
 	room.add_child(product)
 	plan.block.append([SHOW[at][0]-.22,SHOW[at][1]-.22,.44,.44])
+
+# Faces tell how a shop is doing: whoever runs it by mood or quality, the guests
+# by the name of the shop, the crew by whether there are enough of them.
+func tempers():
+	if shop(at)>=0: return
+	var place=g.state.net.places[at]
+	if chief: chief.calm=clampf((place.mood-35.)/50. if place.kind==2 else (Net.quality(g.state,at)-Net.PLACES[at][6]+25.)/50.,.05,.95)
+	for k in guests.size(): guests[k].calm=clampf((place.rep-25.)/60.+.06*(k%3-1),.1,.9)
 
 # What stands on the free spot of the room today. An own team sets up what was
 # paid for the busy day, a franchise partner brings something of their own.
@@ -540,6 +552,7 @@ func update(dt):
 	if p!=at: open(p)
 	show_product()
 	show_action()
+	tempers()
 	var here=g.pos-middle(p)
 	for mark in spots:
 		mark.rotation.y=atan2(here.x-mark.position.x,here.y-mark.position.z)
