@@ -33,12 +33,42 @@
    "head_sha": "be1af96f6c48ee68f948232279dda95167d632ea",
    "display_title": "Ruhigeres Orange beim Rock",
    "created_at": "2027-01-02T01:58:24Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.754",
+   "combined": true,
+   "file": {
+    "id": 18438812372,
+    "size_in_bytes": 261238024,
+    "expires_at": "2027-02-01T01:59:50Z",
+    "created_at": "2027-01-02T02:00:00Z"
+   }
+  },
+  {
+   "id": 53232702287,
+   "run_number": 2159,
+   "head_branch": "team/npc",
+   "head_sha": "be1af96f6c48ee68f948232279dda95167d632ea",
+   "display_title": "Ruhigeres Orange beim Rock",
+   "created_at": "2027-01-02T01:58:24Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.754",
+   "combined": false,
+   "file": {
+    "id": 18439425976,
+    "size_in_bytes": 261237584,
+    "expires_at": "2027-02-01T01:59:25Z",
+    "created_at": "2027-01-02T01:59:35Z"
+   }
   },
   {
    "id": 53232699275,
@@ -47,12 +77,20 @@
    "head_sha": "be1af96f6c48ee68f948232279dda95167d632ea",
    "display_title": "Ruhigeres Orange beim Rock",
    "created_at": "2027-01-02T01:58:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.753",
+   "combined": true,
+   "file": {
+    "id": 18438013665,
+    "size_in_bytes": 261238024,
+    "expires_at": "2027-02-01T01:59:51Z",
+    "created_at": "2027-01-02T02:00:03Z"
+   }
   },
   {
    "id": 53232694780,
@@ -839,5 +877,5 @@
    }
   }
  ],
- "at": 1798855109441
+ "at": 1798855212151
 }
