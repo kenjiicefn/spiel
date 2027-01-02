@@ -68,6 +68,10 @@ const LIST=[
 			["Platz mit Namensschild", 20, "Seine Führungen enden jetzt immer hier", 4, 0],
 			["Pausenkaffee verkaufen", 0, "Er zahlt pünktlich um Mitternacht", 1, 25]]]]
 
+# Own managers wear the light jumper of the house, partners their own colour.
+const PARTNER_COATS=["2f6b66","24384c","c9778a","4b5158","a3342c","6b4a86"]
+static func coat(place): return PARTNER_COATS[place.partner] if place.kind==2 else "e9dfc8"
+
 static func face(place): return PARTNERS[place.partner] if place.kind==2 else LEADS[place.lead]
 static func topic(s,p): return LIST[p][posmod(s.day+p,LIST[p].size())]
 static func settled(s,p): return s.net.places[p].get("talked",-1)==s.day
