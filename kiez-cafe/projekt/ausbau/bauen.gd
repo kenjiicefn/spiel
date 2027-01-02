@@ -127,7 +127,8 @@ static func copy_model(g,id):
 		copy.position=-Vector3(middle.x,0,middle.y)
 		if id==BLOCKS: copy.add_child(g.team.line.duplicate(0))
 	elif id>=FIX and id!=BOARD and !in_salon(id) and !in_hall(id):
-		var pivot_at=copy.get_meta("original")
+		# Pieces that were never moved carry no mark yet.
+		var pivot_at=copy.get_meta("original",Vector2.ZERO)
 		copy.position=Vector3(-pivot_at.x,0,-pivot_at.y)
 	copy.show()
 	pivot.add_child(copy)

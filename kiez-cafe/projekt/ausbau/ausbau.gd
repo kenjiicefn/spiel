@@ -346,10 +346,9 @@ static func block_area(g,k):
 
 static func positions(ui):
 	var s=ui.g.state
-	ui.box(56,42,1328,715,ui.BG,25)
-	ui.txt("Stellplan   /   Hinterküche" if s.get("rear_kitchen",false) else "Stellplan   /   Nebenraum",95,68,790,58,34)
-	ui.tab("Maschinenpark",1080,72,252,49,"machines",ui.INK)
-	var map=ui.box(94,159,716,552,"d6dfd6")
+	ui.shell("machines")
+	ui.txt("Stellplan   /   Hinterküche" if s.get("rear_kitchen",false) else "Stellplan   /   Nebenraum",842,150,500,54,29)
+	var map=ui.box(94,150,716,552,"d6dfd6")
 	map.mouse_filter=Control.MOUSE_FILTER_STOP
 	map.gui_input.connect(on_map.bind(ui))
 	var scale=plan_scale(s)
@@ -367,17 +366,31 @@ static func positions(ui):
 		var tone=ui.GOLD if selected else (ui.GREEN if s.machines[j] else ui.PAPER)
 		var ink=ui.INK if selected or !s.machines[j] else ui.PAPER
 		if rear:
-			ui.box(p.x-43,p.y-36,86,72,tone,6)
-			ui.txt(MACHINES[j][0],p.x-43,p.y-30,86,34,12,ink,1,true)
-			ui.txt("Reserviert" if !s.machines[j] else "▼",p.x-43,p.y+8,86,22,12,ink,1)
+			ui.box(p.x-43,p.y-36,86,72,tone if selected else ("bcd9ca" if s.machines[j] else ui.PAPER),6)
+			ui.Preview.fitted(ui,appliance(j),p.x-40,p.y-34,80,68,0.)
+			if !s.machines[j]: ui.root.get_child(-1).modulate.a=.35
 			continue
 		ui.box(p.x-98,p.y-65,196,130,tone)
 		ui.txt(MACHINES[j][0],p.x-98,p.y-38,196,43,17,ink,1)
 		ui.txt("Reserviert" if !s.machines[j] else "▼ Bedienseite",p.x-98,p.y+9,196,35,15,ink,1)
-	ui.txt(MACHINES[ui.selected_machine][0],858,176,466,62,31)
-	ui.txt("Klicke auf die neue Mitte der Maschine. Ein Klick in die Mitte eines anderen Geräts tauscht beide Plätze. Helle Felder bleiben für spätere Käufe reserviert.",858,254,453,198,21,ui.INK,0,true)
-	ui.txt("Laufende Geräte und belegte Flächen sind gesperrt. Halte die Bedienseite frei.",858,458,451,125,19,ui.SOFT,0,true)
-	ui.txt(ui.site_message,858,599,454,76,20,ui.GREEN,0,true)
+	var chosen=ui.selected_machine
+	ui.box(842,214,504,222,ui.PAPER)
+	ui.Preview.fitted(ui,appliance(chosen),856,224,216,202)
+	ui.txt(MACHINES[chosen][0],1088,232,244,44,25)
+	ui.txt("%s\n%s"%[MACHINES[chosen][3],MACHINES[chosen][4]],1088,282,244,60,18,ui.SOFT,0,true)
+	ui.txt("Aufgestellt" if s.machines[chosen] else "Reserviert",1088,372,244,34,18,ui.GREEN if s.machines[chosen] else ui.SOFT)
+	ui.txt("Klicke auf die neue Mitte der Maschine. Ein Klick in die Mitte eines anderen Geräts tauscht beide Plätze. Helle Felder bleiben für spätere Käufe reserviert.",846,452,496,104,18,ui.INK,0,true)
+	ui.txt("Laufende Geräte und belegte Flächen sind gesperrt. Halte die Bedienseite frei.",846,562,496,62,17,ui.SOFT,0,true)
+	ui.txt(ui.site_message,846,632,496,66,19,ui.GREEN,0,true)
+
+static func appliance(i):
+	var wing=load("res://ausbau/wing.gd")
+	var n=wing.STATIONS[i].instantiate()
+	if wing.LIDS.has(i):
+		var lid=wing.LIDS[i].instantiate()
+		lid.position=Vector3(0,.36,-.31)
+		n.add_child(lid)
+	return n
 
 # Packed equipment keeps its connector, wear and recipes. The active machine
 # list remains the single source for the board, order generation and staff.
