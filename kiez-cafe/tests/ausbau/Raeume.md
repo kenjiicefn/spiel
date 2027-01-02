@@ -12,3 +12,5 @@ Flügelwand, Lagerhalle, Galerie, Treppenhaus, Kellerabgang, Kellerbad (drei Stu
 `raeume.gd` wacht darüber, dass keine Grundform in den Code zurückkehrt. Vergleich (oben vorher, unten nachher): `vorschau/raeume.jpg`.
 
 `drehsinn.gd` prüft, dass alle Flächen der Modelle nach außen zeigen.
+
+Die Landkarte über dem Schreibtisch (`ausbau/landkarte.gd`, Rahmen `Landkartenrahmen` aus `raeume.py`) nutzt dieselben Kartenmodelle wie die Seite „Andere Städte“ und zeigt jede Stadt mit einem Lizenzgebiet. Test: `landkarte.gd`.
