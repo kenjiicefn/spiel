@@ -33,12 +33,42 @@
    "head_sha": "9b2a72c68a6c28775d22fadfda2a1e9fe4353fd4",
    "display_title": "Filialen: Kettenbanner und neue Kaffeemaschine",
    "created_at": "2027-01-02T02:18:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.772",
+   "combined": true,
+   "file": {
+    "id": 18440052344,
+    "size_in_bytes": 261608363,
+    "expires_at": "2027-02-01T02:20:05Z",
+    "created_at": "2027-01-02T02:20:15Z"
+   }
+  },
+  {
+   "id": 53234832481,
+   "run_number": 2177,
+   "head_branch": "team/stadt",
+   "head_sha": "9b2a72c68a6c28775d22fadfda2a1e9fe4353fd4",
+   "display_title": "Filialen: Kettenbanner und neue Kaffeemaschine",
+   "created_at": "2027-01-02T02:18:18Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.772",
+   "combined": false,
+   "file": {
+    "id": 18439798331,
+    "size_in_bytes": 261607926,
+    "expires_at": "2027-02-01T02:19:24Z",
+    "created_at": "2027-01-02T02:19:35Z"
+   }
   },
   {
    "id": 53234829201,
@@ -767,5 +797,5 @@
    }
   }
  ],
- "at": 1798856411910
+ "at": 1798856428300
 }
