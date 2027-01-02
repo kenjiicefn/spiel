@@ -33,12 +33,42 @@
    "head_sha": "7819d4d2ac3d752d6b80909a0b14a13a5730d4f0",
    "display_title": "Grill Stube 88: der heruntergekommene Laden",
    "created_at": "2027-01-02T01:36:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.730",
+   "combined": true,
+   "file": {
+    "id": 18437523139,
+    "size_in_bytes": 259913804,
+    "expires_at": "2027-02-01T01:37:59Z",
+    "created_at": "2027-01-02T01:38:11Z"
+   }
+  },
+  {
+   "id": 53230398048,
+   "run_number": 2135,
+   "head_branch": "team/laden",
+   "head_sha": "7819d4d2ac3d752d6b80909a0b14a13a5730d4f0",
+   "display_title": "Grill Stube 88: der heruntergekommene Laden",
+   "created_at": "2027-01-02T01:36:18Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.730",
+   "combined": false,
+   "file": {
+    "id": 18437544746,
+    "size_in_bytes": 259913360,
+    "expires_at": "2027-02-01T01:37:23Z",
+    "created_at": "2027-01-02T01:37:34Z"
+   }
   },
   {
    "id": 53230394275,
@@ -735,51 +765,7 @@
     "expires_at": "2027-02-01T01:01:44Z",
     "created_at": "2027-01-02T01:01:55Z"
    }
-  },
-  {
-   "id": 53226337637,
-   "run_number": 2114,
-   "head_branch": "team/laden",
-   "head_sha": "a5e0485cec4b5b71b4c8b34ec8414e40fed37635",
-   "display_title": "Spiegel im Gäste-WC auch vom Café aus",
-   "created_at": "2027-01-02T00:58:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.709",
-   "combined": true,
-   "file": {
-    "id": 18436167223,
-    "size_in_bytes": 252652636,
-    "expires_at": "2027-02-01T01:00:14Z",
-    "created_at": "2027-01-02T01:00:25Z"
-   }
-  },
-  {
-   "id": 53226337637,
-   "run_number": 2114,
-   "head_branch": "team/laden",
-   "head_sha": "a5e0485cec4b5b71b4c8b34ec8414e40fed37635",
-   "display_title": "Spiegel im Gäste-WC auch vom Café aus",
-   "created_at": "2027-01-02T00:58:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.709",
-   "combined": false,
-   "file": {
-    "id": 18436221533,
-    "size_in_bytes": 252652198,
-    "expires_at": "2027-02-01T01:00:01Z",
-    "created_at": "2027-01-02T01:00:11Z"
-   }
   }
  ],
- "at": 1798853889457
+ "at": 1798853899054
 }
