@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 53235076982,
+   "run_number": 2178,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a4aa2a363aee337ff6d1dd39bb879bbb5d718031",
+   "display_title": "Merge pull request #588 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-02T02:20:35Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53234832481,
    "run_number": 2177,
    "head_branch": "team/stadt",
@@ -797,5 +811,5 @@
    }
   }
  ],
- "at": 1798856428300
+ "at": 1798856445123
 }
