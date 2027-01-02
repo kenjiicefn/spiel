@@ -33,12 +33,42 @@
    "head_sha": "8bfa67938969d8ede082b722f762b828e7796bbb",
    "display_title": "Filialen: Gesichter zeigen die Stimmung",
    "created_at": "2027-01-02T02:00:16Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.757",
+   "combined": true,
+   "file": {
+    "id": 18438467953,
+    "size_in_bytes": 261238729,
+    "expires_at": "2027-02-01T02:02:09Z",
+    "created_at": "2027-01-02T02:02:19Z"
+   }
+  },
+  {
+   "id": 53232894606,
+   "run_number": 2162,
+   "head_branch": "team/stadt",
+   "head_sha": "8bfa67938969d8ede082b722f762b828e7796bbb",
+   "display_title": "Filialen: Gesichter zeigen die Stimmung",
+   "created_at": "2027-01-02T02:00:16Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.757",
+   "combined": false,
+   "file": {
+    "id": 18438478653,
+    "size_in_bytes": 261238290,
+    "expires_at": "2027-02-01T02:01:25Z",
+    "created_at": "2027-01-02T02:01:36Z"
+   }
   },
   {
    "id": 53232888720,
@@ -877,5 +907,5 @@
    }
   }
  ],
- "at": 1798855319883
+ "at": 1798855352012
 }
