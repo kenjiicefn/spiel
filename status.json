@@ -47,12 +47,20 @@
    "head_sha": "7d6922d573ccbdde8bc6406dcc0ae4ef39b9effb",
    "display_title": "Frau Brandt meldet sich wegen der Renovierung",
    "created_at": "2027-01-02T01:38:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.732",
+   "combined": true,
+   "file": {
+    "id": 18437438407,
+    "size_in_bytes": 259913987,
+    "expires_at": "2027-02-01T01:39:39Z",
+    "created_at": "2027-01-02T01:39:49Z"
+   }
   },
   {
    "id": 53230612553,
@@ -765,5 +773,5 @@
    }
   }
  ],
- "at": 1798853931502
+ "at": 1798854001195
 }
