@@ -115,6 +115,7 @@ func _ready():
 	add_child(showcase)
 	add_child(memories)
 	memories.hide()
+	add_child(ruin)
 	wing.build(self)
 	# Keep the serviceware above the work islands and clear of both doors.
 	for j in 3:
@@ -130,6 +131,7 @@ func _ready():
 
 var showcase=preload("res://laden/schaufenster.gd").new()
 var memories=preload("res://laden/andenken.gd").new()
+var ruin=preload("res://laden/altbau.gd").new()
 const Storeys=preload("res://laden/etagenlicht.gd")
 # The place of a new lamp is known once its owner has put it there.
 func lamp_added(node):
@@ -506,6 +508,7 @@ func arrange(s,guests):
 	kitchen.refresh(s)
 	showcase.refresh(s)
 	memories.refresh(s)
+	ruin.refresh(s)
 	for bay in service_bays: bay.visible=kitchen.annex.visible and !memories.visible
 	oven_base.visible=kitchen.annex.visible
 	appliances.transform=kitchen.frame(0,kitchen.places[0]) if kitchen.annex.visible else Transform3D.IDENTITY
