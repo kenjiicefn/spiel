@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 53220141795,
+   "run_number": 2100,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "1d62fd4ec0f263b97408a881709393e62d443a23",
+   "display_title": "Merge pull request #562 from kenjiicefn/team/ausbau",
+   "created_at": "2027-01-02T00:02:30Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53219922333,
    "run_number": 2099,
    "head_branch": "team/ausbau",
    "head_sha": "1537020889f4952ec491c435b3c480507b42cb62",
    "display_title": "Landkarte im Büro zeigt die eigenen Städte",
    "created_at": "2027-01-02T00:00:39Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.694",
+   "combined": true,
+   "file": {
+    "id": 18433646286,
+    "size_in_bytes": 248458847,
+    "expires_at": "2027-02-01T00:02:10Z",
+    "created_at": "2027-01-02T00:02:20Z"
+   }
+  },
+  {
+   "id": 53219922333,
+   "run_number": 2099,
+   "head_branch": "team/ausbau",
+   "head_sha": "1537020889f4952ec491c435b3c480507b42cb62",
+   "display_title": "Landkarte im Büro zeigt die eigenen Städte",
+   "created_at": "2027-01-02T00:00:39Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.694",
+   "combined": false,
+   "file": {
+    "id": 18433306960,
+    "size_in_bytes": 248458404,
+    "expires_at": "2027-02-01T00:02:07Z",
+    "created_at": "2027-01-02T00:02:17Z"
+   }
   },
   {
    "id": 53219916813,
@@ -831,51 +875,7 @@
     "expires_at": "2027-01-31T23:16:29Z",
     "created_at": "2027-01-01T23:16:39Z"
    }
-  },
-  {
-   "id": 53213997268,
-   "run_number": 2076,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "3f150b4a0385433011e5193edebeef2bee4fd968",
-   "display_title": "Merge pull request #554 from kenjiicefn/team/ausbau",
-   "created_at": "2027-01-01T23:07:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.671",
-   "combined": true,
-   "file": {
-    "id": 18431027641,
-    "size_in_bytes": 243160025,
-    "expires_at": "2027-01-31T23:09:13Z",
-    "created_at": "2027-01-01T23:09:22Z"
-   }
-  },
-  {
-   "id": 53213997268,
-   "run_number": 2076,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "3f150b4a0385433011e5193edebeef2bee4fd968",
-   "display_title": "Merge pull request #554 from kenjiicefn/team/ausbau",
-   "created_at": "2027-01-01T23:07:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.671",
-   "combined": false,
-   "file": {
-    "id": 18432050164,
-    "size_in_bytes": 243159580,
-    "expires_at": "2027-01-31T23:09:00Z",
-    "created_at": "2027-01-01T23:09:11Z"
-   }
   }
  ],
- "at": 1798848142405
+ "at": 1798848153376
 }
