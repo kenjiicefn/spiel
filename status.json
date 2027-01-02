@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53279149164,
+   "run_number": 2195,
+   "head_branch": "team/interface",
+   "head_sha": "a5770ad8f0b8623b96a63baeb3166d92b3e8313a",
+   "display_title": "Logo für Steam als Blender-Modell",
+   "created_at": "2027-01-02T09:34:55Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53279144883,
+   "run_number": 2194,
+   "head_branch": "team/interface",
+   "head_sha": "a5770ad8f0b8623b96a63baeb3166d92b3e8313a",
+   "display_title": "Logo für Steam als Blender-Modell",
+   "created_at": "2027-01-02T09:34:53Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53279101439,
    "run_number": 2193,
    "head_branch": "cafe-weiterentwicklung",
@@ -699,51 +727,7 @@
     "expires_at": "2027-02-01T02:19:28Z",
     "created_at": "2027-01-02T02:19:40Z"
    }
-  },
-  {
-   "id": 53234585286,
-   "run_number": 2174,
-   "head_branch": "team/interface",
-   "head_sha": "d592904a5e02b07fa8d3add75a4d88fb7772923b",
-   "display_title": "Möbelkatalog, Stellen, Wartung und Depot mit Bildern",
-   "created_at": "2027-01-02T02:15:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.769",
-   "combined": true,
-   "file": {
-    "id": 18439318127,
-    "size_in_bytes": 261241286,
-    "expires_at": "2027-02-01T02:17:40Z",
-    "created_at": "2027-01-02T02:17:52Z"
-   }
-  },
-  {
-   "id": 53234585286,
-   "run_number": 2174,
-   "head_branch": "team/interface",
-   "head_sha": "d592904a5e02b07fa8d3add75a4d88fb7772923b",
-   "display_title": "Möbelkatalog, Stellen, Wartung und Depot mit Bildern",
-   "created_at": "2027-01-02T02:15:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.769",
-   "combined": false,
-   "file": {
-    "id": 18438694025,
-    "size_in_bytes": 261240840,
-    "expires_at": "2027-02-01T02:16:59Z",
-    "created_at": "2027-01-02T02:17:09Z"
-   }
   }
  ],
- "at": 1798882486760
+ "at": 1798882500708
 }
