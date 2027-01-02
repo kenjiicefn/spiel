@@ -61,12 +61,42 @@
    "head_sha": "e9bf50c03e2be916da134eb5afdfc2ef74e02007",
    "display_title": "Merge pull request #589 from kenjiicefn/team/npc",
    "created_at": "2027-01-02T02:36:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.776",
+   "combined": true,
+   "file": {
+    "id": 18439719510,
+    "size_in_bytes": 261608230,
+    "expires_at": "2027-02-01T02:37:27Z",
+    "created_at": "2027-01-02T02:37:34Z"
+   }
+  },
+  {
+   "id": 53236736459,
+   "run_number": 2181,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "e9bf50c03e2be916da134eb5afdfc2ef74e02007",
+   "display_title": "Merge pull request #589 from kenjiicefn/team/npc",
+   "created_at": "2027-01-02T02:36:20Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.776",
+   "combined": false,
+   "file": {
+    "id": 18440354671,
+    "size_in_bytes": 261607771,
+    "expires_at": "2027-02-01T02:37:29Z",
+    "created_at": "2027-01-02T02:37:41Z"
+   }
   },
   {
    "id": 53236521561,
@@ -727,51 +757,7 @@
     "expires_at": "2027-02-01T02:03:45Z",
     "created_at": "2027-01-02T02:03:56Z"
    }
-  },
-  {
-   "id": 53232894606,
-   "run_number": 2162,
-   "head_branch": "team/stadt",
-   "head_sha": "8bfa67938969d8ede082b722f762b828e7796bbb",
-   "display_title": "Filialen: Gesichter zeigen die Stimmung",
-   "created_at": "2027-01-02T02:00:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.757",
-   "combined": true,
-   "file": {
-    "id": 18438467953,
-    "size_in_bytes": 261238729,
-    "expires_at": "2027-02-01T02:02:09Z",
-    "created_at": "2027-01-02T02:02:19Z"
-   }
-  },
-  {
-   "id": 53232894606,
-   "run_number": 2162,
-   "head_branch": "team/stadt",
-   "head_sha": "8bfa67938969d8ede082b722f762b828e7796bbb",
-   "display_title": "Filialen: Gesichter zeigen die Stimmung",
-   "created_at": "2027-01-02T02:00:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.757",
-   "combined": false,
-   "file": {
-    "id": 18438478653,
-    "size_in_bytes": 261238290,
-    "expires_at": "2027-02-01T02:01:25Z",
-    "created_at": "2027-01-02T02:01:36Z"
-   }
   }
  ],
- "at": 1798857396063
+ "at": 1798857471656
 }
