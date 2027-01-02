@@ -10,6 +10,7 @@ const STYLES=[
 	["Handbecken","Eichenkommode","Naturstein"],
 	["Feinkeramik","Salbeifliesen","Schachbrett & Gold"],
 	["Deckenlicht","Wandleuchten","Indirektes Licht"]]
+const LOOKS=["ausbau/modelle/Kellertreppe.res","laden/keramik/WC%d.scn","ausbau/modelle/Badspiegel%d.res","ausbau/modelle/Badwasch%d.res","ausbau/modelle/Badraum%d.res","ausbau/modelle/Badlicht%d.res"]
 const ENTRY=Vector2(-192.95,-16.03)
 const EXIT=ENTRY
 var stairs=preload("res://ausbau/keller.gd").new()
@@ -54,10 +55,13 @@ static func page(u):
 		var x=94+i%3*424
 		var y=251+floori(i/3.)*235
 		u.box(x,y,404,214,u.PAPER)
-		u.txt(NAMES[i]+"   ·   %d/3"%t,x+23,y+15,360,45,24)
+		u.txt(NAMES[i]+"   ·   %d/3"%t,x+23,y+15,240,45,22)
 		var desc=STYLES[i][t-1] if t else ("Inklusive WC und Ausstattung" if i==0 else "Im Grundpaket enthalten")
 		if t in [1,2]: desc+="  →  "+STYLES[i][t]
-		u.txt(desc,x+23,y+63,360,63,18,u.SOFT,0,true)
+		u.txt(desc,x+23,y+58,238,72,17,u.SOFT,0,true)
+		# What the next step brings, at the end what stands there.
+		u.box(x+272,y+14,118,116,"e4ede7",12)
+		u.Preview.model(u,LOOKS[i]%mini(3,t+1) if i else LOOKS[0],x+276,y+16,110,112)
 		var caption="Voll ausgebaut"
 		if t<3: caption="Level %d   ·   %d €"%[level(i,t),price(i,t)]
 		if !t and i: caption="Zuerst Kellerzugang"
