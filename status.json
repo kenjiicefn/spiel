@@ -33,12 +33,42 @@
    "head_sha": "a5770ad8f0b8623b96a63baeb3166d92b3e8313a",
    "display_title": "Logo für Steam als Blender-Modell",
    "created_at": "2027-01-02T09:34:55Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.790",
+   "combined": true,
+   "file": {
+    "id": 18456904814,
+    "size_in_bytes": 261608390,
+    "expires_at": "2027-02-01T09:36:52Z",
+    "created_at": "2027-01-02T09:37:03Z"
+   }
+  },
+  {
+   "id": 53279149164,
+   "run_number": 2195,
+   "head_branch": "team/interface",
+   "head_sha": "a5770ad8f0b8623b96a63baeb3166d92b3e8313a",
+   "display_title": "Logo für Steam als Blender-Modell",
+   "created_at": "2027-01-02T09:34:55Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.790",
+   "combined": false,
+   "file": {
+    "id": 18458730072,
+    "size_in_bytes": 261607948,
+    "expires_at": "2027-02-01T09:36:03Z",
+    "created_at": "2027-01-02T09:36:14Z"
+   }
   },
   {
    "id": 53279144883,
@@ -618,28 +648,6 @@
    },
    "common": true,
    "version": "0.10.773",
-   "combined": true,
-   "file": {
-    "id": 18438569778,
-    "size_in_bytes": 261608364,
-    "expires_at": "2027-02-01T02:21:53Z",
-    "created_at": "2027-01-02T02:22:01Z"
-   }
-  },
-  {
-   "id": 53235076982,
-   "run_number": 2178,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "a4aa2a363aee337ff6d1dd39bb879bbb5d718031",
-   "display_title": "Merge pull request #588 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-02T02:20:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.773",
    "combined": false,
    "file": {
     "id": 18439083373,
@@ -759,5 +767,5 @@
    }
   }
  ],
- "at": 1798882575424
+ "at": 1798882637542
 }
