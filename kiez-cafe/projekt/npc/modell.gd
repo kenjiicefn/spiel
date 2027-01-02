@@ -15,6 +15,12 @@ static func put(parent,kind,at=Vector3.ZERO,own=null):
 	node.mesh=mesh(kind)
 	node.material_override=Paint.of(node.mesh) if own==null else own
 	node.position=at
+	# Clothes put on later take the light of the room the figure stands in.
+	if "garment" in parent:
+		for part in parent.get_children():
+			if part is MeshInstance3D:
+				node.layers=part.layers
+				break
 	parent.add_child(node)
 	return node
 

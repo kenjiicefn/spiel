@@ -26,6 +26,9 @@ static func cut(small,look,time):
 	if time!=SUMMER and pick in [1,5]: return "Mantel"
 	return ""
 
+# The cut repeats every six figures, the colour must not follow the same beat.
+static func shade(list,look): return Color(list[posmod(hash(look*31+7),list.size())])
+
 static func dress(actor,look,time):
 	if actor.wearing==time: return
 	actor.wearing=time
@@ -46,9 +49,9 @@ static func dress(actor,look,time):
 	cloth.set_shader_parameter("summer",time==SUMMER)
 	cloth.set_shader_parameter("slim",kind in ["Rock","Kleid"])
 	cloth.set_shader_parameter("style",5 if kind=="Mantel" else style)
-	cloth.set_shader_parameter("coat",Color(COATS[posmod(look,COATS.size())]) if kind=="Mantel" else own[2])
+	cloth.set_shader_parameter("coat",shade(COATS,look) if kind=="Mantel" else own[2])
 	cloth.set_shader_parameter("vest",own[2] if kind=="Mantel" else own[3])
-	cloth.set_shader_parameter("skirt",Color(SKIRTS[posmod(look*5+1,SKIRTS.size())]))
+	cloth.set_shader_parameter("skirt",shade(SKIRTS,look))
 	# Bare legs on warm days, tights otherwise.
 	var legs=own[1]
 	if kind in ["Rock","Kleid"]: legs=cloth.get_shader_parameter("skin") if time==SUMMER else Color(TIGHTS[posmod(look,TIGHTS.size())])
