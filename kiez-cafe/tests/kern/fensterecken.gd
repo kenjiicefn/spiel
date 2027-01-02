@@ -110,6 +110,25 @@ func run():
 					old=at
 				assert(old.distance_to(g.poses[2][0])<.1,str([fps,side,x,old]))
 	assert(caught>=12,str(caught))
+	# Something stands in the straight way to the door: the jump past it must not
+	# lead through the glass either.
+	for way in [[Vector2(-2.125,4.955),Vector2(-.4,6.34)],[Vector2(-.478,5.284),Vector2(-1.306,6.817)],[Vector2(2.1,5.2),Vector2(.4,6.5)],[Vector2(2.,6.9),Vector2(1.9,5.)]]:
+		for fps in [30,60]:
+			if g.remote.has(2): g.remote[2].free()
+			g.remote.erase(2)
+			g.poses={2:[way[0],0.,0.]}
+			g._process(1./fps)
+			var block=Rect2(way[0].lerp(Vector2(0,5.25 if way[0].y<6. else 6.75),.3)-Vector2(.1,.1),Vector2(.2,.2))
+			g.city.extra_bounds.append(block)
+			g.poses[2]=[way[1],0.,0.]
+			var old=way[0]
+			for f in fps:
+				g._process(1./fps)
+				var at=Vector2(g.remote[2].position.x,g.remote[2].position.z)
+				assert(!crossed(old,at),str(["blocked",fps,old,at]))
+				old=at
+			g.city.extra_bounds.erase(block)
+			assert(old.distance_to(way[1])<.1,str(["blocked",fps,old]))
 	g.poses.erase(2)
 	g.poses.erase(3)
 	g.online=false

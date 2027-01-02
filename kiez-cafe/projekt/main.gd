@@ -1245,7 +1245,8 @@ func _process(dt):
 			var samples=maxi(1,ceili(start.distance_to(visual)/.075))
 			for step in range(1,samples+1):
 				if !city.allowed(start.lerp(visual,float(step)/samples)):
-					a.position=dest
+					# On the way outside this is the spot at the door, never the glass.
+					a.position=goal
 					snap=true
 					break
 		a.walk(dt,0. if snap or height>.03 else 1.)
