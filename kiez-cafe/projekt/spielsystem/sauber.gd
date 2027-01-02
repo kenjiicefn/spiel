@@ -69,7 +69,11 @@ static func step(g,s,dt):
 				return
 			s.care_until=s.time+1.
 			look_around(g,s)
-		if !assign(g,s) and chances.is_empty(): idle(g,s,dt)
+		var wanted=!chances.is_empty()
+		if !assign(g,s) and chances.is_empty():
+			# Nothing dirty is in reach right now, so look again a little later.
+			if wanted: s.care_until=s.time+4.
+			idle(g,s,dt)
 		return
 	var index=s.care_job[0]
 	var point=s.care_job[1]
@@ -103,14 +107,14 @@ static func idle(g,s,dt):
 		return
 	var nav=g.team.routes
 	if s.care_path.is_empty() or s.care_path.back()!=target or s.get("care_layout",0)!=nav.layout.hash():
-		# With the way home blocked, look again after a second and not every frame.
+		# With the way home blocked, look again after a while and not every frame.
 		if g.team.care_wait>0.:
 			g.team.care_wait-=dt
 			return
 		s.care_path=nav.solve([s.care_pos,target],false)
 		s.care_layout=nav.layout.hash()
 	if s.care_path.is_empty():
-		g.team.care_wait=1.
+		g.team.care_wait=4.
 		return
 	var next=s.care_pos.move_toward(s.care_path.front(),dt*1.72)
 	if !nav.clear_line(s.care_pos,next):
