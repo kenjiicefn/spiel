@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 53228277898,
+   "run_number": 2121,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "347cff124cd234f6d2836708d9bfb2df9067d36c",
+   "display_title": "Merge pull request #569 from kenjiicefn/team/kern",
+   "created_at": "2027-01-02T01:16:30Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53228026335,
    "run_number": 2120,
    "head_branch": "team/kern",
@@ -77,12 +91,20 @@
    "head_sha": "abcfc034554c4420e927e23426e9f6fe0facf13f",
    "display_title": "Spiegel passend zur neuen Tonkurve",
    "created_at": "2027-01-02T01:14:12Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.714",
+   "combined": true,
+   "file": {
+    "id": 18436003734,
+    "size_in_bytes": 253212648,
+    "expires_at": "2027-02-01T01:16:09Z",
+    "created_at": "2027-01-02T01:16:20Z"
+   }
   },
   {
    "id": 53226766248,
@@ -789,5 +811,5 @@
    }
   }
  ],
- "at": 1798852577073
+ "at": 1798852594381
 }
