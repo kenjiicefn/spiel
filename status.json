@@ -33,12 +33,42 @@
    "head_sha": "352b56f93fd9e1d3e4afa412326dfd95ab1fc398",
    "display_title": "Mäntel, Schals und Mützen im richtigen Licht",
    "created_at": "2027-01-02T02:11:43Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.763",
+   "combined": true,
+   "file": {
+    "id": 18438848921,
+    "size_in_bytes": 261240943,
+    "expires_at": "2027-02-01T02:12:51Z",
+    "created_at": "2027-01-02T02:12:59Z"
+   }
+  },
+  {
+   "id": 53234131398,
+   "run_number": 2168,
+   "head_branch": "team/npc",
+   "head_sha": "352b56f93fd9e1d3e4afa412326dfd95ab1fc398",
+   "display_title": "Mäntel, Schals und Mützen im richtigen Licht",
+   "created_at": "2027-01-02T02:11:43Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.763",
+   "combined": false,
+   "file": {
+    "id": 18439187756,
+    "size_in_bytes": 261240499,
+    "expires_at": "2027-02-01T02:12:47Z",
+    "created_at": "2027-01-02T02:12:56Z"
+   }
   },
   {
    "id": 53234126238,
@@ -839,5 +869,5 @@
    }
   }
  ],
- "at": 1798855926149
+ "at": 1798855992086
 }
