@@ -33,12 +33,42 @@
    "head_sha": "1d62fd4ec0f263b97408a881709393e62d443a23",
    "display_title": "Merge pull request #562 from kenjiicefn/team/ausbau",
    "created_at": "2027-01-02T00:02:30Z",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.695",
+   "combined": true,
+   "file": {
+    "id": 18432803274,
+    "size_in_bytes": 248458847,
+    "expires_at": "2027-02-01T00:03:56Z",
+    "created_at": "2027-01-02T00:04:07Z"
+   }
+  },
+  {
+   "id": 53220141795,
+   "run_number": 2100,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "1d62fd4ec0f263b97408a881709393e62d443a23",
+   "display_title": "Merge pull request #562 from kenjiicefn/team/ausbau",
+   "created_at": "2027-01-02T00:02:30Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.695",
+   "combined": false,
+   "file": {
+    "id": 18434171789,
+    "size_in_bytes": 248458398,
+    "expires_at": "2027-02-01T00:04:00Z",
+    "created_at": "2027-01-02T00:04:10Z"
+   }
   },
   {
    "id": 53219922333,
@@ -853,29 +883,7 @@
     "expires_at": "2027-01-31T23:16:13Z",
     "created_at": "2027-01-01T23:16:24Z"
    }
-  },
-  {
-   "id": 53214814235,
-   "run_number": 2077,
-   "head_branch": "team/kern",
-   "head_sha": "de8cc68de3fcde03360c5bf3d72c362b37f038e4",
-   "display_title": "Schatten: weniger Aufwand in der Ferne",
-   "created_at": "2027-01-01T23:15:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.672",
-   "combined": true,
-   "file": {
-    "id": 18431601259,
-    "size_in_bytes": 243162259,
-    "expires_at": "2027-01-31T23:16:29Z",
-    "created_at": "2027-01-01T23:16:39Z"
-   }
   }
  ],
- "at": 1798848153376
+ "at": 1798848263769
 }
