@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53226322098,
+   "run_number": 2113,
+   "head_branch": "team/laden",
+   "head_sha": "a5e0485cec4b5b71b4c8b34ec8414e40fed37635",
+   "display_title": "Spiegel im Gäste-WC auch vom Café aus",
+   "created_at": "2027-01-02T00:58:45Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53226317512,
+   "run_number": 2112,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4863b760e03d1ff8d13cfeb28e543f3cdf860776",
+   "display_title": "Merge pull request #566 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-02T00:58:42Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53226120928,
    "run_number": 2111,
    "head_branch": "team/stadt",
@@ -795,73 +823,7 @@
     "expires_at": "2027-01-31T23:57:40Z",
     "created_at": "2027-01-01T23:57:48Z"
    }
-  },
-  {
-   "id": 53219273701,
-   "run_number": 2090,
-   "head_branch": "team/kern",
-   "head_sha": "91dd19f132441f55a351b1fc852832d63a185a6b",
-   "display_title": "Koop: Figuren laufen nach Aussetzern durch die Tür statt durch die Scheibe",
-   "created_at": "2027-01-01T23:54:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.685",
-   "combined": true,
-   "file": {
-    "id": 18432773526,
-    "size_in_bytes": 243837547,
-    "expires_at": "2027-01-31T23:56:12Z",
-    "created_at": "2027-01-01T23:56:23Z"
-   }
-  },
-  {
-   "id": 53219273701,
-   "run_number": 2090,
-   "head_branch": "team/kern",
-   "head_sha": "91dd19f132441f55a351b1fc852832d63a185a6b",
-   "display_title": "Koop: Figuren laufen nach Aussetzern durch die Tür statt durch die Scheibe",
-   "created_at": "2027-01-01T23:54:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.685",
-   "combined": false,
-   "file": {
-    "id": 18432273855,
-    "size_in_bytes": 243837106,
-    "expires_at": "2027-01-31T23:55:53Z",
-    "created_at": "2027-01-01T23:56:04Z"
-   }
-  },
-  {
-   "id": 53219268866,
-   "run_number": 2089,
-   "head_branch": "team/kern",
-   "head_sha": "91dd19f132441f55a351b1fc852832d63a185a6b",
-   "display_title": "Koop: Figuren laufen nach Aussetzern durch die Tür statt durch die Sc…",
-   "created_at": "2027-01-01T23:54:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.684",
-   "combined": true,
-   "file": {
-    "id": 18434085096,
-    "size_in_bytes": 243837551,
-    "expires_at": "2027-01-31T23:56:14Z",
-    "created_at": "2027-01-01T23:56:26Z"
-   }
   }
  ],
- "at": 1798851520745
+ "at": 1798851531475
 }
