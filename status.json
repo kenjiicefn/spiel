@@ -33,12 +33,42 @@
    "head_sha": "4786870cf9a73aafe8c938aef16f18fcacb18a00",
    "display_title": "Merge pull request #595 from kenjiicefn/team/stadt",
    "created_at": "2027-01-02T09:40:00Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.794",
+   "combined": true,
+   "file": {
+    "id": 18458232367,
+    "size_in_bytes": 261607785,
+    "expires_at": "2027-02-01T09:42:03Z",
+    "created_at": "2027-01-02T09:42:15Z"
+   }
+  },
+  {
+   "id": 53279666478,
+   "run_number": 2199,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4786870cf9a73aafe8c938aef16f18fcacb18a00",
+   "display_title": "Merge pull request #595 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-02T09:40:00Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.794",
+   "combined": false,
+   "file": {
+    "id": 18457888263,
+    "size_in_bytes": 261607345,
+    "expires_at": "2027-02-01T09:41:05Z",
+    "created_at": "2027-01-02T09:41:16Z"
+   }
   },
   {
    "id": 53279465039,
@@ -743,29 +773,7 @@
     "expires_at": "2027-02-01T02:35:24Z",
     "created_at": "2027-01-02T02:35:34Z"
    }
-  },
-  {
-   "id": 53236517530,
-   "run_number": 2179,
-   "head_branch": "team/npc",
-   "head_sha": "0fcb64e407d2b42501bd17a24a61648f9c4e0c9f",
-   "display_title": "Team: Ruckler durch feststeckende Personen beheben",
-   "created_at": "2027-01-02T02:34:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.774",
-   "combined": true,
-   "file": {
-    "id": 18440168183,
-    "size_in_bytes": 261608214,
-    "expires_at": "2027-02-01T02:35:38Z",
-    "created_at": "2027-01-02T02:35:47Z"
-   }
   }
  ],
- "at": 1798882809116
+ "at": 1798882948616
 }
