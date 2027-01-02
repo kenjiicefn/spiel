@@ -601,7 +601,7 @@ func ask(i:int,receipt:int=-1):
 	if branches.may_help(i,poses[id][0]):
 		message.rpc_id(id,order(i,id))
 		return
-	if (i>=1740 and i<1750) or (i>=1770 and i<1776) or (i>=2000 and i<70000):
+	if for_all(i):
 		message.rpc_id(id,order(i,id))
 		return
 	if i in [1270,1271]:
@@ -1662,6 +1662,9 @@ func place_for_peer(id,k,kind,p,turn):
 	save()
 	return "Möbel platziert"
 
+# No rights needed: the cat, tearing out the old shop, tasks and games at home.
+func for_all(i): return (i>=1680 and i<1688) or (i>=1740 and i<1750) or (i>=1770 and i<1776) or (i>=2000 and i<70000)
+
 func role_for_order(i):
 	if i>=860 and i<1000: return 1
 	# Tours need the purse, the van and the branch also the building permit.
@@ -1681,7 +1684,7 @@ func role_for_order(i):
 	# Flowers, books, records and films from next door.
 	if i>=1664 and i<1676: return 1
 	# Home: going to bed ends the day for all, buying needs the purse, tasks are for everybody.
-	if i>=1700 and i<70000: return 0 if (i>=1740 and i<1750) or (i>=1770 and i<1776) or i>=2000 else 1
+	if i>=1700 and i<70000: return 0 if for_all(i) else 1
 	# New machines and the roaster are investments, settings belong to the menu.
 	if i>=1200 and i<1270: return 1 if i>=1262 else 4
 	if i>=110 and i<158: return 8
