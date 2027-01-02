@@ -341,7 +341,7 @@ def leerstand():
         for j in range(6):
             x=-5.72+i*.655; y=.42+j*.56
             if x>5.2: continue
-            c=["cbb68a","d9d2bd","c9c0a6","bda679"][(i*3+j*5)%4]; a=Q.uniform(-.05,.05)
+            c=["a48f63","aca48e","9d947b","947f56"][(i*3+j*5)%4]; a=Q.uniform(-.05,.05)
             box(x,y,Z+.004*((i+j)%3),.7,.6,.003,tint(c,i+j*2,4,.1)+"/plain",0,0,0,a)
             if (i*3+j*5)%4==1: box(x,y+.2,Z+.0125,.52,.07,.001,"6b6558/plain",0,0,0,a); [box(x-.14+.28*(q%2),y+.1-.05*(q//2),Z+.0125,.24,.012,.001,"8f897a/plain",0,0,0,a) for q in range(10)]
             if (i+j)%3==0: box(x+.3,y+.27,Z+.0135,.16,.05,.002,"b08a52/plain",0,0,0,a+.7)
@@ -350,12 +350,12 @@ def leerstand():
     n=24;L=5.0
     for back in(0,1):
         vs=[(u*L/2,3.72+h*.74-.05*(1-u*u)*h,6.66-.006*back+.03*m.sin(i*1.3)) for i in range(n+1) for u in[i/n*2-1] for h in(0,1)]
-        add(vs,[(2*i,2*i+2,2*i+3,2*i+1)[::-1 if back else 1] for i in range(n)],"f0e6cc/cloth")
+        add(vs,[(2*i,2*i+2,2*i+3,2*i+1)[::-1 if back else 1] for i in range(n)],"b0a389/cloth")
     say("ZU VERKAUFEN",0,4.06,6.71,.44,0,"b2382a/plain",.006); [rod((s*2.5,y,6.66),(s*2.85,y+.12*(1 if y>4 else -1),6.5),.012,"8a7a5c/cloth",5) for s in(-1,1) for y in(3.75,4.42)]
     # Board of the agent, the price stuck on.
     with at(2.75,0,6.95,-.12):
         for s in(-1,1): box(s*.42,1.0,0,.06,2.0,.06,RAW,.008)
-        box(0,1.5,.045,1.0,.95,.03,"2f4f47/enamel",.01); box(0,1.5,.062,.94,.89,.004,"f0e6cc/plain",0); say("LADENLOKAL",0,1.8,.066,.115,0,"2f4f47/plain",.003); say("84 m²",0,1.62,.066,.1,0,"4a443b/plain",.003); box(0,1.4,.068,.7,.2,.006,"e0a13a/plain",.002,0,0,.04); say("12.000 €",0,1.4,.073,.135,0,"8a2f26/plain",.003); say("Immobilien Brandt",0,1.17,.066,.075,0,"4a443b/plain",.003); [box(s*.42,.05,.0,.1,.1,.5,IRON,.01) for s in(-1,1)]
+        box(0,1.5,.045,1.0,.95,.03,"2f4f47/enamel",.01); box(0,1.5,.062,.94,.89,.004,"c9bfa6/plain",0); say("LADENLOKAL",0,1.8,.066,.115,0,"2f4f47/plain",.003); say("84 m²",0,1.62,.066,.1,0,"4a443b/plain",.003); box(0,1.4,.068,.7,.2,.006,"e0a13a/plain",.002,0,0,.04); say("12.000 €",0,1.4,.073,.135,0,"8a2f26/plain",.003); say("Immobilien Brandt",0,1.17,.066,.075,0,"4a443b/plain",.003); [box(s*.42,.05,.0,.1,.1,.5,IRON,.01) for s in(-1,1)]
     # Old mail, weeds in the joints, a chair nobody wanted.
     for i in range(9): box(-.5+Q.uniform(-.45,.45),.125+i*.004,6.5+Q.uniform(-.14,.2),.22,.003,.14,["f3eee0","e0c9a0","c9d6d8","e9b8a8"][i%4]+"/plain",0,Q.uniform(-1.5,1.5))
     for x in(-4.1,-2.6,1.3,3.9):
