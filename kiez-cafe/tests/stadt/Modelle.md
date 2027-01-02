@@ -109,3 +109,5 @@ Auf der Matte an der Wohnungstür liegt ein Brief (`wohnmoebel.py Brief`), sobal
 Angekündigte Ereignisse stehen wirklich auf der Straße: Buden zum Straßenfest und Weihnachtsmarkt, Filmteam, Reisebus, Baustelle, Jury und mehr. `stadt/schauplatz.gd` baut die Szene zur passenden Uhrzeit auf und wieder ab, je nach Entscheidung sieht sie anders aus. Modelle in `stadt/ereignisse/`, Quelle `ereignisse.py` (Aufruf im Kopf der Datei), Test `schauplatz.gd`.
 
 Läuft eine Kampagne, hängt das beworbene Produkt in den Plakatrahmen an der Hauptstraße: `stadt/werbung.gd`, Quelle `werbung.py`, Test `werbung.gd`.
+
+Erfolge stehen zu Hause als kleine Pokale in Bronze, Silber und Gold: `stadt/pokalwand.gd`, Quelle `pokale.py`, Test `pokalwand.gd`. Für jede Wohnung steht der Platz an der Wand in `PLACE`.

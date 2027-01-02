@@ -13,6 +13,7 @@ const TIN=11
 const EXTRA=20
 const LETTER=15
 const GAME=16
+const AWARDS=17
 # Games that are played right at the furniture, in the order of Home.GAMES.
 const TABLES=[preload("res://stadt/dartspiel.gd"),preload("res://stadt/flipperspiel.gd"),preload("res://stadt/billardspiel.gd")]
 const PLAYS=["Dart spielen","Flipper spielen","Billard spielen"]
@@ -143,7 +144,7 @@ func piece(name,x,y,z,turn):
 # Everything that changes the furniture of the room.
 func key():
 	var h=Home.data(g.state)
-	return str([h.at,h.items,h.extra,h.done&~16,h.story,Home.Post.open(g.state),Home.parts(g.state),Home.corner(g.state).tone,Home.corner(g.state).best>=Arcade.TABLE[0][1]])
+	return str([h.at,h.items,h.extra,h.done&~16,h.story,Home.Post.open(g.state),Home.parts(g.state),Home.corner(g.state).tone,Home.corner(g.state).best>=Arcade.TABLE[0][1],g.state.get("awards",{}).size()])
 
 func goal(id,x,z,height,text,order=-1): goals.append([id,x,z,height,text,order])
 
@@ -242,6 +243,12 @@ func furnish():
 		var mat=by_door()
 		parts.append(piece("Brief",mat.x,.0,mat.y,0.))
 		goal(LETTER,mat.x,mat.y,.75,"Brief lesen")
+	if home.story>2 and !s.get("awards",{}).is_empty():
+		var wall=preload("res://stadt/pokalwand.gd").build(at,s.awards,LAYER)
+		parts.append(wall)
+		room.add_child(wall)
+		var front=wall.transform*Vector3(0,0,wall.AWAY[at])
+		goal(AWARDS,front.x,front.z,1.75,"Erfolge ansehen")
 	set_corner()
 	goal(DOOR,plan.out[0],plan.out[1],1.6,"Hinausgehen")
 	for e in goals:
@@ -514,6 +521,7 @@ func use():
 	match e[0]:
 		DOOR: go_out()
 		DESK: g.menu("zuhause")
+		AWARDS: g.menu("erfolge")
 		NEWS: g.menu("anzeige")
 		BED: sleep()
 		GAME:
