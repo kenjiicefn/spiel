@@ -33,12 +33,42 @@
    "head_sha": "7ddf79158bb34910a68fbcdec6b948a2563a0212",
    "display_title": "Renovierung: Bedienung und Übersetzung",
    "created_at": "2027-01-02T01:32:14Z",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.724",
+   "combined": true,
+   "file": {
+    "id": 18438450693,
+    "size_in_bytes": 258422815,
+    "expires_at": "2027-02-01T01:33:26Z",
+    "created_at": "2027-01-02T01:33:33Z"
+   }
+  },
+  {
+   "id": 53229970789,
+   "run_number": 2129,
+   "head_branch": "team/kern",
+   "head_sha": "7ddf79158bb34910a68fbcdec6b948a2563a0212",
+   "display_title": "Renovierung: Bedienung und Übersetzung",
+   "created_at": "2027-01-02T01:32:14Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.724",
+   "combined": false,
+   "file": {
+    "id": 18438595394,
+    "size_in_bytes": 258422367,
+    "expires_at": "2027-02-01T01:33:37Z",
+    "created_at": "2027-01-02T01:33:47Z"
+   }
   },
   {
    "id": 53229965662,
@@ -47,12 +77,20 @@
    "head_sha": "7ddf79158bb34910a68fbcdec6b948a2563a0212",
    "display_title": "Renovierung: Bedienung und Übersetzung",
    "created_at": "2027-01-02T01:32:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.723",
+   "combined": true,
+   "file": {
+    "id": 18437752631,
+    "size_in_bytes": 258422813,
+    "expires_at": "2027-02-01T01:33:35Z",
+    "created_at": "2027-01-02T01:33:45Z"
+   }
   },
   {
    "id": 53228743930,
@@ -729,5 +767,5 @@
    }
   }
  ],
- "at": 1798853540487
+ "at": 1798853637280
 }
