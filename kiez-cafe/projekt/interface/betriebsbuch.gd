@@ -34,9 +34,11 @@ static func page(ui):
 		var y=247+floori(j/2.)*117
 		var owned=m.has_site(s,j)
 		ui.box(x,y,408,108,ui.PAPER)
-		ui.txt(m.PROJECTS[j],x+16,y+11,228,34,21)
-		ui.txt("Stufe %d   ·   %s"%[m.LEVELS[j],m.BENEFIT[j]],x+16,y+54,386,40,16,ui.SOFT)
-		ui.btn("Aktiv" if owned else "%d €"%m.COST[j],x+265,y+11,128,40,g.send.bind(410+j),ui.GOLD,17,blocked or owned or s.money<m.COST[j] or g.Progress.rank(s)<m.LEVELS[j] or (j>0 and !m.has_site(s,j-1)))
+		ui.Preview.model(ui,"ausbau/modelle/Firma%d.res"%j,x+10,y+9,92,90,-.35)
+		if !owned: ui.root.get_child(-1).modulate.a=.55
+		ui.txt(m.PROJECTS[j],x+112,y+11,168,34,19)
+		ui.txt("Stufe %d   ·   %s"%[m.LEVELS[j],m.BENEFIT[j]],x+112,y+54,286,44,14,ui.SOFT,0,true)
+		ui.btn("Aktiv" if owned else "%d €"%m.COST[j],x+286,y+11,110,40,g.send.bind(410+j),ui.GOLD,17,blocked or owned or s.money<m.COST[j] or g.Progress.rank(s)<m.LEVELS[j] or (j>0 and !m.has_site(s,j-1)))
 
 static func shifts(ui):
 	var g=ui.g
@@ -82,6 +84,21 @@ static func shifts(ui):
 			ui.btn("Urlaub · 12 €",1092,y+22,118,48,g.send.bind(452+i),ui.INK,15,blocked or holiday or s.money<12)
 	ui.txt("Urlaub gilt heute und morgen. Je Morgen +35 Motivation. Vor Kündigung im Teammenü pausieren.",100,682,1230,38,16,ui.SOFT)
 
+# Model of every machine and its lid. The coffee machines follow the shop.
+const DEVICES=[[],[],["laden/ofen/Etagenofen.scn"],["produkte/bar/Presse.scn","produkte/bar/Deckel.scn",Vector3(0,.202,-.224)],
+	["ausbau/kuechentechnik/Steinofen.scn"],["ausbau/kuechentechnik/WaffelPlatte.scn","ausbau/kuechentechnik/WaffelDeckel.scn",Vector3(0,.36,-.31)],["ausbau/kuechentechnik/Milcheis.scn"],
+	["ausbau/kuechentechnik/Walze.scn"],["ausbau/kuechentechnik/Mixer.scn"],["ausbau/kuechentechnik/PaniniPlatte.scn","ausbau/kuechentechnik/PaniniDeckel.scn",Vector3(0,.36,-.31)]]
+static func device(i,s):
+	var n=Node3D.new()
+	var path="" if i<2 else DEVICES[i][0]
+	if i<2: path="produkte/bar/Siebtraeger%s.scn"%(str(s.brewer[i]) if s.brewer[i] else "")
+	n.add_child(load("res://"+path).instantiate())
+	if DEVICES[i].size()>1:
+		var lid=load("res://"+DEVICES[i][1]).instantiate()
+		lid.position=DEVICES[i][2]
+		n.add_child(lid)
+	return n
+
 static func maintenance(ui):
 	var g=ui.g
 	var s=g.state
@@ -100,10 +117,12 @@ static func maintenance(ui):
 		var status="Nicht gekauft" if !owned else ("In Betrieb" if busy else ("Defekt" if wear>=100 else "Verschleiß"))
 		var tone="9e372b" if wear>=85 else ui.GREEN
 		ui.box(x,y,615,82,ui.PAPER)
-		ui.txt(title,x+18,y+8,226,32,19)
-		ui.txt(status,x+18,y+40,214,29,15,ui.SOFT)
+		ui.Preview.fitted(ui,device(i,s),x+10,y+6,84,70)
+		if !owned: ui.root.get_child(-1).modulate.a=.4
+		ui.txt(title,x+106,y+8,170,32,19)
+		ui.txt(status,x+106,y+40,160,29,15,ui.SOFT)
 		if !owned: continue
-		ui.txt("%d %%"%wear,x+241,y+8,114,30,17,tone)
-		ui.box(x+241,y+48,145,8,"d4ded7",4)
-		if wear: ui.box(x+241,y+48,1.45*wear,8,tone,4)
-		ui.btn("Warten · %d €"%cost if wear else "Wie neu",x+405,y+16,192,50,g.send.bind(442+i),ui.GREEN,17,!g.can_manage(1) or busy or !wear or s.money<cost or s.minute>=1200.)
+		ui.txt("%d %%"%wear,x+280,y+8,110,30,17,tone)
+		ui.box(x+280,y+48,120,8,"d4ded7",4)
+		if wear: ui.box(x+280,y+48,1.2*wear,8,tone,4)
+		ui.btn("Warten · %d €"%cost if wear else "Wie neu",x+415,y+16,186,50,g.send.bind(442+i),ui.GREEN,17,!g.can_manage(1) or busy or !wear or s.money<cost or s.minute>=1200.)

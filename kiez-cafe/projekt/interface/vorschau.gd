@@ -41,14 +41,22 @@ static func fitted(ui,thing,x,y,w,h,angle=-.5):
 	thing.position-=bounds.get_center()+Vector3.UP*(size.y*.5+.01)
 	return draw(ui,holder,x,y,w,h,-size.y*.5-.01,maxf(.05,maxf(size.y*1.12+Vector2(size.x,size.z).length()*.3,Vector2(size.x,size.z).length()*.8*(1.25 if w<h*1.2 else 1.))),angle,.3)
 
+# Hidden parts and the flat shadow on the floor do not count.
 static func extent(node,at):
 	var all=AABB()
-	if node is MeshInstance3D and node.mesh: all=at*node.mesh.get_aabb()
+	if !node.visible: return all
+	if node is MeshInstance3D and node.mesh:
+		all=at*node.mesh.get_aabb()
+		# A tilted model is much smaller than its tilted box.
+		if absf(at.basis.y.normalized().y)<.99:
+			var points=at*node.mesh.get_faces()
+			all=AABB(points[0],Vector3.ZERO)
+			for i in range(0,points.size(),maxi(1,points.size()/9000)): all=all.expand(points[i])
 	elif node is MultiMeshInstance3D and node.multimesh: all=at*node.multimesh.get_aabb()
 	for child in node.get_children():
 		if !child is Node3D: continue
 		var part=extent(child,at*child.transform)
-		if part.size!=Vector3.ZERO: all=part if all.size==Vector3.ZERO else all.merge(part)
+		if part.size.y>.001: all=part if all.size==Vector3.ZERO else all.merge(part)
 	return all
 
 # Camera and three soft lights for a model that stands in the origin.
