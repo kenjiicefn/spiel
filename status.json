@@ -69,12 +69,42 @@
    "head_sha": "c328e9d6ead71e3bd2160019f3a0f70687257040",
    "display_title": "Merge pull request #587 from kenjiicefn/team/interface",
    "created_at": "2027-01-02T02:18:13Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.770",
+   "combined": true,
+   "file": {
+    "id": 18439751764,
+    "size_in_bytes": 261608343,
+    "expires_at": "2027-02-01T02:19:29Z",
+    "created_at": "2027-01-02T02:19:38Z"
+   }
+  },
+  {
+   "id": 53234823819,
+   "run_number": 2175,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "c328e9d6ead71e3bd2160019f3a0f70687257040",
+   "display_title": "Merge pull request #587 from kenjiicefn/team/interface",
+   "created_at": "2027-01-02T02:18:13Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.770",
+   "combined": false,
+   "file": {
+    "id": 18440411155,
+    "size_in_bytes": 261240841,
+    "expires_at": "2027-02-01T02:19:28Z",
+    "created_at": "2027-01-02T02:19:40Z"
+   }
   },
   {
    "id": 53234585286,
@@ -735,51 +765,7 @@
     "expires_at": "2027-02-01T01:59:28Z",
     "created_at": "2027-01-02T01:59:39Z"
    }
-  },
-  {
-   "id": 53232472275,
-   "run_number": 2156,
-   "head_branch": "team/ausbau",
-   "head_sha": "22d28b0cd981f8150007672551edf32a59fdd3bd",
-   "display_title": "Bilder im Kellerbad",
-   "created_at": "2027-01-02T01:56:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.751",
-   "combined": true,
-   "file": {
-    "id": 18439500202,
-    "size_in_bytes": 261238027,
-    "expires_at": "2027-02-01T01:57:24Z",
-    "created_at": "2027-01-02T01:57:33Z"
-   }
-  },
-  {
-   "id": 53232472275,
-   "run_number": 2156,
-   "head_branch": "team/ausbau",
-   "head_sha": "22d28b0cd981f8150007672551edf32a59fdd3bd",
-   "display_title": "Bilder im Kellerbad",
-   "created_at": "2027-01-02T01:56:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.751",
-   "combined": false,
-   "file": {
-    "id": 18438836572,
-    "size_in_bytes": 261237581,
-    "expires_at": "2027-02-01T01:57:16Z",
-    "created_at": "2027-01-02T01:57:28Z"
-   }
   }
  ],
- "at": 1798856382440
+ "at": 1798856411910
 }
