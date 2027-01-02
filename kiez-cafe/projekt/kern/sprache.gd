@@ -139,8 +139,15 @@ func _get_message(source,_context):
 	if !cache.has(text):
 		# Clocks and counters create new texts all the time.
 		if cache.size()>6000: cache.clear()
-		cache[text]=StringName(convert_text(text))
+		cache[text]=StringName(thousands(convert_text(text)))
 	return cache[text]
+
+# Prices in English read 1,395 €.
+static var groups=RegEx.create_from_string("(?<![\\d.,])\\d{1,3}(?:\\.\\d{3})+(?= €)")
+static func thousands(text):
+	if !("€" in text): return text
+	for hit in groups.search_all(text): text=text.left(hit.get_start())+hit.get_string().replace(".",",")+text.substr(hit.get_end())
+	return text
 
 func convert_text(text,depth=0):
 	if text.is_empty() or text.to_upper()==text.to_lower(): return text

@@ -30,6 +30,9 @@ func run():
 	for german in CASES: assert(root.tr(german)==CASES[german],german+" -> "+root.tr(german))
 	# Names chosen by players stay as they are.
 	assert(root.tr("Milch")=="Milk")
+	# The same number format everywhere, and no German word on a button.
+	assert(root.tr("1.395 €")=="1,395 €" and root.tr("Kaufen   ·   190.000 €")=="Buy   ·   190,000 €",root.tr("1.395 €"))
+	assert(root.tr("Verkaufen")=="Sell" and root.tr("Raumbau")=="Structure" and root.tr("Klick")=="Click")
 	Sprache.protect({"brand":"Milch","blend_name":["Kaffee",""]})
 	assert(root.tr("Milch")=="Milch" and root.tr("Kaffee")=="Kaffee" and root.tr("Bohnen")=="Beans")
 	Sprache.names.clear()
