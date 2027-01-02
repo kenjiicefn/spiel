@@ -1,0 +1,28 @@
+{
+ "max": [
+  "[serious] Mama. Ist Brandt mein Vater?",
+  "[excited] Tag sechzehn! Ihr habt entschieden: A! Mama muss alles erzählen!",
+  "[fast] Vierunddreißig Likes, zwölf Shares, fünfhundertdreizehn Aufrufe.",
+  "[excited] Macht tausendvierundachtzig Euro! Damit habe ich über hundertdreiundachtzigtausend!",
+  "[fast] Neu hier? Hundert Tage, eine Million, und ihr bestimmt, was ich mache!",
+  "[nervous] Einfach weg?",
+  "[shouting] Brandt?!",
+  "[confused] Krass. Kriege ich jetzt neunzehn Jahre Taschengeld?",
+  "[whispers] Moment. Da schiebt jemand einen Zettel durch.",
+  "[nervous] Hunderttausend Euro bis morgen, oder alle erfahren euer Geheimnis.",
+  "[excited] Folge siebzehn! A: Wir zahlen die Hunderttausend. B: Wir stellen ihnen eine Falle.",
+  "Schreib A oder B. Und folgt mir, sonst verpasst ihr, wer dahintersteckt!"
+ ],
+ "mama": [
+  "[sad] Setz dich, Max.",
+  "[softly] Vor neunzehn Jahren waren wir verliebt. Er war ein junger Polizist.",
+  "[sad] Dann jagte er eine Bande. Und eines Nachts war er weg.",
+  "[angry] Neunzehn Jahre! Und du klingelst nicht mal?"
+ ],
+ "beamter": [
+  "[serious] Weil ich euch schützen musste.",
+  "[nervous] Ich wohne doch jetzt gegenüber.",
+  "[softly] Max. Ich bin dein Vater.",
+  "[low voice] Die Bande. Sie hat uns gefunden."
+ ]
+}

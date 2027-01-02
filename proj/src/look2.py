@@ -473,7 +473,7 @@ def caps_of(ep):
 def caption(im, t, ep):
     for a, b, sid, who, ch, st in caps_of(ep):
         if not a <= t < b: continue
-        X = _extra(sid); y = cap15(X, ep, sid, t) if X else CAPY[sid] if not (sid == 'm' and t > next(s['t0'] + cue(s, 'l0#6') for s in ep['shots'] if s['id'] == 'm') - .1) else 1130; size = 104; cx, mw = (475, 830) if ep['tag'] >= 15 and y > 880 and sid != 'om' else (540, 960); cx, mw = (480, 850) if sid == 'om' else (cx, mw); col = {"mama": (255, 150, 190), "beamter": (130, 215, 255)}.get(who, WHITE)
+        X = _extra(sid); y = cap15(X, ep, sid, t) if X else CAPY[sid] if not (sid == 'm' and t > next(s['t0'] + cue(s, 'l0#6') for s in ep['shots'] if s['id'] == 'm') - .1) else 1130; size = 104; cx, mw = (475, 830) if ep['tag'] >= 15 and y > 880 and sid not in ('om', 'pl') else (540, 960); cx, mw = (480, 850) if sid in ('om', 'pl') else (cx, mw); col = {"mama": (255, 150, 190), "beamter": (130, 215, 255)}.get(who, WHITE)
         while True:
             F = font("l", size); ws = [F.getlength(w) * 1.05 for w, _ in ch]; gap = size * .46
             if sum(ws) + gap * (len(ch) - 1) <= mw or size < 50: break
@@ -486,10 +486,10 @@ def caption(im, t, ep):
 
 
 def _extra(sid):
-    """Szenen ab Tag 15 liegen in eigenen Modulen (look15.py: IDs 'o..')."""
+    """Szenen ab Tag 15 liegen in eigenen Modulen (look15.py: IDs 'o..', look16.py: 'p..')."""
     if len(sid) < 2: return None
-    import look15
-    return look15
+    import importlib
+    return importlib.import_module({"o": "look15", "p": "look16"}[sid[0]])
 
 
 def cap15(X, ep, sid, t):

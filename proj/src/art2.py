@@ -187,7 +187,8 @@ def mama(face, mouth, mood, arms="hips", blink=False):
                 for a in (45, 135, 225, 315):
                     q = math.radians(a); c.line([(x + 14 * math.cos(q), y + 14 * math.sin(q)), (x + 40 * math.cos(q), y + 40 * math.sin(q))], 13, (225, 30, 50))
         else:
-            c.line([(212, 330), (320, 316)], 18, HA); c.line([(488, 330), (380, 316)], 18, HA)
+            sd = 34 if face == "sad" else 0            # traurig: Brauen innen hoch
+            c.line([(212, 330 + sd), (320, 316 - sd // 3)], 18, HA); c.line([(488, 330 + sd), (380, 316 - sd // 3)], 18, HA)
         c.arc((330, 458, 372, 500), 40, 140, 8)
         LIP = (214, 40, 80)
         if mouth == "open":

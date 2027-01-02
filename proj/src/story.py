@@ -2130,6 +2130,50 @@ def tag15(variant="A"):
         "pinned": "A = Mama muss alles erzählen  |  B = Sofort rüber zu Brandt. Schreib A oder B!"}
 
 
+def tag16(variant="A"):
+    """Tag 16 (Look 2, Szenen in look16.py): A gewinnt, Abrechnung Tag 15 (+1.084, Follower -13 nicht erwaehnt), Mama erzaehlt, Brandt ist der Vater, Erpresserzettel."""
+    K0 = {"konto": 182034.47, "rw": 0}; K1 = {"konto": 183118.47, "rw": 0}
+    def S(i, lines, sfx=(), hold=0.0, lead=0.12, hud=K1, **k): return dict({"lead": lead, "id": "p" + i, "bg": "dark", "hud": hud, "char": None, "lines": lines, "sfx": list(sfx), "hold": hold}, **k)
+    shots = [
+        S("a", [L("max", "[serious] Mama. Ist Brandt mein Vater?", "MAMA. IST *BRANDT* MEIN *VATER?*"),
+                L("mama", "[sad] Setz dich, Max.", "SETZ DICH, *MAX.*")],
+          [(0.0, "Dunkle Drone"), (0.0, "Regen"), (0.0, "Spannungs-Puls, Herzklopfen"), ("l0#4", "Orchester-Hit"), ("l1", "Donner")], 0.45, hud=K0),
+        S("b", [L("max", "[excited] Tag sechzehn! Ihr habt entschieden: A! Mama muss alles erzählen!", "*TAG 16!* IHR HABT ENTSCHIEDEN: *A!* MAMA MUSS ALLES *ERZÄHLEN!*")],
+          [(0.0, "Bass-Drop"), (0.0, "Beat"), ("l0#5", "Bass-Drop")], 0.15, hud=K0),
+        S("c", [L("max", "[fast] Vierunddreißig Likes, zwölf Shares, fünfhundertdreizehn Aufrufe.", "*34* LIKES, *12* SHARES, *513* AUFRUFE."),
+                L("max", "[excited] Macht tausendvierundachtzig Euro! Damit habe ich über hundertdreiundachtzigtausend!", "MACHT *1.084* EURO! DAMIT HABE ICH ÜBER *183.000!*")],
+          [(0.0, "Beat"), ("l0#0", "Münze"), ("l0#2", "Münze"), ("l0#4", "Münze"), ("l1#1", "Münzen klimpern, Jackpot"), ("l1#1", "Bass-Drop")], 0.3, hud=K0, konto_to=(183118.47, "l1#1")),
+        S("d", [L("max", "[fast] Neu hier? Hundert Tage, eine Million, und ihr bestimmt, was ich mache!", "NEU HIER? *100 TAGE,* *EINE MILLION,* UND *IHR* BESTIMMT, WAS ICH MACHE!")],
+          [(0.0, "Beat")], 0.1),
+        S("e", [L("mama", "[softly] Vor neunzehn Jahren waren wir verliebt. Er war ein junger Polizist.", "VOR *19 JAHREN* WAREN WIR *VERLIEBT.* ER WAR EIN JUNGER *POLIZIST.*")],
+          [(0.0, "Whoosh"), ("l0#4", "Whoosh")], 0.35),
+        S("f", [L("mama", "[sad] Dann jagte er eine Bande. Und eines Nachts war er weg.", "DANN JAGTE ER EINE *BANDE.* UND EINES NACHTS WAR ER *WEG.*"),
+                L("max", "[nervous] Einfach weg?", "EINFACH *WEG?*")],
+          [(0.0, "Regen"), (0.0, "Dunkle Drone"), ("l0#3", "Riser"), ("l0#10", "Donner"), ("l0#10", "Bass-Drop")], 0.2),
+        S("g", [L("beamter", "[serious] Weil ich euch schützen musste.", "WEIL ICH EUCH *SCHÜTZEN* MUSSTE."),
+                L("max", "[shouting] Brandt?!", "*BRANDT?!*")],
+          [(0.0, "Knarren, Dielenboden"), (0.0, "Regen"), ("l0", "Spannungs-Puls, Herzklopfen"), ("l1", "Orchester-Hit")], 0.3, lead=0.5),
+        S("h", [L("mama", "[angry] Neunzehn Jahre! Und du klingelst nicht mal?", "*19 JAHRE!* UND DU *KLINGELST* NICHT MAL?"),
+                L("beamter", "[nervous] Ich wohne doch jetzt gegenüber.", "ICH WOHNE DOCH JETZT *GEGENÜBER.*")],
+          [(0.0, "Bass-Drop"), ("l1", "Grille"), ("l1+1.5", "Ba-dum-tss")], 0.45),
+        S("i", [L("beamter", "[softly] Max. Ich bin dein Vater.", "MAX. ICH BIN DEIN *VATER.*"),
+                L("max", "[confused] Krass. Kriege ich jetzt neunzehn Jahre Taschengeld?", "KRASS. KRIEGE ICH JETZT *19 JAHRE* *TASCHENGELD?*")],
+          [(0.0, "Spannungs-Puls, Herzklopfen"), ("l0#4", "Orchester-Hit"), ("l1#1", "Grille"), ("l1#6", "Posaunen")], 0.6),
+        S("j", [L("max", "[whispers] Moment. Da schiebt jemand einen Zettel durch.", "MOMENT. DA SCHIEBT JEMAND EINEN *ZETTEL* DURCH."),
+                L("max", "[nervous] Hunderttausend Euro bis morgen, oder alle erfahren euer Geheimnis.", "*100.000* EURO BIS *MORGEN,* ODER ALLE ERFAHREN EUER *GEHEIMNIS.*")],
+          [(0.0, "Papier"), (0.0, "Dunkle Drone"), ("l0#6", "Papier"), ("l1", "Bass-Drop"), ("l1#7", "Riser")], 0.35),
+        S("k", [L("beamter", "[low voice] Die Bande. Sie hat uns gefunden.", "DIE *BANDE.* SIE HAT UNS *GEFUNDEN.*")],
+          [(0.0, "Donner"), (0.0, "Regen"), (0.0, "Spannungs-Puls, Herzklopfen"), ("l0#6", "Orchester-Hit")], 0.6),
+        S("l", [L("max", "[excited] Folge siebzehn! A: Wir zahlen die Hunderttausend. B: Wir stellen ihnen eine Falle.", "FOLGE *17!* *A:* WIR *ZAHLEN* DIE *100.000.* *B:* WIR STELLEN IHNEN EINE *FALLE.*"),
+                L("max", "Schreib A oder B. Und folgt mir, sonst verpasst ihr, wer dahintersteckt!", "SCHREIB *A* ODER *B.* UND *FOLGT* MIR, SONST VERPASST IHR, *WER* DAHINTERSTECKT!")],
+          [(0.0, "Beat"), ("l0#2", "Bass-Drop"), ("l0#7", "Bass-Drop")], 0.5),
+    ]
+    return {"tag": 16, "look": 2, "title": "Mein Vater, der Polizist", "variant": variant, "gap": 0.10, "lead": 0.12, "hud0": K0, "shots": shots,
+        "caption": "Tag 16: Mama packt aus. Brandt ist wirklich mein Vater 😱 Und dann kommt ein Zettel unter der Tür durch... (Comic, KI-Stimmen). Was macht Max? 👇 A = 100.000 € zahlen, B = Falle stellen. 1 Like = 1 €, 1 Follower = 5 €, 1 Share = 2 €, 1 Aufruf = 2 €.",
+        "tags": "#storytime #comic #deutsch #duentscheidest #millionär #obdachlos #familiengeheimnis #plottwist #fyp",
+        "pinned": "A = Wir zahlen die 100.000 €  |  B = Wir stellen ihnen eine Falle. Schreib A oder B!"}
+
+
 # ----------------------------------------------------------------- "START HIER" (Tag 0, Variante S)
 def tag0(variant="S"):
     """Einsteiger-Video: Hook, Regeln, Rueckblick Tag 1-7 (Teaser-Niveau, keine Spoiler, keine aktuellen Zahlen), Rollen, Aufruf."""
@@ -2230,7 +2274,7 @@ def tag0(variant="S"):
 
 
 def get(tag, variant="A"):
-    return {0: lambda: tag0(variant), 1: lambda: tag1(), 2: lambda: tag2(variant), 3: lambda: tag3(variant), 5: lambda: tag5(variant), 6: lambda: tag6(variant), 7: lambda: tag7(variant), 8: lambda: tag8(variant), 9: lambda: tag9(variant), 10: lambda: tag10(variant), 11: lambda: tag11(variant), 12: lambda: tag12(variant), 13: lambda: tag13(variant), 14: lambda: tag14(variant), 15: lambda: tag15(variant), 4: lambda: tag4_t2c() if variant == "T2c" else (tag4_t2() if variant == "T2" else tag4(variant))}[tag]()
+    return {0: lambda: tag0(variant), 1: lambda: tag1(), 2: lambda: tag2(variant), 3: lambda: tag3(variant), 5: lambda: tag5(variant), 6: lambda: tag6(variant), 7: lambda: tag7(variant), 8: lambda: tag8(variant), 9: lambda: tag9(variant), 10: lambda: tag10(variant), 11: lambda: tag11(variant), 12: lambda: tag12(variant), 13: lambda: tag13(variant), 14: lambda: tag14(variant), 15: lambda: tag15(variant), 16: lambda: tag16(variant), 4: lambda: tag4_t2c() if variant == "T2c" else (tag4_t2() if variant == "T2" else tag4(variant))}[tag]()
 
 
 JOBS = [(1, "A"), (2, "A"), (2, "B"), (3, "A"), (3, "B"), (4, "B"), (0, "S")]

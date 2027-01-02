@@ -12,7 +12,7 @@ PAPER = (250, 240, 214)
 
 
 # ---------------------------------------------------------------- Kunst
-def young_mama():
+def young_mama(sad=False):
     """Mama vor 19 Jahren: offene Haare, gruenes Kleid. 700 x 1350."""
     def mk():
         SK, HA, DR = (244, 196, 160), (140, 74, 44), (60, 190, 150); c = Hi(700, 1350)
@@ -26,9 +26,9 @@ def young_mama():
         for ex in (272, 428):
             c.ell(ex, 430, 54, 58, WHITE, ow=9); c.ell(ex, 436, 23, 23, OUT); c.ell(ex - 8, 428, 8, 8, WHITE); sg = -1 if ex < 350 else 1
             c.line([(ex + sg * 52, 404), (ex + sg * 76, 386)], 9, OUT); c.line([(ex + sg * 56, 420), (ex + sg * 82, 412)], 8, OUT); c.line([(ex - 40, 348), (ex + 40, 348)], 15, HA)
-        c.ell(200, 500, 36, 22, (255, 140, 150)); c.ell(500, 500, 36, 22, (255, 140, 150)); c.pie((290, 480, 410, 570), 0, 180, (150, 26, 50), ow=10)
+        c.ell(200, 500, 36, 22, (255, 140, 150)); c.ell(500, 500, 36, 22, (255, 140, 150)); (c.arc((300, 530, 400, 590), 200, 340, 11) if sad else c.pie((290, 480, 410, 570), 0, 180, (150, 26, 50), ow=10))
         return A.shade(c.im, "day")
-    return memo("ymama", mk)
+    return memo(("ymama", sad), mk)
 
 
 def baby():
