@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53233858212,
+   "run_number": 2165,
+   "head_branch": "team/kern",
+   "head_sha": "2f0402fecb77021e181087bfecfb7d2ce6054dfd",
+   "display_title": "Englische Texte für den Möbelkatalog",
+   "created_at": "2027-01-02T02:09:10Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53233854435,
+   "run_number": 2164,
+   "head_branch": "team/kern",
+   "head_sha": "2f0402fecb77021e181087bfecfb7d2ce6054dfd",
+   "display_title": "Englische Texte für den Möbelkatalog",
+   "created_at": "2027-01-02T02:09:08Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 53233152157,
    "run_number": 2163,
    "head_branch": "cafe-weiterentwicklung",
@@ -839,51 +867,7 @@
     "expires_at": "2027-02-01T01:43:21Z",
     "created_at": "2027-01-02T01:43:31Z"
    }
-  },
-  {
-   "id": 53230828692,
-   "run_number": 2141,
-   "head_branch": "team/stadt",
-   "head_sha": "ed9f7588b344405778ae6e8460687e363cff011d",
-   "display_title": "Franchise-Partner bringen ihr eigenes Stück mit",
-   "created_at": "2027-01-02T01:40:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.736",
-   "combined": true,
-   "file": {
-    "id": 18437498577,
-    "size_in_bytes": 261108700,
-    "expires_at": "2027-02-01T01:41:41Z",
-    "created_at": "2027-01-02T01:41:50Z"
-   }
-  },
-  {
-   "id": 53230828692,
-   "run_number": 2141,
-   "head_branch": "team/stadt",
-   "head_sha": "ed9f7588b344405778ae6e8460687e363cff011d",
-   "display_title": "Franchise-Partner bringen ihr eigenes Stück mit",
-   "created_at": "2027-01-02T01:40:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.736",
-   "combined": false,
-   "file": {
-    "id": 18437703014,
-    "size_in_bytes": 261108260,
-    "expires_at": "2027-02-01T01:41:44Z",
-    "created_at": "2027-01-02T01:41:56Z"
-   }
   }
  ],
- "at": 1798855511570
+ "at": 1798855756398
 }
