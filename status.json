@@ -77,12 +77,20 @@
    "head_sha": "352b56f93fd9e1d3e4afa412326dfd95ab1fc398",
    "display_title": "Mäntel, Schals und Mützen im richtigen Licht",
    "created_at": "2027-01-02T02:11:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.762",
+   "combined": true,
+   "file": {
+    "id": 18439278638,
+    "size_in_bytes": 261240939,
+    "expires_at": "2027-02-01T02:13:36Z",
+    "created_at": "2027-01-02T02:13:46Z"
+   }
   },
   {
    "id": 53234122295,
@@ -831,29 +839,7 @@
     "expires_at": "2027-02-01T01:50:51Z",
     "created_at": "2027-01-02T01:50:58Z"
    }
-  },
-  {
-   "id": 53231837008,
-   "run_number": 2146,
-   "head_branch": "team/spielsystem",
-   "head_sha": "20014c7488ddacb1153fbd8e2798186db7644f25",
-   "display_title": "Franchise-Partner: eigene Farbe und eigenes Gericht",
-   "created_at": "2027-01-02T01:49:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.741",
-   "combined": true,
-   "file": {
-    "id": 18438921028,
-    "size_in_bytes": 261234276,
-    "expires_at": "2027-02-01T01:51:39Z",
-    "created_at": "2027-01-02T01:51:50Z"
-   }
   }
  ],
- "at": 1798856002589
+ "at": 1798856037725
 }
