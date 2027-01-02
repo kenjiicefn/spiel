@@ -374,6 +374,58 @@ def buerotuer():
     for s in(-1,1):
         for i in range(12): box(.057*s,1.3,-.74+.134*i,.02,2.48,.124,shade("a76b44",R.uniform(.92,1.06))+"/wood",.007)
         tube([(.06*s,.92,.61),(.11*s,.93,.61),(.125*s,.96,.61),(.125*s,1.26,.61),(.11*s,1.29,.61),(.06*s,1.3,.61)],.02,"dcb570/metal",10); box(.07*s,1.74,.61,.012,.09,.06,"18383b/enamel",.004)
+def firma(k):
+    """Framed relief for one of the company steps, see PROJECTS in spielsystem/management.gd.
+    They hang beside the office door once the step is bought, see ausbau/firmenwand.gd."""
+    WO="ce9d71/wood"; BR="dcb570/metal"; CR="f6ecd8/enamel"; GR="1f5c4b/enamel"; RE="c0532f/enamel"; BL="2c5f8a/enamel"; GL="a9d3dc/enamel"; TO="e0a24a/enamel"; DT="a9682c/enamel"
+    back=["e9c58c","9cc7c0","d98f6f","bcd0a5","e3b04f","d8cdb8","a9c1d8","2f5d55"][k]+"/plain"; name=["BÄCKEREI","LIEFERDIENST","CATERING","FILIALBÜRO","GROSSBÄCKEREI","FRANCHISE","EIGENES HAUS","ZENTRALE"][k]
+    box(0,0,.01,.52,.4,.016,back,0); frame(0,0,.022,.56,.44,.03,.042,WO,.006); box(0,-.162,.024,.5,.056,.01,GR,.002); text(name,0,-.173,.034,.032,"ffe9c4/enamel",.002)
+    def wheel(x,y,r):
+        with at(x,y,.03,0,PI/2): lathe(0,0,0,[(r,0),(r,.008),(r-.012,.008),(r-.012,0)],"2b3236/enamel",24); lathe(0,0,0,[(0,.008),(.01,.008),(.01,0)],BR,10)
+        for j in range(4): tube([(x-(r-.01)*m.cos(j*PI/4),y-(r-.01)*m.sin(j*PI/4),.034),(x+(r-.01)*m.cos(j*PI/4),y+(r-.01)*m.sin(j*PI/4),.034)],.0015,BR,4)
+    if k==0:                # Pretzel
+        q=[(.0,-.075),(-.06,-.02),(-.11,.045),(-.085,.1),(-.03,.09),(0,.03),(.03,-.03),(.075,-.075)]
+        for s_ in(-1,1): tube([(s_*x,y+.02,.036+.008*(s_>0)*(i>4)) for i,(x,y) in enumerate(q)],.017,DT,10)
+        tube([(-.075,-.055,.036),(-.03,-.072,.038),(.03,-.072,.038),(.075,-.055,.036)],.02,TO,10)
+        for x,y in((-.1,.07),(-.07,.11),(.1,.07),(.07,.11),(-.02,-.055),(.03,-.05)): box(x,y+.01,.056,.008,.008,.006,CR,0,roll=.6)
+    elif k==1:              # Cargo bike
+        wheel(-.13,-.06,.06); wheel(.15,-.075,.045); box(.1,.0,.04,.14,.1,.04,RE,.006); box(.1,.055,.04,.15,.012,.046,CR,.003)
+        for a,b_ in(((-.13,-.06),(-.04,-.06)),((-.04,-.06),(-.08,.05)),((-.08,.05),(-.13,-.06)),((-.08,.03),(.02,.02)),((-.04,-.06),(.02,.02)),((.02,.02),(.03,-.06)),((.03,-.06),(.15,-.075))): tube([(*a,.036),(*b_,.036)],.006,GR,8)
+        tube([(.02,.02,.036),(.005,.09,.036),(-.02,.095,.036)],.005,"2b3236/enamel",8); box(-.085,.058,.038,.06,.014,.02,"2b3236/enamel",.005)
+        text("KIEZ",.1,-.012,.0605,.032,CR,.002)
+    elif k==2:              # Cloche on a tray
+        box(0,-.08,.034,.36,.014,.03,BR,.004); prism([(.14*m.cos(PI*j/20),-.072+.14*m.sin(PI*j/20)) for j in range(21)],.022,.045,"e3e6e6/metal"); ball(0,.078,.036,.014,.014,.014,BR,14,8)
+        prism([(.1*m.cos(PI*(.62+.3*j/8)),-.06+.1*m.sin(PI*(.62+.3*j/8))) for j in range(9)]+[(.088*m.cos(PI*(.92-.3*j/8)),-.06+.088*m.sin(PI*(.92-.3*j/8))) for j in range(9)],.045,.047,CR)
+        for s_ in(-1,1): box(s_*.19,-.06,.034,.03,.05,.02,CR,.004)
+    elif k==3:              # Three shops
+        for j,(x,h,c) in enumerate(((-.15,.15,RE),(0,.2,CR),(.15,.13,BL))):
+            box(x,-.132+h/2,.032,.13,h,.026,c,.003); box(x,-.085,.047,.1,.05,.006,GL,.002); box(x,-.052,.055,.13,.018,.024,GR,.003,0,.3)
+            for q in range(2):
+                if h>.14: box(x+(q-.5)*.055,-.132+h-.045,.046,.03,.04,.005,GL,.002)
+            box(x,-.132+h+.006,.034,.14,.012,.034,WO,.003)
+    elif k==4:              # Deck oven with bread
+        box(0,-.005,.03,.3,.24,.03,"59666a/metal",.006); box(0,.105,.047,.28,.014,.008,BR,.002)
+        for r in range(3):
+            y=.06-r*.072; box(0,y,.046,.26,.052,.006,"f2a33c/lamp",.002); box(0,y-.026,.054,.27,.006,.014,BR,.002)
+            for j in range(4): ball(-.09+j*.06,y-.008,.053,.025,.014,.008,[TO,DT][(j+r)%2],12,6)
+    elif k==5:              # Contract with seal and pen
+        box(-.03,.01,.026,.2,.25,.006,CR,.001,0,0,.06); [box(-.035+.004*j,.095-.03*j,.031,.13-.02*(j%2),.008,.002,"8a8473/plain",0,0,0,.06) for j in range(5)]
+        with at(.03,-.085,.03,0,PI/2): lathe(0,0,0,[(.036,0),(.036,.006),(.028,.01),(0,.01)],RE,20)
+        for s_ in(-1,1): box(.03+s_*.014,-.125,.03,.018,.04,.003,RE,0,roll=s_*.2)
+        tube([(.1,-.09,.04),(.19,.08,.045)],.008,BL,10); tube([(.083,-.122,.036),(.1,-.09,.04)],.004,BR,8)
+    elif k==6:              # House with key
+        box(-.05,-.035,.034,.2,.19,.03,RE,.003); prism([(-.17,.06),(.07,.06),(-.05,.145)],.02,.056,"394a50/enamel"); box(-.05,-.1,.051,.045,.07,.006,GR,.002)
+        for x in(-.11,.01):
+            for y in(-.07,.02): box(x,y,.051,.036,.045,.005,GL,.002)
+        with at(.15,.05,.034,0,PI/2): lathe(0,0,0,[(.036,0),(.036,.008),(.02,.008),(.02,0)],BR,20)
+        box(.15,-.035,.038,.012,.11,.008,BR,.002); box(.165,-.08,.038,.024,.012,.008,BR,.001); box(.162,-.055,.038,.018,.012,.008,BR,.001)
+    else:                   # Headquarters at night
+        for x,w,h in((-.15,.1,.14),(0,.13,.27),(.14,.11,.18)):
+            box(x,-.134+h/2,.032,w,h,.026,["e5d7b9","f6ecd8","cdbb97"][int(abs(x)*20)%3]+"/enamel",.003)
+            for r in range(int(h/.042)-0):
+                for c in range(int(w/.032)): box(x-w/2+.018+c*(w-.036)/max(1,int(w/.032)-1),-.11+r*.04,.046,.014,.02,.003,["ffd98a/lamp","ffd98a/lamp","486b70/enamel"][(r*3+c*5+int(x*50))%3],0)
+        box(0,.147,.034,.1,.02,.02,GR,.002); tube([(0,.155,.034),(0,.175,.034)],.003,BR,6)
+        with at(.19,.12,.022,0,PI/2): lathe(0,0,0,[(.03,0),(.03,.004),(0,.004)],"f6e6b4/lamp",20)
 def landkartenrahmen():
     """Board above the desk for the map of the country, see ausbau/landkarte.gd."""
     box(0,0,.016,1.16,1.3,.03,"17433e/cloth",.004); frame(0,0,.03,1.24,1.38,.05,.06,"ce9d71/wood",.01)
@@ -602,7 +654,7 @@ def dampf(): ball(0,0,0,.046,.08,.046,"ffffff/base",12,8)
 
 jobs={"Fluegelfassade":fluegelfassade,"Fluegelwand":fluegelwand,"Treppenwand":treppenwand,"Lagerwand":lagerwand,"Lagerhalle":lagerhalle,"Depotregal":depotregal,"Verbinder":verbinder,"Galerie":galerie,"Glastuer0":lambda:glastuer(0),"Glastuer1":lambda:glastuer(1),"Wegweiser":wegweiser,"Treppe":treppe,
  "Kellertreppe":kellertreppe,"Kellerwand":kellerwand,"Kelleroeffnung":kelleroeffnung,"Kellerabschluss":kellerabschluss,**{n+str(t):(lambda f=f,t=t:f(t)) for n,f in(("Badraum",badraum),("Badwasch",badwasch),("Badspiegel",badspiegel),("Badlicht",badlicht)) for t in(1,2,3)},"Tuerleiste":tuerleiste,"Spiegelglas":spiegelglas,
- "Buero":buero,"Buerotuer":buerotuer,"Bueroausstattung":bueroausstattung,"Landkartenrahmen":landkartenrahmen,"Salonlager":salonlager,"Salonsperre":salonsperre,"Salon":salon,"Salonbank":salonbank,"Salonbar":salonbar,"Kaffeestrahl":kaffeestrahl,**{"Kruemel%d"%k:(lambda k=k:kruemel(k)) for k in range(3)},"Robertstation":robertstation,"Ladelicht":ladelicht,"Robert":robert,"Besen":besen,"Saugduese":saugduese,"Baugriff":baugriff,"Leiste":leiste,"Dampf":dampf}
+ "Buero":buero,"Buerotuer":buerotuer,"Bueroausstattung":bueroausstattung,"Landkartenrahmen":landkartenrahmen,**{"Firma%d"%k:(lambda k=k:firma(k)) for k in range(8)},"Salonlager":salonlager,"Salonsperre":salonsperre,"Salon":salon,"Salonbank":salonbank,"Salonbar":salonbar,"Kaffeestrahl":kaffeestrahl,**{"Kruemel%d"%k:(lambda k=k:kruemel(k)) for k in range(3)},"Robertstation":robertstation,"Ladelicht":ladelicht,"Robert":robert,"Besen":besen,"Saugduese":saugduese,"Baugriff":baugriff,"Leiste":leiste,"Dampf":dampf}
 if __name__=="__main__":
     names=sys.argv[1:] or list(jobs)
     if names==["list"]: print(" ".join(jobs)); sys.exit()

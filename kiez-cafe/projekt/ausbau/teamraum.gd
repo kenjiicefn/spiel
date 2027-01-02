@@ -12,6 +12,7 @@ var hinge
 var last_vault=-1
 var opened_until=0.
 var chart=preload("res://ausbau/landkarte.gd").new()
+var steps=preload("res://ausbau/firmenwand.gd").new()
 
 func build(wing,city):
 	game=weakref(city.get_parent())
@@ -35,6 +36,8 @@ func build(wing,city):
 	room.add_child(safe)
 	safe.position=Vector3(10.21,0,-13.66)
 	hinge=safe.get_node("Hinge")
+	room.add_child(steps)
+	steps.position=Vector3(6.13,0,-10.83)
 	room.add_child(chart)
 	chart.position=Vector3(8.02,2.06,-14.29)
 	wing.light(room,Vector3(8.5,2.84,-12.1))
@@ -57,6 +60,7 @@ func refresh(s):
 		sales.show_data("VERKAUF","Umsatz   %d €\nGäste   %d"%[s.sales,s.daily],"TAG %d     /     %02d:%02d"%[s.day,int(s.minute/60),int(s.minute)%60])
 		inventory.show_data("LAGER","Bohnen %d    Milch %d\nTeig %d    Käse %d"%s.pantry,"LIEFERUNG OFFEN" if s.shipment>=0 else "WARENEINGANG")
 	chart.refresh(s)
+	steps.refresh(s)
 	var title="TEAM   /   "+("OFFEN" if unlocked else "GESCHLOSSEN")
 	if status.text!=title: status.text=title
 
