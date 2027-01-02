@@ -276,3 +276,4 @@ static func begin(s):
 	s.money=0
 	s.open=false
 	s.arrive=s.time+3600.
+	preload("res://spielsystem/renovierung.gd").begin(s)

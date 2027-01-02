@@ -448,6 +448,7 @@ func action(s, i, actor = 1):
 	if i>=Local.ORDER and i<Local.ORDER+3*Local.SHOPS.size(): return Local.action(game.get_ref(),s,i)
 	if i>=M.Stories.ORDER and i<M.Stories.ORDER+24: return M.Stories.action(game.get_ref(),s,i)
 	if i in [M.Concept.Cat.ORDER,M.Concept.Cat.ORDER+1]: return M.Concept.Cat.action(game.get_ref(),s,i)
+	if i>=M.Concept.Reno.ORDER and i<M.Concept.Reno.ORDER+6: return M.Concept.Reno.action(game.get_ref(),s,i)
 	if i>=M.Concept.Talk.ORDER and i<M.Concept.Talk.ORDER+3: return M.Concept.Talk.action(game.get_ref(),s,i)
 	if i>=Tours.Net.Cities.ORDER and i<Tours.Net.Cities.LAST: return Tours.Net.Cities.action(game.get_ref(),s,i)
 	if i>=M.Concept.ORDER and i<M.Concept.ORDER+40: return M.Concept.action(game.get_ref(),s,i)
