@@ -33,12 +33,42 @@
    "head_sha": "c3c998a2815f0c5ec9e65819dd09cf81726ea200",
    "display_title": "Pokalwand zu Hause",
    "created_at": "2027-01-02T00:20:41Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.700",
+   "combined": true,
+   "file": {
+    "id": 18433518576,
+    "size_in_bytes": 248500236,
+    "expires_at": "2027-02-01T00:21:48Z",
+    "created_at": "2027-01-02T00:21:56Z"
+   }
+  },
+  {
+   "id": 53222141144,
+   "run_number": 2105,
+   "head_branch": "team/stadt",
+   "head_sha": "c3c998a2815f0c5ec9e65819dd09cf81726ea200",
+   "display_title": "Pokalwand zu Hause",
+   "created_at": "2027-01-02T00:20:41Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.700",
+   "combined": false,
+   "file": {
+    "id": 18435130220,
+    "size_in_bytes": 248499831,
+    "expires_at": "2027-02-01T00:21:51Z",
+    "created_at": "2027-01-02T00:22:02Z"
+   }
   },
   {
    "id": 53222136743,
@@ -839,5 +869,5 @@
    }
   }
  ],
- "at": 1798849259439
+ "at": 1798849335111
 }
