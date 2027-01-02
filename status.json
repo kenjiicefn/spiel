@@ -47,12 +47,20 @@
    "head_sha": "8bfa67938969d8ede082b722f762b828e7796bbb",
    "display_title": "Filialen: Gesichter zeigen die Stimmung",
    "created_at": "2027-01-02T02:00:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.756",
+   "combined": true,
+   "file": {
+    "id": 18438254274,
+    "size_in_bytes": 261238728,
+    "expires_at": "2027-02-01T02:01:38Z",
+    "created_at": "2027-01-02T02:01:49Z"
+   }
   },
   {
    "id": 53232884576,
@@ -869,5 +877,5 @@
    }
   }
  ],
- "at": 1798855307073
+ "at": 1798855319883
 }
