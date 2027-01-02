@@ -1,8 +1,9 @@
 extends Node3D
 var rain=GPUParticles3D.new()
 var snow=GPUParticles3D.new()
-# Second shower over the open market court.
+# Second shower and second snowfall over the open market court.
 var court
+var flurry
 # Leaves in autumn and petals in spring, drifting from the trees.
 var drift=GPUParticles3D.new()
 var current=-1
@@ -16,7 +17,7 @@ func _ready():
 	for layer in [rain,snow]:
 		layer.emitting=false
 		layer.position=Vector3(0,8,14)
-		layer.amount=1350 if layer==rain else 740
+		layer.amount=1350 if layer==rain else 1100
 		layer.lifetime=1.1 if layer==rain else 6.
 		layer.visibility_aabb=AABB(Vector3(-33,-12,-8),Vector3(66,14,16))
 		var motion=ParticleProcessMaterial.new()
@@ -27,6 +28,10 @@ func _ready():
 		motion.initial_velocity_min=8. if layer==rain else 1.4
 		motion.initial_velocity_max=motion.initial_velocity_min*1.22
 		motion.gravity=Vector3(.2,-1.,0) if layer==rain else Vector3(.1,-.12,0)
+		if layer==snow:
+			# Thick flakes, otherwise they vanish in front of bright walls.
+			motion.scale_min=1.5
+			motion.scale_max=2.8
 		layer.process_material=motion
 		var mat=StandardMaterial3D.new()
 		mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -37,7 +42,9 @@ func _ready():
 		mat.distance_fade_max_distance=1.1
 		layer.material_override=mat
 		layer.draw_pass_1=load("res://stadt/modelle/%s.res"%("Regentropfen" if layer==rain else "Schneeflocke"))
-		if layer==snow: mat.billboard_mode=BaseMaterial3D.BILLBOARD_PARTICLES
+		if layer==snow:
+			mat.billboard_mode=BaseMaterial3D.BILLBOARD_PARTICLES
+			mat.billboard_keep_scale=true
 		layer.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	court=rain.duplicate()
 	court.position=Vector3(24,8,29.4)
@@ -46,6 +53,14 @@ func _ready():
 	court.process_material.emission_box_extents=Vector3(7.2,.15,6.8)
 	court.visibility_aabb=AABB(Vector3(-9,-12,-8),Vector3(18,14,16))
 	add_child(court)
+	snow.preprocess=6.
+	flurry=snow.duplicate()
+	flurry.position=court.position
+	flurry.amount=620
+	flurry.process_material=snow.process_material.duplicate()
+	flurry.process_material.emission_box_extents=Vector3(9.,.15,6.8)
+	flurry.visibility_aabb=AABB(Vector3(-11,-12,-8),Vector3(22,14,16))
+	add_child(flurry)
 	drift.emitting=false
 	drift.position=Vector3(0,4.3,14)
 	drift.amount=170
@@ -98,6 +113,7 @@ func refresh(s,seasonal={},garlands=[]):
 	rain.emitting=mode==2
 	snow.emitting=mode==3
 	court.emitting=rain.emitting
+	flurry.emitting=snow.emitting
 	# The surface shader wets the ground and draws the puddles.
 	if ProjectSettings.has_setting("shader_globals/wet"):
 		RenderingServer.global_shader_parameter_set("wet",1. if rain.emitting else 0.)
