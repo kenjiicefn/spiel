@@ -33,7 +33,7 @@
    "head_sha": "c29c0e8af718bce6c98494f7ab0579948e4d578b",
    "display_title": "Koop: Mitspieler springen nicht mehr durch die Scheibe",
    "created_at": "2027-01-02T03:11:13Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -757,51 +757,7 @@
     "expires_at": "2027-02-01T02:15:04Z",
     "created_at": "2027-01-02T02:15:13Z"
    }
-  },
-  {
-   "id": 53234131398,
-   "run_number": 2168,
-   "head_branch": "team/npc",
-   "head_sha": "352b56f93fd9e1d3e4afa412326dfd95ab1fc398",
-   "display_title": "Mäntel, Schals und Mützen im richtigen Licht",
-   "created_at": "2027-01-02T02:11:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.763",
-   "combined": true,
-   "file": {
-    "id": 18438848921,
-    "size_in_bytes": 261240943,
-    "expires_at": "2027-02-01T02:12:51Z",
-    "created_at": "2027-01-02T02:12:59Z"
-   }
-  },
-  {
-   "id": 53234131398,
-   "run_number": 2168,
-   "head_branch": "team/npc",
-   "head_sha": "352b56f93fd9e1d3e4afa412326dfd95ab1fc398",
-   "display_title": "Mäntel, Schals und Mützen im richtigen Licht",
-   "created_at": "2027-01-02T02:11:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.763",
-   "combined": false,
-   "file": {
-    "id": 18439187756,
-    "size_in_bytes": 261240499,
-    "expires_at": "2027-02-01T02:12:47Z",
-    "created_at": "2027-01-02T02:12:56Z"
-   }
   }
  ],
- "at": 1798859483999
+ "at": 1798859496113
 }
