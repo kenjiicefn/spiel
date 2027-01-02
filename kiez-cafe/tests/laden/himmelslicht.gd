@@ -51,5 +51,8 @@ func run():
 	assert(dusk<before and before-dusk<.3)
 	for minute in range(1115,1205,5): assert(look.call(float(minute),true)<=dusk)
 	assert(is_equal_approx(look.call(1200.,true),.17) and is_equal_approx(look.call(720.,true),.17))
+	# Mirrors undo the tone curve of the scene, so both must know the same one.
+	var curve="top=%s,exposure=%s"%[snappedf(city.sky_env.tonemap_white,.001),snappedf(city.sky_env.tonemap_exposure,.001)]
+	for path in ["res://spiegel.gdshader","res://laden/waschspiegel.gdshader"]: assert(curve in load(path).code,curve)
 	print("HIMMELSLICHT OK ",snappedf(city.sky_env.ambient_light_energy,.01))
 	quit()
