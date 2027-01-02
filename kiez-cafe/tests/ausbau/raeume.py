@@ -374,6 +374,15 @@ def buerotuer():
     for s in(-1,1):
         for i in range(12): box(.057*s,1.3,-.74+.134*i,.02,2.48,.124,shade("a76b44",R.uniform(.92,1.06))+"/wood",.007)
         tube([(.06*s,.92,.61),(.11*s,.93,.61),(.125*s,.96,.61),(.125*s,1.26,.61),(.11*s,1.29,.61),(.06*s,1.3,.61)],.02,"dcb570/metal",10); box(.07*s,1.74,.61,.012,.09,.06,"18383b/enamel",.004)
+def landkartenrahmen():
+    """Board above the desk for the map of the country, see ausbau/landkarte.gd."""
+    box(0,0,.016,1.16,1.3,.03,"17433e/cloth",.004); frame(0,0,.03,1.24,1.38,.05,.06,"ce9d71/wood",.01)
+    for i in range(1,6): box(-.58+i*.193,0,.032,.002,1.28,.001,"2b5d55/plain",0)
+    for i in range(1,7): box(0,-.65+i*.186,.032,1.14,.002,.001,"2b5d55/plain",0)
+    box(0,-.69,.066,.42,.07,.008,"dcb570/metal",.003); text("KIEZ / KAFFEE",0,-.705,.071,.04,"17302c/enamel",.002)
+    # Compass rose in the sea.
+    for i in range(8):
+        with at(-.43,-.43,.034,0,0,m.tau*i/8): prism([(0,.075 if i%2==0 else .045),(-.011,.0),(.011,.0)],0,.003,["dcb570/metal","8fb8a6/plain"][i%2])
 def bueroausstattung():
     """Furnishing of the office: folder shelf, pin board, sideboard, chair, rug."""
     DK="18383b/enamel"; WO="ce9d71/wood"; BR="dcb570/metal"; q=type(R)(7)
@@ -593,7 +602,7 @@ def dampf(): ball(0,0,0,.046,.08,.046,"ffffff/base",12,8)
 
 jobs={"Fluegelfassade":fluegelfassade,"Fluegelwand":fluegelwand,"Treppenwand":treppenwand,"Lagerwand":lagerwand,"Lagerhalle":lagerhalle,"Depotregal":depotregal,"Verbinder":verbinder,"Galerie":galerie,"Glastuer0":lambda:glastuer(0),"Glastuer1":lambda:glastuer(1),"Wegweiser":wegweiser,"Treppe":treppe,
  "Kellertreppe":kellertreppe,"Kellerwand":kellerwand,"Kelleroeffnung":kelleroeffnung,"Kellerabschluss":kellerabschluss,**{n+str(t):(lambda f=f,t=t:f(t)) for n,f in(("Badraum",badraum),("Badwasch",badwasch),("Badspiegel",badspiegel),("Badlicht",badlicht)) for t in(1,2,3)},"Tuerleiste":tuerleiste,"Spiegelglas":spiegelglas,
- "Buero":buero,"Buerotuer":buerotuer,"Bueroausstattung":bueroausstattung,"Salonlager":salonlager,"Salonsperre":salonsperre,"Salon":salon,"Salonbank":salonbank,"Salonbar":salonbar,"Kaffeestrahl":kaffeestrahl,**{"Kruemel%d"%k:(lambda k=k:kruemel(k)) for k in range(3)},"Robertstation":robertstation,"Ladelicht":ladelicht,"Robert":robert,"Besen":besen,"Saugduese":saugduese,"Baugriff":baugriff,"Leiste":leiste,"Dampf":dampf}
+ "Buero":buero,"Buerotuer":buerotuer,"Bueroausstattung":bueroausstattung,"Landkartenrahmen":landkartenrahmen,"Salonlager":salonlager,"Salonsperre":salonsperre,"Salon":salon,"Salonbank":salonbank,"Salonbar":salonbar,"Kaffeestrahl":kaffeestrahl,**{"Kruemel%d"%k:(lambda k=k:kruemel(k)) for k in range(3)},"Robertstation":robertstation,"Ladelicht":ladelicht,"Robert":robert,"Besen":besen,"Saugduese":saugduese,"Baugriff":baugriff,"Leiste":leiste,"Dampf":dampf}
 if __name__=="__main__":
     names=sys.argv[1:] or list(jobs)
     if names==["list"]: print(" ".join(jobs)); sys.exit()
