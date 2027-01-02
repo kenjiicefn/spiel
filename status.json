@@ -33,12 +33,42 @@
    "head_sha": "22d28b0cd981f8150007672551edf32a59fdd3bd",
    "display_title": "Bilder im Kellerbad",
    "created_at": "2027-01-02T01:56:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.751",
+   "combined": true,
+   "file": {
+    "id": 18439500202,
+    "size_in_bytes": 261238027,
+    "expires_at": "2027-02-01T01:57:24Z",
+    "created_at": "2027-01-02T01:57:33Z"
+   }
+  },
+  {
+   "id": 53232472275,
+   "run_number": 2156,
+   "head_branch": "team/ausbau",
+   "head_sha": "22d28b0cd981f8150007672551edf32a59fdd3bd",
+   "display_title": "Bilder im Kellerbad",
+   "created_at": "2027-01-02T01:56:04Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.751",
+   "combined": false,
+   "file": {
+    "id": 18438836572,
+    "size_in_bytes": 261237581,
+    "expires_at": "2027-02-01T01:57:16Z",
+    "created_at": "2027-01-02T01:57:28Z"
+   }
   },
   {
    "id": 53232469320,
@@ -839,5 +869,5 @@
    }
   }
  ],
- "at": 1798854992894
+ "at": 1798855063764
 }
