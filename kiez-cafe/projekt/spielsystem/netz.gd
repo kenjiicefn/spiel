@@ -323,7 +323,9 @@ static func answer(s,p,yes):
 	match wish:
 		0: place.boost=s.day+20
 		1: place.pause=s.day+7
-		2: s.net.brand=maxi(0,s.net.brand-1)
+		2:
+			s.net.brand=maxi(0,s.net.brand-1)
+			place.dish=true
 		3: place.rep=mini(100,place.rep+8)
 
 # Free places far below your level do not stay free for ever.
