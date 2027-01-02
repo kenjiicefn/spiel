@@ -12,6 +12,8 @@ const SPEED=15.
 const LANE=[[16.,1],[32.,-1]]
 const BLOCKS=[-1.,-13.,-25.]
 const BAYS=["Hauseingang","Ladenbucht","Werkstatttor","Ladenbucht","Hauseingang","Werkstatttor","Ladenbucht"]
+# No two shops of the lane sell the same, see tests/stadt/ladenbuchten.py.
+const TRADES=["Ladenbucht1","Ladenbucht2","Ladenbucht","Ladenbucht5","Ladenbucht3","Ladenbucht4"]
 var train=Node3D.new()
 var sound=AudioStreamPlayer3D.new()
 var brick=ShaderMaterial.new()
@@ -55,6 +57,7 @@ func setup(city):
 	sound.max_distance=90.
 	sound.unit_size=14.
 	var fronts={}
+	var shops=0
 	for wall in LANE:
 		var turn=Basis(Vector3.UP,PI*.5*wall[1])
 		for b in BLOCKS.size():
@@ -66,7 +69,11 @@ func setup(city):
 				var stairs=wall[0]<24. and b==2
 				# The outside stair of the depot starts at the last block.
 				var kind="Fensterhell" if b==2 else BAYS[(b*5+k+(3 if wall[1]<0 else 0))%BAYS.size()]
-				if !stairs: add(fronts,kind,Transform3D(turn,Vector3(wall[0]+(.045 if b==2 else (.17 if kind=="Ladenbucht" else .02))*wall[1],.65 if b==2 else 0.,z)))
+				var shop=kind=="Ladenbucht"
+				if shop:
+					kind=TRADES[shops%TRADES.size()]
+					shops+=1
+				if !stairs: add(fronts,kind,Transform3D(turn,Vector3(wall[0]+(.045 if b==2 else (.17 if shop else .02))*wall[1],.65 if b==2 else 0.,z)))
 				for level in [1,2,3]:
 					if stairs and level<3: continue
 					add(fronts,"Fensterladen" if b==1 else "Fensterhell",Transform3D(turn,Vector3(wall[0]+.045*wall[1],.65+3.*level,z)))
@@ -141,7 +148,7 @@ func many(kind,places):
 		if chosen.is_empty(): continue
 		var multi=MultiMesh.new()
 		multi.transform_format=MultiMesh.TRANSFORM_3D
-		multi.mesh=dressed(item.mesh,group==1,display or kind=="Ladenbucht")
+		multi.mesh=dressed(item.mesh,group==1,display or kind.begins_with("Ladenbucht"))
 		multi.instance_count=chosen.size()
 		for i in chosen.size(): multi.set_instance_transform(i,chosen[i]*item.transform)
 		var node=MultiMeshInstance3D.new()

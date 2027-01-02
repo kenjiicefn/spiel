@@ -5,7 +5,7 @@ extends SceneTree
 func _initialize():
 	var count=0
 	var files=[]
-	for folder in ["res://stadt/modelle/","res://stadt/ereignisse/"]:
+	for folder in ["res://stadt/modelle/","res://stadt/ereignisse/","res://stadt/filialen/","res://stadt/wohnungen/"]:
 		for file in DirAccess.get_files_at(folder): files.append(folder+file)
 	for file in files:
 		var name=file.trim_suffix(".remap")
