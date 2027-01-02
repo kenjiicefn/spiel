@@ -47,12 +47,20 @@
    "head_sha": "0fcb64e407d2b42501bd17a24a61648f9c4e0c9f",
    "display_title": "Team: Ruckler durch feststeckende Personen beheben",
    "created_at": "2027-01-02T02:34:16Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.774",
+   "combined": true,
+   "file": {
+    "id": 18440168183,
+    "size_in_bytes": 261608214,
+    "expires_at": "2027-02-01T02:35:38Z",
+    "created_at": "2027-01-02T02:35:47Z"
+   }
   },
   {
    "id": 53235076982,
@@ -757,51 +765,7 @@
     "expires_at": "2027-02-01T02:01:25Z",
     "created_at": "2027-01-02T02:01:36Z"
    }
-  },
-  {
-   "id": 53232702287,
-   "run_number": 2159,
-   "head_branch": "team/npc",
-   "head_sha": "be1af96f6c48ee68f948232279dda95167d632ea",
-   "display_title": "Ruhigeres Orange beim Rock",
-   "created_at": "2027-01-02T01:58:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.754",
-   "combined": true,
-   "file": {
-    "id": 18438812372,
-    "size_in_bytes": 261238024,
-    "expires_at": "2027-02-01T01:59:50Z",
-    "created_at": "2027-01-02T02:00:00Z"
-   }
-  },
-  {
-   "id": 53232702287,
-   "run_number": 2159,
-   "head_branch": "team/npc",
-   "head_sha": "be1af96f6c48ee68f948232279dda95167d632ea",
-   "display_title": "Ruhigeres Orange beim Rock",
-   "created_at": "2027-01-02T01:58:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.754",
-   "combined": false,
-   "file": {
-    "id": 18439425976,
-    "size_in_bytes": 261237584,
-    "expires_at": "2027-02-01T01:59:25Z",
-    "created_at": "2027-01-02T01:59:35Z"
-   }
   }
  ],
- "at": 1798857265757
+ "at": 1798857358960
 }
