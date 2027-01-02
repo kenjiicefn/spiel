@@ -33,12 +33,42 @@
    "head_sha": "1c6481b8dd905f68bf00b4410acfa5ad7cd3a08c",
    "display_title": "Schnee auf dem Marktplatz, Schaufenster ohne Überstrahlung",
    "created_at": "2027-01-02T09:37:58Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.793",
+   "combined": true,
+   "file": {
+    "id": 18458850864,
+    "size_in_bytes": 261607784,
+    "expires_at": "2027-02-01T09:39:33Z",
+    "created_at": "2027-01-02T09:39:44Z"
+   }
+  },
+  {
+   "id": 53279465039,
+   "run_number": 2198,
+   "head_branch": "team/stadt",
+   "head_sha": "1c6481b8dd905f68bf00b4410acfa5ad7cd3a08c",
+   "display_title": "Schnee auf dem Marktplatz, Schaufenster ohne Überstrahlung",
+   "created_at": "2027-01-02T09:37:58Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.793",
+   "combined": false,
+   "file": {
+    "id": 18457568196,
+    "size_in_bytes": 261607343,
+    "expires_at": "2027-02-01T09:39:02Z",
+    "created_at": "2027-01-02T09:39:13Z"
+   }
   },
   {
    "id": 53279459892,
@@ -721,29 +751,7 @@
     "expires_at": "2027-02-01T02:35:38Z",
     "created_at": "2027-01-02T02:35:47Z"
    }
-  },
-  {
-   "id": 53235076982,
-   "run_number": 2178,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "a4aa2a363aee337ff6d1dd39bb879bbb5d718031",
-   "display_title": "Merge pull request #588 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-02T02:20:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.773",
-   "combined": false,
-   "file": {
-    "id": 18439083373,
-    "size_in_bytes": 261607924,
-    "expires_at": "2027-02-01T02:21:35Z",
-    "created_at": "2027-01-02T02:21:45Z"
-   }
   }
  ],
- "at": 1798882782523
+ "at": 1798882795327
 }
