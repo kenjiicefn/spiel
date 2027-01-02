@@ -821,6 +821,7 @@ func _input(e):
 			-14: branches.use()
 			-15: home.use()
 			-16: animals.use()
+			-17: city.ruin.use()
 			-13: send(212+sanitary_target)
 			-12: menu("table_menu")
 			-11: shops.take()
@@ -1169,6 +1170,7 @@ func _process(dt):
 	branches.update(dt)
 	home.update(dt)
 	animals.update(dt)
+	if city.get("ruin"): city.ruin.update(self,dt)
 	if controls.pad and hint.visible: hint.text=controls.named(tr(hint.text))
 	if playing and host and (!build.active or online) and (page not in ["pause", "options","figur","intro","graduation"] or online):
 		state.time += dt
