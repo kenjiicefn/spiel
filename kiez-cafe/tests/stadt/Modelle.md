@@ -54,6 +54,8 @@ Links vorher, rechts nachher: `vorschau/runde_westend.jpg`.
     KIEZ_OUT=/tmp/barista python ../tests/stadt/auslagen.py [Raum0 ...]
     KIEZ_OUT=/tmp/barista godot --headless -s ../tests/stadt/auslagen_import.gd -- Raum0 ...
 
+`auslagen_zwei.py` baut zu jedem Gewerbe eine zweite Auslage (`Mode2`, `Buch2` …). Beide wechseln sich in den vier Fenstern eines Hauses ab. Gleicher Import.
+
 `strasse.py` baut zu jeder Linde eine Fernfassung (`Baum0_fern` bis `Baum2_fern`, 8358 statt rund 24000 Dreiecke, ab 21 m) und eine Weitfassung (`Baum0_weit` bis `Baum2_weit`, 2168 Dreiecke, ab 48 m). `gasse.py` baut die Wandlaterne der Depotgasse. `fahrzeuge.py` rundet die Autodächer über der Regenrinne ab.
 
 `stadt/kurier.gd` fährt den eigenen Lieferwagen aus der Depotgasse in den Verkehr und zurück. Tests: `kurier.gd` (Startzeit über `VERSATZ`), `fernbaum.gd`.
