@@ -19,20 +19,39 @@ static func hire(s,actor):
 	s.care=1
 	return "Jule übernimmt Boden und Tische"
 
-static func assign(g,s,target,table):
+# Places beside everything dirty, nearest wish first. Searching a way takes a few
+# milliseconds, so the running game tries one of them per frame.
+static var chances=[]
+static func look_around(g,s):
+	chances=[]
+	for point in s.crumbs:
+		if s.get("cleaner",0)==3 and point==s.crumbs.front(): continue
+		beside(point,-1)
+	for j in s.tables.size():
+		var p=g.guests.TABLES[j]
+		if s.tables[j]<0 or s.time-s.tables[j]<23. or !p.is_finite() or p.x>90: continue
+		beside(p,j)
+
+static func beside(target,table):
+	for j in 8: chances.append([table,target,target+Vector2.RIGHT.rotated(j*PI/4.)*(.46 if table<0 else 1.07)])
+
+static func assign(g,s):
 	var paths=g.team.routes
-	for j in 8:
-		var spot=target+Vector2.RIGHT.rotated(j*PI/4.)*(.46 if table<0 else 1.07)
+	while !chances.is_empty():
+		var chance=chances.pop_front()
+		var spot=chance[2]
 		if !g.city.allowed(spot): continue
 		var route=paths.solve([s.care_pos,spot],false)
 		var clear=!route.is_empty()
 		for i in range(1,route.size()):
 			if !paths.clear_line(route[i-1],route[i]): clear=false
-		if !clear: continue
-		s.care_job=[table,target]
-		s.care_path=route
-		s.care_until=0.
-		return true
+		if clear:
+			s.care_job=[chance[0],chance[1]]
+			s.care_path=route
+			s.care_until=0.
+			chances=[]
+			return true
+		if !g.beat.every_step: return false
 	return false
 
 static func step(g,s,dt):
@@ -44,18 +63,13 @@ static func step(g,s,dt):
 		idle(g,s,dt)
 		return
 	if s.care_job.is_empty():
-		if s.time<s.care_until:
-			idle(g,s,dt)
-			return
-		s.care_until=s.time+1.
-		for point in s.crumbs:
-			if s.get("cleaner",0)==3 and point==s.crumbs.front(): continue
-			if assign(g,s,point,-1): return
-		for j in s.tables.size():
-			var p=g.guests.TABLES[j]
-			if s.tables[j]<0 or s.time-s.tables[j]<23. or !p.is_finite() or p.x>90: continue
-			if assign(g,s,p,j): return
-		idle(g,s,dt)
+		if chances.is_empty():
+			if s.time<s.care_until:
+				idle(g,s,dt)
+				return
+			s.care_until=s.time+1.
+			look_around(g,s)
+		if !assign(g,s) and chances.is_empty(): idle(g,s,dt)
 		return
 	var index=s.care_job[0]
 	var point=s.care_job[1]
