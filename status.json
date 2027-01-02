@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 53234829201,
+   "run_number": 2176,
+   "head_branch": "team/stadt",
+   "head_sha": "9b2a72c68a6c28775d22fadfda2a1e9fe4353fd4",
+   "display_title": "Filialen: Kettenbanner und neue Kaffeemaschine",
+   "created_at": "2027-01-02T02:18:16Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53234823819,
+   "run_number": 2175,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "c328e9d6ead71e3bd2160019f3a0f70687257040",
+   "display_title": "Merge pull request #587 from kenjiicefn/team/interface",
+   "created_at": "2027-01-02T02:18:13Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53234585286,
    "run_number": 2174,
    "head_branch": "team/interface",
@@ -797,5 +825,5 @@
    }
   }
  ],
- "at": 1798856284231
+ "at": 1798856300219
 }
