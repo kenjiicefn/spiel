@@ -56,6 +56,73 @@ def lagerhalle():
     for i in range(6):
         for j in range(5): slab(.5+i,-.03,-10.4-j*.9,.994,.06,.894,shade("827c71",R.uniform(.95,1.05))+"/plain",.005)
     box(0,1.8,-12.2,.18,3.6,4.5,ST,0); box(.105,.09,-12.2,.03,.18,4.5,"4c5756/plain",.008)
+# The bare walls of the storage: tools on the left, packing and notices beside the door.
+def werkzeugwand():
+    """3 m wide, facing +x at x=.1. Flat, because shelves may be pushed against it."""
+    with at(.096,0,-11.7,PI/2):
+        box(0,1.62,.006,2.9,1.56,.012,"214b41/enamel",.004); frame(0,1.62,.012,2.96,1.62,.05,.026,"925738/wood",.006)
+        for i in range(27):
+            for j in range(13): box(-1.3+i*.1,1.02+j*.1,.0125,.011,.011,.002,"132f29/plain",0)
+        box(0,2.53,.014,1.1,.15,.026,"12483e/enamel",.008); say("WERKZEUG",0,2.53,.029,.085)
+        hook=lambda x,y: tube([(x,y,.012),(x,y-.012,.03),(x,y+.008,.044)],.005,STEEL,8)
+        # Broom, mop and dustpan.
+        for x,c,k in((-1.24,"c8503a",0),(-.99,"2f6a78",1)):
+            hook(x,2.28); tube([(x,2.3,.036),(x,1.24,.036)],.0115,"c49a68/wood",12); tube([(x,2.3,.036),(x,2.22,.036)],.014,c+"/enamel",12)
+            if k==0: box(x,1.215,.036,.21,.05,.044,c+"/enamel",.012); [tube([(x-.095+i*.0112,1.2,.036+(i%3-1)*.011),(x-.1+i*.0118,1.06-.01*(i%2),.036+(i%3-1)*.013)],.0042,"d8b46a/plain",5) for i in range(18)]
+            else: lathe(x,1.2,.036,[(0,0),(.03,0),(.034,.05),(.016,.07),(0,.07)],c+"/enamel",18); [tube([(x+.016*m.cos(i*.7),1.21,.036+.012*m.sin(i*.7)),(x+(.05+.02*(i%3))*m.cos(i*.7),1.1,.038+.018*m.sin(i*.7)),(x+(.05+.02*(i%3))*m.cos(i*.7),.99-.012*(i%4),.036+.014*m.sin(i*.7))],.0075,["eee6d2","ddd3bb"][i%2]+"/cloth",6) for i in range(18)]
+        x=-.72; hook(x,2.2); box(x,1.86,.03,.25,.2,.012,"c8503a/enamel",.005); [box(x+q*.122,1.87,.04,.008,.19,.032,"c8503a/enamel",.003) for q in(-1,1)]; box(x,1.965,.04,.25,.01,.032,"c8503a/enamel",.003); tube([(x,1.965,.036),(x,2.2,.036)],.012,"c8503a/enamel",12)
+        hook(x,1.66); box(x,1.56,.034,.05,.17,.022,"c49a68/wood",.008); box(x,1.42,.034,.06,.14,.026,"c49a68/wood",.006); [box(x,1.362+i*.0165,.056,.05,.012,.03,"d8b46a/plain",.002) for i in range(8)]
+        # Claw hammer, pliers, three screwdrivers, a tape measure, a spirit level.
+        x=-.42; hook(x,2.2); tube([(x,2.16,.034),(x,1.86,.034)],.013,"a5482f/wood",12); tube([(x,1.95,.034),(x,1.86,.034)],.017,K,12); box(x+.01,2.17,.034,.1,.034,.032,STEEL,.006); tube([(x-.04,2.17,.034),(x-.075,2.165,.034),(x-.095,2.14,.034)],.012,STEEL,8,.005)
+        x=-.2; hook(x,2.2); [tube([(x+q*.008,2.12,.03),(x-q*.006,2.18,.03),(x-q*.01,2.22,.03)],.012,STEEL,8,.006) for q in(-1,1)]; knob(x,2.13,.038,.016,STEEL,14); [tube([(x-q*.006,2.12,.03),(x+q*.036,2.04,.032),(x+q*.03,1.94,.032)],.0115,"d9a441/enamel",10) for q in(-1,1)]
+        for i,c in enumerate(("c8503a","d9a441","2f6a78")): x=.02+i*.1; hook(x,2.22); tube([(x,2.2,.032),(x,2.1,.032)],.0165,c+"/enamel",12,.014); tube([(x,2.1,.032),(x,1.95,.032)],.0045,STEEL,8)
+        x=.42; hook(x,2.2); lathe_f(x,2.13,.014,.058,.03,"d9a441/enamel",28); lathe_f(x,2.13,.044,.036,.004,K,24); box(x+.05,2.085,.03,.05,.014,.02,STEEL,.002)
+        box(.02,1.73,.034,.78,.062,.026,"d9a441/enamel",.006); box(.02,1.73,.048,.74,.03,.002,K,0); [box(.02+q,1.735,.05,.07,.026,.003,"a9dc8a/enamel",.004) for q in(-.28,0,.28)]; [hook(.02+q*.3,1.77) for q in(-1,1)]
+        # Rope, work gloves, an apron and two box cutters.
+        x=-.28; hook(x,1.56)
+        for i in range(5): tube([(x+(.088-.006*i)*m.sin(t),1.44-(.1-.006*i)*m.cos(t)-.0,.024+.006*i) for t in [m.tau*k/22 for k in range(23)]],.0082,["d8c08a","c8ac72"][i%2]+"/cloth",7)
+        box(x,1.53,.036,.03,.07,.04,"c8ac72/cloth",.008)
+        for q in(-1,1):
+            x=.06+q*.065; hook(x,1.6); box(x,1.56,.03,.07,.05,.018,"c8503a/cloth",.008); box(x,1.49,.03,.086,.1,.024,"e9dcc2/cloth",.012); [tube([(x-.032+i*.0213,1.45,.03),(x-.036+i*.024,1.375+.01*(i%3!=1),.032)],.0105,"e9dcc2/cloth",8,.009) for i in range(4)]; tube([(x+q*.036,1.5,.03),(x+q*.068,1.455,.034)],.0115,"e9dcc2/cloth",8,.0095)
+        for i in range(2): x=.28+i*.11; hook(x,1.6); box(x,1.5,.028,.032,.15,.018,["d9a441","2f6a78"][i]+"/enamel",.006); prism([(x-.01,1.43),(x+.01,1.43),(x+.01,1.385),(x-.01,1.4)],.026,.03,STEEL)
+        x=.78; hook(x,2.28); tube([(x-.1,2.16,.03),(x-.02,2.28,.036),(x+.02,2.28,.036),(x+.1,2.16,.03)],.008,"12483e/cloth",8); box(x,2.06,.026,.24,.24,.014,"1c5a4c/cloth",.01); box(x,1.66,.026,.46,.62,.018,"1c5a4c/cloth",.014); box(x,1.66,.038,.28,.2,.008,"23685a/cloth",.006); text("KIEZ",x,2.08,.034,.07,"f3e6c8/plain",.002)
+        for i in range(4): box(x-.16+i*.107,1.5,.034,.03,.3,.012,["1a5346","1e6050"][i%2]+"/cloth",.006)
+        # Step ladder folded flat on two brackets.
+        x=1.2
+        for q in(-1,1): box(x+q*.17,1.62,.034,.036,1.42,.03,"d3dad8/metal",.006)
+        for i in range(6): box(x,1.02+i*.235,.036,.31,.032,.036,"b9c2c0/metal" if i<5 else "c8503a/enamel",.005); [box(x+q*.172,1.02+i*.235,.051,.016,.016,.006,IRON,.003) for q in(-1,1)]
+        for q in(-1,1): box(x+q*.17,.915,.034,.046,.05,.04,K,.008); box(x,1.62+q*.5,.056,.42,.022,.008,"c8503a/cloth",.003)
+def packwand():
+    """Beside the passage to the cafe, facing -z at z=-10.1."""
+    with at(1.84,0,-10.094,PI):
+        box(0,1.03,.003,3.4,.5,.006,"12483e/enamel",.002); [box(0,1.03+q*.262,.005,3.4,.024,.01,GO,.003) for q in(-1,1)]
+        # The arrow points at the passage.
+        text("CAFÉ",-.62,1.03,.007,.3,"f3e6c8/plain",.006); prism([(-1.04,1.06),(-1.3,1.06),(-1.3,1.16),(-1.56,1.03),(-1.3,.9),(-1.3,1.0),(-1.04,1.0)],.006,.011,"f3e6c8/plain"); text("LAGER",.8,1.03,.007,.3,"d9b685/plain",.006)
+        # Packing shelf: kraft rolls with cutter, tape, string, stamps.
+        x=.75; box(x,1.5,.17,1.5,.036,.34,OAK,.008); [prism_bracket(x+q*.6) for q in(-1,1)]; [tube([(x-.7+q*.72,1.72,.17),(x-.06+q*.72,1.72,.17)],.011,STEEL,10) for q in(0,)]
+        for q in(-.72,-.05): box(x+q,1.63,.17,.022,.25,.2,IRON,.006)
+        with at(x-.385,1.72,.17,PI/2): lathe_f(0,0,-.29,.088,.58,"c29a68/cloth",32); [lathe_f(0,0,z,.024,.02,K,16) for z in(-.31,.29)]
+        box(x-.385,1.535,.33,.6,.02,.012,STEEL,.003); box(x-.385,1.6,.262,.56,.11,.002,"c9a473/cloth",0,0,.12)
+        for i,c in enumerate(("d9c08e","c8503a","d9c08e")):
+            with at(x+.1+i*.14,1.575,.2,.5): lathe_f(0,0,-.024,.056,.048,c+"/enamel",28); lathe_f(0,0,-.026,.034,.052,"e9dcc2/plain",22)
+        lathe(x+.6,1.518,.18,[(0,0),(.056,0),(.06,.01),(.06,.11),(.05,.124),(0,.124)],"c8ac72/cloth",28); [tube([(x+.6+.0605*m.cos(t),1.53+.011*i,.18+.0605*m.sin(t)) for t in [m.tau*k/20 for k in range(21)]],.005,["d8c08a","b99c62"][i%2]+"/cloth",6) for i in range(10)]
+        # Three posters above: lifting, today's rules, a year planner.
+        def sheet(x,w,h,ground): box(x,2.28,.01,w+.07,h+.07,.02,OAK,.006); box(x,2.28,.021,w,h,.003,ground+"/plain",0)
+        sheet(-1.2,.56,.74,"f3e6c8"); text("RICHTIG HEBEN",-1.2,2.59,.023,.056,"12483e/plain",.002)
+        for k,(px,c) in enumerate(((-1.33,"c8503a"),(-1.07,"3f8a5a"))):
+            lathe_f(px,2.03,.0225,.045,.002,c+"/plain",24); (tube([(px-.02,2.03,.026),(px-.006,2.014,.026),(px+.022,2.048,.026)],.005,"f3e6c8/plain",6) if k else [tube([(px-.018,2.03+q*.018,.026),(px+.018,2.03-q*.018,.026)],.005,"f3e6c8/plain",6) for q in(-1,1)])
+            # Bent back on the left, bent knees on the right.
+            pts=[(-.05,2.14),(-.05,2.26),(-.05,2.36),(.03,2.44)] if k==0 else [(-.03,2.14),(.035,2.23),(-.05,2.28),(-.03,2.44)]
+            tube([(px+a,y,.026) for a,y in pts],.012,"23403a/plain",8); knob(px+pts[-1][0]+(.045 if k==0 else .005),pts[-1][1]+(.01 if k==0 else .05),.028,.028,"23403a/plain",12); hand=(px+.085,2.24 if k==0 else 2.27); tube([(px+pts[-1][0],pts[-1][1]-.03,.027),(hand[0],hand[1]+.03,.027)],.008,"23403a/plain",8); box(hand[0]+.01,hand[1]-.03,.026,.085,.08,.006,"c29a68/plain",.002)
+        sheet(-.45,.62,.74,"12483e"); say("IM LAGER",-.45,2.55,.023,.075)
+        for i,t in enumerate(("Älteste Ware zuerst","Wege frei halten","Schweres nach unten","Licht aus, Tür zu")): box(-.68,2.42-i*.11,.024,.03,.03,.004,"d9b685/plain",.002); text(t,-.645,2.42-i*.11,.0235,.042,"f3e6c8/plain",.002,"LEFT")
+        sheet(.78,1.3,.74,"f6efdf"); text("JAHRESPLAN",.78,2.58,.023,.055,"12483e/plain",.002)
+        for j in range(4):
+            c=["d98fa0","d9a441","c8703a","5f8fae"][j]
+            for i in range(13):
+                f=(i*7+j*5)%9; box(.2+i*.0965,2.47-j*.128,.0235,.083,.108,.002,shade(c,1.12 if f<6 else .86)+"/plain",0)
+                if f==2: lathe_f(.2+i*.0965,2.47-j*.128,.0245,.019,.002,"12483e/plain",16)
+def prism_bracket(x): box(x,1.38,.02,.03,.24,.02,IRON,.004); tube([(x,1.29,.03),(x,1.3,.1),(x,1.47,.3)],.009,IRON,8)
 def depotregal():
     box(3,1.8,-14.4,6,3.6,.18,ST,0)
     for i in range(4):
@@ -652,7 +719,7 @@ def baugriff():
 def leiste(): box(0,0,0,1,1,1,"ffffff/base",0)
 def dampf(): ball(0,0,0,.046,.08,.046,"ffffff/base",12,8)
 
-jobs={"Fluegelfassade":fluegelfassade,"Fluegelwand":fluegelwand,"Treppenwand":treppenwand,"Lagerwand":lagerwand,"Lagerhalle":lagerhalle,"Depotregal":depotregal,"Verbinder":verbinder,"Galerie":galerie,"Glastuer0":lambda:glastuer(0),"Glastuer1":lambda:glastuer(1),"Wegweiser":wegweiser,"Treppe":treppe,
+jobs={"Fluegelfassade":fluegelfassade,"Fluegelwand":fluegelwand,"Treppenwand":treppenwand,"Lagerwand":lagerwand,"Lagerhalle":lagerhalle,"Werkzeugwand":werkzeugwand,"Packwand":packwand,"Depotregal":depotregal,"Verbinder":verbinder,"Galerie":galerie,"Glastuer0":lambda:glastuer(0),"Glastuer1":lambda:glastuer(1),"Wegweiser":wegweiser,"Treppe":treppe,
  "Kellertreppe":kellertreppe,"Kellerwand":kellerwand,"Kelleroeffnung":kelleroeffnung,"Kellerabschluss":kellerabschluss,**{n+str(t):(lambda f=f,t=t:f(t)) for n,f in(("Badraum",badraum),("Badwasch",badwasch),("Badspiegel",badspiegel),("Badlicht",badlicht)) for t in(1,2,3)},"Tuerleiste":tuerleiste,"Spiegelglas":spiegelglas,
  "Buero":buero,"Buerotuer":buerotuer,"Bueroausstattung":bueroausstattung,"Landkartenrahmen":landkartenrahmen,**{"Firma%d"%k:(lambda k=k:firma(k)) for k in range(8)},"Salonlager":salonlager,"Salonsperre":salonsperre,"Salon":salon,"Salonbank":salonbank,"Salonbar":salonbar,"Kaffeestrahl":kaffeestrahl,**{"Kruemel%d"%k:(lambda k=k:kruemel(k)) for k in range(3)},"Robertstation":robertstation,"Ladelicht":ladelicht,"Robert":robert,"Besen":besen,"Saugduese":saugduese,"Baugriff":baugriff,"Leiste":leiste,"Dampf":dampf}
 if __name__=="__main__":

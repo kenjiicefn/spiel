@@ -1,6 +1,6 @@
 # Räume des Ausbaus
 
-Flügelwand, Lagerhalle, Galerie, Treppenhaus, Kellerabgang, Kellerbad (drei Stufen), Büro, Lesesalon, Putzroboter, Besen und die Hand im Umbaumodus sind Blender-Modelle (Blender 4.3, Meter). `raeume.py` baut sie mit den Helfern aus `../laden/einbau.py` und `../stadt/bausatz.py`, `raeume_import.gd` legt sie unter `ausbau/modelle/` ab. Im Verzeichnis `kiez-cafe/projekt` ausführen:
+Flügelwand, Lagerhalle mit Werkzeugwand und Packtisch, Galerie, Treppenhaus, Kellerabgang, Kellerbad (drei Stufen), Büro, Lesesalon, Putzroboter, Besen und die Hand im Umbaumodus sind Blender-Modelle (Blender 4.3, Meter). `raeume.py` baut sie mit den Helfern aus `../laden/einbau.py` und `../stadt/bausatz.py`, `raeume_import.gd` legt sie unter `ausbau/modelle/` ab. Im Verzeichnis `kiez-cafe/projekt` ausführen:
 
     KIEZ_OUT=/tmp/ausbau python ../tests/ausbau/raeume.py [Name ...]
     KIEZ_OUT=/tmp/ausbau godot --headless -s ../tests/ausbau/raeume_import.gd -- Name ...

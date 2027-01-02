@@ -39,6 +39,7 @@ func build(c):
 	Fit.put(stairs,"Treppenwand")
 	Fit.put(door,"Lagerwand")
 	Fit.put(store,"Lagerhalle")
+	for wall in ["Werkzeugwand","Packwand"]: Fit.put(store,wall)
 	# The gate places itself, the batch only serves older versions of it.
 	var a=Craft.new(store,true)
 	preload("res://laden/lager.gd").portal(c,a,store)
