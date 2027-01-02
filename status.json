@@ -33,12 +33,42 @@
    "head_sha": "20014c7488ddacb1153fbd8e2798186db7644f25",
    "display_title": "Franchise-Partner: eigene Farbe und eigenes Gericht",
    "created_at": "2027-01-02T01:49:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.742",
+   "combined": true,
+   "file": {
+    "id": 18438083471,
+    "size_in_bytes": 261234280,
+    "expires_at": "2027-02-01T01:51:36Z",
+    "created_at": "2027-01-02T01:51:46Z"
+   }
+  },
+  {
+   "id": 53231842277,
+   "run_number": 2147,
+   "head_branch": "team/spielsystem",
+   "head_sha": "20014c7488ddacb1153fbd8e2798186db7644f25",
+   "display_title": "Franchise-Partner: eigene Farbe und eigenes Gericht",
+   "created_at": "2027-01-02T01:49:56Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.742",
+   "combined": false,
+   "file": {
+    "id": 18438282311,
+    "size_in_bytes": 261233836,
+    "expires_at": "2027-02-01T01:50:51Z",
+    "created_at": "2027-01-02T01:50:58Z"
+   }
   },
   {
    "id": 53231837008,
@@ -47,12 +77,20 @@
    "head_sha": "20014c7488ddacb1153fbd8e2798186db7644f25",
    "display_title": "Franchise-Partner: eigene Farbe und eigenes Gericht",
    "created_at": "2027-01-02T01:49:53Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.741",
+   "combined": true,
+   "file": {
+    "id": 18438921028,
+    "size_in_bytes": 261234276,
+    "expires_at": "2027-02-01T01:51:39Z",
+    "created_at": "2027-01-02T01:51:50Z"
+   }
   },
   {
    "id": 53231831448,
@@ -779,65 +817,7 @@
     "expires_at": "2027-02-01T01:19:55Z",
     "created_at": "2027-01-02T01:20:02Z"
    }
-  },
-  {
-   "id": 53228516417,
-   "run_number": 2125,
-   "head_branch": "team/stadt",
-   "head_sha": "6a62ab52e036f417460380098b9b93fb9e1bc6a1",
-   "display_title": "Jedes Geschäft bekommt ein zweites Schaufenster",
-   "created_at": "2027-01-02T01:18:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.720",
-   "combined": true,
-   "file": {
-    "id": 18437860606,
-    "size_in_bytes": 258422565,
-    "expires_at": "2027-02-01T01:20:16Z",
-    "created_at": "2027-01-02T01:20:26Z"
-   }
-  },
-  {
-   "id": 53228516417,
-   "run_number": 2125,
-   "head_branch": "team/stadt",
-   "head_sha": "6a62ab52e036f417460380098b9b93fb9e1bc6a1",
-   "display_title": "Jedes Geschäft bekommt ein zweites Schaufenster",
-   "created_at": "2027-01-02T01:18:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.720",
-   "combined": false,
-   "file": {
-    "id": 18437321379,
-    "size_in_bytes": 258422124,
-    "expires_at": "2027-02-01T01:19:51Z",
-    "created_at": "2027-01-02T01:20:03Z"
-   }
-  },
-  {
-   "id": 53228506070,
-   "run_number": 2124,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d42e762d7038b15c7b964546905319beef2bce18",
-   "display_title": "Merge pull request #570 from kenjiicefn/team/laden",
-   "created_at": "2027-01-02T01:18:37Z",
-   "status": "completed",
-   "conclusion": "failure",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798854687815
+ "at": 1798854720835
 }
