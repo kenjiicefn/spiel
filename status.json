@@ -69,12 +69,42 @@
    "head_sha": "347cff124cd234f6d2836708d9bfb2df9067d36c",
    "display_title": "Merge pull request #569 from kenjiicefn/team/kern",
    "created_at": "2027-01-02T01:16:30Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.716",
+   "combined": true,
+   "file": {
+    "id": 18437610427,
+    "size_in_bytes": 253212580,
+    "expires_at": "2027-02-01T01:18:00Z",
+    "created_at": "2027-01-02T01:18:11Z"
+   }
+  },
+  {
+   "id": 53228277898,
+   "run_number": 2121,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "347cff124cd234f6d2836708d9bfb2df9067d36c",
+   "display_title": "Merge pull request #569 from kenjiicefn/team/kern",
+   "created_at": "2027-01-02T01:16:30Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.716",
+   "combined": false,
+   "file": {
+    "id": 18436667593,
+    "size_in_bytes": 253212203,
+    "expires_at": "2027-02-01T01:17:38Z",
+    "created_at": "2027-01-02T01:17:48Z"
+   }
   },
   {
    "id": 53228026335,
@@ -735,51 +765,7 @@
     "expires_at": "2027-02-01T00:21:41Z",
     "created_at": "2027-01-02T00:21:51Z"
    }
-  },
-  {
-   "id": 53221886690,
-   "run_number": 2102,
-   "head_branch": "team/kern",
-   "head_sha": "4b5682ae353eac6991db1705693f5899eba90b3c",
-   "display_title": "Erfolge ansehen auf Englisch",
-   "created_at": "2027-01-02T00:18:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.697",
-   "combined": true,
-   "file": {
-    "id": 18435135337,
-    "size_in_bytes": 248458829,
-    "expires_at": "2027-02-01T00:20:16Z",
-    "created_at": "2027-01-02T00:20:27Z"
-   }
-  },
-  {
-   "id": 53221886690,
-   "run_number": 2102,
-   "head_branch": "team/kern",
-   "head_sha": "4b5682ae353eac6991db1705693f5899eba90b3c",
-   "display_title": "Erfolge ansehen auf Englisch",
-   "created_at": "2027-01-02T00:18:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.697",
-   "combined": false,
-   "file": {
-    "id": 18432999448,
-    "size_in_bytes": 248458384,
-    "expires_at": "2027-02-01T00:19:25Z",
-    "created_at": "2027-01-02T00:19:33Z"
-   }
   }
  ],
- "at": 1798852695327
+ "at": 1798852706163
 }
