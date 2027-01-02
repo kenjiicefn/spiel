@@ -19,7 +19,7 @@ static func page(u):
 	var person=N.PARTNERS[place.partner] if partner else N.LEADS[place.lead]
 	u.box(190,96,1060,620,u.PAPER,18)
 	u.box(190,96,300,620,u.INK,18)
-	portrait(u,Visits.face(place),208,112,264)
+	portrait(u,Visits.face(place),208,112,264,Visits.coat(place))
 	u.txt(person[0],214,384,252,40,25,u.PAPER,1)
 	u.txt(N.PLACES[p][0],214,422,252,28,17,u.GOLD,1)
 	var day=N.forecast(s)[p]
@@ -53,10 +53,10 @@ static func page(u):
 	u.btn("Tschüss",1066,650,160,44,g.resume,"e2ebe3",17)
 
 # Everybody in charge wears the light jumper of the house, as in the shop itself.
-static func portrait(u,who,x,y,size):
+static func portrait(u,who,x,y,size,coat="e9dfc8"):
 	var avatar=preload("res://npc/person.gd").new()
 	avatar.build(who,who%12)
-	avatar.fabric.set_shader_parameter("coat",Color("e9dfc8"))
+	avatar.fabric.set_shader_parameter("coat",Color(coat))
 	u.Preview.draw(u,avatar,x,y,size,size,(1.41 if who%2 else 1.53)*avatar.scale.y,.69,-.21,.02)
 
 static func settings(u,s,p,place):

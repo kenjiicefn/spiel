@@ -19,6 +19,38 @@ static func draw(ui,model,x,y,w,h,focus,span,angle=.32,tilt=.42):
 	stage(view,focus,span,tilt)
 	return holder
 
+# Any stored model, fitted into the frame.
+static func model(ui,path,x,y,w,h,angle=-.5):
+	var source=load("res://"+path)
+	var thing
+	if source is Mesh:
+		thing=MeshInstance3D.new()
+		thing.mesh=source
+		thing.material_override=preload("res://kern/farbe.gd").coat()
+	else: thing=source.instantiate()
+	return fitted(ui,thing,x,y,w,h,angle)
+
+static func fitted(ui,thing,x,y,w,h,angle=-.5):
+	thing.transform=Transform3D.IDENTITY
+	thing.show()
+	var bounds=extent(thing,Transform3D())
+	var holder=Node3D.new()
+	holder.add_child(thing)
+	var size=bounds.size
+	# The colours shade everything above the street, so the model hangs just below it.
+	thing.position-=bounds.get_center()+Vector3.UP*(size.y*.5+.01)
+	return draw(ui,holder,x,y,w,h,-size.y*.5-.01,maxf(.05,maxf(size.y*1.12+Vector2(size.x,size.z).length()*.3,Vector2(size.x,size.z).length()*.8*(1.25 if w<h*1.2 else 1.))),angle,.3)
+
+static func extent(node,at):
+	var all=AABB()
+	if node is MeshInstance3D and node.mesh: all=at*node.mesh.get_aabb()
+	elif node is MultiMeshInstance3D and node.multimesh: all=at*node.multimesh.get_aabb()
+	for child in node.get_children():
+		if !child is Node3D: continue
+		var part=extent(child,at*child.transform)
+		if part.size!=Vector3.ZERO: all=part if all.size==Vector3.ZERO else all.merge(part)
+	return all
+
 # Camera and three soft lights for a model that stands in the origin.
 static func stage(view,focus,span,tilt):
 	var camera=Camera3D.new()
