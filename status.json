@@ -47,12 +47,20 @@
    "head_sha": "8ceda7d857c4b874a3bea092bd84d21afe359b1e",
    "display_title": "Reinigungskraft sucht Wege auf mehrere Bilder verteilt",
    "created_at": "2027-01-02T02:36:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.777",
+   "combined": true,
+   "file": {
+    "id": 18440117850,
+    "size_in_bytes": 261608231,
+    "expires_at": "2027-02-01T02:37:40Z",
+    "created_at": "2027-01-02T02:37:50Z"
+   }
   },
   {
    "id": 53236736459,
@@ -759,5 +767,5 @@
    }
   }
  ],
- "at": 1798857471656
+ "at": 1798857480853
 }
