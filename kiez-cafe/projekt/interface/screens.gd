@@ -1164,33 +1164,34 @@ func layout():
 	header("Möbel versetzen","B öffnet den Scanner. E nimmt auf, R dreht, X lagert ein. Sessel bleiben im Salon, Regale und Paletten im Regallager, Ofen und Milchbar in der Hinterküche.")
 	tab("Wohnstudio",1105,148,235,45,"atelier",GOLD)
 	var extended=g.city.has_method("sync_fixed") and g.build.has_method("fixed_span")
+	var held=g.state.get("fixtures",{})
+	var things=[]
 	for j in (11 if extended else 4):
-		var x=94+j%4*315
-		var y=241+int(j/4)*105
 		var id=6+j if j<4 else 10000+j
-		var open=j<4 or (g.state.level if j<8 else g.state.terrace)
-		var taken=open and g.build.occupied(g.state,id)
-		box(x,y,300,97,PAPER)
-		txt(["Gastraum","Anbau","Terrasse"][int(j/4)]+"   ·   Tisch %02d"%(j+1),x+14,y+3,270,38,19)
-		btn("Gesperrt" if !open else ("Belegt" if taken else ("Aus Inventar nehmen" if g.state.get("fixtures",{}).has(20000+id) else "Versetzen")),x+14,y+41,272,43,g.build.begin.bind(g,id),GREEN,17,!open or taken or !g.can_manage(8))
-	if !extended: return
-	if g.build.has_method("in_salon"):
-		var ready=g.city.wing.salon.room.visible
-		box(1039,451,300,97,PAPER)
-		txt("Lesesalon   ·   "+("Möbel" if ready else "geschlossen"),1053,454,270,38,19)
-		for k in 6:
-			var id=g.build.SALON+k
-			btn(["S1","S2","S3","S4","T1","T2"][k],1053+46*k,492,42,43,g.build.begin.bind(g,id),GREEN,16,!ready or g.build.occupied(g.state,id) or !g.can_manage(8))
-	var stored=g.state.get("fixtures",{}).get(13,[true])[0]==null
-	for i in 3:
-		var x=94+420*i
-		box(x,562,403,107,PAPER)
-		txt(["Theke   ·   Servicezone","Tafel / TV   ·   Decke","Regal   ·   Lager"][i],x+16,567,371,36,19)
-		btn("Aus Inventar nehmen" if (stored and i==2) or (i==1 and g.state.get("fixtures",{}).has(30012)) else "Versetzen",x+16,609,371,46,g.build.begin.bind(g,10011+i),GREEN,17,!g.can_manage(8))
-
-	for k in g.city.pots.size():
-		var label="Holen" if g.state.get("fixtures",{}).has(30014+k) else "Versetzen"
-		btn("Pflanze %d · %s"%[k+1,label],94+252*k,683,241,44,g.build.begin.bind(g,10014+k),GREEN,16,!g.can_manage(8))
+		things.append(["Tisch %02d"%(j+1),["Gastraum","Anbau","Terrasse"][int(j/4)],id,j<4 or (g.state.level if j<8 else g.state.terrace),held.has(20000+id)])
+	if extended:
+		things.append([])
+		for i in 3: things.append([["Theke","Tafel / TV","Regal"][i],["Servicezone","Decke","Lager"][i],10011+i,true,(i==2 and held.get(13,[true])[0]==null) or (i==1 and held.has(30012))])
+		for k in g.city.pots.size(): things.append(["Pflanze %d"%(k+1),"",10014+k,true,held.has(30014+k)])
+	for j in things.size():
+		var x=94+j%4*315
+		var y=241+int(j/4)*94
+		box(x,y,302,86,PAPER)
+		if things[j].is_empty():
+			var ready=g.build.has_method("in_salon") and g.city.wing.salon.room.visible
+			txt("Lesesalon   ·   "+("Möbel" if ready else "geschlossen"),x+14,y+3,275,34,18)
+			for k in 6:
+				var id=g.build.SALON+k
+				btn(["S1","S2","S3","S4","T1","T2"][k],x+13+46*k,y+40,42,38,g.build.begin.bind(g,id),"e4f0e9",15,!ready or g.build.occupied(g.state,id) or !g.can_manage(8))
+			continue
+		var at=things[j]
+		var taken=at[3] and j<11 and g.build.occupied(g.state,at[2])
+		if j>=11 or j<4 or g.city.fixed_nodes.has(j):
+			Preview.fitted(self,g.build.copy_model(g,at[2]),x+6,y+5,88,76)
+			if !at[3]: root.get_child(-1).modulate.a=.35
+		txt(at[0],x+102,y+4,105,34,18)
+		txt(at[1],x+196,y+4,94,34,14,SOFT,2)
+		btn("Gesperrt" if !at[3] else ("Belegt" if taken else ("Aus Inventar nehmen" if at[4] else "Versetzen")),x+102,y+40,188,38,g.build.begin.bind(g,at[2]),"e4f0e9",16,!at[3] or taken or !g.can_manage(8))
 
 const Shop=preload("res://spielsystem/sortiment.gd")
 var selected_decor=0
@@ -1212,7 +1213,7 @@ func design_shop():
 		var line="Im Café" if loc>=0 else ("Im Lager" if loc==-1 else ("Bestellt" if s.furnishing==i else "%d €"%Shop.DECOR[i][1]))
 		var chosen=i==selected_decor
 		btn("",94,y,438,68,inspect_decor.bind(i),INK if chosen else PAPER)
-		txt("%02d"%(i+1),109,y,46,68,16,GOLD if chosen else SOFT,1)
+		Preview.fitted(self,g.build.model(g,i).duplicate(0),102,y+4,58,60)
 		txt(Shop.DECOR[i][0],165,y,224,68,21,PAPER if chosen else INK)
 		txt(line,381,y,129,68,17,MINT if chosen else GREEN,2)
 	var id=selected_decor
@@ -1259,8 +1260,9 @@ func depot():
 		var k=i-3
 		var x=94+317*k
 		box(x,247,299,168,PAPER)
-		txt(names[k],x+18,259,267,36,23)
-		txt("%d × %s   ·   Lager %d"%[Shop.BUNDLES[i][k],B.ING[k],g.state.pantry[k]],x+18,299,271,30,17,SOFT)
+		Preview.stock(self,k,x+10,253,82)
+		txt(names[k],x+102,259,190,36,22)
+		txt("%d × %s   ·   Lager %d"%[Shop.BUNDLES[i][k],B.ING[k],g.state.pantry[k]],x+102,299,192,30,15,SOFT)
 		var fits=g.biz.fits(g.state,Shop.BUNDLES[i])
 		btn("Kaufen   ·   %d €"%Shop.COSTS[i] if fits else "Zu wenig Lagerplatz",x+17,343,265,50,cook.bind(88+i),GREEN,18,!fits or g.state.money<Shop.COSTS[i])
 	for j in 3:
@@ -1270,7 +1272,8 @@ func depot():
 		var line=0
 		for k in 4:
 			if Shop.BUNDLES[j][k]==0: continue
-			txt("%s   × %d"%[B.ING[k],Shop.BUNDLES[j][k]],x+24,495+line*31,355,31,18,SOFT)
+			Preview.stock(self,k,x+20+line*92,494,86)
+			txt("× %d"%Shop.BUNDLES[j][k],x+14+line*92,582,98,28,18,SOFT,1)
 			line+=1
 		var fits=g.biz.fits(g.state,Shop.BUNDLES[j])
 		btn("Kaufen   ·   %d €"%Shop.COSTS[j] if fits else "Zu wenig Lagerplatz",x+23,631,357,50,cook.bind(88+j),GREEN,18,!fits or g.state.money<Shop.COSTS[j])
@@ -1714,60 +1717,66 @@ func stored_model(s,model):
 		if s.extra[k][0]==model and s.extra[k][1]==null: return k
 	return -1
 
+func show_collection(k):
+	collection=k
+	refresh()
+
+const COLLECTIONS=["Design","Lounge","Raumbau","Werkstatt","Module","Klassik"]
 func furniture_store():
 	var s=g.state
 	var b=g.build
-	box(65,60,1310,690,BG,22)
-	txt("Wohnstudio    /    Möbel",100,88,660,52,32)
-	txt(look.grouped(s.money)+" €",825,85,220,55,28,GREEN,2)
-	tab("Zurück",1100,87,220,49,"atelier",INK)
-	txt("Kanten rasten ein   ·   R dreht   ·   F wechselt die Oberfläche" if collection==5 else "Zusatzmöbel je Modell  ·  +1 alle vier Level, maximal vier",100,153,700,34,18,SOFT)
-	txt("Dein Inventar",837,153,440,34,20)
-	btn(["Design  ›","Lounge  ›","Raumbau  ›","Werkstatt  ›","Module  ›","Klassik  ›"][collection],555,88,201,49,next_collection,GREEN,19)
+	shell("moebel")
+	header("Möbelkatalog","Kanten rasten ein   ·   R dreht   ·   F wechselt die Oberfläche" if collection==5 else "Zusatzmöbel je Modell  ·  +1 alle vier Level, maximal vier")
+	var count=b.Studio.ITEMS.size()
+	for k in (6 if count>25 else (5 if count>19 else 4)):
+		btn(COLLECTIONS[k],94+k*134,241,128,40,show_collection.bind(k),INK if k==collection else PAPER,17)
 	if collection==2:
-		txt("Ab Level 30   ·   Zwei Bestellseiten je Gerät im Erdgeschoss.\nZwei Monitore zeigen die Nummern bis zur Abholung.",100,575,663,96,19,GREEN,0,true)
+		txt("Ab Level 30   ·   Zwei Bestellseiten je Gerät im Erdgeschoss.\nZwei Monitore zeigen die Nummern bis zur Abholung.",100,607,790,96,19,GREEN,0,true)
 	for row in 7:
 		var i=row+[0,7,14,19,26,32][collection]
-		if i>=7+b.Studio.ITEMS.size() or (collection==2 and i>=19) or (collection==4 and i>=32): break
+		if i>=7+count or (collection==2 and i>=19) or (collection==4 and i>=32): break
 		var locked=i==14 and P.rank(s)<g.Lounge.LEVEL
-		var y=204+row*71
+		var x=94+row%2*403
+		var y=291+int(row/2)*104
 		var amount=b.count(s,i)
-		box(94,y-4,66,64,"e4ede7",10)
-		Preview.fitted(self,b.Studio.make(i) if i>6 else b.model(g,i).duplicate(0),96,y-2,62,60)
-		if i>=26 and i<32 and ResourceLoader.exists("res://spielsystem/werkstatt.gd"):
-			txt(b.title(i),172,y,243,31,19)
-			txt(load("res://spielsystem/werkstatt.gd").EFFECTS[i-26],172,y+30,243,24,15,GREEN)
-		elif g.biz.District.has_method("gain_text"):
-			txt(b.title(i),172,y,243,31,19)
-			txt(g.biz.District.gain_text(s,i),172,y+30,243,24,15,GREEN)
-		else: txt(b.title(i),172,y,243,55,19)
+		box(x,y,395,97,PAPER)
+		Preview.fitted(self,b.Studio.make(i) if i>6 else b.model(g,i).duplicate(0),x+8,y+6,88,85)
+		txt(b.title(i),x+106,y+4,216,28,17)
+		var gain=""
+		if i>=26 and i<32 and ResourceLoader.exists("res://spielsystem/werkstatt.gd"): gain=load("res://spielsystem/werkstatt.gd").EFFECTS[i-26]
+		elif g.biz.District.has_method("gain_text"): gain=g.biz.District.gain_text(s,i)
+		txt(gain,x+106,y+31,276,22,14,GREEN)
 		var limit=b.limit(s)
-		txt("%d / %d"%[amount,limit],417,y,81,55,20,SOFT)
+		txt("%d / %d"%[amount,limit],x+322,y+4,60,28,17,SOFT,2)
 		var stored=stored_model(s,i) if amount>=limit else -1
 		if stored>=0:
-			btn("Platzieren   ·   Nr. %02d"%(stored+1),510,y,245,54,b.begin.bind(g,stored+10),GOLD,18,!g.can_manage(8))
+			btn("Platzieren   ·   Nr. %02d"%(stored+1),x+106,y+56,277,34,b.begin.bind(g,stored+10),GOLD,16,!g.can_manage(8))
 		elif amount>=limit:
-			txt("Alle aufgestellt",510,y,245,54,17,SOFT,1)
+			txt("Alle aufgestellt",x+106,y+56,277,34,16,SOFT)
 		else:
-			btn("Ab Level 30" if locked else "Kaufen   ·   %d €"%b.price(i),510,y,245,54,g.team_buy.bind(i),GREEN,18,locked or !g.can_manage(1) or s.money<b.price(i))
+			btn("Ab Level 30" if locked else "Kaufen   ·   %d €"%b.price(i),x+106,y+56,277,34,g.team_buy.bind(i),GREEN,16,locked or !g.can_manage(1) or s.money<b.price(i))
+	txt("Dein Inventar",916,241,300,40,21)
 	var pages=maxi(1,ceili(s.extra.size()/6.))
 	inventory_page=clampi(inventory_page,0,pages-1)
+	if s.extra.is_empty(): txt("Gekaufte Zusatzmöbel erscheinen hier.",916,291,430,40,17,SOFT)
 	for i in 6:
 		var k=i+6*inventory_page
 		if k>=s.extra.size(): break
 		var item=s.extra[k]
+		var y=291+i*62
 		var sale=g.can_manage(8) and item[1]==null and b.has_method("sell_stored")
-		if sale: btn("Verkauf %d €"%floori(b.price(item[0])*.55),1160,204+i*71,160,54,b.sell_stored.bind(g,k),GOLD,16,!g.can_manage(8))
+		box(916,y,430,56,PAPER)
+		Preview.fitted(self,b.Studio.make(item[0]) if item[0]>6 else b.model(g,item[0]).duplicate(0),922,y+3,54,50)
 		var paint=s.get("finishes",{}).get(str(k),0)
-		var heading=b.title(item[0])
-		var action="Platzieren" if item[1]==null else "Versetzen"
-		if paint>0 and paint<b.FINISHES.size():
-			heading=heading.split(" · ")[0]+"\n"+b.FINISHES[paint]+"   /   "+action
-		else: heading+="   /   "+action
-		btn(heading,837,204+i*71,315 if sale else 482,54,b.begin.bind(g,k+10),PAPER,15 if sale else 18,!g.can_manage(8))
-	btn("‹",837,631,110,52,furniture_page.bind(inventory_page-1),GREEN,22,inventory_page==0)
-	txt("%d / %d"%[inventory_page+1,pages],960,631,220,52,19,INK,1)
-	btn("›",1209,631,110,52,furniture_page.bind(inventory_page+1),GREEN,22,inventory_page+1>=pages)
+		var painted=paint>0 and paint<b.FINISHES.size()
+		txt(b.title(item[0]).split(" · ")[0] if painted else b.title(item[0]),984,y+(4 if painted or sale else 0),132 if sale else 238,26 if painted or sale else 56,16)
+		if painted or sale: txt(b.FINISHES[paint] if painted else "Im Lager",984,y+29,132 if sale else 238,22,13,SOFT)
+		if sale: btn("Verkauf %d €"%floori(b.price(item[0])*.55),1122,y+10,114,36,b.sell_stored.bind(g,k),GOLD,13)
+		btn("Platzieren" if item[1]==null else "Versetzen",1242,y+10,96,36,b.begin.bind(g,k+10),"e4f0e9",15,!g.can_manage(8))
+	if pages>1:
+		btn("‹",916,667,80,37,furniture_page.bind(inventory_page-1),"e4f0e9",22,inventory_page==0)
+		txt("%d / %d"%[inventory_page+1,pages],1000,667,262,37,18,INK,1)
+		btn("›",1266,667,80,37,furniture_page.bind(inventory_page+1),"e4f0e9",22,inventory_page+1>=pages)
 
 func room_field(label,hint,y):
 	txt(label,92,y,428,30,17,MINT)
