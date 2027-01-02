@@ -347,6 +347,7 @@ const TEXTE={
 	"Ereignisse":"Events",
 	"stromausfall kontrolle hochzeit straßenfest blog lieferengpass nachrichten":"power cut inspection wedding street party blog shortage news",
 	"Erfolge":"Achievements",
+	"Erfolge ansehen":"View achievements",
 	"meilensteine achievements ziele":"milestones achievements goals",
 	"Bestellung":"Order",
 	"lieferung warenkorb pakete lieferant":"delivery basket parcels supplier",
