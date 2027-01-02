@@ -27,12 +27,26 @@
  ],
  "runs": [
   {
-   "id": 53231666321,
-   "run_number": 2144,
-   "head_branch": "team/kern",
-   "head_sha": "faa6b3f605a2bd43bd6a8f0126d024395f153900",
-   "display_title": "Koop: Katze und Renovierung für alle, neue Klänge",
-   "created_at": "2027-01-02T01:48:14Z",
+   "id": 53231842277,
+   "run_number": 2147,
+   "head_branch": "team/spielsystem",
+   "head_sha": "20014c7488ddacb1153fbd8e2798186db7644f25",
+   "display_title": "Franchise-Partner: eigene Farbe und eigenes Gericht",
+   "created_at": "2027-01-02T01:49:56Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53231837008,
+   "run_number": 2146,
+   "head_branch": "team/spielsystem",
+   "head_sha": "20014c7488ddacb1153fbd8e2798186db7644f25",
+   "display_title": "Franchise-Partner: eigene Farbe und eigenes Gericht",
+   "created_at": "2027-01-02T01:49:53Z",
    "status": "in_progress",
    "conclusion": null,
    "actor": {
@@ -41,18 +55,84 @@
    "common": false
   },
   {
+   "id": 53231831448,
+   "run_number": 2145,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "5e00398aeb309a11042f5bdd268ddf8efef14767",
+   "display_title": "Merge pull request #577 from kenjiicefn/team/kern",
+   "created_at": "2027-01-02T01:49:50Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 53231666321,
+   "run_number": 2144,
+   "head_branch": "team/kern",
+   "head_sha": "faa6b3f605a2bd43bd6a8f0126d024395f153900",
+   "display_title": "Koop: Katze und Renovierung für alle, neue Klänge",
+   "created_at": "2027-01-02T01:48:14Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.739",
+   "combined": true,
+   "file": {
+    "id": 18438183040,
+    "size_in_bytes": 261233731,
+    "expires_at": "2027-02-01T01:49:26Z",
+    "created_at": "2027-01-02T01:49:33Z"
+   }
+  },
+  {
+   "id": 53231666321,
+   "run_number": 2144,
+   "head_branch": "team/kern",
+   "head_sha": "faa6b3f605a2bd43bd6a8f0126d024395f153900",
+   "display_title": "Koop: Katze und Renovierung für alle, neue Klänge",
+   "created_at": "2027-01-02T01:48:14Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.739",
+   "combined": false,
+   "file": {
+    "id": 18437974598,
+    "size_in_bytes": 261233288,
+    "expires_at": "2027-02-01T01:49:19Z",
+    "created_at": "2027-01-02T01:49:30Z"
+   }
+  },
+  {
    "id": 53231661642,
    "run_number": 2143,
    "head_branch": "team/kern",
    "head_sha": "faa6b3f605a2bd43bd6a8f0126d024395f153900",
    "display_title": "Koop: Katze und Renovierung für alle, neue Klänge",
    "created_at": "2027-01-02T01:48:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.738",
+   "combined": true,
+   "file": {
+    "id": 18437274979,
+    "size_in_bytes": 261233731,
+    "expires_at": "2027-02-01T01:49:31Z",
+    "created_at": "2027-01-02T01:49:41Z"
+   }
   },
   {
    "id": 53231055587,
@@ -727,73 +807,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 53228287936,
-   "run_number": 2123,
-   "head_branch": "team/laden",
-   "head_sha": "3d884005af9b874a5de84d902d8d5d35fe32cfe5",
-   "display_title": "Weicheres Tageslicht, Wolken machen sanfte Schatten",
-   "created_at": "2027-01-02T01:16:36Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.718",
-   "combined": true,
-   "file": {
-    "id": 18436454954,
-    "size_in_bytes": 253212578,
-    "expires_at": "2027-02-01T01:18:15Z",
-    "created_at": "2027-01-02T01:18:27Z"
-   }
-  },
-  {
-   "id": 53228287936,
-   "run_number": 2123,
-   "head_branch": "team/laden",
-   "head_sha": "3d884005af9b874a5de84d902d8d5d35fe32cfe5",
-   "display_title": "Weicheres Tageslicht, Wolken machen sanfte Schatten",
-   "created_at": "2027-01-02T01:16:36Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.718",
-   "combined": false,
-   "file": {
-    "id": 18436986825,
-    "size_in_bytes": 253212131,
-    "expires_at": "2027-02-01T01:17:31Z",
-    "created_at": "2027-01-02T01:17:39Z"
-   }
-  },
-  {
-   "id": 53228283247,
-   "run_number": 2122,
-   "head_branch": "team/laden",
-   "head_sha": "3d884005af9b874a5de84d902d8d5d35fe32cfe5",
-   "display_title": "Weicheres Tageslicht, Wolken machen sanfte Schatten",
-   "created_at": "2027-01-02T01:16:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.717",
-   "combined": true,
-   "file": {
-    "id": 18437286261,
-    "size_in_bytes": 253212580,
-    "expires_at": "2027-02-01T01:17:53Z",
-    "created_at": "2027-01-02T01:18:02Z"
-   }
   }
  ],
- "at": 1798854528269
+ "at": 1798854604017
 }
