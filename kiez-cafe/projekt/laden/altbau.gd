@@ -19,6 +19,7 @@ var shown=null
 var busy=-1
 var work=0.
 var aim=-1
+var game
 
 func refresh(s):
 	var bought=s.get("home",{}).get("story",3)>2
@@ -52,6 +53,7 @@ func fall(dt):
 			f[0].position.z=(.5 if f[2]==5 else 0.)*f[1]
 
 func update(g,dt):
+	game=g
 	fall(dt)
 	aim=-1
 	if shown==null or !g.playing or g.page!="" or g.build.active or g.lesson.active or g.seat_camera!=null or g.jump_height>0. or !(g.target in [-1,-2]) or Reno.left(g.state)==0 or !shown[6]:
@@ -85,3 +87,4 @@ func use():
 	if aim<0 or busy>=0: return
 	busy=aim
 	work=0.
+	game.sound.play("reissen" if aim<3 else "brett",.5)

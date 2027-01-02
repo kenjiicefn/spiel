@@ -74,6 +74,17 @@ func run():
 	assert(Reno.left(s)==12)
 	s.level=1
 	assert(Reno.left(s)==0)
+	# The trial shift after the signature shows the same shop.
+	s.level=0
+	s.floor=0
+	s.wall=0
+	s.reno=[1,0,0,0,0,0]
+	g.lesson.begin(g,true)
+	g.menu("")
+	step.call(2)
+	assert(g.state!=s and g.state.reno==[1,0,0,0,0,0] and ruin.pieces.size()==17,str(g.state.get("reno")))
+	g.lesson.active=false
+	s=g.state
 	# Old saves do not know the field.
 	s.erase("reno")
 	assert(Reno.left(s)==0 and Reno.demand(s)==1.)
