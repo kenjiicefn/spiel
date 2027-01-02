@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53230828692,
+   "run_number": 2141,
+   "head_branch": "team/stadt",
+   "head_sha": "ed9f7588b344405778ae6e8460687e363cff011d",
+   "display_title": "Franchise-Partner bringen ihr eigenes Stück mit",
+   "created_at": "2027-01-02T01:40:19Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53230824182,
+   "run_number": 2140,
+   "head_branch": "team/stadt",
+   "head_sha": "ed9f7588b344405778ae6e8460687e363cff011d",
+   "display_title": "Franchise-Partner bringen ihr eigenes Stück mit",
+   "created_at": "2027-01-02T01:40:17Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53230816488,
+   "run_number": 2139,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "95f23ad4e9b2815e3462494571f5456451c8b1ad",
+   "display_title": "Merge pull request #575 from kenjiicefn/team/interface",
+   "created_at": "2027-01-02T01:40:13Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53230620183,
    "run_number": 2138,
    "head_branch": "team/interface",
@@ -767,5 +809,5 @@
    }
   }
  ],
- "at": 1798854013046
+ "at": 1798854025397
 }
