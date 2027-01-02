@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53232472275,
+   "run_number": 2156,
+   "head_branch": "team/ausbau",
+   "head_sha": "22d28b0cd981f8150007672551edf32a59fdd3bd",
+   "display_title": "Bilder im Kellerbad",
+   "created_at": "2027-01-02T01:56:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53232469320,
+   "run_number": 2155,
+   "head_branch": "team/ausbau",
+   "head_sha": "22d28b0cd981f8150007672551edf32a59fdd3bd",
+   "display_title": "Bilder im Kellerbad",
+   "created_at": "2027-01-02T01:56:02Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53232465021,
+   "run_number": 2154,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b9c275a2443ba10d6840c2a521f9cd2e81b6b44c",
+   "display_title": "Merge pull request #580 from kenjiicefn/team/laden",
+   "created_at": "2027-01-02T01:55:59Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53232280799,
    "run_number": 2153,
    "head_branch": "team/laden",
@@ -795,117 +837,7 @@
     "expires_at": "2027-02-01T01:37:27Z",
     "created_at": "2027-01-02T01:37:38Z"
    }
-  },
-  {
-   "id": 53230173892,
-   "run_number": 2132,
-   "head_branch": "team/spielsystem",
-   "head_sha": "7006641d2aebb6657e6c23eafee6c0cfa7aa1f2a",
-   "display_title": "Der gekaufte Laden muss erst renoviert werden",
-   "created_at": "2027-01-02T01:34:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.727",
-   "combined": true,
-   "file": {
-    "id": 18437821971,
-    "size_in_bytes": 258426976,
-    "expires_at": "2027-02-01T01:35:29Z",
-    "created_at": "2027-01-02T01:35:38Z"
-   }
-  },
-  {
-   "id": 53230173892,
-   "run_number": 2132,
-   "head_branch": "team/spielsystem",
-   "head_sha": "7006641d2aebb6657e6c23eafee6c0cfa7aa1f2a",
-   "display_title": "Der gekaufte Laden muss erst renoviert werden",
-   "created_at": "2027-01-02T01:34:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.727",
-   "combined": false,
-   "file": {
-    "id": 18437728030,
-    "size_in_bytes": 258426586,
-    "expires_at": "2027-02-01T01:35:12Z",
-    "created_at": "2027-01-02T01:35:22Z"
-   }
-  },
-  {
-   "id": 53230168501,
-   "run_number": 2131,
-   "head_branch": "team/spielsystem",
-   "head_sha": "7006641d2aebb6657e6c23eafee6c0cfa7aa1f2a",
-   "display_title": "Der gekaufte Laden muss erst renoviert werden",
-   "created_at": "2027-01-02T01:34:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.726",
-   "combined": true,
-   "file": {
-    "id": 18438396292,
-    "size_in_bytes": 258427030,
-    "expires_at": "2027-02-01T01:35:44Z",
-    "created_at": "2027-01-02T01:35:56Z"
-   }
-  },
-  {
-   "id": 53230163521,
-   "run_number": 2130,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "f25f9a68bc5f013804ff9340e3f8928874253aa1",
-   "display_title": "Merge pull request #572 from kenjiicefn/team/kern",
-   "created_at": "2027-01-02T01:34:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.725",
-   "combined": true,
-   "file": {
-    "id": 18437153975,
-    "size_in_bytes": 258427032,
-    "expires_at": "2027-02-01T01:35:41Z",
-    "created_at": "2027-01-02T01:35:53Z"
-   }
-  },
-  {
-   "id": 53230163521,
-   "run_number": 2130,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "f25f9a68bc5f013804ff9340e3f8928874253aa1",
-   "display_title": "Merge pull request #572 from kenjiicefn/team/kern",
-   "created_at": "2027-01-02T01:34:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.725",
-   "combined": false,
-   "file": {
-    "id": 18437882753,
-    "size_in_bytes": 258422369,
-    "expires_at": "2027-02-01T01:35:05Z",
-    "created_at": "2027-01-02T01:35:14Z"
-   }
   }
  ],
- "at": 1798854956245
+ "at": 1798854983152
 }
